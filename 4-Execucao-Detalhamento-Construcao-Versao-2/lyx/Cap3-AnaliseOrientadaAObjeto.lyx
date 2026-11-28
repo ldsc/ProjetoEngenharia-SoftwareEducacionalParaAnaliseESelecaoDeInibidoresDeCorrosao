@@ -120,7 +120,7 @@
 \papersides 1
 \paperpagestyle fancy
 \tablestyle default
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \change_bars false
 \postpone_fragile_content false
@@ -130,6 +130,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
@@ -196,19 +197,99 @@ name "sec:AOO"
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted 2029516212 1795890611
+Um paradigma de programação é uma forma lógica de como pensar um software,
+ como modelar o mesmo.
+ No paradigma da orientação a objeto a construção do software é baseada na AOO - Análise Orientada a Objetos a mesma visa a construção de objetos que se relacionam.
+ Em engenharia tenta-se fazer uma ponte conceitual entre objetos do mundo real e objetos na memória do computador.
+\change_deleted 2029516212 1795890617
 A terceira etapa do desenvolvimento de um projeto de engenharia,
  no caso um software aplicado à engenharia de petróleo,
  é a análise orientada a objeto (AOO).
- A AOO utiliza regras para identificar os objetos de interesse,
- as relações entre os pacotes,
- as classes,
- os atributos,
- os métodos,
- as heranças,
- as associações e as dependências.
+ 
+\change_unchanged
+A AOO utiliza regras para identificar os objetos de interesse,
+ as relações entre os pacotes
+\change_inserted 2029516212 1795890641
+(conjunto de objetos fortemente inter-relacionados)
+\change_unchanged
+,
+ as classes
+\change_inserted 2029516212 1795890654
+(o projeto de como o objeto será construído
+\change_unchanged
+,
+
+\change_inserted 2029516212 1795890659
+ incluindo seus
+\change_deleted 2029516212 1795890660
+ os 
+\change_inserted 2029516212 1795890660
+ 
+\change_unchanged
+atributos
+\change_deleted 2029516212 1795890662
+,
+ os 
+\change_inserted 2029516212 1795890664
+ e 
+\change_unchanged
+métodos
+\change_inserted 2029516212 1795890669
+/funções)
+\change_unchanged
+,
+ as 
+\change_inserted 2029516212 1795890712
+relações e as dependências entre as classes,
+ incluindo agregações,
+ 
+\change_unchanged
+heranças,
+ 
+\change_inserted 2029516212 1795890702
+e
+\change_deleted 2029516212 1795890700
+as
+\change_unchanged
+ associações e 
+\change_deleted 2029516212 1795890686
+as dependências
+\change_unchanged
+.
  O modelo de análise deve ser conciso e mostrar o que deve ser feito,
- sem se preocupar com a forma como será realizado.
- O resultado é um conjunto de diagramas que identificam os objetos e seus relacionamentos.
+ sem se preocupar com a forma como será 
+\change_deleted 2029516212 1795890723
+realizado
+\change_inserted 2029516212 1795890725
+implementado
+\change_unchanged
+.
+ O resultado é um conjunto de diagramas que identificam os objetos 
+\change_inserted 2029516212 1795890678
+que irão compor o software 
+\change_unchanged
+e seus relacionamentos.
+
+\change_inserted 2029516212 1795890769
+ Importante notar que o modelo final poderá ser implementador em diferentes linguagens de programação que dão suporte a orientação a objetos.
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795890789
+como é da área de geologia deixei mais claro o que se faz neste capítulo
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -239,7 +320,11 @@ nolink "false"
  Este diagrama mostra as classes,
  os seus atributos,
  os seus métodos e os seus relacionamentos.
- A classe MainWindow é o elemento mais importante da interface gráfica,
+ A classe 
+\family typewriter
+MainWindow 
+\family default
+é o elemento mais importante da interface gráfica,
  pois permite que o usuário interaja com o sistema.
  O usuário pode passar parâmetros de entrada,
  executar as simulações e ver os resultados.
@@ -281,6 +366,26 @@ A classe CalculadoraDosagem,
  Ela oferece para fazer gráficos comparativos.
  Assim,
  toda a estrutura que sugerimos ajuda a separar as responsabilidades de cada classe.
+\change_inserted 2029516212 1795890977
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795891009
+Tarefass:
+ precisa imprimir uma cópia e verificar a qualidade das imagens;
+ provavel que precise melhorar a resolução.
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -316,9 +421,11 @@ name "fig:classes"
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/diagrama_classes.png
 	lyxscale 50
-	width 22cm
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 	scaleBeforeRotation
-	rotateAngle 360
+	rotateAngle 90
 
 \end_inset
 
@@ -337,7 +444,39 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-A Tabela 
+A Tabela
+\change_inserted 2029516212 1795892352
+
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795892446
+Importante frisar que nomes de variáveis de programas não usam acentos e não tem espaços.
+ Por isso veremos nomes como 
+\family typewriter
+graficoResultados
+\family default
+ e 
+\family typewriter
+corrosao
+\family default
+ sem acentos.
+ Termos usados no programa aparecem com fonte 
+\family typewriter
+monoespaçada
+\family default
+.
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:4.1"
@@ -348,7 +487,12 @@ nolink "false"
 
 \end_inset
 
- relaciona cada classe do sistema à sua responsabilidade principal.
+ 
+\change_inserted 2029516212 1795891076
+é um dicionário de classes,
+ a mesma 
+\change_unchanged
+relaciona cada classe do sistema à sua responsabilidade principal.
  Em seguida,
  as Tabelas 
 \begin_inset CommandInset ref
@@ -463,7 +607,15 @@ Gerenciar a janela principal,
 \begin_inset Text
 
 \begin_layout Plain Layout
-SimuladorCorrosao
+Simulador
+\change_inserted 2029516212 1795891161
+
+\begin_inset Newline newline
+\end_inset
+
+
+\change_unchanged
+Corrosao
 \end_layout
 
 \end_inset
@@ -494,9 +646,39 @@ Fluido
 \begin_inset Text
 
 \begin_layout Plain Layout
-Guardar e validar os dados físico-químicos e operacionais do fluido (pH,
- CO₂,
- H₂S,
+Guardar e validar os dados físico-químicos e operacionais do fluido (
+\change_deleted 2029516212 1795891220
+pH
+\change_inserted 2029516212 1795891220
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795891222
+CO₂
+\change_inserted 2029516212 1795891222
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795891225
+H₂S
+\change_inserted 2029516212 1795891225
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  salinidade,
  temperatura,
  pressão e fluxo).
@@ -595,7 +777,15 @@ Escolher e criar o inibidor baseado nas características do fluido e na sequênc
 \begin_inset Text
 
 \begin_layout Plain Layout
-CalculadoraDosagem
+Calculadora
+\change_inserted 2029516212 1795891172
+
+\begin_inset Newline newline
+\end_inset
+
+
+\change_unchanged
+Dosagem
 \end_layout
 
 \end_inset
@@ -662,7 +852,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe MainWindow
+Análise Classe 
+\family typewriter
+MainWindow
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.2"
@@ -682,7 +876,7 @@ name "tab:4.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="2">
 <features tabularvalignment="middle">
-<column alignment="block" valignment="top" width="2.9cm">
+<column alignment="block" valignment="top" width="3.1cm">
 <column alignment="block" valignment="top" width="12.6cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -763,13 +957,41 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor MainWindow();
+Construtor 
+\family typewriter
+MainWindow();
+
+\family default
  métodos de resposta às ações do usuário,
- como OnSimularFormulario(),
- OnEnviarParametros(),
- OnReiniciarAmostra(),
- OnCarregarAmostras(),
- OnMostrarAmostras() e AtualizarPainelGraficos().
+ como 
+\family typewriter
+OnSimularFormulario()
+\family default
+,
+ 
+\family typewriter
+OnEnviarParametros()
+\family default
+,
+ 
+\family typewriter
+OnReiniciarAmostra()
+\family default
+,
+ 
+\family typewriter
+OnCarregarAmostras()
+\family default
+,
+ 
+\family typewriter
+OnMostrarAmostras()
+\family default
+ e 
+\family typewriter
+AtualizarPainelGraficos()
+\family default
+.
 \end_layout
 
 \end_inset
@@ -789,7 +1011,15 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-GraficoResultados e SimuladorCorrosao.
+
+\family typewriter
+GraficoResultados
+\family default
+ e 
+\family typewriter
+SimuladorCorrosao
+\family default
+.
 \end_layout
 
 \end_inset
@@ -826,7 +1056,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe SimuladorCorrosao
+Análise Classe 
+\family typewriter
+SimuladorCorrosao
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.3"
@@ -928,7 +1162,15 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor SimuladorCorrosao() e Executar(),
+Construtor 
+\family typewriter
+SimuladorCorrosao()
+\family default
+ e 
+\family typewriter
+Executar()
+\family default
+,
  responsável por iniciar o processamento
 \end_layout
 
@@ -949,9 +1191,25 @@ Métodos complementares
 \begin_inset Text
 
 \begin_layout Plain Layout
-CarregarAmostrasPadrao(),
- ExecutarSimulacao(),
- ExecutarInterativo() e métodos Imprimir...(),
+
+\family typewriter
+CarregarAmostrasPadrao()
+\family default
+,
+ 
+\family typewriter
+ExecutarSimulacao()
+\family default
+,
+ 
+\family typewriter
+ExecutarInterativo()
+\family default
+ e métodos 
+\family typewriter
+Imprimir...()
+\family default
+,
  destinados à execução,
  à apresentação e à organização dos resultados.
 \end_layout
@@ -973,10 +1231,30 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido,
- AnaliseCorrosao,
- SeletorInibidor,
- Inibidor e CalculadoraDosagem.
+
+\family typewriter
+Fluido
+\family default
+,
+ 
+\family typewriter
+AnaliseCorrosao
+\family default
+,
+ 
+\family typewriter
+SeletorInibidor
+\family default
+,
+ 
+\family typewriter
+Inibidor
+\family default
+ e 
+\family typewriter
+CalculadoraDosagem
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1013,7 +1291,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe Fluido
+Análise Classe 
+\family typewriter
+Fluido
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.4"
@@ -1122,11 +1404,44 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtores,
- métodos de consulta (PH(),
- CO2(),
- H2S(),
- Salinidade(),Temperatura(),
- Pressao() e Vazao(),
+ métodos de consulta (
+\family typewriter
+PH()
+\family default
+,
+ 
+\family typewriter
+CO2()
+\family default
+,
+ 
+\family typewriter
+H2S()
+\family default
+,
+ 
+\family typewriter
+Salinidade()
+\family default
+,
+
+\change_inserted 2029516212 1795892067
+ 
+\change_unchanged
+
+\family typewriter
+Temperatura()
+\family default
+,
+ 
+\family typewriter
+Pressao()
+\family default
+ e 
+\family typewriter
+Vazao()
+\family default
+,
  e métodos de definição dos parâmetros.
 \end_layout
 
@@ -1147,12 +1462,40 @@ Métodos complementares
 \begin_inset Text
 
 \begin_layout Plain Layout
-FatorTemperatura(),
- PressaoParcialCO2(),
- FatorAcidez(),
- FatorCorrosivo(),
- FatorSeveridade(),
- Imprimir() e Validar().
+
+\family typewriter
+FatorTemperatura()
+\family default
+,
+ 
+\family typewriter
+PressaoParcialCO2()
+\family default
+,
+ 
+\family typewriter
+FatorAcidez()
+\family default
+,
+ 
+\family typewriter
+FatorCorrosivo()
+\family default
+,
+ 
+\family typewriter
+FatorSeveridade()
+\family default
+,
+ 
+\family typewriter
+Imprimir()
+\family default
+ e 
+\family typewriter
+Validar()
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1172,10 +1515,30 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-SimuladorCorrosao,
- AnaliseCorrosao,
- CalculadoraDosagem,
- SeletorInibidor e Inibidor.
+
+\family typewriter
+SimuladorCorrosao
+\family default
+,
+ 
+\family typewriter
+AnaliseCorrosao
+\family default
+,
+ 
+\family typewriter
+CalculadoraDosagem
+\family default
+,
+ 
+\family typewriter
+SeletorInibidor 
+\family default
+e 
+\family typewriter
+Inibidor
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1212,7 +1575,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe AnaliseCorrosao
+Análise Classe 
+\family typewriter
+AnaliseCorrosao
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.5"
@@ -1292,13 +1659,45 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-fluido,
- taxaCorrosao,
- taxaCorrosaoFinal,
- tipoCorrosao,
- severidade,
- fatorSeveridade,
- fatorTemperatura e fatorCorrosivo.
+
+\family typewriter
+fluido
+\family default
+,
+ 
+\family typewriter
+taxaCorrosao
+\family default
+,
+ 
+\family typewriter
+taxaCorrosaoFinal
+\family default
+,
+ 
+\family typewriter
+tipoCorrosao
+\family default
+,
+ 
+\family typewriter
+severidade
+\family default
+,
+ 
+\family typewriter
+fatorSeveridade
+\family default
+,
+ 
+\family typewriter
+fatorTemperatura 
+\family default
+e 
+\family typewriter
+fatorCorrosivo
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1318,15 +1717,31 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor AnaliseCorrosao(),
- consultas TaxaCorrosao(),
- TaxaCorrosaoFinal(),
+Construtor 
+\family typewriter
+AnaliseCorrosao()
+\family default
+,
+ consultas 
+\family typewriter
+TaxaCorrosao()
+\family default
+,
+ 
+\family typewriter
+TaxaCorrosaoFinal()
+\family default
+,
  TipoCorrosao(),
  Severidade(),
  FatorSeveridade(),
  FatorTemperatura(),
  FatorCorrosivo(),
- Analisar() e Imprimir().
+ Analisar() e 
+\family typewriter
+Imprimir()
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1346,9 +1761,13 @@ Métodos complementares
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 CalcularTaxaBaseCorrosao(),
  DeterminarTipoCorrosao(),
- DeterminarSeveridade() e os métodos de cálculo dos fatores de correção.
+ DeterminarSeveridade() 
+\family default
+e os métodos de cálculo dos fatores de correção.
 \end_layout
 
 \end_inset
@@ -1368,9 +1787,17 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido,
+
+\family typewriter
+Fluido
+\family default
+,
  utilizada para obter os parâmetros de entrada,
- e SimuladorCorrosao,
+ e 
+\family typewriter
+SimuladorCorrosao
+\family default
+,
  que coordena a execução da análise.
 \end_layout
 
@@ -1408,7 +1835,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe CalculadoraDosagem
+Análise Classe 
+\family typewriter
+CalculadoraDosagem
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.6"
@@ -1489,8 +1920,16 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-constanteEmpirica:
- constante empírica do tipo double,
+
+\family typewriter
+constanteEmpirica
+\family default
+:
+ constante empírica do tipo 
+\family typewriter
+double
+\family default
+,
  utilizada no cálculo.
 \end_layout
 
@@ -1511,11 +1950,19 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 CalcularDose(fluido,
  analise,
  inibidor):
- double e FatorDeVazao(fluido):
- double.
+ double 
+\family default
+e 
+\family typewriter
+FatorDeVazao(fluido):
+ double
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1535,8 +1982,16 @@ Métodos internos complementares
 \begin_inset Text
 
 \begin_layout Plain Layout
-FatorDeVazao() determina o fator associado à vazão;
- CalcularDose() combina a taxa de corrosão e os fatores considerados no modelo para estimar a dosagem.
+
+\family typewriter
+FatorDeVazao() 
+\family default
+determina o fator associado à vazão;
+ 
+\family typewriter
+CalcularDose()
+\family default
+ combina a taxa de corrosão e os fatores considerados no modelo para estimar a dosagem.
 \end_layout
 
 \end_inset
@@ -1557,7 +2012,15 @@ Colaboradores
 
 \begin_layout Plain Layout
 Fluido,
- AnaliseCorrosao e Inibidor,
+ 
+\family typewriter
+AnaliseCorrosao 
+\family default
+e 
+\family typewriter
+Inibidor
+\family default
+,
  cujos dados são utilizados como entradas para os cálculos.
 \end_layout
 
@@ -1595,7 +2058,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe SeletorInibidor
+Análise Classe 
+\family typewriter
+SeletorInibidor
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.7"
@@ -1695,9 +2162,13 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 Selecionar(fluido:
  Fluido):
- Inibidor.
+ Inibidor
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1717,7 +2188,15 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido e a classe abstrata Inibidor,
+
+\family typewriter
+Fluido
+\family default
+ e a classe abstrata 
+\family typewriter
+Inibidor
+\family default
+,
  incluindo suas subclasses especializadas.
 \end_layout
 
@@ -1755,7 +2234,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Inibidor
+Análise 
+\family typewriter
+Inibidor
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.8"
@@ -1835,11 +2318,23 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 nome:
- string,
- eficiencia:
- double e descricao:
- string.
+ string
+\family default
+,
+ 
+\family typewriter
+eficiencia:
+ double 
+\family default
+e 
+\family typewriter
+descricao:
+ string
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1859,12 +2354,32 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor Inibidor(nome,
+Construtor 
+\family typewriter
+Inibidor(nome,
  eficiencia,
  descricao);
- métodos de consulta Nome(),
- Eficiencia() e Descricao();
- métodos virtuais Tipo() e EhAplicavel(fluido).
+
+\family default
+ métodos de consulta 
+\family typewriter
+Nome(),
+ Eficiencia() 
+\family default
+e 
+\family typewriter
+Descricao();
+
+\family default
+ métodos virtuais 
+\family typewriter
+Tipo() 
+\family default
+e 
+\family typewriter
+EhAplicavel(fluido)
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1905,10 +2420,34 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido,
- SeletorInibidor e as subclasses InibidorH2S,
- InibidorCatodico,
- InibidorGeral e InibidorOrganico.
+
+\family typewriter
+Fluido
+\family default
+,
+ 
+\family typewriter
+SeletorInibidor 
+\family default
+e as subclasses 
+\family typewriter
+InibidorH2S
+\family default
+,
+ 
+\family typewriter
+InibidorCatodico
+\family default
+,
+ 
+\family typewriter
+InibidorGeral 
+\family default
+e 
+\family typewriter
+InibidorOrganico
+\family default
+.
 \end_layout
 
 \end_inset
@@ -1945,7 +2484,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe InibidorH2S
+Análise Classe 
+\family typewriter
+InibidorH2S
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.9"
@@ -2025,8 +2568,20 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos nome,
- eficiencia e descricao.
+Herda de Inibidor os atributos 
+\family typewriter
+nome
+\family default
+,
+ 
+\family typewriter
+eficiencia 
+\family default
+e 
+\family typewriter
+descricao
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2046,11 +2601,23 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor InibidorH2S(),
- Tipo():
- string e EhAplicavel(fluido:
+Construtor 
+\family typewriter
+InibidorH2S()
+\family default
+,
+ 
+\family typewriter
+Tipo():
+ string 
+\family default
+e 
+\family typewriter
+EhAplicavel(fluido:
  Fluido):
- bool.
+ bool
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2070,7 +2637,11 @@ Critério de aplicabilidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-O método EhAplicavel() retorna verdadeiro quando a concentração de H₂S é superior a 10 ppm.
+O método 
+\family typewriter
+EhAplicavel() 
+\family default
+retorna verdadeiro quando a concentração de H₂S é superior a 10 ppm.
 \end_layout
 
 \end_inset
@@ -2090,9 +2661,17 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Inibidor,
+
+\family typewriter
+Inibidor
+\family default
+,
  da qual herda os atributos e comportamentos comuns,
- e Fluido,
+ e 
+\family typewriter
+Fluido
+\family default
+,
  utilizado na avaliação de aplicabilidade.
 \end_layout
 
@@ -2130,7 +2709,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe InibidorCatodico
+Análise Classe 
+\family typewriter
+InibidorCatodico
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.10"
@@ -2210,8 +2793,20 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos nome,
- eficiencia e descricao.
+Herda de Inibidor os atributos 
+\family typewriter
+nome
+\family default
+,
+ 
+\family typewriter
+eficiencia 
+\family default
+e 
+\family typewriter
+descricao
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2231,11 +2826,23 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor InibidorCatodico(),
- Tipo():
- string e EhAplicavel(fluido:
+Construtor 
+\family typewriter
+InibidorCatodico()
+\family default
+,
+ 
+\family typewriter
+Tipo():
+ string 
+\family default
+e 
+\family typewriter
+EhAplicavel(fluido:
  Fluido):
- bool.
+ bool
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2255,7 +2862,11 @@ Critérios de aplicabilidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-O método EhAplicavel() retorna verdadeiro quando a salinidade é superior a 15.000,
+O método 
+\family typewriter
+EhAplicavel() 
+\family default
+retorna verdadeiro quando a salinidade é superior a 15.000,
  conforme a unidade adotada no código.
 \end_layout
 
@@ -2276,9 +2887,17 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Inibidor,
+
+\family typewriter
+Inibidor
+\family default
+,
  como classe-base,
- e Fluido,
+ e 
+\family typewriter
+Fluido
+\family default
+,
  utilizado na avaliação das condições do cenário.
 \end_layout
 
@@ -2316,7 +2935,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise InibidorGeral
+Análise 
+\family typewriter
+InibidorGeral
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.11"
@@ -2397,7 +3020,15 @@ Atributos principais
 
 \begin_layout Plain Layout
 Herda de Inibidor os atributos nome,
- eficiencia e descricao.
+ 
+\family typewriter
+eficiencia
+\family default
+ e 
+\family typewriter
+descricao
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2603,11 +3234,23 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor InibidorOrganico(),
- Tipo():
- string e EhAplicavel(fluido:
+Construtor 
+\family typewriter
+InibidorOrganico()
+\family default
+,
+ 
+\family typewriter
+Tipo():
+ string 
+\family default
+e 
+\family typewriter
+EhAplicavel(fluido:
  Fluido):
- bool.
+ bool
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2627,7 +3270,11 @@ Critérios de aplicabilidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-O método EhAplicavel() retorna verdadeiro quando a concentração de CO₂ é superior a 20 ppm e o pH é inferior a 6,0.
+O método 
+\family typewriter
+EhAplicavel() 
+\family default
+retorna verdadeiro quando a concentração de CO₂ é superior a 20 ppm e o pH é inferior a 6,0.
 \end_layout
 
 \end_inset
@@ -2647,9 +3294,17 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-Inibidor,
+
+\family typewriter
+Inibidor
+\family default
+,
  como classe-base,
- e Fluido,
+ e 
+\family typewriter
+Fluido
+\family default
+,
  utilizado na avaliação de aplicabilidade.
 \end_layout
 
@@ -2687,7 +3342,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe GraficoResultados
+Análise Classe 
+\family typewriter
+GraficoResultados
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.13"
@@ -2768,21 +3427,53 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 temDados:
- bool,
- tipoCorrosao:
- QString,
- severidade:
- QString,
- taxaCorrosaoBase:
- double,
- taxaCorrosaoFinal:
- double,
- nomeInibidor:
- QString,
- eficienciaInibidor:
- double e doseRecomendada:
- double.
+ bool
+\family default
+,
+ 
+\family typewriter
+tipoCorrosao:
+ QString
+\family default
+,
+ 
+\family typewriter
+severidade:
+ QString
+\family default
+,
+ 
+\family typewriter
+taxaCorrosaoBase:
+ double
+\family default
+,
+ 
+\family typewriter
+taxaCorrosaoFinal:
+ double
+\family default
+,
+ 
+\family typewriter
+nomeInibidor:
+ QString
+\family default
+,
+ 
+\family typewriter
+eficienciaInibidor:
+ double 
+\family default
+e 
+\family typewriter
+doseRecomendada:
+ double
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2802,17 +3493,25 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 AtualizarResultados(fluido,
  analise,
  inibidor,
  fatorVazao,
  dose):
  void;
- Limpar():
+
+\family default
+ 
+\family typewriter
+Limpar():
  void;
  paintEvent(evento):
  void;
- e métodos para desenhar gráficos comparativos,
+ 
+\family default
+e métodos para desenhar gráficos comparativos,
  barras verticais e cartões de dose.
 \end_layout
 
@@ -2833,10 +3532,18 @@ Métodos complementares
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 DesenharGraficoComparativo(),
  DesenharBarrasVerticais(),
  DesenharComparativo(),
- DesenharGaugeEficiencia() e DesenharCartaoDose().
+ DesenharGaugeEficiencia() 
+\family default
+e
+\family typewriter
+ DesenharCartaoDose()
+\family default
+.
 \end_layout
 
 \end_inset
@@ -2856,9 +3563,21 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
-MainWindow,
+
+\family typewriter
+MainWindow
+\family default
+,
  que atualiza e apresenta os gráficos,
- e as classes Fluido e AnaliseCorrosao,
+ e as classes 
+\family typewriter
+Fluido
+\family default
+ e 
+\family typewriter
+AnaliseCorrosao
+\family default
+,
  cujos dados são utilizados na representação dos resultados.
 \end_layout
 
@@ -2931,9 +3650,17 @@ name "subsec:diagrama de sequência"
 \end_layout
 
 \begin_layout Standard
-O diagrama de sequência é um diagrama comportamental da Linguagem de Modelagem Unificada (UML) usado para mostrar as interações entre os objetos de um sistema no tempo.
+O diagrama de sequência é um diagrama comportamental da 
+\emph on
+Linguagem de Modelagem Unificada (UML) 
+\emph default
+usado para mostrar as interações entre os objetos de um sistema no tempo.
  Com linhas de vida e mensagens em ordem temporal,
- o diagrama é para mostrar os métodos chamados,
+ o objetivo do diagrama é 
+\change_deleted 2029516212 1795892753
+para
+\change_unchanged
+ mostrar os métodos chamados,
  os dados passados e os valores retornados na execução de uma função.
  Com o diagrama de sequência é possível ver a ordem das coisas e como os componentes trabalham juntos para processar os dados.
 \end_layout
@@ -3008,6 +3735,49 @@ Depois que a análise e o inibidor estiverem definidos,
  Com tudo isso,
  esse diagrama serve para mostrar tanto o caminho principal de execução do software,
  quanto os mecanismos que são usados para validar e tratar as entradas que não são válidas.
+\change_inserted 2029516212 1795892803
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795892870
+precisa melhorar a precisão dos diagramas;
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795892880
+adicione nos arquivos do plantuml a linha:
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795893011
+skinparam dpi 300
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795893077
+precisa adicionar na pasta uml os arquivos com texto,
+ arquivos nomeDiagrama.pml,
+ assim é possível editar diretamente e gerar novamente em png usando o comando:
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795893076
+plantuml nomeDiagrama.pml
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -3042,8 +3812,11 @@ name "fig:seq-geral"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/seq_geral.png
-	lyxscale 50
-	width 80text%
+	lyxscale 150
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+	rotateAngle 90
 
 \end_inset
 
@@ -3086,16 +3859,72 @@ nolink "false"
 \end_inset
 
 ,
- com a colaboração entre as classes SimuladorCorrosao,
- CalculadoraDosagem,
- Fluido,
- AnaliseCorrosao e Inibidor.
- O simulador inicia o cálculo chamando o método CalcularDose(fluido,
+ com a colaboração entre as classes 
+\family typewriter
+SimuladorCorrosao
+\family default
+,
+ 
+\family typewriter
+CalculadoraDosagem
+\family default
+,
+ 
+\family typewriter
+Fluido
+\family default
+,
+ 
+\family typewriter
+AnaliseCorrosao 
+\family default
+e 
+\family typewriter
+Inibidor
+\family default
+.
+ O simulador inicia o cálculo chamando o método 
+\family typewriter
+CalcularDose(fluido,
  analise,
- inibidor).
- A calculadora consulta o método Eficiencia() do objeto Inibidor para obter a eficiência η usada no modelo.
- Se η≤0,
- é lançada uma exceção invalid_argument,
+ inibidor)
+\family default
+.
+ A calculadora consulta o método 
+\family typewriter
+Eficiencia()
+\family default
+ do objeto 
+\family typewriter
+Inibidor 
+\family default
+para obter a eficiência 
+\change_deleted 2029516212 1795893228
+η
+\change_inserted 2029516212 1795893228
+
+\begin_inset Formula $η$
+\end_inset
+
+
+\change_unchanged
+ usada no modelo.
+ Se 
+\change_deleted 2029516212 1795893232
+η≤0
+\change_inserted 2029516212 1795893232
+
+\begin_inset Formula $η≤0$
+\end_inset
+
+
+\change_unchanged
+,
+ é lançada uma exceção 
+\emph on
+invalid_argument
+\emph default
+,
  impedindo que o cálculo continue com um valor de eficiência inválido.
  Se não,
  a calculadora calcula o fator de vazão como
@@ -3113,8 +3942,22 @@ F_{q}=1+\frac{Q}{1000}
 \end_layout
 
 \begin_layout Standard
-e utiliza o objeto AnaliseCorrosao para obter os seguintes parâmetros:
- a taxa de corrosão (CR),
+e utiliza o objeto 
+\family typewriter
+AnaliseCorrosao
+\family default
+ para obter os seguintes parâmetros:
+ a taxa de corrosão (
+\change_deleted 2029516212 1795893246
+CR
+\change_inserted 2029516212 1795893246
+
+\begin_inset Formula $CR$
+\end_inset
+
+
+\change_unchanged
+),
  o fator de severidade (
 \begin_inset Formula $F_{s}$
 \end_inset
@@ -3129,7 +3972,17 @@ e utiliza o objeto AnaliseCorrosao para obter os seguintes parâmetros:
 \end_inset
 
 ).
- Com estes parâmetros e a constante empírica K,
+ Com estes parâmetros e a constante empírica 
+\change_deleted 2029516212 1795893250
+K
+\change_inserted 2029516212 1795893250
+
+\begin_inset Formula $K$
+\end_inset
+
+
+\change_unchanged
+,
  aplica-se a equação de dosagem.
 \end_layout
 
@@ -3185,8 +4038,9 @@ name "fig:seq-dosagem"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/seq_dosagem.png
-	lyxscale 50
-	width 90text%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -3265,6 +4119,26 @@ O diagrama de comunicação é um diagrama de comportamento da Linguagem de Mode
  Diferente do diagrama de sequência,
  que dá mais importância à ordem temporal das interações,
  o diagrama de comunicação se concentra na estrutura dos objetos e usa números para identificar a ordem das mensagens.
+
+\change_inserted 2029516212 1795893354
+ Mostra os possíveis relacionamentos,
+ chamadas de funções entre dois objetos.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 2029516212 1795893610
+Para diferenciar os dois considere um diagrama de sequência que mostra a ordem temporal em que o professor prepara e ministra uma aula;
+ irão aparecer vários objetos se relacionando,
+ entre eles a apostila,
+ o aluno,
+ etc.
+ Um segundo diagrama de sequência pode mostrar a ordem temporal de atendimento a um aluno.
+ No diagrama de componentes construímos e analisamos o relacionamento de pares de objetos,
+ por exemplo professor-aluno,
+ todas as possíveis relações entre os dois.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -3301,25 +4175,61 @@ nolink "false"
 \begin_layout Standard
 A princípio,
  o usuário seleciona a aba de execução que quer seguir,
- que aciona o método Executar() ou ExecutarInterativo() da classe SimuladorCorrosao.
+ que aciona o método 
+\family typewriter
+Executar() 
+\family default
+ou 
+\family typewriter
+ExecutarInterativo() 
+\family default
+da classe 
+\family typewriter
+SimuladorCorrosao
+\family default
+.
  De acordo,
  com a opção decidida,
  o sistema utiliza as amostras padrão ou solicita os parâmetros do cenário estipulado pelo usuário.
  Na entrada manual,
- a simulação cria o objeto Fluido e solicita a validação de suas propriedades por meio do método Validar().
+ a simulação cria o objeto 
+\family typewriter
+Fluido
+\family default
+ e solicita a validação de suas propriedades por meio do método 
+\family typewriter
+Validar()
+\family default
+.
  Caso os dados sejam considerados inválidos pelo software,
  uma exceção é lançada e o usuário é orientado a fornecer novos dados.
 \end_layout
 
 \begin_layout Standard
 Após dados validados,
- o simulador cria um objeto AnaliseCorrosao e aciona o método Analisar().
+ o simulador cria um objeto 
+\family typewriter
+AnaliseCorrosao 
+\family default
+e aciona o método 
+\family typewriter
+Analisar().
+
+\family default
  Posteriormente,
- encaminha o fluido ao SeletorInibidor,
+ encaminha o fluido ao 
+\family typewriter
+SeletorInibidor
+\family default
+,
  que consulta as propriedades relevantes e cria uma instância da classe concreta de inibidor aplicável.
  O simulador solicita,
  então,
- à CalculadoraDosagem o cálculo da dosagem,
+ à 
+\family typewriter
+CalculadoraDosagem 
+\family default
+o cálculo da dosagem,
  fornecendo as referências ao fluido,
  à análise e ao inibidor selecionado.
 \end_layout
@@ -3365,8 +4275,11 @@ name "fig:com-simulacao"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/com_simulacao.png
-	lyxscale 50
+	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
+	rotateAngle 90
 
 \end_inset
 
@@ -3408,18 +4321,50 @@ nolink "false"
 \end_inset
 
  mostra o diagrama de comunicação que faz o cálculo da dosagem.
- Esse diagrama explica as informações que vão e vêm entre a classe CalculadoraDosagem e os objetos Inibidor,
- Fluido e AnaliseCorrosao.
- O processo começa quando o simulador chama CalcularDose(fluido,
+ Esse diagrama explica as informações que vão e vêm entre a classe 
+\family typewriter
+CalculadoraDosagem
+\family default
+ e os objetos 
+\family typewriter
+Inibidor
+\family default
+,
+ 
+\family typewriter
+Fluido 
+\family default
+e AnaliseCorrosao.
+ O processo começa quando o simulador chama 
+\family typewriter
+CalcularDose(fluido,
  analise,
- inibidor).
+ inibidor)
+\family default
+.
  Depois,
- a calculadora diz quanto o inibidor funciona usando Eficiencia().
+ a calculadora diz quanto o inibidor funciona usando 
+\family typewriter
+Eficiencia()
+\family default
+.
  Se o número for zero ou menos que zero,
- a execução é parada por um problema chamado invalid_argument.
+ a execução é parada por um problema chamado 
+\family typewriter
+invalid_argument
+\family default
+.
  Isso significa que as outras perguntas que são necessárias para fazer o cálculo não são feitas.
  Quando o número do inibidor é aceito,
- a calculadora faz FatorDeVazao(fluido) e vê quanto é a vazão usando Vazao().
+ a calculadora faz 
+\family typewriter
+FatorDeVazao(fluido)
+\family default
+ e vê quanto é a vazão usando 
+\family typewriter
+Vazao()
+\family default
+.
  Assim,
  ela encontra o número 
 \begin_inset Formula $F_{q}$
@@ -3427,7 +4372,11 @@ nolink "false"
 
 .
  Depois disso,
- ela pede para a classe AnaliseCorrosao a taxa que o material corrói,
+ ela pede para a classe 
+\family typewriter
+AnaliseCorrosao 
+\family default
+a taxa que o material corrói,
  o número de severidade,
  o número de temperatura que corrige e o número de corrosividade.
  Ela usa esses números na Equação 
@@ -3441,13 +4390,27 @@ nolink "false"
 
 \end_inset
 
- junto com o número empírico K = 0,1 e o número do inibidor.
+ junto com o número empírico 
+\change_deleted 2029516212 1795893862
+K = 0,1
+\change_inserted 2029516212 1795893862
+
+\begin_inset Formula $K=0,1$
+\end_inset
+
+
+\change_unchanged
+ e o número do inibidor.
 \end_layout
 
 \begin_layout Standard
 Quando a calculadora termina o cálculo,
  ela mostra para o simulador o número da dosagem do inibidor em ppm.
- Como a CalculadoraDosagem é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
+ Como a 
+\family typewriter
+CalculadoraDosagem
+\family default
+ é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
  ela aparece no diagrama sem nenhum objeto criado.
 \end_layout
 
@@ -3483,8 +4446,10 @@ name "fig:com-dosagem"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/com_dosagem.png
-	lyxscale 50
+	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -3538,10 +4503,24 @@ name "sec:diagrama-de-estado"
 \end_layout
 
 \begin_layout Standard
-O diagrama de máquina de estados é um diagrama comportamental UML que mostra os possíveis estados de um objeto ou processo ao longo do seu ciclo de vida,
+O diagrama de máquina de estados é um diagrama comportamental 
+\change_inserted 2029516212 1795893919
+da 
+\change_unchanged
+UML que mostra os possíveis estados de um objeto ou processo ao longo do seu ciclo de vida,
  juntamente com as transições que ocorrem devido a eventos,
  condições ou operações.
  Isso possibilita determinar quais são as condições necessárias para progredir de um estado para o próximo e quais são as opções disponíveis caso ocorram situações fora do comum.
+
+\change_inserted 2029516212 1795894138
+ O estado de um objeto esta relacionado aos valores quantativos de suas propriedades,
+ mas é mais descritivo.
+ Por exemplo,
+ o comportamento de uma garafa com água pura depende do estado da água (sólida/líquida/gasosa),
+ que esta associado ao valor da temperatura e pressão da água.
+ Note que o estado nos ajuda a identificar de forma mais clara como estamos e para onde podemos ir.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -3558,32 +4537,80 @@ nolink "false"
 
  mostra como se dá o ciclo de vida de uma simulação,
  desde quando são informados os parâmetros do fluido até quando são mostrados os resultados ou quando ocorre o fim do ciclo por causa de um erro.
- O processo começa no estado DadosInformados,
+ O processo começa no estado 
+\family typewriter
+DadosInformados
+\family default
+,
  que é quando o usuário informa os parâmetros.
  A validação desses valores,
  de acordo com as faixas de valores permitidas pelo software,
- é feita por meio da operação Validar().
+ é feita por meio da operação 
+\family typewriter
+Validar()
+\family default
+.
  Se os parâmetros forem válidos,
- o sistema passa para o estado Validado.
+ o sistema passa para o estado 
+\family typewriter
+Validado
+\family default
+.
  Caso contrário,
- ocorre uma exceção e o cenário passa para Invalido,
+ ocorre uma exceção e o cenário passa para 
+\family typewriter
+Invalido
+\family default
+,
  o que exige que os dados sejam corrigidos e inseridos novamente de forma correta para que a validação seja refeita.
  Uma vez validada a informação,
- a análise dos indicadores de corrosão é realizada pela operação Analisar(),
- que leva o processo para o estado CorrosaoAnalisada.
+ a análise dos indicadores de corrosão é realizada pela operação 
+\family typewriter
+Analisar()
+\family default
+,
+ que leva o processo para o estado 
+\family typewriter
+CorrosaoAnalisada
+\family default
+.
  Depois disso,
- o inibidor adequado para o cenário analisado é definido pelo método Selecionar(fluido),
- que leva ao estado InibidorSelecionado.
+ o inibidor adequado para o cenário analisado é definido pelo método 
+\family typewriter
+Selecionar(fluido)
+\family default
+,
+ que leva ao estado 
+\family typewriter
+InibidorSelecionado
+\family default
+.
  Em seguida,
- o caminho que o fluxo vai tomar depende do resultado da operação CalcularDose().
+ o caminho que o fluxo vai tomar depende do resultado da operação 
+\family typewriter
+CalcularDose()
+\family default
+.
  Se a eficiência do inibidor for maior do que zero e o cálculo for terminado,
- o processo passa para DosagemCalculada.
+ o processo passa para 
+\family typewriter
+DosagemCalculada
+\family default
+.
  Com isso,
  o sistema mostra o tipo e a gravidade da corrosão,
  o inibidor que foi escolhido e a dose que foi calculada,
- chegando ao estado ResultadoApresentado.
+ chegando ao estado 
+\family typewriter
+ResultadoApresentado
+\family default
+.
  Se a eficiência for inválida e a calculadora gerar uma exceção,
- o processo passa para ErroDosagem,
+ o processo passa para 
+\family typewriter
+ErroDosagem
+\family default
+,
  o que faz com que o fluxo seja encerrado sem que uma dosagem calculada com sucesso seja mostrada.
  Dessa forma,
  o diagrama mostra quais são os estados mais importantes da simulação e quais são os caminhos de exceção que estão previstos para quando os dados são inválidos ou quando ocorre algum erro no cálculo da dosagem.
@@ -3603,6 +4630,15 @@ status open
 
 \begin_layout Plain Layout
 Diagrama de máquina de estados do cenário de simulação
+\change_inserted 2029516212 1795894350
+:
+ classe 
+\family typewriter
+SimuladorCorrosao
+\change_unchanged
+
+\family default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:estados"
@@ -3621,8 +4657,9 @@ name "fig:estados"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/estados_simulacao.png
-	lyxscale 50
-	width 55text%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -3652,12 +4689,32 @@ name "sec: Diagrama de atividades"
 \end_layout
 
 \begin_layout Standard
-.O diagrama de atividades é um diagrama comportamental da UML que mostra o fluxo de execução de um processo,
+
+\change_deleted 2029516212 1795894356
+.
+\change_unchanged
+O diagrama de atividades é um diagrama comportamental da UML que mostra o fluxo de execução de um processo,
  mostrando a ordem das ações,
  as decisões condicionais,
  as possíveis ramificações e o término do processamento.
- Organizado em raias,
- permite também identificar as responsabilidades atribuídas a cada classe ou componente que participa da execução.
+ 
+\change_inserted 2029516212 1795894425
+Quando 
+\change_deleted 2029516212 1795894427
+O
+\change_inserted 2029516212 1795894427
+o
+\change_unchanged
+rganizado em raias
+\change_inserted 2029516212 1795894455
+ onde cada raia tem um objeto(diferentes cores na Figura)
+\change_unchanged
+,
+ permite 
+\change_deleted 2029516212 1795894464
+também
+\change_unchanged
+ identificar as responsabilidades atribuídas a cada classe ou componente que participa da execução.
 \end_layout
 
 \begin_layout Standard
@@ -3673,10 +4730,38 @@ nolink "false"
 \end_inset
 
 ,
- onde as responsabilidades são divididas entre as classes SimuladorCorrosao,
- CalculadoraDosagem,
- Inibidor,
- Fluido e AnaliseCorrosao.
+ onde as responsabilidades são divididas entre as classes 
+\family typewriter
+SimuladorCorrosao
+\family default
+,
+ 
+\change_inserted 2029516212 1795895204
+
+\family typewriter
+
+\begin_inset Newline newline
+\end_inset
+
+
+\change_unchanged
+CalculadoraDosagem
+\family default
+,
+ 
+\family typewriter
+Inibidor
+\family default
+,
+ 
+\family typewriter
+Fluido 
+\family default
+e 
+\family typewriter
+AnaliseCorrosao
+\family default
+.
  O processo começa com o pedido do cálculo,
  seguido pela obtenção da eficiência do inibidor.
  Se a eficiência for menor ou igual a zero 
@@ -3705,22 +4790,192 @@ nolink "false"
 \end_inset
 
  é dado pela classificação da corrosão:
- 2,5 para alta,
- 1,5 para média e 1,0 para baixa.
+ 
+\change_deleted 2029516212 1795894827
+2,5
+\change_inserted 2029516212 1795894827
+
+\begin_inset Formula $2,5$
+\end_inset
+
+
+\change_unchanged
+ para alta,
+ 
+\change_deleted 2029516212 1795894830
+1,5
+\change_inserted 2029516212 1795894830
+
+\begin_inset Formula $1,5$
+\end_inset
+
+
+\change_unchanged
+ para média e 
+\change_deleted 2029516212 1795894835
+1,0
+\change_inserted 2029516212 1795894835
+
+\begin_inset Formula $1,0$
+\end_inset
+
+
+\change_unchanged
+ para baixa.
  O fator de temperatura 
 \begin_inset Formula $(F_{T})$
 \end_inset
 
  leva em conta a temperatura de operação,
- que vale 1,8 para temperaturas acima de 80 °C,
- 1,3 para temperaturas entre 40 °C e 80 °C e 1,0 para temperaturas abaixo de 40 °C.
+ que vale 
+\change_deleted 2029516212 1795894840
+1,8
+\change_inserted 2029516212 1795894840
+
+\begin_inset Formula $1,8$
+\end_inset
+
+
+\change_unchanged
+ para temperaturas acima de 
+\change_deleted 2029516212 1795894843
+80 °C
+\change_inserted 2029516212 1795894843
+
+\begin_inset Formula $80°C$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795894846
+1,3
+\change_inserted 2029516212 1795894846
+
+\begin_inset Formula $1,3$
+\end_inset
+
+
+\change_unchanged
+ para temperaturas entre 
+\change_deleted 2029516212 1795894849
+40 °C
+\change_inserted 2029516212 1795894849
+
+\begin_inset Formula $40°C$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795894852
+80 °C
+\change_inserted 2029516212 1795894852
+
+\begin_inset Formula $80°C$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795894855
+1,0
+\change_inserted 2029516212 1795894855
+
+\begin_inset Formula $1,0$
+\end_inset
+
+
+\change_unchanged
+ para temperaturas abaixo de 
+\change_deleted 2029516212 1795894857
+40 °C
+\change_inserted 2029516212 1795894857
+
+\begin_inset Formula $40°C$
+\end_inset
+
+
+\change_unchanged
+.
  O fator corrosivo 
 \begin_inset Formula ${(F}_{c})$
 \end_inset
 
  leva em conta a composição do fluido,
- que vale 2,0 para concentrações de H₂S maiores que 10 ppm,
- 1,5 para concentrações de CO₂ maiores que 20 ppm e 1,0 para os outros casos.
+ que vale 
+\change_deleted 2029516212 1795894862
+2,0
+\change_inserted 2029516212 1795894862
+
+\begin_inset Formula $2,0$
+\end_inset
+
+
+\change_unchanged
+ para concentrações de 
+\change_deleted 2029516212 1795894864
+H₂S
+\change_inserted 2029516212 1795894864
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ maiores que 
+\change_deleted 2029516212 1795894867
+10 ppm
+\change_inserted 2029516212 1795894867
+
+\begin_inset Formula $10ppm$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795894869
+1,5
+\change_inserted 2029516212 1795894869
+
+\begin_inset Formula $1,5$
+\end_inset
+
+
+\change_unchanged
+ para concentrações de 
+\change_deleted 2029516212 1795894871
+CO₂
+\change_inserted 2029516212 1795894871
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ maiores que 
+\change_deleted 2029516212 1795894875
+20 ppm
+\change_inserted 2029516212 1795894875
+
+\begin_inset Formula $20ppm$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795894878
+1,0
+\change_inserted 2029516212 1795894878
+
+\begin_inset Formula $1,0$
+\end_inset
+
+
+\change_unchanged
+ para os outros casos.
  Depois de obter os fatores,
  a calculadora usa a equação de dosagem apresentada na Equação 
 \begin_inset CommandInset ref
@@ -3734,8 +4989,28 @@ nolink "false"
 \end_inset
 
 ,
- e usa a taxa de corrosão (CR),
- a constante empírica (K) e a eficiência do inibidor 
+ e usa a taxa de corrosão (
+\change_deleted 2029516212 1795894931
+CR
+\change_inserted 2029516212 1795894931
+
+\begin_inset Formula $CR$
+\end_inset
+
+
+\change_unchanged
+),
+ a constante empírica (
+\change_deleted 2029516212 1795894933
+K
+\change_inserted 2029516212 1795894933
+
+\begin_inset Formula $K$
+\end_inset
+
+
+\change_unchanged
+) e a eficiência do inibidor 
 \begin_inset Formula $(\eta$
 \end_inset
 
@@ -3776,8 +5051,11 @@ name "fig:atividades"
 \align center
 \begin_inset Graphics
 	filename ../Nova pasta/imagens/atividades_dosagem.png
-	lyxscale 50
+	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
+	rotateAngle 90
 
 \end_inset
 

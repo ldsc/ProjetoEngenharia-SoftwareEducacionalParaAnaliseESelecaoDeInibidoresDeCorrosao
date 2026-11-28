@@ -63,6 +63,7 @@
 \bibtex_command default
 \index_command default
 \float_placement H
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
@@ -117,7 +118,7 @@
 \end_index
 \paperwidth 210mm
 \paperheight 297mm
-\leftmargin 30mm
+\leftmargin 25mm
 \topmargin 25mm
 \rightmargin 20mm
 \bottommargin 20mm
