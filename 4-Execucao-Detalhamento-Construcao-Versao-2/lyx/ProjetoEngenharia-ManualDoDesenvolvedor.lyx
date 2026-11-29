@@ -19,6 +19,7 @@
 % reconfigurar o latex e o lyx (lyx->ferramentas->reconfigurar). E ativar linhas abaixo.
 % na aba de configuração do lyx, mude a classe de documento para abnt.
 %\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+\usepackage[alf, abnt-etal-cite=2, abnt-year-extra-label=yes, abnt-etal-list=0]{abntex2cite}
 %\usepackage {helvet}
 %\renewcommand {\familydefault}{\sfdefault}
 
@@ -459,10 +460,6 @@ literal "true"
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-\align block
 \begin_inset CommandInset include
 LatexCommand include
 filename "Cap-Referencias.lyx"
@@ -471,10 +468,16 @@ literal "true"
 \end_inset
 
 
-\end_layout
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "bibliografia"
+options "apalike"
+encoding "default"
 
-\begin_layout Standard
-\align block
+\end_inset
+
+
 \begin_inset Note Note
 status open
 

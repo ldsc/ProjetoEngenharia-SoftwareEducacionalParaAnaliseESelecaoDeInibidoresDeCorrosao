@@ -126,6 +126,7 @@
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
 \author 643308733 "bueno" andreduartebueno@gmail.com
+\author 1771135964 "Arthur Versiani"
 \end_header
 
 \begin_body
@@ -221,18 +222,12 @@ Este trabalho objetiva,
 
 \begin_layout Standard
 A corrosão se apresenta como um dos maiores problemas de integridade de equipamentos na indústria de óleo e gás,
- e a injeção de inibidores se apresenta como uma das 
-\change_deleted 643308733 1795453420
-maiores
+ e a injeção de inibidores se apresenta como uma das
+\change_deleted 1771135964 1795964113
+ 
 \change_unchanged
  formas de combater a corrosão.
- A escolha d
-\change_deleted 643308733 1795453431
-e um
-\change_inserted 643308733 1795453431
-o
-\change_unchanged
- inibidor e de sua dosagem dependem da análise conjunta de variáveis,
+ A escolha do inibidor e de sua dosagem dependem da análise conjunta de variáveis,
  tais como pH,
  concentrações de 
 \begin_inset Formula $CO_{2}$
@@ -256,22 +251,13 @@ para equaçoes selecione o trecho e digite ctrl-m ou clique no icone inserir mat
 
 temperatura,
  pressão,
- salinidade e vazão
-\change_deleted 643308733 1795453456
-,
- o que constitui um problema para um estudante em formação
-\change_unchanged
-.
+ salinidade e vazão.
  Este trabalho apresenta o 
 \emph on
 design
 \emph default
  e a implementação de um software educacional em C++,
- 
-\change_inserted 643308733 1795453479
-desenvolvido usando o paradigma de
-\change_deleted 643308733 1795453480
-com 
+ desenvolvido usando o paradigma de
 \change_inserted 643308733 1795453480
  
 \change_unchanged
@@ -279,18 +265,11 @@ programação orientada a objetos,
  para a análise de corrosão e seleção de classes de inibidores em sistemas de produção de óleo.
  Com base nos dados de um cenário,
  o programa valida os dados,
- estima a taxa de corrosão
-\change_deleted 643308733 1795453504
-,
-
-\change_unchanged
- através de um modelo empírico simples,
+ estima a taxa de corrosão através de um modelo empírico simples,
  classifica o tipo e a severidade,
  escolhe a classe de inibidor,
  de acordo com critérios sequenciais,
  estima a dosagem em 
-\change_deleted 643308733 1795453524
-ppm
 \change_inserted 643308733 1795453524
 
 \begin_inset Formula $ppm$
@@ -299,33 +278,12 @@ ppm
 
 \change_unchanged
  e apresenta os resultados de maneira numérica e gráfica.
- O sistema foi modelado em UML
-\change_inserted 643308733 1795453553
- - Linguagem de Modelagem Unificada
-\change_unchanged
- 
-\change_inserted 643308733 1795453564
-incluindo diagramas de 
-\change_deleted 643308733 1795453564
-(
-\change_unchanged
-casos de uso,
+ O sistema foi modelado em UML - Linguagem de Modelagem Unificada incluindo diagramas de casos de uso,
  pacotes,
  classes,
  sequência,
- estados e atividades
-\change_inserted 643308733 1795453572
-.
-\change_deleted 643308733 1795453568
-)
-\change_unchanged
- 
-\change_inserted 643308733 1795453574
-O programa
-\change_deleted 643308733 1795453575
-e
-\change_unchanged
- foi organizado em cinco pacotes,
+ estados e atividades.
+ O programa foi organizado em cinco pacotes,
  sendo que a hierarquia de inibidores é polimórfica e pode ser estendida.
  A validação é realizada em um ambiente controlado,
  por meio de cenários de teste que são comparados com cálculos independentes e com as tendências da literatura.
@@ -474,37 +432,131 @@ ATUALIZAR EM INGLES
 \lang english
 Corrosion represents one of the major equipment integrity challenges in the oil and gas industry,
  and inhibitor injection is one of the primary methods used to combat it.
- Selecting an inhibitor and its dosage depends on the joint analysis of variables such as pH,
- C02 and H2S concentrations,
+ Selecting an inhibitor and its dosage depends on the 
+\change_deleted 1771135964 1795964610
+joint
+\change_inserted 1771135964 1795964614
+combined
+\change_unchanged
+ analysis of variables such as pH,
+ 
+\change_deleted 1771135964 1795964673
+C02
+\change_inserted 1771135964 1795964673
+
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+
+\change_unchanged
+ and 
+\change_deleted 1771135964 1795964697
+H2S
+\change_inserted 1771135964 1795964697
+
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+
+\change_unchanged
+ concentrations,
  temperature,
  pressure,
  salinity,
- and flow rate,
+ and flow rate
+\change_inserted 1771135964 1795964787
+.
+\change_deleted 1771135964 1795964779
+,
  which presents a significant challenge for students in training.
- This work presents the design and implementation of educational software in C++,
- using object-oriented programming,
+ 
+\change_unchanged
+This work presents the design and implementation of educational software in C++,
+ using object-oriented programming
+\change_inserted 1771135964 1795964833
+ paradigm
+\change_unchanged
+,
  for corrosion analysis and inhibitor class selection in oil production systems.
  Based on scenario data,
  the program validates inputs,
  estimates the corrosion rate using a simple empirical model,
- classifies its type and severity,
+ classifies 
+\change_inserted 1771135964 1795964915
+the corrosion type
+\change_deleted 1771135964 1795964906
+its type
+\change_unchanged
+ and severity,
  selects the inhibitor class according to sequential criteria,
- estimates dosage in ppm,
+ estimates dosage in 
+\change_deleted 1771135964 1795964947
+ppm
+\change_inserted 1771135964 1795964947
+
+\begin_inset Formula $ppm$
+\end_inset
+
+
+\change_unchanged
+,
  and presents the results both numerically and graphically.
- The system was modeled in UML (use case,
+ The system was modeled in UML
+\change_inserted 1771135964 1795965017
+ - Unified Modeling Language,
+ including 
+\change_deleted 1771135964 1795965030
+ (
+\change_unchanged
+use case,
  package,
  class,
  sequence,
  state machine,
- and activity diagrams) and organized into five packages,
+ and activity diagrams
+\change_inserted 1771135964 1795965059
+.
+\change_deleted 1771135964 1795965058
+)
+\change_unchanged
+ 
+\change_deleted 1771135964 1795965076
+and 
+\change_inserted 1771135964 1795965090
+The software was 
+\change_unchanged
+organized into five packages,
  featuring a polymorphic inhibitor hierarchy that can be extended.
- Validation is performed in a controlled environment through test scenarios compared against independent calculations and literature trends.
- The software serves a didactic and educational purpose and was developed as an auxiliary tool for the course Fundamentals of Corrosion Applied to the Oil Industry (LEP01550).
-\lang brazilian
+ Validation is performed in a controlled environment through test scenarios compared against independent calculations and
+\change_deleted 1771135964 1795965169
+ literature
+\change_inserted 1771135964 1795965194
+ 
+\change_deleted 1771135964 1795965169
+ 
+\change_unchanged
+trends
+\change_inserted 1771135964 1795965185
+ reported in the literature
+\change_unchanged
+.
+ The software serves a didactic and educational purpose and was developed as an auxiliary tool for the course 
+\series bold
+Fundamentals of Corrosion Applied to the Oil Industry (LEP01550)
+\series default
+.
+\change_inserted 1771135964 1795964378
 
+\end_layout
+
+\begin_layout Standard
+
+\change_deleted 1771135964 1795964310
 \begin_inset Newline newline
 \end_inset
 
+
+\change_unchanged
 
 \series bold
 \size large

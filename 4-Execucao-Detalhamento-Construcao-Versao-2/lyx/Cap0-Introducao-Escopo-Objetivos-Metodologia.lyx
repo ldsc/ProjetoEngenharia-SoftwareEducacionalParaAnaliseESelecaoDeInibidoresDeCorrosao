@@ -119,6 +119,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -236,17 +237,15 @@ today ele vai colocar data no material impresso
 \end_inset
 
 
-\change_inserted 2029516212 1795808186
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808312
 Veremos neste Capítulo o escopo do problema,
  objetivos,
  justificativa,
  metodologia e o nível de maturidade do produto a ser desenvolvido.
+
+\change_deleted 1771135964 1795967664
  
 \change_unchanged
 
@@ -269,103 +268,6 @@ movi para dentro do escopo e juntei pois repetia
 \end_inset
 
 
-\change_deleted 2029516212 1795808319
-A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas,
- eletroquímicas ou mecânicas entre o material e o meio onde se encontra (GENTIL,
- 1996).
- Popoola et al.
- (2013) a definem como 
-\begin_inset Quotes eld
-\end_inset
-
-o ataque destrutivo de um material por reação com o seu meio
-\begin_inset Quotes erd
-\end_inset
-
-.
- No setor de petróleo e gás,
- o fenômeno ocorre em tubulações,
- válvulas,
- revestimentos,
- colunas de produção e estruturas metálicas em todos os pontos da cadeia,
- desde a exploração e produção até o transporte e o refino (BAHADORI,
- 2014).
- Além de diminuir a vida útil dos equipamentos,
- a corrosão pode levar a falhas catastróficas,
- prejuízos financeiros,
- danos ao meio ambiente e riscos à segurança das operações (UHLIG;
- REVIE,
- 2008).
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1795808319
-Nos sistemas de produção,
- o problema é agravado pelas condições do meio,
- como nos casos de poços profundos,
- onde a combinação de altas pressões e temperaturas com gases ácidos,
- como CO₂ e H₂S,
- auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores,
- revestimentos e seleção de materiais (AHMED;
- LIU;
- LIU,
- 2025).
- Altas pressões e temperaturas se associam com a presença de espécies agressivas,
- tais como o dióxido de carbono (CO₂),
- o sulfeto de hidrogênio (H₂S) e os íons cloreto (Cl
-\begin_inset Formula $^{-}$
-\end_inset
-
-) (POPOOLA et al,
- 2013),
- em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
- 2014).
- O CO₂ dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
- denominada sweet corrosion (NEŠIC,
- 2007).
- O H₂S,
- por sua vez,
- está relacionado à corrosão sulfídrica e à fragilização do aço por hidrogênio.
- Os cloretos,
- por fim,
- favorecem a corrosão localizada.
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1795808319
-Entre as formas de mitigação,
- a injeção de inibidores de corrosão é uma das mais utilizadas,
- pois diminui a velocidade do ataque com pequenas concentrações de produto.
- Esse efeito ocorre pela formação de um filme adsorvido sobre a superfície metálica ou pela modificação das reações que causam a degradação (FINŠGAR;
- JACKSON,
- 2014).
- A seleção do inibidor,
- entretanto,
- não é tão simples,
- pois a escolha depende do mecanismo de corrosão dominante,
- da composição do fluido e das condições operacionais,
- e requer a interpretação de várias variáveis ao mesmo tempo.
- Revisões mais recentes mostram que a pesquisa em inibidores avança atualmente também para compostos orgânicos de origem natural,
- os quais são menos tóxicos,
- e seu desempenho depende de mecanismos de adsorção na superfície metálica e das condições do meio observado,
- como a presença de CO₂ e H₂S (KUMAR et al.,
- 2026).
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1795808319
-Esta necessidade de integrar conceitos também aparece no ensino.
- Mecanismos de corrosão,
- propriedades dos fluidos,
- efeito da temperatura e do pH,
- presença de CO₂ e H₂S e critérios de seleção e dosagem de inibidores costumam ser estudados em separado durante a disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
- Este trabalho propõe reunir esses temas em um software educacional,
- escrito em C++ com programação orientada a objetos,
- que permita ao estudante criar um cenário de produção e observar como cada parâmetro modifica a análise de corrosão,
- a escolha do inibidor de corrosão e sua dosagem estimada.
 \change_unchanged
 
 \end_layout
@@ -382,23 +284,29 @@ name "sec:Escopo-do-Problema"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808492
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795808507
 leia esta seção numa tacada só e verifique se esta fluido
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas,
- eletroquímicas ou mecânicas entre o material e o meio onde se encontra (GENTIL,
+A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas
+\change_inserted 1771135964 1795969325
+ ou
+\change_deleted 1771135964 1795967878
+,
+
+\change_unchanged
+ eletroquímicas 
+\change_deleted 1771135964 1795967891
+ou mecânicas entre o 
+\change_inserted 1771135964 1795967894
+de um 
+\change_unchanged
+material e o meio onde se encontra (GENTIL,
  1996).
  Popoola et al.
  (2013) a definem como 
@@ -426,8 +334,6 @@ o ataque destrutivo de um material por reação com o seu meio
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808325
 Nos sistemas de produção,
  o problema é agravado pelas condições do meio,
  como nos casos de poços profundos,
@@ -441,8 +347,6 @@ Nos sistemas de produção,
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795808325
 ** Equacoes como CO₂ selecione e pressione Ctrl-M,
  vai virar equação.
  E se tiver citação a letra C de carbono,
@@ -452,26 +356,86 @@ status open
 
 \end_inset
 
-e H₂S,
+e 
+\change_deleted 1771135964 1795969679
+H₂S
+\change_inserted 1771135964 1795969679
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores,
  revestimentos e seleção de materiais (AHMED;
  LIU;
  LIU,
  2025).
  Altas pressões e temperaturas se associam com a presença de espécies agressivas,
- tais como o dióxido de carbono (CO₂),
- o sulfeto de hidrogênio (H₂S) e os íons cloreto (Cl
+ tais como o dióxido de carbono 
+\change_deleted 1771135964 1795969688
+(CO₂)
+\change_inserted 1771135964 1795969688
+
+\begin_inset Formula $(CO₂)$
+\end_inset
+
+
+\change_unchanged
+,
+ o sulfeto de hidrogênio 
+\change_deleted 1771135964 1795969692
+(H₂S)
+\change_inserted 1771135964 1795969692
+
+\begin_inset Formula $(H₂S)$
+\end_inset
+
+
+\change_unchanged
+ e os íons cloreto 
+\change_deleted 1771135964 1795969697
+(Cl
 \begin_inset Formula $^{-}$
 \end_inset
 
-) (POPOOLA et al,
+)
+\change_inserted 1771135964 1795969697
+
+\begin_inset Formula $(Cl^{-})$
+\end_inset
+
+
+\change_unchanged
+ (POPOOLA et al,
  2013),
  em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
  2014).
- O CO₂ dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
+ O 
+\change_deleted 1771135964 1795976934
+CO₂
+\change_inserted 1771135964 1795976934
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
  denominada sweet corrosion (NEŠIC,
  2007).
- O H₂S,
+ O 
+\change_deleted 1771135964 1795976943
+H₂S
+\change_inserted 1771135964 1795976943
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  por sua vez,
  está relacionado à corrosão sulfídrica e à fragilização do aço por hidrogênio.
  Os cloretos,
@@ -480,8 +444,6 @@ e H₂S,
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808325
 Entre as formas de mitigação,
  a injeção de inibidores de corrosão é uma das mais utilizadas,
  pois diminui a velocidade do ataque com pequenas concentrações de produto.
@@ -502,38 +464,15 @@ Entre as formas de mitigação,
 \end_layout
 
 \begin_layout Standard
-
-\change_deleted 2029516212 1795808332
-A integridade,
- segurança e confiabilidade dos sistemas de produção de petróleo são prejudicadas pela corrosão.
- As partes que compõem os poços,
- como os tubos,
- válvulas,
- revestimentos e cabeças de poço,
- estão expostas a um ambiente corrosivo,
- o que leva a altos gastos com manutenção,
- aumento do risco de falhas estruturais e possíveis acidentes ambientais (BAHADORI,
- 2014).
- Apesar dos avanços no monitoramento e nas técnicas de prevenção,
- a gestão da corrosão continua sendo um dos principais problemas enfrentados pela engenharia de poços.
-\change_unchanged
-
-\end_layout
-
-\begin_layout Standard
 No âmbito acadêmico,
  o problema se apresenta de outra maneira.
  A disciplina opcional Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550) fornece os conhecimentos básicos para entender os mecanismos de corrosão e as maneiras de preveni-la com excelência.
  No entanto,
  ainda não há uma ferramenta computacional educativa relacionada a ela que permita que o estudante integre esses conhecimentos adquiridos na aula em um único ambiente de simulação para consolidar os conceitos teóricos adquiridos.
  
-\change_inserted 2029516212 1795808396
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808455
 Esta necessidade de integrar conceitos também aparece no ensino.
  Sendo assim,
  falta um recurso no qual o estudante possa mudar as condições de um cenário e observar,
@@ -543,17 +482,6 @@ Esta necessidade de integrar conceitos também aparece no ensino.
  escrito em C++ com programação orientada a objetos,
  que permita ao estudante criar um cenário de produção e observar como cada parâmetro modifica a análise de corrosão,
  a escolha do inibidor de corrosão e sua dosagem estimada.
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1795808451
-Sendo assim,
- falta um recurso no qual o estudante possa mudar as condições de um cenário e observar,
- de forma simulada e aplicada,
- os resultados sobre a avaliação da corrosão.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -587,30 +515,20 @@ name "sec:Objetivos"
 \end_inset
 
 
-\change_inserted 2029516212 1795808515
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795808528
 Veremos aqui o objetivo geral e específicos.
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795808542
 não pode existir seção órfã,
  sem texto.
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -627,17 +545,10 @@ name "subsec:objetivo-geral"
 
 \begin_layout Itemize
 Criar um programa educacional para análise e escolha de inibidores de corrosão,
- 
-\change_deleted 2029516212 1795808597
-empregando C++ e o modelo de programação orientado a objetos,
- 
-\change_unchanged
-que possa incorporar propriedades físico-químicas dos fluidos e condições operacionais de sistemas de extração de petróleo para avaliar a velocidade de corrosão do ambiente,
+ que possa incorporar propriedades físico-químicas dos fluidos e condições operacionais de sistemas de extração de petróleo para avaliar a velocidade de corrosão do ambiente,
  definir sua gravidade,
  sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário,
  exibindo os resultados de maneira numérica e visual ao usuário.
-
-\change_inserted 2029516212 1795808738
  O software irá utilizar o paradigma de programação orientado a objetos,
  e a linguagem de programação C++ adotados no curso,
  isto irá viabilizar o desenvolvimento de uma segunda versão com interface gráfica escrita usando a biblioteca gráfica Qt,
@@ -650,6 +561,8 @@ literal "false"
 \end_inset
 
 .
+
+\change_deleted 1771135964 1795967590
  
 \change_unchanged
 
@@ -672,11 +585,7 @@ Reexaminar os princípios da corrosão,
 \end_layout
 
 \begin_layout Itemize
-Identificar os requisitos do sistema e mapeá-lo em UML (
-\change_inserted 2029516212 1795808776
-diagramas de 
-\change_unchanged
-casos de uso,
+Identificar os requisitos do sistema e mapeá-lo em UML (diagramas de casos de uso,
  pacotes,
  classes,
  sequência,
@@ -703,16 +612,10 @@ Validar o programa através de cenários de teste,
 \begin_layout Itemize
 Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
  sugerindo cenários para aulas e exercícios.
-\change_inserted 2029516212 1795808799
-
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1795808832
 Testar o uso do software com alunos já no ano de 2027.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Section
@@ -737,50 +640,52 @@ O grande diferencial do projeto está na possibilidade de reunir,
 \end_layout
 
 \begin_layout Standard
-Como a corrosão 
-\change_inserted 2029516212 1795808899
-em sistema de produção 
+Como a corrosão em sistema de produção não se dá por apenas uma única variável,
+ seu estudo inclui a análise simultânea do pH,
+ concentração de 
+\change_deleted 1771135964 1795967618
+CO₂
+\change_inserted 1771135964 1795967618
+
+\begin_inset Formula $CO₂\text{}$
+\end_inset
+
+
 \change_unchanged
-não se dá por apenas uma única variável
-\change_deleted 2029516212 1795808902
- em sistema de produção
+ e 
+\change_deleted 1771135964 1795967624
+H₂S
+\change_inserted 1771135964 1795967624
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
 \change_unchanged
 ,
- 
-\change_deleted 2029516212 1795808933
-então a análise da corrosão em um meio de ensino se dá pela
-\change_inserted 2029516212 1795808941
-seu estudo inclui a
-\change_unchanged
- análise simultânea do pH,
- concentração de CO₂ e H₂S,
  temperatura,
  pressão,
  salinidade e vazão.
  Por exemplo,
  na análise,
- o estudante pode comparar um caso de baixa concentração de CO₂ com um de alta concentração,
+ o estudante pode comparar um caso de baixa concentração de 
+\change_deleted 1771135964 1795976969
+CO₂
+\change_inserted 1771135964 1795976969
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ com um de alta concentração,
  observar o efeito de uma queda de pH ou até mesmo analisar e estudar a influência da temperatura na dosagem de inibidor de corrosão sugerida.
 \end_layout
 
 \begin_layout Standard
 O público-alvo principal são os estudantes do curso de Engenharia de Exploração e Produção de Petróleo,
  especialmente aqueles que cursam a disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
- 
-\change_deleted 2029516212 1795808999
-O
-\change_inserted 2029516212 1795808999
-A
-\change_unchanged
- professor
-\change_inserted 2029516212 1795809001
-a
-\change_unchanged
- também pode
-\change_inserted 2029516212 1795809007
-rá
-\change_unchanged
- utilizar casos já preparados em sala de aula para demonstrar como a alteração de um parâmetro altera a severidade da corrosão ou a recomendação de inibidor.
+ A professora também poderá utilizar casos já preparados em sala de aula para demonstrar como a alteração de um parâmetro altera a severidade da corrosão ou a recomendação de inibidor.
  A arquitetura orientada a objetos também possibilita a futura expansão com novos modelos de corrosão,
  novas classes de inibidores e bancos de dados de produtos.
 \end_layout
@@ -875,6 +780,16 @@ RETIRAR PONTOS FINAIS DE TODOS OS TITULOS
 \begin_layout Plain Layout
 Lembre de fazer isso em todos os docs;
  anote na lista Tarefas Finais
+\change_inserted 1771135964 1795970537
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795970548
+Corrigido 
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -1087,7 +1002,7 @@ name "fig:trl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/trl.jpg
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/trl.jpg
 	lyxscale 50
 	width 70text%
 
@@ -1408,7 +1323,7 @@ name "fig:crl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/crl.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/crl.png
 	lyxscale 50
 	width 100text%
 
@@ -1701,49 +1616,18 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-O nível de maturidade tecnológica (TRL
-\change_deleted 2029516212 1795813735
-,
- do inglês Technology Readiness Level
-\change_unchanged
-) é alcançado entre o TRL 3 e o TRL 4.
+O nível de maturidade tecnológica (TRL) é alcançado entre o TRL 3 e o TRL 4.
  No TRL 3,
  os princípios da solução são demonstrados por meio de modelos computacionais e da primeira implementação dos algoritmos de análise de corrosão,
  classificação de severidade e seleção de inibidores.
  No TRL 4,
  a tecnologia é validada em um ambiente controlado,
  através de simulações que representam cenários fictícios da indústria de petróleo.
- 
-\change_deleted 2029516212 1795813742
-Não se espera 
-\change_inserted 2029516212 1795813749
-O produto será 
-\change_unchanged
-valida
-\change_inserted 2029516212 1795813761
-dado em sala de aula no ano de 2027
-\change_deleted 2029516212 1795813750
-r
-\change_unchanged
- 
-\change_deleted 2029516212 1795813767
-a tecnologia em campo real,
- uma vez que a aplicação é focada na aplicação educacional.
- No entanto,
- a arquitetura permite a evolução futura através da integração com dados reais e validação experimental
-\change_inserted 2029516212 1795813786
- e pretende-se produzir futuramente uma versão com interface gráfica
-\change_unchanged
-.
+ O produto será validadado em sala de aula no ano de 2027 e pretende-se produzir futuramente uma versão com interface gráfica.
 \end_layout
 
 \begin_layout Standard
-Do ponto de vista da maturidade comercial (CRL
-\change_deleted 2029516212 1795813791
-,
- Commercial Readiness Level
-\change_unchanged
-),
+Do ponto de vista da maturidade comercial (CRL),
  o projeto situa-se entre o CRL 2 e o CRL 3.
  Existe uma definição conceitual da solução,
  do problema e do público-alvo,

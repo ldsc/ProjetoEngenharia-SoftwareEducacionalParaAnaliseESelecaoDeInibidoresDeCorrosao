@@ -119,6 +119,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -154,29 +155,11 @@ thechapter - Projeto}
 
 \begin_layout Standard
 Neste capítulo do projeto de engenharia veremos questões associadas ao projeto do sistema,
- incluindo 
-\change_inserted 2029516212 1795945405
-a definição de 
-\change_unchanged
-protocolos,
- 
-\change_inserted 2029516212 1795945415
-a alocação de 
-\change_unchanged
-recursos,
+ incluindo a definição de protocolos,
+ a alocação de recursos,
  plataformas suportadas,
- i
-\change_deleted 2029516212 1795945483
-n
-\change_inserted 2029516212 1795945483
-m
-\change_unchanged
-plicações nos diagramas feitos anteriormente,
- 
-\change_inserted 2029516212 1795945500
-e a construção dos 
-\change_unchanged
-diagramas de componentes e implantação.
+ implicações nos diagramas feitos anteriormente,
+ e a construção dos diagramas de componentes e implantação.
  Na segunda parte revisamos os diagramas levando em conta as decisões do projeto do sistema.
 \end_layout
 
@@ -189,17 +172,11 @@ name "sec:Projeto-do-sistema-1"
 \end_inset
 
 
-\change_inserted 2029516212 1795945515
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795945560
 Apresenta-se aqui as decisões que foram tomadas para dar sequência ao desenvolvimento do software,
  as decisões necessárias para a implementação dos códigos.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -212,53 +189,27 @@ name "subsec:plataforma-linguagem-e-bibliotecas"
 \end_inset
 
 
-\change_inserted 2029516212 1795945699
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795945909
 A plataforma escolhida esta associada as disciplinas do setor de modelagem matemática computacional.
  A mesma usa o paradigma de programação orientada a objetos (POO),
+
+\change_deleted 1771135964 1795979482
  
 \change_deleted 2029516212 1795945914
 
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795946071
 a linguagem de programação C++ e as interfaces gráficas são implementadas usando a biblioteca Qt.
  Estas escolhas se justificam pelo alto desempenho e por serem sistemas multiplataforma,
  funcionando em Windows,
  GNU/Linux,
  Mac OS.
+
+\change_deleted 1771135964 1795979487
  
-\change_deleted 2029516212 1795945762
-
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1795946216
-O software educacional foi escrito na linguagem de programação C++ e,
- utilizando o paradigma de programação orientada a objetos (POO),
- as funções foram distribuídas entre diferentes classes,
- cada uma com sua respectiva responsabilidade.
- A arquitetura da solução está organizada em módulos:
- caracterização do fluido,
- análise de corrosão,
- escolha de inibidores,
- determinação da dose e visualização dos resultados.
- A interface com o usuário foi criada com o Qt 6 usando o componente Qt Widgets,
- enquanto os gráficos com os resultados são exibidos no interior do próprio programa.
- Os cálculos são efetuados com o tipo de dados '
-\family typewriter
-double'
-\family default
-,
- e as funções de processamento e manipulação de dados utilizam os recursos da biblioteca padrão de C++.
 \change_unchanged
 
 \end_layout
@@ -287,23 +238,9 @@ nolink "false"
 \end_inset
 
 ,
- 
-\change_inserted 2029516212 1795946395
-a arquitetura d
-\change_unchanged
-o sistema está organizado em pacotes que agrupam as classes segundo 
-\change_deleted 2029516212 1795946499
-suas 
-\change_unchanged
-responsabilidades
-\change_inserted 2029516212 1795946504
- bem definidas o que facilita a manutenção do código e permite alterar um comportamento em um único ponto,
- sem modificar o restante do programa
-\change_unchanged
-,
- e as dependências entre eles foram representadas no diagrama de pacotes
-\change_inserted 2029516212 1795946483
- (Figura 
+ a arquitetura do sistema está organizado em pacotes que agrupam as classes segundo responsabilidades bem definidas o que facilita a manutenção do código e permite alterar um comportamento em um único ponto,
+ sem modificar o restante do programa,
+ e as dependências entre eles foram representadas no diagrama de pacotes (Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:pacotes"
@@ -315,57 +252,54 @@ tuple "list"
 
 \end_inset
 
-)
-\change_unchanged
-.
-
-\change_deleted 2029516212 1795946513
- 
+).
 \change_inserted 2029516212 1795946483
 
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1795946410
 caracterização do fluido,
+
+\change_deleted 1771135964 1795979506
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1795946410
 análise de corrosão,
+
+\change_deleted 1771135964 1795979506
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1795946410
 escolha de inibidores,
+
+\change_deleted 1771135964 1795979506
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
+determinação da dose e
+\change_deleted 1771135964 1795979506
+ 
+\change_unchanged
 
-\change_inserted 2029516212 1795946410
-determinação da dose e 
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1795946410
 visualização dos resultados.
+\change_inserted 2029516212 1795946410
+
 \end_layout
 
 \begin_layout Standard
-O controle do fluxo de execução é 
-\change_deleted 2029516212 1795946315
-da
-\change_inserted 2029516212 1795946316
-feito na
-\change_unchanged
- classe 
+O controle do fluxo de execução é feito na classe 
 \family typewriter
 SimuladorCorrosao
 \family default
@@ -389,18 +323,15 @@ nolink "false"
 \end_inset
 
 .
+
+\change_deleted 1771135964 1795979514
  
-\change_inserted 2029516212 1795946337
+\change_unchanged
 
 \end_layout
 
 \begin_layout Standard
-A divisão das funções em classes com responsabilidades 
-\change_deleted 2029516212 1795946478
-bem definidas facilita a manutenção do código e permite alterar um comportamento em um único ponto,
- sem modificar o restante do programa
-\change_unchanged
-.
+A divisão das funções em classes com responsabilidades .
 \change_inserted 2029516212 1795946251
 
 \end_layout
@@ -456,8 +387,6 @@ A validação dos parâmetros do fluido é realizada pela própria classe que ar
  Já no cálculo da dosagem,
  a eficiência do inibidor é também verificada,
  caso 
-\change_deleted 2029516212 1795946594
-η ≤ 0
 \change_inserted 2029516212 1795946594
 
 \begin_inset Formula $η≤0$
@@ -493,8 +422,6 @@ name "subsec:entrada-e-saida-de-dados"
 \begin_layout Standard
 O software educacional permite que o usuário faça uma simulação de ensaios com amostras de dados que ele próprio entra,
  por meio de parâmetros do fluido (
-\change_deleted 2029516212 1795946626
-pH
 \change_inserted 2029516212 1795946626
 
 \begin_inset Formula $pH$
@@ -504,8 +431,6 @@ pH
 \change_unchanged
 ,
  concentrações de 
-\change_deleted 2029516212 1795946629
-CO₂
 \change_inserted 2029516212 1795946629
 
 \begin_inset Formula $CO₂$
@@ -514,8 +439,6 @@ CO₂
 
 \change_unchanged
  e 
-\change_deleted 2029516212 1795946632
-H₂S
 \change_inserted 2029516212 1795946632
 
 \begin_inset Formula $H₂S$
@@ -587,19 +510,13 @@ name "sec:Projeto-orientado-a-objeto"
 \end_inset
 
 
-\change_inserted 2029516212 1795946693
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795946756
 Depois de definidas as decisões de projeto,
  como a escolha da linguagem e bibliotecas,
  precisamos rever os diagramas,
  incorporar classes associadas as bibliotecas escolhidas e montar os diagramas de componentes e distribuição.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -615,38 +532,12 @@ name "subsec:efeitos-do-projeto-na-analise"
 
 \begin_layout Standard
 
-\change_deleted 2029516212 1795947154
-A partir da implementação foi possível transformar o modelo abstrato desenvolvido por meio da elaboração teórica e dos diagramas em uma estrutura de classes que pudesse ser executada e que se transformasse em seguida em um software.
- A classe 
-\family typewriter
-SimuladorCorrosao
-\family default
- é a que coordena o fluxo de processamento e a validação dos parâmetros é feita pela classe 
-\family typewriter
-Fluido
-\family default
-,
- a qual recebe os dados do usuário.
- A classe 
-\family typewriter
-AnaliseCorrosao 
-\family default
-agrupa os cálculos relativos à taxa,
- tipo e severidade da corrosão,
- além dos coeficientes de dosagem.
- Por outro lado,
- a classe 
-\family typewriter
-SeletorInibidor 
-\family default
-é a que concentra a seleção do inibidor recomendado para uso.
-
-\change_inserted 2029516212 1795947299
- Foi necessário incorporar as bibliotecas de C++,
+\change_deleted 1771135964 1795979641
+ 
+\change_unchanged
+Foi necessário incorporar as bibliotecas de C++,
  como a biblioteca de containers e o uso de compiladores e linker de C++ (CMake).
  Também incorporamos as bibliotecas de Qt.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -661,38 +552,10 @@ name "subsec:associacoes-e-dependencias"
 \end_layout
 
 \begin_layout Standard
-
-\change_deleted 2029516212 1795947329
-As relações entre as classes expressam a colaboração exigida para a realização de uma simulação.
- O 
-\family typewriter
-SimuladorCorrosao
-\family default
- organiza as tarefas e usa os componentes de análise,
- escolha e cálculo.
- A 
-\family typewriter
-AnaliseCorrosao
-\family default
- e a 
-\family typewriter
-CalculadoraDosagem
-\family default
- consultam os parâmetros do fluido para fazer seus cálculos,
- enquanto o 
-\family typewriter
-SeletorInibidor
-\family default
- usa os dados para criar uma classe de inibidor concreta.
- Essa separação impede que todas as tarefas sejam feitas por um único componente e ajuda na manutenção do código.
-\change_inserted 2029516212 1795947356
-
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795947348
 As relações entre as classes expressam a colaboração exigida para a realização de uma simulação.
  O 
 \family typewriter
@@ -716,8 +579,6 @@ SeletorInibidor
  usa os dados para criar uma classe de inibidor concreta.
  Essa separação impede que todas as tarefas sejam feitas por um único componente e ajuda na manutenção do código.
  - ESTE COMENTÄRIO PROVAVELMENTE JÄ ESTA LÄ ATRAS
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -726,11 +587,7 @@ SeletorInibidor
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795947376
 Foram estabelecidas as associações e dependências com as novas bibliotecas.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -745,46 +602,16 @@ name "subsec:extensibilidade"
 \end_layout
 
 \begin_layout Standard
-A estrutura de herança permite adicionar novos tipos de inibidores 
-\change_deleted 2029516212 1795947432
-através 
-\change_inserted 2029516212 1795947434
-adicionando 
-\change_deleted 2029516212 1795947435
-de 
-\change_unchanged
-classes 
-\change_deleted 2029516212 1795947439
-que herdam 
-\change_inserted 2029516212 1795947441
-herdeiras 
-\change_unchanged
-d
-\change_deleted 2029516212 1795947462
-e
-\change_inserted 2029516212 1795947465
-a classe base
-\change_unchanged
- 
+A estrutura de herança permite adicionar novos tipos de inibidores adicionando classes herdeiras da classe base 
 \family typewriter
 Inibidor
-\change_deleted 2029516212 1795947447
-
 \family default
-,
-\change_inserted 2029516212 1795947447
 .
-
-\change_unchanged
- 
-\change_inserted 2029516212 1795947451
-Estas classes novas 
-\change_deleted 2029516212 1795947452
-que 
-\change_inserted 2029516212 1795947452
+ Estas classes novas
+\change_deleted 1771135964 1795979769
  
 \change_unchanged
-precisam implementar os métodos virtuais criados pela classe-base.
+ precisam implementar os métodos virtuais criados pela classe-base.
  Para que um novo tipo possa ser escolhido pelo sistema,
  é preciso incluir o seu critério na lógica de 
 \family typewriter
@@ -798,11 +625,7 @@ AnaliseCorrosao
 \family default
 ,
  desde que se mantenham as interfaces usadas pelos outros componentes.
- Essa forma de organizar fornece uma base para futuras melhorias
-\change_inserted 2029516212 1795947500
- e expansões
-\change_unchanged
-,
+ Essa forma de organizar fornece uma base para futuras melhorias e expansões,
  como a adição de novos critérios de seleção e o melhoramento dos modelos de cálculo,
  sem ter que reestruturar todo o software.
 \end_layout
@@ -919,9 +742,9 @@ nolink "false"
 
 \end_inset
 
+
+\change_deleted 1771135964 1795979761
  
-\change_deleted 2029516212 1795947661
-apresenta
 \change_unchanged
  as dependências entre os componentes.
  O 

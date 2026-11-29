@@ -120,6 +120,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -309,40 +310,18 @@ Componentes principais
 \begin_layout Plain Layout
 Módulo de dados do fluido (entrada e validação);
  
-\change_inserted 2029516212 1795863080
-
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795863082
-m
-\change_inserted 2029516212 1795863082
-M
-\change_unchanged
-ódulo de análise de corrosão (taxa,
+Módulo de análise de corrosão (taxa,
  tipo e severidade);
  
-\change_deleted 2029516212 1795863087
-m
-\change_inserted 2029516212 1795863088
-
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795863087
-M
-\change_unchanged
-ódulo de seleção de inibidores;
+Módulo de seleção de inibidores;
  módulo de cálculo de dosagem;
- 
-\change_deleted 2029516212 1795863092
-m
-\change_inserted 2029516212 1795863092
-M
-\change_unchanged
-ódulo de simulação e interface,
+ Módulo de simulação e interface,
  com apresentação dos resultados e gráficos.
 \end_layout
 
@@ -383,56 +362,81 @@ Entrada de dados
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795863113
-pH
-\change_inserted 2029516212 1795863113
-
 \begin_inset Formula $pH$
+\end_inset
+
+,
+ concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ 
+\change_deleted 1771135964 1795975090
+(ppm)
+\change_inserted 1771135964 1795975090
+
+\begin_inset Formula $(ppm)$
 \end_inset
 
 
 \change_unchanged
 ,
  concentração de 
-\change_deleted 2029516212 1795863116
-CO₂
-\change_inserted 2029516212 1795863116
-
-\begin_inset Formula $CO₂$
-\end_inset
-
-
-\change_unchanged
- (ppm),
- concentração de 
-\change_deleted 2029516212 1795863120
-H₂S
-\change_inserted 2029516212 1795863120
-
 \begin_inset Formula $H₂S$
 \end_inset
 
+ 
+\change_deleted 1771135964 1795975094
+(ppm)
+\change_inserted 1771135964 1795975094
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
 
 \change_unchanged
- (ppm),
+,
  temperatura (
-\change_deleted 2029516212 1795863123
-°C
-\change_inserted 2029516212 1795863123
-
 \begin_inset Formula $°C$
 \end_inset
 
+),
+ pressão 
+\change_deleted 1771135964 1795975103
+(psi)
+\change_inserted 1771135964 1795975103
+
+\begin_inset Formula $(psi)$
+\end_inset
+
 
 \change_unchanged
-),
- pressão (psi),
- salinidade (ppm) e vazão (m
+,
+ salinidade 
+\change_deleted 1771135964 1795975107
+(ppm)
+\change_inserted 1771135964 1795975107
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
+
+\change_unchanged
+ e vazão 
+\change_deleted 1771135964 1795975112
+(m
 \begin_inset Formula $^{3}$
 \end_inset
 
-/dia).
+/dia)
+\change_inserted 1771135964 1795975112
+
+\begin_inset Formula $(m^{3}/dia)$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \end_inset
@@ -456,7 +460,17 @@ Taxa de corrosão,
  tipo de corrosão,
  severidade,
  classe de inibidor recomendada,
- dosagem estimada (ppm) e gráficos.
+ dosagem estimada 
+\change_deleted 1771135964 1795975117
+(ppm)
+\change_inserted 1771135964 1795975117
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
+
+\change_unchanged
+ e gráficos.
 \end_layout
 
 \end_inset
@@ -476,11 +490,7 @@ Licença
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795863151
-GPL 2.0 - 
-\change_unchanged
-Software livre.
+GPL 2.0 - Software livre.
 \end_layout
 
 \end_inset
@@ -537,37 +547,109 @@ name "sec:especificacao"
 \end_layout
 
 \begin_layout Standard
-Os dados de pH,
- concentração de 
-\change_deleted 2029516212 1795863196
-CO₂
-\change_inserted 2029516212 1795863196
+Os dados de 
+\change_deleted 1771135964 1795977008
+pH
+\change_inserted 1771135964 1795977008
 
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
+ concentração de 
 \begin_inset Formula $CO₂$
 \end_inset
 
+ 
+\change_deleted 1771135964 1795975126
+(ppm)
+\change_inserted 1771135964 1795975126
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
 
 \change_unchanged
- (ppm),
+,
  concentração de 
-\change_deleted 2029516212 1795863199
-H₂S
-\change_inserted 2029516212 1795863200
-
 \begin_inset Formula $H₂S$
 \end_inset
 
+ 
+\change_deleted 1771135964 1795975130
+(ppm)
+\change_inserted 1771135964 1795975130
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
 
 \change_unchanged
- (ppm),
- temperatura (°C),
- pressão (psi),
- salinidade (ppm) e vazão (m
+,
+ temperatura 
+\change_deleted 1771135964 1795975132
+(°C)
+\change_inserted 1771135964 1795975132
+
+\begin_inset Formula $(°C)$
+\end_inset
+
+
+\change_unchanged
+,
+ pressão 
+\change_deleted 1771135964 1795975139
+(psi)
+\change_inserted 1771135964 1795975139
+
+\begin_inset Formula $(psi)$
+\end_inset
+
+
+\change_unchanged
+,
+ salinidade 
+\change_deleted 1771135964 1795975147
+(ppm)
+\change_inserted 1771135964 1795975147
+
+\begin_inset Formula $(ppm)$
+\end_inset
+
+
+\change_unchanged
+ e vazão 
+\change_deleted 1771135964 1795975151
+(m
 \begin_inset Formula $^{3}$
 \end_inset
 
-/dia) são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluido e ao poço.
- Os dados são validados pelo software que executa
+/dia)
+\change_inserted 1771135964 1795975151
+
+\begin_inset Formula $(m^{3}/dia)$
+\end_inset
+
+
+\change_unchanged
+ são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluido e ao poço.
+ Os dados são validados
+\change_inserted 1771135964 1795970842
+ fisicamente
+\change_unchanged
+ pelo software que executa
+\change_inserted 1771135964 1795970936
+,
+ são rejeitados valores de pH fora do intervalo de 0 a 14,
+ concentrações,
+ pressão e vazão negativas e temperaturas abaixo do zero absoluto (−273,15 °C).
+ Quando um valor é inválido,
+ o programa prossegue com a simulação do cenário proposto e aguarda uma nova entrada,
+ sem interromper a execução.
+ As faixas típicas da indústria são apresentadas apenas como orientação,
+ de modo que o estudante possa explorar cenários fora delas.
 \change_inserted 2029516212 1795863233
 
 \begin_inset Note Note
@@ -584,9 +666,13 @@ informe o tipo de validação
 \end_inset
 
 
-\change_unchanged
+\change_deleted 1771135964 1795970951
 ,
  logo em seguida,
+\change_inserted 1771135964 1795970982
+Com os dados validados,
+ o software executa
+\change_unchanged
  a análise das condições de corrosão,
  a seleção da classe de inibidor,
  o cálculo da dosagem em ppm e a apresentação dos resultados.
@@ -596,33 +682,19 @@ informe o tipo de validação
  classe de inibidor recomendada e dosagem estimada,
  além de gráficos para a análise.
  
-\change_inserted 2029516212 1795863268
-
 \end_layout
 
 \begin_layout Standard
-
-\change_deleted 2029516212 1795863283
-A cadeia de processamento que foi adotada pode ser resumida em:
- condições do sistema → análise da corrosividade → classificação da severidade → seleção do inibidor → estimativa da dosagem → visualização dos resultados.
-\change_inserted 2029516212 1795863287
-
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795863309
 coloque isso depois;
  na especificação não colocamos decisões de como ficará
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -652,6 +724,23 @@ name "sec:Requisitos"
 \begin_layout Standard
 Apresentam-se nesta seção os requisitos funcionais e não funcionais do sistema,
  bem como a delimitação do projeto.
+
+\change_inserted 1771135964 1795971134
+ Os requisitos funcionais descrevem o que o sistema deve fazer,
+ os serviços e as funções que ele oferece ao usuário,
+ como receber os dados do fluido,
+ calcular a taxa de corrosão,
+ selecionar a classe de inibidor e estimar a dosagem.
+ Em contrapartida,
+ os requisitos não funcionais descrevem como o sistema deve se comportar ao executar essas funções.
+ Eles estabelecem restrições e atributos de qualidade,
+ como a linguagem de implementação,
+ a portabilidade entre sistemas operacionais,
+ a facilidade de manutenção,
+ o desempenho e a clareza das mensagens de erro.
+ Em suma,
+ os requisitos funcionais definem as funções do programa,
+ e os não funcionais definem as condições de qualidade com que essas funções devem ser cumpridas.
 \change_inserted 2029516212 1795863326
 
 \begin_inset Note Note
@@ -1523,16 +1612,10 @@ Não fazem parte do âmbito deste projeto,
  fendas e fendas devido a tensão) e a pesquisa em arquivos de dados comerciais de inibidores.
  O modelo mostra a corrosão de maneira simples e experimental,
  ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
-\change_inserted 2029516212 1795863878
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795863904
 Versões posteriores a serem desenvolvidas por outras equipes devem considerar a adição destas funcionalidades.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Section
@@ -1651,7 +1734,7 @@ name "fig:uc-geral"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc_geral_a.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_a.png
 	width 100text%
 
 \end_inset
@@ -1662,7 +1745,7 @@ name "fig:uc-geral"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc_geral_b.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_b.png
 	width 100text%
 
 \end_inset
@@ -1950,11 +2033,6 @@ nolink "false"
 \end_inset
 
 ).
-
-\change_deleted 2029516212 1795864594
- 
-\change_inserted 2029516212 1795864591
-
 \end_layout
 
 \begin_layout Itemize
@@ -1962,8 +2040,10 @@ A primeira consiste nas condições de operação:
  profundidade,
  vazão,
  pressão e temperatura.
+
+\change_deleted 1771135964 1795971177
  
-\change_inserted 2029516212 1795864597
+\change_unchanged
 
 \end_layout
 
@@ -1971,36 +2051,18 @@ A primeira consiste nas condições de operação:
 A segunda é composta pelas propriedades do fluido:
  salinidade,
  quantidade de 
-\change_deleted 2029516212 1795864604
-H₂S
-\change_inserted 2029516212 1795864604
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  concentração de 
-\change_deleted 2029516212 1795864607
-CO₂
-\change_inserted 2029516212 1795864607
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795864609
-pH
-\change_inserted 2029516212 1795864609
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2053,7 +2115,7 @@ name "fig:uc01"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc01_definicao_cenario.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc01_definicao_cenario.png
 	width 100text%
 
 \end_inset
@@ -2205,10 +2267,13 @@ isto é óbvio;
 \end_inset
 
 
-\change_deleted 2029516212 1795864771
-O software deve estar iniciado e disponível para utilização
-\change_unchanged
+\change_deleted 1771135964 1795971270
 .
+\change_inserted 1771135964 1795971288
+O software está em execução,
+ no modo console ou na interface gráfica.
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -2253,36 +2318,18 @@ Fluxo principal
  O usuário informa as propriedades do fluido:
  salinidade,
  concentração de 
-\change_deleted 2029516212 1795864835
-H₂S
-\change_inserted 2029516212 1795864835
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  concentração de 
-\change_deleted 2029516212 1795864838
-CO₂
-\change_inserted 2029516212 1795864838
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795864840
-pH
-\change_inserted 2029516212 1795864840
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2379,7 +2426,17 @@ name "subsec:uc-02-analise-de-corrosao-e-selecao-do-inibidor"
 \begin_layout Standard
 Com base nesses parâmetros,
  o sistema faz a validação dos dados,
- calcula a taxa de corrosão (CR),
+ calcula a taxa de corrosão 
+\change_deleted 1771135964 1795975176
+(CR)
+\change_inserted 1771135964 1795975176
+
+\begin_inset Formula $(CR)$
+\end_inset
+
+
+\change_unchanged
+,
  classifica o tipo e a severidade,
  escolhe a classe do inibidor,
  avalia as condições do cenário,
@@ -2447,7 +2504,7 @@ name "fig:uc02"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc02_analise_selecao.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc02_analise_selecao.png
 	special height=0.8\textheight
 
 \end_inset
@@ -2615,7 +2672,17 @@ Fluxo principal
 
 \begin_layout Plain Layout
 4.
- O sistema calcula a taxa de corrosão (CR).
+ O sistema calcula a taxa de corrosão 
+\change_deleted 1771135964 1795977027
+(CR
+\change_inserted 1771135964 1795977027
+
+\begin_inset Formula $(CR$
+\end_inset
+
+
+\change_unchanged
+).
 \end_layout
 
 \begin_layout Plain Layout
@@ -2815,7 +2882,7 @@ name "fig:uc03"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc03_dosagem.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc03_dosagem.png
 	width 90text%
 
 \end_inset
@@ -2970,16 +3037,20 @@ Fluxo principal
 \begin_layout Plain Layout
 1.
  O usuário inicia o cálculo da dosagem.
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865557
+\change_unchanged
 
 \end_layout
 
 \begin_layout Plain Layout
 2.
  O sistema recupera os parâmetros necessários ao cálculo.
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865560
+\change_unchanged
 
 \end_layout
 
@@ -2990,8 +3061,10 @@ Fluxo principal
 \end_inset
 
 ).
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865561
+\change_unchanged
 
 \end_layout
 
@@ -3002,8 +3075,10 @@ Fluxo principal
 \end_inset
 
 ).
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865564
+\change_unchanged
 
 \end_layout
 
@@ -3014,8 +3089,10 @@ Fluxo principal
 \end_inset
 
 ).
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865565
+\change_unchanged
 
 \end_layout
 
@@ -3026,24 +3103,30 @@ Fluxo principal
 \end_inset
 
 ).
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865566
+\change_unchanged
 
 \end_layout
 
 \begin_layout Plain Layout
 7.
  O sistema obtém a eficiência do inibidor (η).
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865568
+\change_unchanged
 
 \end_layout
 
 \begin_layout Plain Layout
 8.
  O sistema aplica a equação de dosagem definida no projeto.
+
+\change_deleted 1771135964 1795971313
  
-\change_inserted 2029516212 1795865570
+\change_unchanged
 
 \end_layout
 
@@ -3221,7 +3304,7 @@ name "fig:uc04"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../Nova pasta/imagens/uc04_resultados.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc04_resultados.png
 	width 90text%
 
 \end_inset

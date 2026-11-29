@@ -1093,16 +1093,11 @@ TRABALHO DE CONCLUSÃO DE CURSO
 \align center
 
 \size large
-Versão 1:
-\begin_inset Newline newline
-\end_inset
-
 Laysla Nicoli Pereira da Rocha
 \begin_inset Newline newline
 \end_inset
 
-Prof.
- André Duarte Bueno
+
 \end_layout
 
 \begin_layout Standard
@@ -1131,7 +1126,7 @@ MACAÉ - RJ
 \begin_inset Newline newline
 \end_inset
 
-Novembro - 2026
+Dezembro - 2026
 \end_layout
 
 \begin_layout Standard
@@ -1250,6 +1245,14 @@ Orientador:
 \end_layout
 
 \begin_layout Standard
+\align center
+Coorientadora:
+ Prof.
+ Georgiana Feitosa da Cruz,
+ D.Sc.
+\end_layout
+
+\begin_layout Standard
 \begin_inset VSpace 3cm
 \end_inset
 
@@ -1264,7 +1267,7 @@ MACAÉ - RJ
 \begin_inset Newline newline
 \end_inset
 
-Novembro - 2026
+Dezembro - 2026
 \begin_inset Newline newline
 \end_inset
 
@@ -1547,6 +1550,51 @@ Prof.
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\paragraph_spacing single
+\noindent
+\align left
+\begin_inset CommandInset line
+LatexCommand rule
+offset "0.5ex"
+width "100line%"
+height "1pt"
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+vspace{-1.25
+\backslash
+baselineskip}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\paragraph_spacing single
+\noindent
+\align left
+Prof.
+ Georgiana Feitosa da Cruz (D.Sc) - LENEP/UENF (Coorientadora)
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
 \begin_inset Newline newline
 \end_inset
 
@@ -1586,14 +1634,12 @@ Prof.
 \end_inset
 
 
-\begin_inset space ~
-\end_inset
+\end_layout
 
-
-\begin_inset Newline newline
-\end_inset
-
-
+\begin_layout Standard
+\paragraph_spacing single
+\noindent
+\align left
 \begin_inset CommandInset line
 LatexCommand rule
 offset "0.5ex"
@@ -1624,16 +1670,12 @@ baselineskip}
 \noindent
 \align left
 Prof.
- Georgiana Feitosa da Cruz (D.Sc) - LENEP/UENF
+ Irineu de Azevedo Lima Neto (D.Sc) - LENEP/UENF
 \begin_inset Newline newline
 \end_inset
 
 
 \begin_inset space ~
-\end_inset
-
-
-\begin_inset Newline newline
 \end_inset
 
 

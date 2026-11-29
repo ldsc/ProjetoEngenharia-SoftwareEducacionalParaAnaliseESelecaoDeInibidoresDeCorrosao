@@ -119,6 +119,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -170,21 +171,9 @@ name "sec:planejamento-dos-ciclos-de-desenvolvimento"
 \end_layout
 
 \begin_layout Standard
-A elaboração do software decorreu em cinco 
-\change_deleted 2029516212 1795948145
-etapas
-\change_inserted 2029516212 1795948145
-ciclos
-\change_unchanged
-,
+A elaboração do software decorreu em cinco ciclos,
  cujas fases foram estruturadas em função das relações de interdependência entre os módulos e o progresso alcançado nos recursos.
- Em cada 
-\change_deleted 2029516212 1795948156
-etapa
-\change_inserted 2029516212 1795948156
-ciclo
-\change_unchanged
-,
+ Em cada ciclo,
  foram desenvolvidos trabalhos de codificação e testes,
  de modo que pudesse ser implementado o racional do sistema,
  partindo da especificação do líquido,
@@ -208,9 +197,9 @@ nolink "false"
 \emph on
 features
 \emph default
-) 
-\change_deleted 2029516212 1795948177
-a serem
+)
+\change_deleted 1771135964 1795979363
+ 
 \change_unchanged
  implementadas em cada ciclo,
  com as classes e os requisitos associados.
@@ -266,7 +255,7 @@ name "tab:6.1"
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="5">
+<lyxtabular version="3" rows="7" columns="5">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="1.5cm">
 <column alignment="block" valignment="top" width="7.8cm">
@@ -570,6 +559,65 @@ RF08 a RF11
 
 \begin_layout Plain Layout
 6.6 a 8
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row change="inserted 1771135964 1795971360">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980721
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980721
+Desenvolvimento da interface gráfica com o Qt 6 e do painel de gráficos,
+ testes finais e documentação
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980721
+MainWindow e GraficoResultados
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980721
+RF08,
+ RF09
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980721
+6.6.2 a 8
 \end_layout
 
 \end_inset
@@ -947,11 +995,12 @@ name "tab:6.3"
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="3">
+<lyxtabular version="3" rows="6" columns="4">
 <features tabularvalignment="middle">
 <column alignment="block" valignment="top" width="3cm">
 <column alignment="block" valignment="top" width="7.7cm">
 <column alignment="block" valignment="top" width="4.8cm">
+<column alignment="block" change="inserted 1771135964 1795971360" valignment="top" width="4.8cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -982,6 +1031,19 @@ Atividades previstas
 
 \series bold
 Resultado esperado
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981140
+
+\series bold
+Período (mês/ano)
 \end_layout
 
 \end_inset
@@ -1018,6 +1080,19 @@ Estrutura do projeto documentada.
 
 \end_inset
 </cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981231
+
+\color red
+03/2026 a 05/2026
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -1045,6 +1120,19 @@ Desenvolvimento das classes Fluido e AnaliseCorrosao,
 
 \begin_layout Plain Layout
 Modelo de dados e análise de corrosão implementados.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981247
+
+\color red
+05/2026 a 08/2026
 \end_layout
 
 \end_inset
@@ -1080,6 +1168,19 @@ Funcionalidades de seleção e cálculo implementadas.
 
 \end_inset
 </cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981203
+
+\color red
+08/2026
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -1111,6 +1212,19 @@ Aplicação integrada e utilizável.
 
 \end_inset
 </cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981190
+
+\color red
+09/2026
+\end_layout
+
+\end_inset
+</cell>
 </row>
 <row>
 <cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -1138,6 +1252,19 @@ Verificação dos requisitos,
 
 \begin_layout Plain Layout
 Versão final do software e documentação do projeto.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795981174
+
+\color red
+09/2026 a 12/2026
 \end_layout
 
 \end_inset
