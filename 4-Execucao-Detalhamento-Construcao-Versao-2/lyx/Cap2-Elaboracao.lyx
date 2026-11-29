@@ -425,9 +425,29 @@ L
 l
 \change_unchanged
 ocalizada
-\change_inserted 1771135964 1795973319
+\change_inserted 1771135964 1795980365
 :O ataque se concentra em regiões determinadas da superfície,
- como ocorre nos pites¹.
+ como ocorre nos pites
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795980409
+pites:
+ são cavidades pequenas e profundas que se formam em pontos isolados da superfície metálica,
+ geralmente pela ruptura local do filme protetor,
+ como na presença de íons cloreto.
+ Por terem pequena área e grande profundidade,
+ podem perfurar tubulações e equipamentos mesmo quando a perda de massa total é pequena,
+ o que torna esse tipo de corrosão especialmente perigoso.
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+.
 \change_deleted 1771135964 1795973327
 ,
  em que a corrosão se concentra em regiões determinadas,
