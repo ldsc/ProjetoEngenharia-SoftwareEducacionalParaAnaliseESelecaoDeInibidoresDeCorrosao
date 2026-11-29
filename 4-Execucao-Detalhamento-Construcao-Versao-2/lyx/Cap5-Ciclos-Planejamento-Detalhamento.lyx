@@ -109,7 +109,7 @@
 \papersides 1
 \paperpagestyle fancy
 \tablestyle default
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \change_bars false
 \postpone_fragile_content false
@@ -119,6 +119,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
@@ -149,7 +150,11 @@ name "chap:Ciclos-Planejamento-Detalhamento"
 \begin_layout Standard
 Neste capítulo apresentam-se o planejamento e o detalhamento dos ciclos de desenvolvimento,
  ou seja,
- as características (features) a serem implementadas em cada ciclo,
+ as características (
+\emph on
+features
+\emph default
+) a serem implementadas em cada ciclo,
  os critérios de aceite e as etapas de execução do projeto.
 \end_layout
 
@@ -165,9 +170,21 @@ name "sec:planejamento-dos-ciclos-de-desenvolvimento"
 \end_layout
 
 \begin_layout Standard
-A elaboração do software decorreu em cinco etapas,
+A elaboração do software decorreu em cinco 
+\change_deleted 2029516212 1795948145
+etapas
+\change_inserted 2029516212 1795948145
+ciclos
+\change_unchanged
+,
  cujas fases foram estruturadas em função das relações de interdependência entre os módulos e o progresso alcançado nos recursos.
- Em cada etapa,
+ Em cada 
+\change_deleted 2029516212 1795948156
+etapa
+\change_inserted 2029516212 1795948156
+ciclo
+\change_unchanged
+,
  foram desenvolvidos trabalhos de codificação e testes,
  de modo que pudesse ser implementado o racional do sistema,
  partindo da especificação do líquido,
@@ -187,8 +204,35 @@ nolink "false"
 
 \end_inset
 
- apresenta a lista de características (features) a serem implementadas em cada ciclo,
+ apresenta a lista de características (
+\emph on
+features
+\emph default
+) 
+\change_deleted 2029516212 1795948177
+a serem
+\change_unchanged
+ implementadas em cada ciclo,
  com as classes e os requisitos associados.
+\change_inserted 2029516212 1795948205
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795948250
+estes 5 ciclos correspondem ao desenvolvimento da versão em modo terminal;
+ adicione um sexto ciclo que foi a adição da interface gráfica
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -850,6 +894,26 @@ nolink "false"
 
  apresenta as etapas de execução do projeto,
  com as atividades previstas e os resultados esperados.
+\change_inserted 2029516212 1795948369
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795948401
+adicione coluna informando realisticamente mes/ano em que foi realizada,
+ criando assim um histórico;
+ importante mostrar que demorou bastante tempo
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
