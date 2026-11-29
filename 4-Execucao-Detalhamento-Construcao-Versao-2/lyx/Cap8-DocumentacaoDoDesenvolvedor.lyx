@@ -110,7 +110,7 @@
 \papersides 1
 \paperpagestyle fancy
 \tablestyle default
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \change_bars false
 \postpone_fragile_content false
@@ -120,11 +120,16 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
 
 \begin_layout Chapter
+
+\change_inserted 2029516212 1795989683
+Manual do Usuário e 
+\change_unchanged
 Documentação para o Desenvolvedor
 \begin_inset CommandInset label
 LatexCommand label
@@ -158,36 +163,142 @@ space - Documentação}
 Este capítulo reúne a documentação de uso do software.
  A primeira parte (Seções 9.1 a 9.12) é um manual do usuário,
  para dar suporte ao discente ou docente na utilização do programa pela primeira vez.
- A segunda parte (Seções 9.13 e 9.14) sé destinada a quem deseja compilar,
- entender ou ampliar o código.
+ A segunda parte (Seções 9.13 e 9.14) 
+\change_deleted 2029516212 1795989687
+s
+\change_unchanged
+é destinada a quem deseja 
+\change_deleted 2029516212 1795989694
+compilar,
+ 
+\change_unchanged
+entender
+\change_inserted 2029516212 1795989723
+ o software,
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795989703
+ou ampliar 
+\change_inserted 2029516212 1795989704
+modificar 
+\change_unchanged
+o código
+\change_inserted 2029516212 1795989708
+ e compilar
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Section
 Visão geral
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:ManualDoUsuario-Visão-geral"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-O Software Educacional para Análise e Seleção de Inibidores de Corrosão é um programa que simula,
- de maneira simples e aplicada,
- simula os conhecimentos teóricos de corrosão por meio da análise do fluido de produção,
+O Software Educacional para Análise e Seleção de Inibidores de Corrosão é um 
+\change_deleted 2029516212 1795989739
+programa que 
+\change_unchanged
+simula
+\change_inserted 2029516212 1795989742
+dor
+\change_deleted 2029516212 1795989756
+,
+ de maneira 
+\change_inserted 2029516212 1795989756
+ 
+\change_unchanged
+simples e aplicad
+\change_inserted 2029516212 1795989759
+o
+\change_deleted 2029516212 1795989758
+a
+\change_unchanged
+,
+ 
+\change_inserted 2029516212 1795989760
+que 
+\change_unchanged
+simula os conhecimentos teóricos de corrosão por meio da análise do fluido de produção,
  da caracterização do ambiente,
  da identificação do tipo de corrosão predominante,
- da seleção do inibidor mais adequado e de sua dosagem necessária.
- O software foi desenvolvido como material de apoio para a disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo,
+ da seleção do inibidor mais adequado e de sua dosagem
+\change_deleted 2029516212 1795989772
+ necessária
+\change_unchanged
+.
+ 
+\change_inserted 2029516212 1795989775
+
+\end_layout
+
+\begin_layout Standard
+O software foi desenvolvido como material de apoio para a disciplina 
+\series bold
+Fundamentos de Corrosão Aplicada à Indústria do Petróleo
+\series default
+,
  do curso,
  de Engenharia de Exploração e Produção de Petróleo da UENF.
 \end_layout
 
 \begin_layout Standard
-O Usuário informa sete propriedades do fluido (pH,
- CO₂,
- H₂S,
+O Usuário informa sete propriedades do fluido (
+\change_deleted 2029516212 1795989789
+pH
+\change_inserted 2029516212 1795989789
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795989791
+CO₂
+\change_inserted 2029516212 1795989791
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795989793
+H₂S
+\change_inserted 2029516212 1795989793
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  salinidade,
  temperatura,
  pressão e vazão) e o programa retorna quatro respostas:
  o tipo de corrosão,
  a severidade,
- o inibidor recomendado e a dosagem em ppm.
+ o inibidor recomendado e a dosagem em 
+\change_deleted 2029516212 1795989802
+ppm
+\change_inserted 2029516212 1795989802
+
+\begin_inset Formula $ppm$
+\end_inset
+
+
+\change_unchanged
+.
  A vantagem para o ensino é que o usuário pode alterar um parâmetro por vez e observar e analisar imediatamente o efeito sobre cada resposta.
 \end_layout
 
@@ -203,42 +314,104 @@ O Usuário informa sete propriedades do fluido (pH,
 \end_layout
 
 \begin_layout Section
-Requisitos e execução do programa
+Requisitos 
+\change_deleted 2029516212 1795989847
+e
+\change_inserted 2029516212 1795989847
+para
+\change_unchanged
+ execução do programa
 \end_layout
 
 \begin_layout Standard
 A versão para Windows acompanha uma pasta pronta para o uso,
- que contém os dois executáveis e as bibliotecas do Qt necessárias para funcionamento do programa.
+ que contém os dois executáveis e as bibliotecas do Qt necessárias para funcionamento do programa
+\change_inserted 2029516212 1795989864
+ e o manual do usuário
+\change_unchanged
+.
  Não se faz necessário instalar nada.
- Para executar a interface gráfica:
+ 
+\change_inserted 2029516212 1795989871
+
+\end_layout
+
+\begin_layout Standard
+Para executar a interface gráfica:
 \end_layout
 
 \begin_layout Enumerate
 Copie a pasta completa do programa para o computador,
  sem separar o executável dos demais arquivos.
- As bibliotecas (arquivos com extensão .dll) e a pasta assets,
+ As bibliotecas (arquivos com extensão .dll) e a pasta 
+\family typewriter
+assets
+\family default
+,
  que guarda o logotipo da UENF,
- precisam ficar ao lado di executável.
+ precisam ficar ao lado d
+\change_deleted 2029516212 1795989889
+i
+\change_inserted 2029516212 1795989889
+o
+\change_unchanged
+ executável.
 \end_layout
 
 \begin_layout Enumerate
-Dê um clique duplo no arquivo SoftwareCorrosaoGUI.exe.
+Dê um clique duplo no arquivo 
+\family typewriter
+SoftwareCorrosaoGUI.exe
+\family default
+.
 \end_layout
 
 \begin_layout Enumerate
-Aguarde a abertura da janela “Software Educacional- Análise e Seleção de Inibidores de Corrosão”.
+Aguarde a abertura da janela “Software Educacional
+\change_inserted 2029516212 1795989904
+ 
+\change_unchanged
+- Análise e Seleção de Inibidores de Corrosão”.
  A janela abre com 1180 x 780 pixels e pode ser redimensionada,
  com tamanho mínimo de 980 x 640 pixels.
 \end_layout
 
 \begin_layout Standard
 Existe também uma versão em console,
- o arquivo SoftwareDeCorrosao.exe,
+ o arquivo 
+\family typewriter
+SoftwareDeCorrosao.exe
+\family default
+,
  que apresente um menu em texto com as opções de rodar as amostras padrão,
  informar os dados de um fluido ou sair.
  Ela usa exatamente as mesmas classes de cálculo da interface gráfica.
  Para usuário de outros sistemas operacionais,
- a Seção 8.13.1 explica como compilar o programa.
+ a Seção 
+\change_deleted 2029516212 1795989953
+8
+\change_inserted 2029516212 1795989956
+9
+\change_unchanged
+.13.1
+\change_inserted 2029516212 1795989962
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795989984
+crie labels nas seções e uso inserir referencia cruzada
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+ explica como compilar o programa.
 \end_layout
 
 \begin_layout Section
@@ -250,7 +423,7 @@ A janela principal é dividida em duas regiões,
  como mostra a Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "fig:b781"
+reference "fig:Manual-JanelaPrincipal"
 
 \end_inset
 
@@ -259,15 +432,86 @@ reference "fig:b781"
  com a logotipo da UENF,
  o título do software e a identificação do curso e da disciplina.
  Logo abaixo ficam as cinco abas,
- que são os modos de uso do programa.
+ que são os modos de uso do programa
+\change_inserted 2029516212 1795990046
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990066
+não quebre a linha no titulo coloque 
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990086
+Software Educacional para Análise e Seleção de Inibidores de Corrosão
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990088
+Abaixo
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990139
+UENF/LENEP - Laboratório de Exp.../LDSC - Laboratório Desenvolvimento Software Científico e Aplicado
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990154
+me lembre te enviar as abas Sobre
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+.
  A aba aberta aparece em azul escuro,
- e o restante das janelas exibe o conteúdo dessa aba.
+ e o restante da
+\change_deleted 2029516212 1795990171
+s
+\change_unchanged
+ janela
+\change_deleted 2029516212 1795990173
+s
+\change_unchanged
+ exibe o conteúdo dessa aba.
  Cada aba tem uma função e finalidade,
- e a escolha delas depende do que o usuário quer fazer (Tabela 8.1).
+ e a escolha delas depende do que o usuário quer fazer (Tabela 
+\change_inserted 2029516212 1795990204
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:AbasSoftware"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795990203
+8.1
+\change_unchanged
+).
  Para quem está começando,
  o caminho ideal é primeiro experimentar a aba das Amostras Padrão para entender o funcionamento,
  e posteriormente,
- usar o Formulário com os próprios valores.
+ usar o Formulário com 
+\change_deleted 2029516212 1795990228
+os próprios 
+\change_unchanged
+valores
+\change_inserted 2029516212 1795990234
+ fornecidos pelo usuário
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -287,7 +531,7 @@ Janela principal do software,
  com a aba Formulário aberta
 \begin_inset CommandInset label
 LatexCommand label
-name "fig:b781"
+name "fig:Manual-JanelaPrincipal"
 
 \end_inset
 
@@ -475,6 +719,27 @@ Informar os dados respondendo a uma pergunta por vez.
 
 \begin_layout Plain Layout
 Para quem prefere ser guiado passo a passo.
+\change_inserted 2029516212 1795990277
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795990329
+coloque em trabalhos futuros vincular o software a uma IA,
+ digitaria aqui o prompt a ser enviado a IA que seria abastecida com informações,
+ apostila da disciplina e livros da área;
+ 
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -565,14 +830,85 @@ Parâmetros de entrada
 \begin_layout Standard
 Antes de começarmos a simular,
  devemos saber o que significa cada parâmetro.
- Na tabela 8.2 podemos ver quais são as unidades e as faixas normais que estão escritas na própria interface.
+ Na tabela 
+\change_inserted 2029516212 1795990359
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ParametrosEntrada"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795990358
+8.2
+\change_unchanged
+ podemos ver quais são as unidades e as faixas normais 
+\change_deleted 2029516212 1795990390
+que 
+\change_inserted 2029516212 1795990390
+(
+\change_unchanged
+estão 
+\change_inserted 2029516212 1795990392
+d
+\change_unchanged
+escritas na 
+\change_deleted 2029516212 1795990394
+própria 
+\change_unchanged
+interface
+\change_inserted 2029516212 1795990396
+)
+\change_unchanged
+.
  Essas faixas são uma ajuda:
  O programa permite qualquer valor que exista fisicamente,
  mesmo que não esteja na faixa normal,
  o que nos permite ver o que acontece em situações ruins.
  O que o programa não permite são valores que não existem fisicamente,
  por exemplo,
- pH menor que 0 ou maior que 14 ou quantidades negativas de H₂S e CO₂.
+ 
+\change_deleted 2029516212 1795990409
+pH
+\change_inserted 2029516212 1795990409
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ menor que 0 ou maior que 
+\change_deleted 2029516212 1795990412
+14
+\change_inserted 2029516212 1795990412
+
+\begin_inset Formula $14$
+\end_inset
+
+
+\change_unchanged
+ ou quantidades negativas de 
+\change_deleted 2029516212 1795990414
+H₂S
+\change_inserted 2029516212 1795990414
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795990416
+CO₂
+\change_inserted 2029516212 1795990416
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -664,7 +1000,17 @@ O que significa
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 2029516212 1795990422
 pH
+\change_inserted 2029516212 1795990422
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -704,7 +1050,17 @@ Mede a acidez da água.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 2029516212 1795990429
 CO₂
+\change_inserted 2029516212 1795990429
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -732,8 +1088,16 @@ ppm
 
 \begin_layout Plain Layout
 Dióxido de carbono dissolvido.
- Acima de 20 ppm,
- o modelo considera corrosão doce (sweet).
+ Acima de 20 ppm
+\change_deleted 2029516212 1795990469
+,
+
+\change_unchanged
+ o modelo considera corrosão doce (
+\emph on
+sweet
+\emph default
+).
 \end_layout
 
 \end_inset
@@ -744,7 +1108,17 @@ Dióxido de carbono dissolvido.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 2029516212 1795990432
 H₂S
+\change_inserted 2029516212 1795990432
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -772,8 +1146,16 @@ ppm
 
 \begin_layout Plain Layout
 Sulfeto de hidrogênio dissolvido.
- Acima de 10 ppm,
- o modelo considera corrosão ácida (sour).
+ Acima de 10 ppm
+\change_deleted 2029516212 1795990474
+,
+
+\change_unchanged
+ o modelo considera corrosão ácida (
+\emph on
+sour
+\emph default
+).
 \end_layout
 
 \end_inset
@@ -832,7 +1214,17 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 2029516212 1795990436
 °C
+\change_inserted 2029516212 1795990436
+
+\begin_inset Formula $°C$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -909,7 +1301,17 @@ Vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 2029516212 1795990443
 m³/dia
+\change_inserted 2029516212 1795990443
+
+\begin_inset Formula $m³/dia$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -971,12 +1373,48 @@ O Formulário consiste na forma mais simples de utilizar o programa.
  Quando o usuário clica neste botão,
  aparece um quadro de cor azul que mostra a unidade,
  a faixa normal de valores e uma sugestão (por exemplo,
- em qual valor o CO₂ começa a valer o regime doce).
+ em qual valor o 
+\change_deleted 2029516212 1795990533
+CO₂
+\change_inserted 2029516212 1795990533
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ começa a valer o regime doce).
  Se o usuário clicar novamente,
  o quadro desaparece.
- A imagem 8.2 ilustra a aba formulário,
+ A imagem 
+\change_inserted 2029516212 1795990543
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:b794"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795990543
+8.2
+\change_unchanged
+ ilustra a aba formulário,
  onde os parâmetros são inseridos,
- e a imagem 8.3 mostra os sete campos e suas respectivas faixas de referência abertas.
+ e a imagem 
+\change_inserted 2029516212 1795990553
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:b797"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795990553
+8.3
+\change_unchanged
+ mostra os sete campos e suas respectivas faixas de referência abertas.
 \end_layout
 
 \begin_layout Standard
@@ -1079,18 +1517,64 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-Os campos são preenchidos por valores iniciais (pH 7,00;
- temperatura 25ºC;
- pressão 101,33psi;
+Os campos são preenchidos por valores iniciais (
+\change_deleted 2029516212 1795990610
+pH 7,00
+\change_inserted 2029516212 1795990610
+
+\begin_inset Formula $pH7,00$
+\end_inset
+
+
+\change_unchanged
+;
+ temperatura 
+\change_deleted 2029516212 1795990613
+25ºC
+\change_inserted 2029516212 1795990613
+
+\begin_inset Formula $25ºC$
+\end_inset
+
+
+\change_unchanged
+;
+ pressão 
+\change_deleted 2029516212 1795990618
+101,33psi
+\change_inserted 2029516212 1795990618
+
+\begin_inset Formula $101,33psi$
+\end_inset
+
+
+\change_unchanged
+;
  os demais em zero).
- Os valores de pH,
+ Os valores de 
+\change_deleted 2029516212 1795990621
+pH
+\change_inserted 2029516212 1795990621
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
  temperatura,
  pressão e demais campos formam um fluido neutro sem gases,
  o qual não é passível de corrosão quando calculado.
  Por essa razão,
  antes de efetuar a primeira simulação,
  deve-se alterar os valores.
- Para simular:
+ 
+\change_inserted 2029516212 1795990633
+
+\end_layout
+
+\begin_layout Standard
+Para simular:
 \end_layout
 
 \begin_layout Enumerate
@@ -1123,17 +1607,119 @@ Exemplo guiado
 
 \begin_layout Standard
 Para reproduzir a Amostra 1 do software no formulário,
- digite pH= 5,5;
- CO₂= 60 ppm;
- H₂S= 25 ppm;
- salinidade= 80000 ppm;
- temperatura= 65ºC;
- pressão= 4000 psi;
- vazão= 5000 m³/dia,
+ digite 
+\change_deleted 2029516212 1795990684
+pH= 5,5;
+\change_inserted 2029516212 1795990684
+
+\begin_inset Formula $pH=5,5;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990688
+CO₂= 60 ppm;
+\change_inserted 2029516212 1795990688
+
+\begin_inset Formula $CO₂=60ppm;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990691
+H₂S= 25 ppm;
+\change_inserted 2029516212 1795990691
+
+\begin_inset Formula $H₂S=25ppm;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990694
+salinidade= 80000 ppm;
+\change_inserted 2029516212 1795990694
+
+\begin_inset Formula $salinidade=80000ppm;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990697
+temperatura= 65ºC;
+\change_inserted 2029516212 1795990697
+
+\begin_inset Formula $temperatura=65ºC;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990701
+pressão= 4000 psi;
+\change_inserted 2029516212 1795990701
+
+\begin_inset Formula $pressão=4000psi;$
+\end_inset
+
+
+\change_unchanged
+ 
+\change_deleted 2029516212 1795990704
+vazão= 5000 m³/dia
+\change_inserted 2029516212 1795990704
+
+\begin_inset Formula $vazão=5000m³/dia$
+\end_inset
+
+
+\change_unchanged
+,
  e clique em Simular.
- O relatório deve mostrar corrosão ácida (sour),
+ O relatório deve mostrar 
+\change_inserted 2029516212 1795990710
+a 
+\change_unchanged
+corrosão ácida (
+\emph on
+sour
+\emph default
+),
  severidade alta,
- inibidor para H₂S com eficiência de 93 e dosagem recomendada de 1384,86 ppm.
+ inibidor para 
+\change_deleted 2029516212 1795990716
+H₂S
+\change_inserted 2029516212 1795990716
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ com eficiência de 
+\change_deleted 2029516212 1795990720
+93
+\change_inserted 2029516212 1795990720
+
+\begin_inset Formula $93$
+\end_inset
+
+
+\change_unchanged
+ e dosagem recomendada de 
+\change_deleted 2029516212 1795990723
+1384,86 ppm
+\change_inserted 2029516212 1795990723
+
+\begin_inset Formula $1384,86ppm$
+\end_inset
+
+
+\change_unchanged
+.
  Se o resultado for esse,
  o formulário está funcionando como esperado.
 \end_layout
@@ -1150,7 +1736,32 @@ Esta aba reúne sete fluidos típicos da indústria de óleo e gás,
  No alto da aba há uma lista para escolher uma amostra e dois botões ao lado direito:
  Simular amostra selecionada e Simular todas as amostras padrão.
  Abaixo fica a área de resultados,
- que está vazia até a primeira simulação iniciada (Figura 8.3)
+ que está vazia até 
+\change_inserted 2029516212 1795990762
+que 
+\change_unchanged
+a primeira simulação 
+\change_inserted 2029516212 1795990766
+seja realizada
+\change_deleted 2029516212 1795990767
+iniciada 
+\change_inserted 2029516212 1795990767
+ 
+\change_unchanged
+(Figura 
+\change_inserted 2029516212 1795990774
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:b806"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795990774
+8.3
+\change_unchanged
+)
 \end_layout
 
 \begin_layout Standard
@@ -1266,6 +1877,7 @@ name "tab:AmostraPadraoDetalhamento"
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 
 \series bold
 Nº
@@ -1277,6 +1889,7 @@ Nº
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 
 \series bold
 Amostra
@@ -1288,6 +1901,7 @@ Amostra
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 
 \series bold
 Resultado esperado
@@ -1299,6 +1913,7 @@ Resultado esperado
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 
 \series bold
 O que ilustra
@@ -1312,6 +1927,7 @@ O que ilustra
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 1
 \end_layout
 
@@ -1321,7 +1937,11 @@ O que ilustra
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sour acentuado
+
+\emph on
+Sour
+\emph default
+ acentuado
 \end_layout
 
 \end_inset
@@ -1330,9 +1950,23 @@ Sour acentuado
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sour,
+
+\emph on
+Sour
+\emph default
+,
  Alta;
- inibidor H₂S;
+ inibidor 
+\change_deleted 2029516212 1795990808
+H₂S
+\change_inserted 2029516212 1795990808
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+;
  1.384,86 ppm
 \end_layout
 
@@ -1342,7 +1976,17 @@ Sour,
 \begin_inset Text
 
 \begin_layout Plain Layout
-H₂S acima de 10 ppm define o inibidor para H₂S.
+H₂S acima de 10 ppm define o inibidor para 
+\change_deleted 2029516212 1795990817
+H₂S
+\change_inserted 2029516212 1795990817
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \end_inset
@@ -1353,6 +1997,7 @@ H₂S acima de 10 ppm define o inibidor para H₂S.
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 2
 \end_layout
 
@@ -1362,7 +2007,11 @@ H₂S acima de 10 ppm define o inibidor para H₂S.
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet severa
+
+\emph on
+Sweet
+\emph default
+ severa
 \end_layout
 
 \end_inset
@@ -1371,7 +2020,11 @@ Sweet severa
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet,
+
+\emph on
+Sweet
+\emph default
+,
  Alta;
  inibidor orgânico;
  1.665,61 ppm
@@ -1384,7 +2037,27 @@ Sweet,
 
 \begin_layout Plain Layout
 Mesmo com salinidade alta,
- CO₂ e pH são avaliados antes.
+ 
+\change_deleted 2029516212 1795990821
+CO₂
+\change_inserted 2029516212 1795990821
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795990823
+pH
+\change_inserted 2029516212 1795990823
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ são avaliados antes.
 \end_layout
 
 \end_inset
@@ -1395,6 +2068,7 @@ Mesmo com salinidade alta,
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 3
 \end_layout
 
@@ -1404,7 +2078,11 @@ Mesmo com salinidade alta,
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet intensa / T alta
+
+\emph on
+Sweet
+\emph default
+ intensa / T alta
 \end_layout
 
 \end_inset
@@ -1413,7 +2091,11 @@ Sweet intensa / T alta
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet,
+
+\emph on
+Sweet
+\emph default
+,
  Alta;
  inibidor orgânico;
  3.822,76 ppm
@@ -1425,7 +2107,27 @@ Sweet,
 \begin_inset Text
 
 \begin_layout Plain Layout
-Temperatura acima de 80 °C (FT = 1,8) e CO₂ elevado.
+Temperatura acima de 
+\change_deleted 2029516212 1795990826
+80 °C
+\change_inserted 2029516212 1795990826
+
+\begin_inset Formula $80°C$
+\end_inset
+
+
+\change_unchanged
+ (FT = 1,8) e 
+\change_deleted 2029516212 1795990829
+CO₂
+\change_inserted 2029516212 1795990829
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ elevado.
 \end_layout
 
 \end_inset
@@ -1436,6 +2138,7 @@ Temperatura acima de 80 °C (FT = 1,8) e CO₂ elevado.
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 4
 \end_layout
 
@@ -1478,6 +2181,7 @@ Fluido brando:
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 5
 \end_layout
 
@@ -1519,6 +2223,7 @@ Salinidade alta como único gatilho do inibidor catódico.
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 6
 \end_layout
 
@@ -1560,6 +2265,7 @@ Compara o efeito da severidade (Fs) com a Amostra 5.
 \begin_inset Text
 
 \begin_layout Plain Layout
+\align center
 7
 \end_layout
 
@@ -1580,7 +2286,17 @@ Extremo combinado
 \begin_layout Plain Layout
 Sour,
  Alta;
- inibidor H₂S;
+ inibidor 
+\change_deleted 2029516212 1795990835
+H₂S
+\change_inserted 2029516212 1795990835
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+;
  17.293,09 ppm
 \end_layout
 
@@ -1678,7 +2394,11 @@ reference "fig:SimulacaoAmostra7"
 
 .
  Para comparar todos os cenários de uma vez,
- clique no botão Simular todas as amostras padão,
+ clique no botão Simular todas as amostras pad
+\change_inserted 2029516212 1795990985
+r
+\change_unchanged
+ão,
  que os relatórios das sete amostras serão exibidos um após o outro,
  cada um iniciando com uma faixa azul com o número da amostra,
  como na Figura 
@@ -1802,6 +2522,24 @@ Esta aba Modo Perguntas funciona como uma conversa.
  e o usuário responde digitando um número.
  É uma forma útil da utilização do software para quem ainda não está familiarizado com os parâmetros,
  pois cada pergunta já informa a unidade e faixa típica.
+\change_inserted 2029516212 1795991056
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795991077
+trabalhos futuros;
+ a aba perguntas deverá se comunicar com IA em modo aprendizado
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
  A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -1880,9 +2618,39 @@ Digite o valor no campo inferior e pressione Enter ou clique em Enviar.
 \begin_layout Enumerate
 Responda às sete perguntas,
  que seguem a ordem:
- pH,
- CO₂,
- H₂S,
+ 
+\change_deleted 2029516212 1795991143
+pH
+\change_inserted 2029516212 1795991143
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795991145
+CO₂
+\change_inserted 2029516212 1795991145
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 2029516212 1795991147
+H₂S
+\change_inserted 2029516212 1795991147
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  salinidade,
  temperatura,
  pressão e vazão.
@@ -1891,7 +2659,13 @@ Responda às sete perguntas,
 \begin_layout Enumerate
 Após a última resposta,
  o software apresenta o relatório completo na própria conversa e a mensagem “Simulação concluída!”.
- A aba Gráficos é atualizada com o resultado.
+ 
+\change_inserted 2029516212 1795991158
+
+\end_layout
+
+\begin_layout Enumerate
+A aba Gráficos é atualizada com o resultado.
 \end_layout
 
 \begin_layout Enumerate
@@ -1905,7 +2679,27 @@ Se alguma resposta não for um número,
  o software avisa (“Isso não parece um número válido.
  Tente novamente”) e repete a pergunta.
  Se o conjunto das respostas for fisicamente inválido (por exemplo,
- um pH de 15),
+ um 
+\change_deleted 2029516212 1795991174
+pH
+\change_inserted 2029516212 1795991174
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ de 
+\change_deleted 2029516212 1795991177
+15
+\change_inserted 2029516212 1795991177
+
+\begin_inset Formula $15$
+\end_inset
+
+
+\change_unchanged
+),
  o software explica o motivo e recomeça a conversa do início.
 \end_layout
 
@@ -1929,7 +2723,20 @@ reference "fig:GraficosParte1"
 
 \end_inset
 
- e 8.10.
+ e 
+\change_inserted 2029516212 1795991361
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:GraficosParte2"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795991360
+8.10
+\change_unchanged
+.
  Abaixo dela,
  aparecem os gráficos,
  que podem ser vistos rolando a aba.
@@ -2202,7 +3009,17 @@ Eficiência do inibidor selecionado
 
 \begin_layout Plain Layout
 Medidor circular com a eficiência do inibidor (por exemplo,
- 93 % para o inibidor de H₂S).
+ 93 % para o inibidor de 
+\change_deleted 2029516212 1795991563
+H₂S
+\change_inserted 2029516212 1795991563
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+).
 \end_layout
 
 \end_inset
@@ -2282,7 +3099,11 @@ As principais referências de apoio.
 \end_layout
 
 \begin_layout Itemize
-Esta aba reforça que,
+Esta aba reforça que
+\change_deleted 2029516212 1795991574
+,
+
+\change_unchanged
  as fórmulas do software são uma simplificação didática.
 \end_layout
 
@@ -2375,6 +3196,35 @@ name "fig:AbaMaterialApoioParte2"
 \end_inset
 
 
+\change_inserted 2029516212 1795991612
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795991619
+anote em tarefas futuras;
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795991725
+a aba material de apoio deve ser um arquivo em formato html que será importado para dentro da ajuda;
+ desta forma este material de apoio poderá ser atualizado sem que o osftware seja recompilado.
+ Anote que o formato orgmode pode ser exportado para html;
+ orgmode é uma forma mais simples de criar arquivos em formato html,
+ pdf,
+ etc.
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -2454,7 +3304,20 @@ reference "fig:RelatorioSimulacaoAmostra1"
 
 \end_inset
 
- e 8.15,
+ e 
+\change_deleted 2029516212 1795991782
+8.15
+\change_inserted 2029516212 1795991782
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:RelatorioSimulacaoAmostra1Parte2"
+
+\end_inset
+
+
+\change_unchanged
+,
  que corresponde a Amostra 1.
 \end_layout
 
@@ -2496,6 +3359,25 @@ name "fig:RelatorioSimulacaoAmostra1"
 
 \end_inset
 
+
+\change_inserted 2029516212 1795991827
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795991837
+coloque aqui a imagem abaixo,
+ vai caber
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
 
 \end_layout
 
@@ -2657,8 +3539,36 @@ Tipo de corrosão
 
 \begin_layout Plain Layout
 Mecanismo predominante:
- Corrosão Ácida (Sour) se H₂S > 10 ppm;
- Corrosão Doce (Sweet) se CO₂ > 20 ppm;
+ Corrosão Ácida (
+\emph on
+Sour
+\emph default
+) se 
+\change_deleted 2029516212 1795991858
+H₂S > 10 ppm
+\change_inserted 2029516212 1795991858
+
+\begin_inset Formula $H₂S>10ppm$
+\end_inset
+
+
+\change_unchanged
+;
+ Corrosão Doce (
+\emph on
+Sweet
+\emph default
+) se 
+\change_deleted 2029516212 1795991870
+CO₂ > 20 ppm
+\change_inserted 2029516212 1795991870
+
+\begin_inset Formula $CO₂>20ppm$
+\end_inset
+
+
+\change_unchanged
+;
  Leve nos demais casos.
 \end_layout
 
@@ -2702,8 +3612,28 @@ Taxa base de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-Índice calculado só com CO₂,
- temperatura e pH.
+Índice calculado só com 
+\change_deleted 2029516212 1795991877
+CO₂
+\change_inserted 2029516212 1795991877
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ temperatura e 
+\change_deleted 2029516212 1795991880
+pH
+\change_inserted 2029516212 1795991880
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+.
  É o ponto de partida do modelo.
 \end_layout
 
@@ -2789,7 +3719,17 @@ Fator de vazão Fq
 \begin_inset Text
 
 \begin_layout Plain Layout
-Correção da dose pela vazão (Fq = 1 + vazão/1000).
+Correção da dose pela vazão (
+\change_deleted 2029516212 1795991888
+Fq = 1 + vazão/1000
+\change_inserted 2029516212 1795991888
+
+\begin_inset Formula $Fq=1+vazão/1000$
+\end_inset
+
+
+\change_unchanged
+).
 \end_layout
 
 \end_inset
@@ -2836,12 +3776,36 @@ Fonte:
 
 \begin_layout Standard
 Duas observações auxiliam o usuário a evitar interpretações equivocadas.
- A primeira é que,
+ A primeira é que
+\change_deleted 2029516212 1795991898
+,
+
+\change_unchanged
  a interface escreve a unidade “mm/ano” junto à taxa de corrosão,
  mas a taxa do modelo é um índice relativo e serve para comparar cenários entre si e a influência de cada parâmetro,
  ela não mede a perda real de espessura do aço.
  A segunda é que,
- em fluidos com pH igual ou superior a 7,
+ em fluidos com 
+\change_deleted 2029516212 1795991913
+pH
+\change_inserted 2029516212 1795991913
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ igual ou superior a 
+\change_deleted 2029516212 1795991917
+7
+\change_inserted 2029516212 1795991917
+
+\begin_inset Formula $7$
+\end_inset
+
+
+\change_unchanged
+,
  o fator de acidez será zero,
  de modo que a taxa base e a dose resultam em zero,
  representando uma limitação no modelo,
@@ -2853,7 +3817,30 @@ Problemas comuns e mensagens de erro
 \end_layout
 
 \begin_layout Standard
-A tabela 8.6 reúne as situações mais frequentes de erros possíveis na simulação e como solucioná-los.
+A 
+\change_deleted 2029516212 1795991928
+t
+\change_inserted 2029516212 1795991928
+T
+\change_unchanged
+abela
+\change_inserted 2029516212 1795991935
+ 
+\change_deleted 2029516212 1795991937
+ 
+\change_inserted 2029516212 1795991937
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Duvidas"
+
+\end_inset
+
+
+\change_deleted 2029516212 1795991937
+8.6
+\change_unchanged
+ reúne as situações mais frequentes de erros possíveis na simulação e como solucioná-los.
 \end_layout
 
 \begin_layout Standard
@@ -3226,12 +4213,90 @@ Como o software foi estruturado como material complementar da disciplina,
  propõe-se um roteiro de exercícios em que o discente altera um parâmetro por vez e interpreta o efeito sobre a taxa,
  a severidade,
  o inibidor sugerido e sua respectiva dosagem.
- Todos os exercícios abaixo parte de um mesmo cenário base na aba Formulário:
- pH= 5,5;
- H₂S=0;
- salinidade= 5000 ppm;
- pressão= 2000psi;
- vazão 1000 m³/dia,
+ Todos os exercícios abaixo parte
+\change_inserted 2029516212 1795991959
+m
+\change_unchanged
+ de um mesmo cenário base na aba Formulário:
+ 
+\change_deleted 2029516212 1795991966
+pH= 5,5
+\change_inserted 2029516212 1795991966
+
+\begin_inset Formula $pH=5,5$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795991969
+H₂S=0
+\change_inserted 2029516212 1795991969
+
+\begin_inset Formula $H₂S=0$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795991972
+salinidade= 5000 ppm
+\change_inserted 2029516212 1795991972
+
+\begin_inset Formula $salinidade=5000ppm$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795991975
+pressão= 2000psi
+\change_inserted 2029516212 1795991975
+
+\begin_inset Formula $pressão=2000psi$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795991979
+vazão 1000 m³/dia
+\change_inserted 2029516212 1795991982
+
+\begin_inset Formula $vazão1000m³/dia$
+\end_inset
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795991999
+trabalhos futuros;
+ testar o uso do software em sala de aula;
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795992060
+outro teste é entregar aos alunos um arquivo zipado com todos os arquivos,
+ o aluno descompacta,
+ le o manual do usuário e tenta usar o software sozinho;
+ o software deve ter um botão para abrir a apostila da disciplina;
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+,
  e os demais valores indicados em cada exercício.
  Os valores das tabelas foram obtidos executando o próprio código do programa e servem de gabarito.
  A sugestão é pedir ao estudante que simule antes de olhar a tabela e depois compare.
@@ -3244,13 +4309,71 @@ name "subsec:Exercício-1--Efeito"
 
 \end_inset
 
-Exercício 1- Efeito da concentação de CO2
+Exercício 1
+\change_inserted 2029516212 1795992135
+ 
+\change_unchanged
+- Efeito da concent
+\change_inserted 2029516212 1795992139
+r
+\change_unchanged
+ação de 
+\change_inserted 2029516212 1795992081
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_deleted 2029516212 1795992081
+CO2
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
-Mantenha temperatura = 30 °C e varie o CO₂.
+Mantenha 
+\change_deleted 2029516212 1795992090
+temperatura = 30 °C
+\change_inserted 2029516212 1795992090
+
+\begin_inset Formula $temperatura=30°C$
+\end_inset
+
+
+\change_unchanged
+ e varie o 
+\change_deleted 2029516212 1795992093
+CO₂
+\change_inserted 2029516212 1795992093
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+.
  Pergunta:
- o que acontece quando o CO₂ ultrapassa 20 ppm?
+ o que acontece quando o 
+\change_deleted 2029516212 1795992077
+CO₂
+\change_inserted 2029516212 1795992077
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ ultrapassa 
+\change_deleted 2029516212 1795992085
+20 ppm
+\change_inserted 2029516212 1795992085
+
+\begin_inset Formula $20ppm$
+\end_inset
+
+
+\change_unchanged
+?
 \end_layout
 
 \begin_layout Standard
@@ -3428,7 +4551,11 @@ Alta
 \begin_inset Text
 
 \begin_layout Plain Layout
-Doce (Sweet)
+Doce (
+\emph on
+Sweet
+\emph default
+)
 \end_layout
 
 \end_inset
@@ -3476,7 +4603,11 @@ Alta
 \begin_inset Text
 
 \begin_layout Plain Layout
-Doce (Sweet)
+Doce (
+\emph on
+Sweet
+\emph default
+)
 \end_layout
 
 \end_inset
@@ -3512,21 +4643,115 @@ Fonte:
 
 \begin_layout Standard
 Discussão:
- ao passar de 20 ppm de CO₂,
+ ao passar de 20 ppm de 
+\change_deleted 2029516212 1795992116
+CO₂
+\change_inserted 2029516212 1795992116
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
  a corrosão passa a ser classificada como doce,
  o fator Fc sobe de 1,0 para 1,5 e o inibidor muda de geral para orgânico.
- Observe também que a taxa base é proporcional ao CO₂:
- dobrar o CO₂ de 50 para 100 ppm dobra a taxa e a dose.
+ Observe também que a taxa base é proporcional ao 
+\change_deleted 2029516212 1795992124
+CO₂
+\change_inserted 2029516212 1795992124
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+:
+ dobrar o 
+\change_deleted 2029516212 1795992128
+CO₂
+\change_inserted 2029516212 1795992128
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ de 50 para 100 ppm dobra a taxa e a dose.
 \end_layout
 
 \begin_layout Subsection
-Exercício 2- Efeito da pH
+Exercício 2
+\change_inserted 2029516212 1795992131
+ 
+\change_unchanged
+- Efeito da pH
 \end_layout
 
 \begin_layout Standard
-Mantenha CO₂ = 50 ppm e temperatura = 30 °C e varie o pH de 4 a 7.
+Mantenha 
+\change_deleted 2029516212 1795992149
+CO₂ = 50 ppm
+\change_inserted 2029516212 1795992149
+
+\begin_inset Formula $CO₂=50ppm$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795992152
+temperatura = 30 °C
+\change_inserted 2029516212 1795992152
+
+\begin_inset Formula $temperatura=30°C$
+\end_inset
+
+
+\change_unchanged
+ e varie o 
+\change_deleted 2029516212 1795992156
+pH
+\change_inserted 2029516212 1795992156
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ de 
+\change_deleted 2029516212 1795992158
+4
+\change_inserted 2029516212 1795992158
+
+\begin_inset Formula $4$
+\end_inset
+
+
+\change_unchanged
+ a 
+\change_deleted 2029516212 1795992160
+7
+\change_inserted 2029516212 1795992160
+
+\begin_inset Formula $7$
+\end_inset
+
+
+\change_unchanged
+.
  Pergunta:
- por que a dose cai quando o pH aumenta?
+ por que a dose cai quando o 
+\change_deleted 2029516212 1795992167
+pH
+\change_inserted 2029516212 1795992167
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ aumenta?
 \end_layout
 
 \begin_layout Standard
@@ -3879,23 +5104,107 @@ Fonte:
 
 \begin_layout Standard
 Discussão:
- quanto menor o pH,
- maior o fator de acidez (7 − pH) e maior a taxa.
+ quanto menor o 
+\change_deleted 2029516212 1795992173
+pH
+\change_inserted 2029516212 1795992173
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+,
+ maior o fator de acidez 
+\change_deleted 2029516212 1795992179
+(7 − pH)
+\change_inserted 2029516212 1795992179
+
+\begin_inset Formula $(7−pH)$
+\end_inset
+
+
+\change_unchanged
+ e maior a taxa.
  Note que,
- a partir de pH 6,
- o critério do inibidor orgânico (pH < 6) deixa de ser atendido e o software passa a indicar o inibidor geral,
+ a partir de 
+\change_deleted 2029516212 1795992184
+pH 6
+\change_inserted 2029516212 1795992184
+
+\begin_inset Formula $pH6$
+\end_inset
+
+
+\change_unchanged
+,
+ o critério do inibidor orgânico (
+\change_deleted 2029516212 1795992189
+pH < 6
+\change_inserted 2029516212 1795992189
+
+\begin_inset Formula $pH<6$
+\end_inset
+
+
+\change_unchanged
+) deixa de ser atendido e o software passa a indicar o inibidor geral,
  de menor eficiência.
- Em pH 7,
+ Em 
+\change_deleted 2029516212 1795992198
+pH 7
+\change_inserted 2029516212 1795992198
+
+\begin_inset Formula $pH7$
+\end_inset
+
+
+\change_unchanged
+,
  o fator de acidez se anula e a taxa e a dose são zero,
  o que permite discutir os limites do modelo.
 \end_layout
 
 \begin_layout Subsection
-Exercício 3- Efeito da temperatura
+Exercício 3
+\change_inserted 2029516212 1795992321
+ 
+\change_unchanged
+- Efeito da temperatura
 \end_layout
 
 \begin_layout Standard
-Use CO₂ = 50 ppm e varie a temperatura em torno dos limites de 40 °C e 80 °C.
+Use 
+\change_deleted 2029516212 1795992207
+CO₂ = 50 ppm
+\change_inserted 2029516212 1795992207
+
+\begin_inset Formula $CO₂=50ppm$
+\end_inset
+
+
+\change_unchanged
+ e varie a temperatura em torno dos limites de 
+\change_deleted 2029516212 1795992210
+40 °C
+\change_inserted 2029516212 1795992210
+
+\begin_inset Formula $40°C$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795992213
+80 °C
+\change_inserted 2029516212 1795992213
+
+\begin_inset Formula $80°C$
+\end_inset
+
+
+\change_unchanged
+.
  Pergunta:
  por que um pequeno aumento de temperatura pode causar um salto na dose?
 \end_layout
@@ -4166,13 +5475,77 @@ Discussão:
 \end_layout
 
 \begin_layout Subsection
-Exercício 4- Introdução do H₂S
+Exercício 4
+\change_inserted 2029516212 1795992318
+ 
+\change_unchanged
+- Introdução do 
+\change_deleted 2029516212 1795992248
+H₂S
+\change_inserted 2029516212 1795992248
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
-Use pH = 5,5;
- CO₂ = 50 ppm e temperatura = 60 °C.
- Simule com H₂S = 0 e depois com H₂S = 15 ppm.
+Use 
+\change_deleted 2029516212 1795992253
+pH = 5,5
+\change_inserted 2029516212 1795992253
+
+\begin_inset Formula $pH=5,5$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795992263
+CO₂ = 50 ppm
+\change_inserted 2029516212 1795992263
+
+\begin_inset Formula $CO₂=50ppm$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795992266
+temperatura = 60 °C
+\change_inserted 2029516212 1795992266
+
+\begin_inset Formula $temperatura=60°C$
+\end_inset
+
+
+\change_unchanged
+.
+ Simule com 
+\change_deleted 2029516212 1795992270
+H₂S = 0
+\change_inserted 2029516212 1795992270
+
+\begin_inset Formula $H₂S=0$
+\end_inset
+
+
+\change_unchanged
+ e depois com 
+\change_deleted 2029516212 1795992274
+H₂S = 15 ppm
+\change_inserted 2029516212 1795992274
+
+\begin_inset Formula $H₂S=15ppm$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -4219,8 +5592,18 @@ name "tab:Exercicio4"
 
 \begin_layout Plain Layout
 
+\change_deleted 2029516212 1795992284
+
 \series bold
 H₂S (ppm)
+\change_inserted 2029516212 1795992284
+
+\begin_inset Formula $H₂S(ppm)$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4384,22 +5767,126 @@ Fonte:
 
 \begin_layout Standard
 Discussão:
- o H₂S não altera a taxa base,
- que depende apenas de CO₂,
- temperatura e pH.
+ o 
+\change_deleted 2029516212 1795992289
+H₂S
+\change_inserted 2029516212 1795992289
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ não altera a taxa base,
+ que depende apenas de 
+\change_deleted 2029516212 1795992292
+CO₂
+\change_inserted 2029516212 1795992292
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ temperatura e 
+\change_deleted 2029516212 1795992294
+pH
+\change_inserted 2029516212 1795992294
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+.
  O efeito aparece no tipo de corrosão,
- no fator Fc (de 1,5 para 2,0) e na troca do inibidor para o de H₂S,
- mais eficiente (η de 0,85 para 0,93).
+ no fator Fc (de 1,5 para 2,0) e na troca do inibidor para o de 
+\change_deleted 2029516212 1795992299
+H₂S
+\change_inserted 2029516212 1795992299
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
+ mais eficiente (
+\change_deleted 2029516212 1795992303
+η
+\change_inserted 2029516212 1795992303
+
+\begin_inset Formula $η$
+\end_inset
+
+
+\change_unchanged
+ de 
+\change_deleted 2029516212 1795992306
+0,85
+\change_inserted 2029516212 1795992306
+
+\begin_inset Formula $0,85$
+\end_inset
+
+
+\change_unchanged
+ para 
+\change_deleted 2029516212 1795992308
+0,93
+\change_inserted 2029516212 1795992308
+
+\begin_inset Formula $0,93$
+\end_inset
+
+
+\change_unchanged
+).
  Vale perguntar à turma se essa simplificação do modelo é realista.
 \end_layout
 
 \begin_layout Subsection
-Exercício 5- Efeito da vazão
+Exercício 5
+\change_inserted 2029516212 1795992313
+ 
+\change_unchanged
+- Efeito da vazão
 \end_layout
 
 \begin_layout Standard
-Use pH = 5,5;
- CO₂ = 50 ppm e temperatura = 60 °C,
+Use 
+\change_deleted 2029516212 1795992330
+pH = 5,5
+\change_inserted 2029516212 1795992330
+
+\begin_inset Formula $pH=5,5$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 2029516212 1795992333
+CO₂ = 50 ppm
+\change_inserted 2029516212 1795992333
+
+\begin_inset Formula $CO₂=50ppm$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795992336
+temperatura = 60 °C
+\change_inserted 2029516212 1795992336
+
+\begin_inset Formula $temperatura=60°C$
+\end_inset
+
+
+\change_unchanged
+,
  e varie a vazão.
 \end_layout
 
@@ -4598,6 +6085,16 @@ Como atividade final,
 
 \begin_layout Section
 Documentação para o desenvolvedor
+\change_inserted 2029516212 1795992387
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 2029516212 1795992419
+Apresenta-se aqui a documentação para quem pretende atualizar ou modificar este software.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -4606,9 +6103,29 @@ Como compilar e executar
 
 \begin_layout Standard
 Para compilar o projeto são necessários um compilador C++ compatível com o padrão C++20 (no desenvolvimento foi usado o MinGW-w64),
- o CMake versão 3.27 ou superior e,
+ o 
+\family typewriter
+CMake
+\family default
+ versão 3.27 ou superior e,
  para a interface gráfica,
- o Qt 6 com o módulo Qt Widgets (o CMake também aceita o Qt 5).
+ o 
+\family typewriter
+Qt 6
+\family default
+ com o módulo 
+\family typewriter
+Qt Widgets
+\family default
+ (o 
+\family typewriter
+CMake
+\family default
+ também aceita o 
+\family typewriter
+Qt 5
+\family default
+).
  Em sistemas Ubuntu e Debian,
  o Qt pode ser instalado com o pacote qt6-base-dev.
  Os passos,
@@ -4662,20 +6179,64 @@ cmake -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/mingw_64" -B build
 \end_layout
 
 \begin_layout Standard
-OO comando gera dois executáveis dentro da pasta build:
- SoftwareDeCorrosao (console) e SoftwareCorrosaoGUI (interface gráfica).
- Se o Qt não for encontrado,
+
+\change_deleted 2029516212 1795992555
+O
+\change_unchanged
+O comando gera dois executáveis dentro da pasta 
+\emph on
+build
+\emph default
+:
+ 
+\family typewriter
+SoftwareDeCorrosao 
+\family default
+(console) e 
+\family typewriter
+SoftwareCorrosaoGUI 
+\family default
+(interface gráfica).
+ 
+\change_inserted 2029516212 1795992568
+
+\end_layout
+
+\begin_layout Standard
+Se o Qt não for encontrado,
  apenas o executável de console é gerado e o CMake registra um aviso.
- A pasta assets é copiada automaticamente para junto do executável da interface gráfica.
- No Windows,
+ A pasta 
+\family typewriter
+assets 
+\family default
+é copiada automaticamente para junto do executável da interface gráfica.
+ 
+\change_inserted 2029516212 1795992582
+
+\end_layout
+
+\begin_layout Standard
+No Windows,
  para distribuir o programa a quem não tem o Qt instalado,
  é preciso copiar também as bibliotecas do Qt para a pasta do executável,
- o que pode ser feito com a ferramenta windeployqt,
+ o que pode ser feito com a ferramenta 
+\family typewriter
+windeployqt
+\family default
+,
  fornecida com o Qt.
  No Visual Studio Code,
- é possível usar a extensão CMake Tools:
- Configure,
- depois Build,
+ é possível usar a extensão 
+\emph on
+CMake Tools:
+ Configure
+\emph default
+,
+ depois 
+\emph on
+Build
+\emph default
+,
  escolhendo o alvo desejado.
 \end_layout
 
@@ -4698,15 +6259,51 @@ tuple "list"
 
 .
  Em resumo,
- as classes do núcleo de cálculo (Fluido,
- AnaliseCorrosao,
- Inibidor,
- SeletorInibidor,
- CalculadoraDosagem e SimuladorCorrosao) ficam na raiz do projeto e não dependem do Qt,
+ as classes do núcleo de cálculo (
+\family typewriter
+Fluido
+\family default
+,
+ 
+\family typewriter
+AnaliseCorrosao
+\family default
+,
+ 
+\family typewriter
+Inibidor
+\family default
+,
+ 
+\family typewriter
+SeletorInibidor
+\family default
+,
+ 
+\family typewriter
+CalculadoraDosagem
+\family default
+ e 
+\family typewriter
+SimuladorCorrosao
+\family default
+) ficam na raiz do projeto e não dependem do Qt,
  o que permite reutilizá-las em outros programas.
- O código da interface fica na pasta gui,
- e a pasta assets guarda o logotipo.
- O arquivo LICENSE traz a licença do código e o README_GUI.md traz instruções de compilação da interface.
+ O código da interface fica na pasta 
+\family typewriter
+gui
+\family default
+,
+ e a pasta 
+\family typewriter
+assets
+\family default
+ guarda o logotipo.
+ O arquivo LICENSE traz a licença do código e o 
+\family typewriter
+README_GUI.md 
+\family default
+traz instruções de compilação da interface.
 \end_layout
 
 \begin_layout Subsection
@@ -4722,26 +6319,108 @@ Como estender o sistema
 \begin_layout Standard
 Para adicionar um novo inibidor,
  siga quatro passos:
- (1) criar em Inibidor.h e Inibidor.cpp uma classe derivada de Inibidor,
+ 
+\change_inserted 2029516212 1795992684
+
+\end_layout
+
+\begin_layout Enumerate
+
+\change_deleted 2029516212 1795992687
+(1) 
+\change_unchanged
+criar em 
+\family typewriter
+Inibidor.h
+\family default
+ e 
+\family typewriter
+Inibidor.cpp 
+\family default
+uma classe derivada de Inibidor,
  definindo nome,
  eficiência e descrição no construtor;
- (2) implementar os métodos Tipo() e EhAplicavel();
- (3) incluir o critério de seleção no método SeletorInibidor::Selecionar(),
+ 
+\change_deleted 2029516212 1795992691
+(2) 
+\change_inserted 2029516212 1795992691
+
+\end_layout
+
+\begin_layout Enumerate
+implementar os métodos 
+\family typewriter
+Tipo() 
+\family default
+e 
+\family typewriter
+EhAplicavel();
+ 
+\change_deleted 2029516212 1795992694
+
+\family default
+(3) 
+\change_inserted 2029516212 1795992694
+
+\end_layout
+
+\begin_layout Enumerate
+incluir o critério de seleção no método 
+\family typewriter
+SeletorInibidor::Selecionar()
+\family default
+,
  na posição de prioridade desejada;
- e (4) acrescentar os casos de teste correspondentes.
- Como a interface gráfica usa apenas a interface comum da classe Inibidor,
+ e 
+\change_inserted 2029516212 1795992723
+
+\end_layout
+
+\begin_layout Enumerate
+
+\change_deleted 2029516212 1795992724
+(4) 
+\change_unchanged
+acrescentar os casos de teste correspondentes.
+ 
+\change_inserted 2029516212 1795992735
+
+\end_layout
+
+\begin_layout Enumerate
+Como a interface gráfica usa apenas a interface comum da classe 
+\family typewriter
+Inibidor
+\family default
+,
  o novo inibidor já aparece nos relatórios e gráficos.
  Há uma exceção:
  o texto explicativo da aba Gráficos escolhe a descrição pelo tipo do inibidor,
- e por isso é preciso acrescentar a descrição do novo tipo na função DescricaoTipoInibidor,
- em gui/MainWindow.cpp.
+ e por isso é preciso acrescentar a descrição do novo tipo na função 
+\family typewriter
+DescricaoTipoInibidor
+\family default
+,
+ em 
+\family typewriter
+gui/MainWindow.cpp
+\family default
+.
 \end_layout
 
 \begin_layout Standard
 Para adicionar ou alterar amostras padrão,
- edite o método SimuladorCorrosao::AmostrasPadrao(),
+ edite o método 
+\family typewriter
+SimuladorCorrosao::AmostrasPadrao()
+\family default
+,
  que alimenta o console e a lista da interface.
- Os nomes exibidos na lista e os comentários explicativos de cada cenário estão em gui/MainWindow.cpp e devem ser atualizados em conjunto,
+ Os nomes exibidos na lista e os comentários explicativos de cada cenário estão em 
+\family typewriter
+gui/MainWindow.cpp 
+\family default
+e devem ser atualizados em conjunto,
  para que fiquem coerentes com os dados.
 \end_layout
 
@@ -4757,8 +6436,44 @@ reference "tab:ParametrosAjustaveis"
 ,
  que indica onde cada valor está programado.
  Depois de qualquer alteração,
- é necessário atualizar a Seção 2.2,
- o texto da aba Material de Apoio e os casos de teste do Capítulo 7.
+ é necessário atualizar a Seção 2.2
+\change_inserted 2029516212 1795992790
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795992802
+coloque referencia cruzada
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+,
+ o texto da aba Material de Apoio e os casos de teste do Capítulo 
+\change_deleted 2029516212 1795992823
+7
+\change_inserted 2029516212 1795992822
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Ciclos-Construcao-Implementacao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -4855,7 +6570,13 @@ Constante b da exponencial de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido::FatorTemperatura e AnaliseCorrosao::CalcularTaxaBaseCorrosao
+
+\family typewriter
+Fluido::FatorTemperatura 
+\family default
+e
+\family typewriter
+ AnaliseCorrosao::CalcularTaxaBaseCorrosao
 \end_layout
 
 \end_inset
@@ -4884,6 +6605,8 @@ Limites de severidade
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 AnaliseCorrosao::DeterminarSeveridade
 \end_layout
 
@@ -4906,7 +6629,7 @@ Fatores de severidade Fs
 \begin_layout Plain Layout
 1,0;
  1,5;
- 2,5
+ 2,5Cap7-Teste.lyx
 \end_layout
 
 \end_inset
@@ -4915,6 +6638,8 @@ Fatores de severidade Fs
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 AnaliseCorrosao::CalcularFatorSeveridade
 \end_layout
 
@@ -4947,6 +6672,8 @@ Limites e fatores de temperatura FT
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 AnaliseCorrosao::CalcularFatorTemperatura
 \end_layout
 
@@ -4980,7 +6707,13 @@ H₂S > 10;
 \begin_inset Text
 
 \begin_layout Plain Layout
-AnaliseCorrosao::CalcularFatorCorrosivo e DeterminarTipoCorrosao
+
+\family typewriter
+AnaliseCorrosao::CalcularFatorCorrosivo 
+\family default
+e
+\family typewriter
+ DeterminarTipoCorrosao
 \end_layout
 
 \end_inset
@@ -5009,8 +6742,14 @@ Tabela 6.4
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 Inibidor.cpp (construtores,
- EhAplicavel e Selecionar)
+ EhAplicavel 
+\family default
+e
+\family typewriter
+ Selecionar)
 \end_layout
 
 \end_inset
@@ -5039,6 +6778,8 @@ Constante empírica K
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 CalculadoraDosagem.h (constanteEmpirica)
 \end_layout
 
@@ -5068,6 +6809,8 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 CalculadoraDosagem::FatorDeVazao
 \end_layout
 
@@ -5095,7 +6838,33 @@ Fonte:
 \begin_layout Standard
 Ao alterar um limiar de seleção,
  lembre-se de que ele aparece em dois lugares,
- no método EhAplicavel() da classe do inibidor e no método Selecionar() (Seção 6.4),
+ no método 
+\family typewriter
+EhAplicavel() 
+\family default
+da classe do inibidor e no método 
+\family typewriter
+Selecionar() 
+\family default
+(Seção 6.4
+\change_inserted 2029516212 1795992872
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795992911
+citar - Ctrl-J R - inserir referencia cruzada
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+),
  e que ambos devem ser atualizados.
 \end_layout
 
