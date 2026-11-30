@@ -1,0 +1,3 @@
+# Hashes of file build rules.
+d9033598430e2220938bc3a0c9aac041 CMakeFiles/SoftwareCorrosaoGUI_autogen
+c8f73e73ccc53a6f58d2c74357eb5b35 SoftwareCorrosaoGUI_autogen/timestamp

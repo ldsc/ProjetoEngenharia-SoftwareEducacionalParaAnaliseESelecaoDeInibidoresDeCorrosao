@@ -110,7 +110,7 @@
 \papersides 1
 \paperpagestyle fancy
 \tablestyle default
-\tracking_changes false
+\tracking_changes true
 \output_changes false
 \change_bars false
 \postpone_fragile_content false
@@ -120,12 +120,17 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
 
 \begin_layout Chapter
-Conclusões e Sugestões para Trabalhos Futuros
+Conclusões
+\change_deleted 2029516212 1796035473
+ e Sugestões para Trabalhos Futuros
+\change_unchanged
+
 \begin_inset CommandInset label
 LatexCommand label
 name "chap:Conclusoes"
@@ -163,14 +168,68 @@ name "sec:conclusoes"
 \end_inset
 
 
+\change_inserted 2029516212 1796035689
+
+\end_layout
+
+\begin_layout Subsection*
+
+\change_inserted 2029516212 1796035972
+Sobre os objetivos
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted 2029516212 1796036095
+Nosso objetivo geral era 
+\begin_inset Quotes eld
+\end_inset
+
+criar um programa educacional para análise e escolha de inibidores de corrosão,
+ que pudesse incorporar propriedades físico-químicas dos fluidos e condições operacionais de sistemas de extração de petróleo para avaliar a velocidade de corrosão do ambiente,
+ definir sua gravidade,
+ sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário,
+ exibindo os resultados de maneira numérica e visual ao usuário
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Este objetivo foi atendido,
+ temos agora uma ferramenta computacional leve e rápida para uso em sala de aula ou em casa por alunos da disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 2029516212 1796037075
+Para avaliar os objetivos específicos montamos a Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:10.1"
+
+\end_inset
+
+,
+ cada item é discutido a seguir:
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+
+\change_deleted 2029516212 1796035836
 O objetivo do presente trabalho projetar,
  desenvolver e implementar um software educacional para análise e seleção de inibidores de corrosão,
  com aplicação para o setor de óleo e gás,
  para a disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
- O desenvolvimento do software foi uma oportunidade de integrar em uma única ferramenta computacional,
+ 
+\change_inserted 2029516212 1796035510
+
+\end_layout
+
+\begin_layout Standard
+
+\change_deleted 2029516212 1796035952
+O desenvolvimento do software foi uma oportunidade de integrar em uma única ferramenta computacional,
  as fases relacionadas à caracterização do meio corrosivo,
  de análise da corrosão,
  de seleção de inibidor de corrosão e de estimativa de sua dosagem necessária.
@@ -182,6 +241,8 @@ O objetivo do presente trabalho projetar,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 2029516212 1796035952
 O desenvolvimento foi realizado em C++,
  usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
  Esta abordagem permitiu a estruturação do sistema de forma modular,
@@ -193,6 +254,8 @@ O desenvolvimento foi realizado em C++,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 2029516212 1796035952
 Ainda dentro do processo de desenvolvimento,
  a modelagem do sistema,
  por meio da utilização da linguagem de modelagem unificada (Unified Modeling Language - UML),
@@ -202,6 +265,8 @@ Ainda dentro do processo de desenvolvimento,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 2029516212 1796035952
 O programa desenvolvido recebe sete parâmetros do fluido (pH,
  CO₂,
  H₂S,
@@ -230,6 +295,8 @@ nolink "false"
 
  resume a situação de cada um e indica onde está a evidência correspondente.
  Os comentários que seguem detalham os referidos resultados.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -725,6 +792,29 @@ Fonte:
 
 \end_layout
 
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037092
+Reexaminar os princípios da corrosão,
+ os ambientes corrosivos da extração de petróleo e os modos de atuação dos inibidores que servem de base para o modelo computacional;
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796037134
+podemos considerar eliminar a tabela depois que o texto abaixo,
+ que analisa cada objetivo for satisfatório
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
 \begin_layout Standard
 O primeiro objetivo foi atingido nos Capítulos 
 \begin_inset CommandInset ref
@@ -772,6 +862,18 @@ nolink "false"
  de forma que o estudante sabe o que a ferramenta representa e o que ela não representa.
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036486
+Identificar os requisitos do sistema e mapeá-lo em UML (diagramas de casos de uso,
+ pacotes,
+ classes,
+ sequência,
+ estados e atividades);
+\end_layout
+
+\begin_deeper
 \begin_layout Standard
 O segundo objetivo foi cumprido com a especificação de dez requisitos funcionais,
  sete requisitos não funcionais e quatro casos de uso (Capítulo 
@@ -823,6 +925,24 @@ nolink "false"
  e serviu de orientação para a implementação.
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036500
+Codificar em C++ os componentes de salvamento e verificação dos dados do fluido,
+ avaliação de corrosão,
+ escolha do inibidor,
+ cálculo da dose e produção de gráficos e resultados;
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036500
+Organizar o código por herança e polimorfismo,
+ de forma que novas classes de inibidores possam ser adicionadas futuramente sem reescrever o programa;
+\end_layout
+
+\begin_deeper
 \begin_layout Standard
 Os terceiro e quarto objetivos foram atingidos nos Capítulos 
 \begin_inset CommandInset ref
@@ -888,6 +1008,15 @@ nolink "false"
 .
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036512
+Validar o programa através de cenários de teste,
+ comparando as saídas com cálculos independentes e com as tendências relatadas na literatura;
+\end_layout
+
+\begin_deeper
 \begin_layout Standard
 O quinto objetivo,
  a validação,
@@ -941,6 +1070,15 @@ nolink "false"
 .
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036522
+Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
+ sugerindo cenários para aulas e exercícios.
+\end_layout
+
+\begin_deeper
 \begin_layout Standard
 O sexto objetivo foi atingido pela documentação do Capítulo 
 \begin_inset CommandInset ref
@@ -967,6 +1105,7 @@ nolink "false"
  de modo que o ganho de aprendizagem permanece uma hipótese a ser testada.
 \end_layout
 
+\end_deeper
 \begin_layout Standard
 As limitações do estudo derivam,
  essencialmente,
@@ -996,7 +1135,17 @@ nolink "false"
 \end_layout
 
 \begin_layout Itemize
-A taxa de corrosão é relativa (adimensional) e a constante K,
+A taxa de corrosão é relativa (adimensional) e a constante 
+\change_deleted 2029516212 1796036553
+K
+\change_inserted 2029516212 1796036553
+
+\begin_inset Formula $K$
+\end_inset
+
+
+\change_unchanged
+,
  os parâmetros e as eficiências dos inibidores não foram calibrados empiricamente;
  por isso,
  as concentrações nos cenários mais severos atingem milhares de ppm,
@@ -1006,10 +1155,30 @@ A taxa de corrosão é relativa (adimensional) e a constante K,
 \end_layout
 
 \begin_layout Itemize
-O H₂S não tem uma variável específica na equação da taxa de corrosão,
+O 
+\change_deleted 2029516212 1796036566
+H₂S
+\change_inserted 2029516212 1796036566
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ não tem uma variável específica na equação da taxa de corrosão,
  atuando somente pelo parâmetro corrosivo e pela escolha do inibidor,
  e,
- para pH superior ou igual a 7,
+ para 
+\change_deleted 2029516212 1796036575
+pH
+\change_inserted 2029516212 1796036575
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ superior ou igual a 7,
  a taxa e a concentração são nulas;
 \end_layout
 
@@ -1068,6 +1237,182 @@ nolink "false"
 .
 \end_layout
 
+\begin_layout Subsection
+
+\change_inserted 2029516212 1796036076
+Sobre o processo de desenvolvimento
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036657
+O desenvolvimento deste projeto de engenharia foi desafiador?
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796036643
+responda as perguntas
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036804
+O que se caracteriza como 
+\begin_inset Quotes eld
+\end_inset
+
+diferente
+\begin_inset Quotes erd
+\end_inset
+
+ do estudo das disciplinas e trabalhos tradicionais?
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036929
+A modelagem do sistema usando UML lhe agregou que tipo de conhecimentos e habilidades?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036904
+Resposta?
+ A modelagem do sistema,
+ por meio da utilização da linguagem de modelagem unificada (Unified Modeling Language - UML),
+ teve papel fundamental.
+ Foram elaborados diagramas que auxiliam na representação dos requisitos e no fluxo de funcionamento do software,
+ além das interações entre os objetos e a seqüência de operações executadas.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036833
+Quais foram as maiores dificuldades ao longo do processo?
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036940
+O uso de diferentes ferramentas computacionais foram um grande desafio?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036791
+(ex:
+ linux,
+ lyx,
+ terminal,
+ git,
+ compilador).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037006
+A arquitetura orientada a objeto e modular trás que tipos de benefícios?
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036961
+O desenvolvimento foi realizado em C++,
+ usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
+ Esta abordagem permitiu a estruturação do sistema de forma modular,
+ separando o recebimento e a validação dos parâmetros do fluido a análise da corrosão,
+ a seleção do inibidor e o cálculo da dosagem.
+ A utilização desta estrutura e arquitetura,
+ ajudou na organização do código e na limitação das responsabilidades de cada um dos componentes,
+ auxiliando assim em futuras manutenções do programa e possibilitando futuras implementações de novas funcionalidades.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037011
+O resultado final tem uma interface que lhe agrada?
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037558
+O programa desenvolvido recebe sete parâmetros do fluido (pH,
+ CO₂,
+ H₂S,
+ salinidade,
+ temperatura,
+ pressão e vazão),
+ valida os dados,
+ estima a taxa de corrosão,
+ classifica o tipo e a severidade,
+ escolhe a classe de inibidor,
+ estima a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
+ Dessa forma,
+ o objetivo geral foi atingido,
+ respeitadas as limitações de um modelo de caráter didático.
+ Em relação aos objetivos específicos,
+ a tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:10.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ resume a situação de cada um e indica onde está a evidência correspondente.
+ Os comentários que seguem detalham os referidos resultados.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037586
+O desenvolvimento deste projeto completo agregou valor a sua formação?
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037588
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796037689
+Laysla,
+ crie e responda perguntas que estejam associadas ao questionamento da formação do profissional de engenharia a ser verificado numa defesa de TCC;
+ incluindo o saber fazer um projeto de engenharia com inicio meio e fim;
+ a diferença do projeto para monografias (que são mais acadêmicas e dão respostas a um problema científico).
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Sugestões para trabalhos futuros
 \begin_inset CommandInset label
@@ -1077,17 +1422,78 @@ name "sec:sugestoes-trabalhos-futuros"
 \end_inset
 
 
+\change_inserted 2029516212 1796037166
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 2029516212 1796037238
+Alguns objetivos específicos não foram plenamente atingidos e,
+ ao longo do processo,
+ várias ideias surgiram mas não foram implementadas em função do tempo.
+ Apresenta-se a seguir uma séria de sugestões para trabalhos a serem desenvolvidos por outros colegas,
+ alunos do curso.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
+
+\change_inserted 2029516212 1796037441
+Usar modelos mais complexos
+\end_layout
+
+\begin_layout Itemize
+
+\change_deleted 2029516212 1796037285
 Calibração da taxa de corrosão e a constante K com dados experimentais ou de campo,
  e validar a ferramenta com resultados de laboratório;
 \end_layout
 
+\begin_deeper
 \begin_layout Itemize
 Incorporação de modelos de corrosão mais completos,
- por exemplo com a pressão parcial de CO₂,
- o efeito do filme de FeCO₃ e o regime de escoamento;
+ por exemplo com a pressão parcial de 
+\change_deleted 2029516212 1796037266
+CO₂
+\change_inserted 2029516212 1796037266
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ o efeito do filme de 
+\change_deleted 2029516212 1796037269
+FeCO₃
+\change_inserted 2029516212 1796037269
+
+\begin_inset Formula $FeCO₃$
+\end_inset
+
+
+\change_unchanged
+ e o regime de escoamento;
+\change_inserted 2029516212 1796037380
+
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796037391
+cite artigos/livros
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
@@ -1096,19 +1502,64 @@ Inclusão de mecanismos de corrosão localizada e novos tipos de inibidores,
  que vêm ganhando destaque por razões ambientais;
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037456
+Calibrar e ajustar os modelos
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037488
+Calibração da taxa de corrosão e a constante K com dados experimentais ou de campo;
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037360
+Validar a ferramenta com resultados de laboratório;
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796037340
+Usabilidade
+\end_layout
+
+\begin_deeper
 \begin_layout Itemize
 Criação de um banco de dados de produtos e de eficiências,
  com consulta e comparação;
+\change_deleted 2029516212 1796037357
+
 \end_layout
 
 \begin_layout Itemize
 Desenvolvimento da interface gráfica completa e a exportação de relatórios;
 \end_layout
 
+\end_deeper
 \begin_layout Itemize
-Avaliação do software com estudantes e docentes,
- medindo ganho de aprendizagem.
+
+\change_inserted 2029516212 1796037427
+Teste
 \end_layout
 
+\begin_deeper
+\begin_layout Itemize
+Avaliação do software com estudantes e docentes,
+ medindo ganho de aprendizagem
+\change_inserted 2029516212 1796037498
+;
+\change_deleted 2029516212 1796037498
+.
+\change_unchanged
+
+\end_layout
+
+\end_deeper
 \end_body
 \end_document

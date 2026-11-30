@@ -1,0 +1,4 @@
+set(__QT_DEPLOY_TARGET_SoftwareDeCorrosao_FILE /home/bueno/Dropbox/workdir/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/codigos/SoftwareDeCorrosao)
+set(__QT_DEPLOY_TARGET_SoftwareDeCorrosao_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_SoftwareCorrosaoGUI_FILE /home/bueno/Dropbox/workdir/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/codigos/SoftwareCorrosaoGUI)
+set(__QT_DEPLOY_TARGET_SoftwareCorrosaoGUI_TYPE EXECUTABLE)
