@@ -120,6 +120,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -219,7 +220,26 @@ Ciclo 4:
 
 \begin_layout Itemize
 Ciclo 5:
- O simulador e a interface gráfica englobam todas as classes anteriormente desenvolvidas.
+ 
+\change_deleted 1771135964 1795981491
+O simulador 
+\change_inserted 1771135964 1795981502
+criação do software terminal
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795981540
+Ciclo 6:
+ i
+\change_unchanged
+nterface gráfica engloba
+\change_inserted 1771135964 1795981547
+ndo
+\change_deleted 1771135964 1795981545
+m
+\change_unchanged
+ todas as classes anteriormente desenvolvidas.
 \change_inserted 2029516212 1795950433
 
 \begin_inset Note Note
@@ -700,7 +720,13 @@ Aplicação
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_inserted 1771135964 1795982509
+6
+\change_deleted 1771135964 1795982508
 5
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -742,7 +768,13 @@ Visualização
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_inserted 1771135964 1795982511
+6
+\change_deleted 1771135964 1795982510
 5
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -844,58 +876,32 @@ Validar()
 ,
  que valida os valores.
  O construtor padrão cria um fluido neutro com 
-\change_deleted 2029516212 1795950694
-pH 7
-\change_inserted 2029516212 1795950694
-
-\begin_inset Formula $pH7$
+\begin_inset Formula $pH$
 \end_inset
 
 
+\change_inserted 1771135964 1795981585
+ 7
 \change_unchanged
 ,
  temperatura de 
-\change_deleted 2029516212 1795950696
-25 °C
-\change_inserted 2029516212 1795950696
-
 \begin_inset Formula $25°C$
 \end_inset
 
-
-\change_unchanged
  e pressão de 
-\change_deleted 2029516212 1795950701
-101,325
-\change_inserted 2029516212 1795950701
-
 \begin_inset Formula $101,325$
 \end_inset
 
-
-\change_unchanged
 ,
  sem 
-\change_deleted 2029516212 1795950703
-CO₂
-\change_inserted 2029516212 1795950703
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 2029516212 1795950706
-H₂S
-\change_inserted 2029516212 1795950706
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  salinidade ou vazão.
  O construtor completo chama 
@@ -916,7 +922,11 @@ nolink "false"
 \end_inset
 
 .
+
+\change_deleted 1771135964 1795981568
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -988,10 +998,10 @@ name "tab:7.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="2.9cm">
-<column alignment="left" valignment="top" width="3.2cm">
-<column alignment="left" valignment="top" width="4.6cm">
-<column alignment="left" valignment="top" width="4.7cm">
+<column alignment="center" valignment="top" width="2.9cm">
+<column alignment="center" valignment="top" width="3.2cm">
+<column alignment="center" valignment="top" width="4.6cm">
+<column alignment="center" valignment="top" width="4.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -1043,15 +1053,10 @@ Mensagem da exceção
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795950736
-pH
-\change_inserted 2029516212 1795950736
-
 \begin_inset Formula 
 \[
 pH
@@ -1060,13 +1065,11 @@ pH
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1075,7 +1078,7 @@ pH
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1084,7 +1087,7 @@ menor que 0 ou maior que 14
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1095,15 +1098,10 @@ pH deve estar entre 0 e 14.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795950740
-CO₂
-\change_inserted 2029516212 1795950740
-
 \begin_inset Formula 
 \[
 CO₂
@@ -1112,13 +1110,11 @@ CO₂
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1127,7 +1123,7 @@ ppm
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1136,7 +1132,7 @@ menor que 0
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1147,15 +1143,10 @@ CO2 não pode ser negativo.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795950742
-H₂S
-\change_inserted 2029516212 1795950742
-
 \begin_inset Formula 
 \[
 H₂S
@@ -1164,13 +1155,11 @@ H₂S
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1179,7 +1168,7 @@ ppm
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1188,7 +1177,7 @@ menor que 0
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1199,7 +1188,7 @@ H2S não pode ser negativo.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1208,7 +1197,7 @@ Salinidade
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1217,7 +1206,7 @@ ppm
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1226,7 +1215,7 @@ menor que 0
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1237,7 +1226,7 @@ Salinidade não pode ser negativa.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1246,7 +1235,7 @@ Temperatura
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1255,7 +1244,7 @@ Temperatura
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1264,7 +1253,7 @@ menor que −273,15
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1275,7 +1264,7 @@ Temperatura não pode ser menor que o zero absoluto.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1284,7 +1273,7 @@ Pressão
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1293,7 +1282,7 @@ psi
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1302,7 +1291,7 @@ menor que 0
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1313,7 +1302,7 @@ Pressão não pode ser negativa.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1322,7 +1311,7 @@ Vazão
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1331,7 +1320,7 @@ m³/dia
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1340,7 +1329,7 @@ menor que 0
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -1504,97 +1493,89 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted 1771135964 1795982542
+O uso de exceções para sinalizar dados inválidos foi uma opção didática.
+ Com ela,
+ a detecção do erro fica concentrada na classe 
+\family typewriter
+Fluido
+\family default
+,
+ que conhece as regras físicas dos parâmetros,
+ enquanto o tratamento fica a cargo da camada de apresentação,
+ que decide como informar o usuário.
+ Esse mecanismo também ilustra,
+ em um caso simples,
+ um recurso importante da linguagem C++ abordado na disciplina.
+ No modo terminal,
+ quando um valor informado é inválido,
+ a exceção é capturada,
+ o motivo é exibido e os dados são solicitados novamente;
+ se ocorrer outra falha durante a simulação,
+ a mensagem de erro é exibida e o programa é encerrado.
+ Em versões futuras,
+ o uso de exceções deverá ser revisto,
+ por exemplo com a criação de tipos próprios de exceção e com a validação dos dados antes da construção do objeto,
+ como indicado na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Importante ressaltar o comportamento frente aos valores limites.
  O
-\change_deleted 2029516212 1795951171
- pH
-\change_inserted 2029516212 1795951171
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  de 
-\change_deleted 2029516212 1795951173
-7.5
-\change_inserted 2029516212 1795951173
-
 \begin_inset Formula $7.5$
 \end_inset
 
-
-\change_unchanged
  é aceitável,
  pois está no intervalo entre 
-\change_deleted 2029516212 1795951177
-0
-\change_inserted 2029516212 1795951177
-
 \begin_inset Formula $0$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795951179
-14
-\change_inserted 2029516212 1795951179
-
 \begin_inset Formula $14$
 \end_inset
 
-
-\change_unchanged
 ,
  porém o fator de acidez equivalente é considerado nulo e,
  consequentemente,
  a taxa de corrosão base também é nula.
  Uma temperatura negativa,
  como 
-\change_deleted 2029516212 1795951188
-−10 °C
-\change_inserted 2029516212 1795951188
-
 \begin_inset Formula $−10°C$
 \end_inset
 
-
-\change_unchanged
 ,
  também é aceitável,
  e apenas é rejeitada se estiver abaixo do zero absoluto.
  Por outro lado,
  um 
-\change_deleted 2029516212 1795951195
-pH
-\change_inserted 2029516212 1795951195
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  de 
-\change_deleted 2029516212 1795951197
-15
-\change_inserted 2029516212 1795951197
-
 \begin_inset Formula $15$
 \end_inset
 
-
-\change_unchanged
  ou uma concentração de 
-\change_deleted 2029516212 1795951200
-CO₂
-\change_inserted 2029516212 1795951200
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  negativa geram uma exceção do tipo 
 \family typewriter
 std::invalid_argument
@@ -1622,15 +1603,9 @@ Adicionalmente,
  a classe fornece três valores resultantes.
  O fator de temperatura,
  obtido como 
-\change_deleted 2029516212 1795951234
-e^(0,02·T)
-\change_inserted 2029516212 1795951234
-
 \begin_inset Formula $e^{(0,02·T)}$
 \end_inset
 
-
-\change_unchanged
 ,
  é igual à Equação 
 \begin_inset CommandInset ref
@@ -1645,15 +1620,9 @@ nolink "false"
 
 .
  O fator de acidez é obtido como o valor máximo entre zero e 
-\change_deleted 2029516212 1795951276
-(7 − pH)
-\change_inserted 2029516212 1795951276
-
 \begin_inset Formula $(7−pH)$
 \end_inset
 
-
-\change_unchanged
 ,
  que é igual ao termo de acidez da Equação 
 \begin_inset CommandInset ref
@@ -1667,15 +1636,9 @@ nolink "false"
 \end_inset
 
  e evita que um 
-\change_deleted 2029516212 1795951279
-pH
-\change_inserted 2029516212 1795951279
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  básico gere uma taxa negativa.
  Por último,
  o método 
@@ -1683,15 +1646,9 @@ pH
 PressaoParcialCO2() 
 \family default
 resulta no produto entre a concentração de 
-\change_deleted 2029516212 1795951294
-CO₂
-\change_inserted 2029516212 1795951294
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e a pressão do sistema,
  que aparece nos relatórios como um indicador relativo e não entra nas equações de taxa e de dosagem.
 \end_layout
@@ -1706,58 +1663,32 @@ DefinirPH
  
 \family typewriter
 DefinirCO2
-\change_deleted 2029516212 1795951306
-
 \family default
- 
-\change_inserted 2029516212 1795951305
 ,
- 
-\change_unchanged
-etc.) mudam o valor e depois chamam 
-\change_deleted 2029516212 1795951312
-Validar();
-\change_inserted 2029516212 1795951312
-
+ etc.) mudam o valor e depois chamam 
 \begin_inset Formula $Validar();$
 \end_inset
 
-
-\change_unchanged
  se o valor for inválido,
  a exceção é gerada,
  mas o objeto continua com o valor rejeitado.
  No fluxo atual do software não há problema,
  pois os fluidos são sempre criados pelo construtor completo e descartados em caso de erro,
  mas uma versão futura
-\change_inserted 2029516212 1795951329
-
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795951342
 verifique se esta lá em trabalhos futuros
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
  deverá validar antes de mudar.
  O segundo é que o produto 
-\change_deleted 2029516212 1795951348
-CO₂ × pressão 
-\change_inserted 2029516212 1795951348
-
 \begin_inset Formula $CO₂×pressão$
 \end_inset
 
-
-\change_unchanged
 não tem significado físico direto como pressão parcial,
  que precisaria da fração molar do gás;
  por isso foi mantido apenas como informação complementar.
@@ -1978,15 +1909,9 @@ nolink "false"
 
 ,
  onde o 
-\change_deleted 2029516212 1795951402
-H₂S
-\change_inserted 2029516212 1795951402
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  é considerado prioritariamente na ordem de verificação.
  Os nomes dos rótulos no código são “Corrosão Ácida (
 \emph on
@@ -2013,25 +1938,13 @@ nolink "false"
 .
  A severidade é calculada a partir da taxa base,
  usando os limites 
-\change_deleted 2029516212 1795951421
-10
-\change_inserted 2029516212 1795951421
-
 \begin_inset Formula $10$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795951423
-50
-\change_inserted 2029516212 1795951423
-
 \begin_inset Formula $50$
 \end_inset
 
-
-\change_unchanged
  da Tabela 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -2184,24 +2097,36 @@ Tipo de corrosão
 
 \begin_layout Plain Layout
 
+\change_deleted 1771135964 1795981704
+
 \family typewriter
 H
 \change_deleted 2029516212 1795951463
 ₂
-\change_inserted 2029516212 1795951463
-2
+\change_inserted 1771135964 1795981704
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
 \change_unchanged
-S > 10
+ > 10
 \end_layout
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1795981710
 
 \family typewriter
 CO
 \change_deleted 2029516212 1795951467
 ₂
-\change_inserted 2029516212 1795951467
-2
+\change_inserted 1771135964 1795981710
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
 \change_unchanged
  > 20
 \end_layout
@@ -2253,14 +2178,34 @@ Severidade
 
 \begin_layout Plain Layout
 
+\change_deleted 1771135964 1795981728
+
 \family typewriter
-CR_base < 10
+CR_base
+\change_inserted 1771135964 1795981728
+
+\begin_inset Formula $CR_{base}$
+\end_inset
+
+
+\change_unchanged
+ < 10
 \end_layout
 
 \begin_layout Plain Layout
 
+\change_deleted 1771135964 1795981751
+
 \family typewriter
-CR_base < 50
+CR_base
+\change_inserted 1771135964 1795981751
+
+\begin_inset Formula $CR_{base}$
+\end_inset
+
+
+\change_unchanged
+ < 50
 \end_layout
 
 \begin_layout Plain Layout
@@ -2446,26 +2391,14 @@ amostra do software?
  H2S 25 ppm;
  temperatura 65 °C).
  A taxa base é 
-\change_deleted 2029516212 1795951531
-60 × e^(0,02×65) × (7 − 5,5) = 60 × 3,6693 × 1,5 ≈ 330,24
-\change_inserted 2029516212 1795951531
-
 \begin_inset Formula $60×e^{(0,02×65)}×(7−5,5)=60×3,6693×1,5≈330,24$
 \end_inset
 
-
-\change_unchanged
 .
  Uma vez que o resultado é superior a 
-\change_deleted 2029516212 1795951557
-50
-\change_inserted 2029516212 1795951557
-
 \begin_inset Formula $50$
 \end_inset
 
-
-\change_unchanged
 ,
  a severidade é Alta e Fs = 2,5.
  Uma vez que a temperatura se encontra na faixa de 40 °C a 80 °C,
@@ -2532,6 +2465,8 @@ Ainda cabe ressaltar uma deficiência de implementação:
  o que funciona,
  mas depende de uma grafia exata,
  inclusive do acento.
+
+\change_deleted 1771135964 1795982650
  Uma melhoria interessante seria trocar essas constantes de cadeia de caracteres por um tipo enumerado,
  o que eliminaria essa dependência e o risco de erro de digitação nas modificações futuras.
 \change_inserted 2029516212 1795951697
@@ -2543,6 +2478,15 @@ status open
 
 \change_inserted 2029516212 1795951711
 coloque em trabalhos futuros o uso de enumerações
+\change_inserted 1771135964 1795982644
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795982645
+Uma melhoria interessante seria trocar essas constantes de cadeia de caracteres por um tipo enumerado,
+ o que eliminaria essa dependência e o risco de erro de digitação nas modificações futuras
 \change_unchanged
 
 \end_layout
@@ -2787,17 +2731,10 @@ InibidorH2S
 
 \begin_layout Plain Layout
 
-\change_deleted 2029516212 1795952542
-
 \size footnotesize
-H₂S > 10 ppm
-\change_inserted 2029516212 1795952542
-
 \begin_inset Formula $H₂S>10ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2856,17 +2793,10 @@ InibidorOrganico
 
 \begin_layout Plain Layout
 
-\change_deleted 2029516212 1795952547
-
 \size footnotesize
-CO₂ > 20 ppm e pH < 6
-\change_inserted 2029516212 1795952547
-
 \begin_inset Formula $CO₂>20ppmepH<6$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2926,17 +2856,10 @@ InibidorCatodico
 
 \begin_layout Plain Layout
 
-\change_deleted 2029516212 1795952550
-
 \size footnotesize
-Salinidade > 15.000 ppm
-\change_inserted 2029516212 1795952550
-
 \begin_inset Formula $Salinidade>15.000ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -3176,7 +3099,7 @@ você deveria comentar os testes somente lá na frente poderia colocar aqui no c
 \end_inset
 
 
-\change_unchanged
+\change_deleted 1771135964 1795982702
 Os testes mostram o efeito da ordem de importância:
  na Amostra 2,
  a salinidade (120.000 ppm) satisfaria o critério catódico,
@@ -3185,6 +3108,23 @@ Os testes mostram o efeito da ordem de importância:
  é verdadeiro e prevalece;
  na Amostra 7,
  os três critérios são verdadeiros ao mesmo tempo e vence o inibidor para H₂S.
+\change_inserted 1771135964 1795982744
+No Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Teste"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ será verificado o efeito dessa ordem de importância,
+ em amostras nas quais mais de um critério é satisfeito ao mesmo tempo.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -3287,11 +3227,28 @@ retornar verdadeiro,
  desta forma,
  cada regra é definida num só lugar.
  No entanto,
- preferiu-se deixar a versão atual por ser mais clara de ser lida e de ser seguida no diagrama de atividades.
+ preferiu-se deixar a versão atual por ser mais clara de ser lida e de ser seguida no diagrama de atividades
+\change_inserted 1771135964 1795982791
+,
+ a unificação das regras foi incluída como sugestão de trabalho futuro (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+).
+\change_deleted 1771135964 1795982773
+.
 \change_inserted 2029516212 1795952782
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -3340,8 +3297,6 @@ nolink "false"
 .
  O cálculo não tem dependência de estados internos,
  por isso a classe possui apenas métodos estáticos e a constante empírica 
-\change_deleted 2029516212 1795952813
-K = 0,1
 \change_inserted 2029516212 1795952813
 
 \begin_inset Formula $K=0,1$
@@ -3528,7 +3483,13 @@ nolink "false"
 
 \begin_layout Section
 Ciclo 5:
- simulador e apresentação dos resultados
+ simulador 
+\change_deleted 1771135964 1795982852
+e apresentação dos resultados
+\change_inserted 1771135964 1795982859
+em modo terminal 
+\change_unchanged
+
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:ciclo-5-simulador-e-apresentacao-dos-res"
@@ -3539,7 +3500,9 @@ name "sec:ciclo-5-simulador-e-apresentacao-dos-res"
 \end_layout
 
 \begin_layout Standard
-O quinto ciclo agregou os módulos do ciclo anterior em um software viável,
+O quinto ciclo agregou os módulos 
+\change_deleted 1771135964 1795982898
+do ciclo anterior em um software viável,
  que foi segmentado em três componentes:
  o console-simulador,
  a interface gráfica baseada em Qt e o painel gráfico.
@@ -3566,6 +3529,30 @@ nolink "false"
 \end_inset
 
 .
+\change_inserted 1771135964 1795982898
+dos ciclos anteriores em um software executável em modo terminal (console),
+ coordenado pela classe 
+\family typewriter
+SimuladorCorrosao
+\family default
+.
+ A interface gráfica e o painel de gráficos,
+ construídos sobre esse mesmo núcleo de cálculo,
+ são apresentados no sexto ciclo (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:interface-grafica-com-qt"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+)
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -3619,6 +3606,14 @@ mostra um menu com três opções (amostras padrão,
  no Windows,
  muda o console para UTF-8,
  o que resolveu o problema de exibição de acentos e do símbolo de grau que acontecia na página de código padrão.
+\change_inserted 1771135964 1795982993
+.
+ Isso ocorre porque os arquivos-fonte podem ser salvos em diferentes codificações de caracteres e,
+ na compilação,
+ os textos com acentos mantêm a codificação em que o arquivo foi salvo.
+ Para que os acentos sejam exibidos corretamente,
+ a codificação dos arquivos-fonte (UTF-8,
+ neste projeto) deve ser a mesma utilizada pelo terminal.
 \change_inserted 2029516212 1795953041
 
 \begin_inset Note Note
@@ -3637,6 +3632,56 @@ o código pode ser salvo usando diferentes codificacoes;
 \end_inset
 
 
+\change_inserted 1771135964 1795983025
+
+\end_layout
+
+\begin_layout Section
+
+\change_inserted 1771135964 1795983054
+Ciclo 6:
+ interface gráfica e painel de gráficos
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:ciclo-6-interface-grafica"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1795983055
+O sexto ciclo acrescentou a interface gráfica ao software,
+ reutilizando todas as classes desenvolvidas nos ciclos anteriores.
+ Foi o ciclo mais trabalhoso e demorado do projeto,
+ pois exigiu o aprendizado da biblioteca Qt,
+ a organização das telas,
+ o tratamento das diferentes formas de entrada de dados e a construção do painel de gráficos.
+ Os testes e a documentação do software final estão nos Capítulos 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Teste"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ e 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Documentacao-Desenvolvedor"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
 \change_unchanged
 
 \end_layout
@@ -4273,18 +4318,28 @@ name "subsec:escopo-implementado-e-limitacoes-do-cicl"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795953794
-É 
-\change_unchanged
-Importante 
-\change_deleted 2029516212 1795953796
-é
-\change_unchanged
- definir o que foi produzido pelo quinto ciclo.
- A representação visual obtida é a interpretação gráfica de um cenário de cada vez.
+É Importante
+\change_deleted 1771135964 1795981847
  
-\change_inserted 2029516212 1795953805
+\change_unchanged
+ de
+\change_inserted 1771135964 1795983119
+limitar
+\change_deleted 1771135964 1795983115
+finir
+\change_unchanged
+ o que foi produzido pelo 
+\change_deleted 1771135964 1795983125
+quinto 
+\change_inserted 1771135964 1795983129
+sexto 
+\change_unchanged
+ciclo.
+ A representação visual obtida é a interpretação gráfica de um cenário de cada vez.
+
+\change_deleted 1771135964 1795981847
+ 
+\change_unchanged
 
 \end_layout
 
@@ -4302,19 +4357,7 @@ nolink "false"
 \end_inset
 
 ,
- a criação de arquivos de dados para desenho externo e a exportação de relatórios não foram feitos e são indicados como ideias para 
-\change_deleted 2029516212 1795953819
-pesquisas
-\change_inserted 2029516212 1795953821
-trabalhos
-\change_unchanged
- futur
-\change_deleted 2029516212 1795953824
-a
-\change_inserted 2029516212 1795953824
-o
-\change_unchanged
-s (Seção 
+ a criação de arquivos de dados para desenho externo e a exportação de relatórios não foram feitos e são indicados como ideias para trabalhos futuros (Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:sugestoes-trabalhos-futuros"
@@ -4330,12 +4373,8 @@ nolink "false"
  que faz parte do projeto original e é compilada no executável de console,
  não é utilizada pelas funções de simulação.
  Também deve-se dizer que o relatório é mostrado na interface mesmo,
- sem poder salvar em arquivo
-\change_inserted 2029516212 1795953846
-,
- o que fica para trabalhos futuros
-\change_unchanged
-.
+ sem poder salvar em arquivo,
+ o que fica para trabalhos futuros.
 \end_layout
 
 \begin_layout Section
@@ -4409,7 +4448,7 @@ name "tab:7.6"
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="3">
+<lyxtabular version="3" rows="7" columns="3">
 <features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1.4cm">
 <column alignment="left" valignment="top" width="6.6cm">
@@ -4570,15 +4609,9 @@ Classe
 CalculadoraDosagem
 \family default
  com exceção para 
-\change_deleted 2029516212 1795953878
-η ≤ 0
-\change_inserted 2029516212 1795953878
-
 \begin_inset Formula $η≤0$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4608,8 +4641,14 @@ Dose conforme a equação e exceção para eficiência inválida
 \begin_inset Text
 
 \begin_layout Plain Layout
-Simulador,
+Simulador
+\change_inserted 1771135964 1795983178
+ e menu em modo terminal
+\change_deleted 1771135964 1795983174
+,
  interface gráfica Qt e painel de gráficos
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4618,6 +4657,48 @@ Simulador,
 \begin_inset Text
 
 \begin_layout Plain Layout
+Simulações
+\change_inserted 1771135964 1795983209
+ e resultados em modo terminal
+\change_deleted 1771135964 1795983206
+,
+ resultados e gráficos pela interface
+\change_unchanged
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row change="inserted 1771135964 1795981427">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795983161
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795983191
+Interface gráfica Qt e painel de gráficos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795983219
 Simulações,
  resultados e gráficos pela interface
 \end_layout
@@ -4646,7 +4727,13 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-Com o encerramento do Ciclo 5,
+Com o encerramento do Ciclo 
+\change_inserted 1771135964 1795983229
+6
+\change_deleted 1771135964 1795983228
+5
+\change_unchanged
+,
  o software passou a atender os requisitos funcionais RF01 a RF09.
  O requisito RF09,
  de gráfico comparativo dos fatores,
