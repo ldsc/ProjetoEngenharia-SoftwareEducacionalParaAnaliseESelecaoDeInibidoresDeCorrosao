@@ -120,17 +120,14 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
 
 \begin_layout Chapter
-
-\change_inserted 2029516212 1795989683
-Manual do Usuário e 
-\change_unchanged
-Documentação para o Desenvolvedor
+Manual do Usuário e Documentação para o Desenvolvedor
 \begin_inset CommandInset label
 LatexCommand label
 name "chap:Documentacao-Desenvolvedor"
@@ -163,31 +160,8 @@ space - Documentação}
 Este capítulo reúne a documentação de uso do software.
  A primeira parte (Seções 9.1 a 9.12) é um manual do usuário,
  para dar suporte ao discente ou docente na utilização do programa pela primeira vez.
- A segunda parte (Seções 9.13 e 9.14) 
-\change_deleted 2029516212 1795989687
-s
-\change_unchanged
-é destinada a quem deseja 
-\change_deleted 2029516212 1795989694
-compilar,
- 
-\change_unchanged
-entender
-\change_inserted 2029516212 1795989723
- o software,
-
-\change_unchanged
- 
-\change_deleted 2029516212 1795989703
-ou ampliar 
-\change_inserted 2029516212 1795989704
-modificar 
-\change_unchanged
-o código
-\change_inserted 2029516212 1795989708
- e compilar
-\change_unchanged
-.
+ A segunda parte (Seções 9.13 e 9.14) é destinada a quem deseja entender o software,
+ modificar o código e compilar.
 \end_layout
 
 \begin_layout Section
@@ -202,38 +176,13 @@ name "sec:ManualDoUsuario-Visão-geral"
 \end_layout
 
 \begin_layout Standard
-O Software Educacional para Análise e Seleção de Inibidores de Corrosão é um 
-\change_deleted 2029516212 1795989739
-programa que 
-\change_unchanged
-simula
-\change_inserted 2029516212 1795989742
-dor
-\change_deleted 2029516212 1795989756
-,
- de maneira 
-\change_inserted 2029516212 1795989756
- 
-\change_unchanged
-simples e aplicad
-\change_inserted 2029516212 1795989759
-o
-\change_deleted 2029516212 1795989758
-a
-\change_unchanged
-,
- 
-\change_inserted 2029516212 1795989760
-que 
-\change_unchanged
-simula os conhecimentos teóricos de corrosão por meio da análise do fluido de produção,
+O Software Educacional para Análise e Seleção de Inibidores de Corrosão é um simulador simples e aplicado,
+ que simula os conhecimentos teóricos de corrosão por meio da análise do fluido de produção,
  da caracterização do ambiente,
  da identificação do tipo de corrosão predominante,
- da seleção do inibidor mais adequado e de sua dosagem
-\change_deleted 2029516212 1795989772
- necessária
-\change_unchanged
-.
+ da seleção do inibidor mais adequado e de sua dosagem.
+
+\change_deleted 1771135964 1796056518
  
 \change_inserted 2029516212 1795989775
 
@@ -251,37 +200,19 @@ Fundamentos de Corrosão Aplicada à Indústria do Petróleo
 
 \begin_layout Standard
 O Usuário informa sete propriedades do fluido (
-\change_deleted 2029516212 1795989789
-pH
-\change_inserted 2029516212 1795989789
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 2029516212 1795989791
-CO₂
-\change_inserted 2029516212 1795989791
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 2029516212 1795989793
-H₂S
-\change_inserted 2029516212 1795989793
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  salinidade,
  temperatura,
@@ -289,15 +220,9 @@ H₂S
  o tipo de corrosão,
  a severidade,
  o inibidor recomendado e a dosagem em 
-\change_deleted 2029516212 1795989802
-ppm
-\change_inserted 2029516212 1795989802
-
 \begin_inset Formula $ppm$
 \end_inset
 
-
-\change_unchanged
 .
  A vantagem para o ensino é que o usuário pode alterar um parâmetro por vez e observar e analisar imediatamente o efeito sobre cada resposta.
 \end_layout
@@ -314,13 +239,7 @@ ppm
 \end_layout
 
 \begin_layout Section
-Requisitos 
-\change_deleted 2029516212 1795989847
-e
-\change_inserted 2029516212 1795989847
-para
-\change_unchanged
- execução do programa
+Requisitos para execução do programa
 \end_layout
 
 \begin_layout Standard
@@ -390,10 +309,8 @@ SoftwareDeCorrosao.exe
  a Seção 
 \change_deleted 2029516212 1795989953
 8
-\change_inserted 2029516212 1795989956
-9
 \change_unchanged
-.13.1
+9.13.1
 \change_inserted 2029516212 1795989962
 
 \begin_inset Note Note
@@ -487,31 +404,17 @@ s
  exibe o conteúdo dessa aba.
  Cada aba tem uma função e finalidade,
  e a escolha delas depende do que o usuário quer fazer (Tabela 
-\change_inserted 2029516212 1795990204
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:AbasSoftware"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795990203
-8.1
-\change_unchanged
 ).
  Para quem está começando,
  o caminho ideal é primeiro experimentar a aba das Amostras Padrão para entender o funcionamento,
  e posteriormente,
- usar o Formulário com 
-\change_deleted 2029516212 1795990228
-os próprios 
-\change_unchanged
-valores
-\change_inserted 2029516212 1795990234
- fornecidos pelo usuário
-\change_unchanged
-.
+ usar o Formulário com valores fornecidos pelo usuário.
 \end_layout
 
 \begin_layout Standard
@@ -831,37 +734,13 @@ Parâmetros de entrada
 Antes de começarmos a simular,
  devemos saber o que significa cada parâmetro.
  Na tabela 
-\change_inserted 2029516212 1795990359
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:ParametrosEntrada"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795990358
-8.2
-\change_unchanged
- podemos ver quais são as unidades e as faixas normais 
-\change_deleted 2029516212 1795990390
-que 
-\change_inserted 2029516212 1795990390
-(
-\change_unchanged
-estão 
-\change_inserted 2029516212 1795990392
-d
-\change_unchanged
-escritas na 
-\change_deleted 2029516212 1795990394
-própria 
-\change_unchanged
-interface
-\change_inserted 2029516212 1795990396
-)
-\change_unchanged
-.
+ podemos ver quais são as unidades e as faixas normais (estão descritas na interface).
  Essas faixas são uma ajuda:
  O programa permite qualquer valor que exista fisicamente,
  mesmo que não esteja na faixa normal,
@@ -869,45 +748,21 @@ interface
  O que o programa não permite são valores que não existem fisicamente,
  por exemplo,
  
-\change_deleted 2029516212 1795990409
-pH
-\change_inserted 2029516212 1795990409
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  menor que 0 ou maior que 
-\change_deleted 2029516212 1795990412
-14
-\change_inserted 2029516212 1795990412
-
 \begin_inset Formula $14$
 \end_inset
 
-
-\change_unchanged
  ou quantidades negativas de 
-\change_deleted 2029516212 1795990414
-H₂S
-\change_inserted 2029516212 1795990414
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795990416
-CO₂
-\change_inserted 2029516212 1795990416
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -1000,16 +855,9 @@ O que significa
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795990422
-pH
-\change_inserted 2029516212 1795990422
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1028,7 +876,22 @@ pH
 \begin_inset Text
 
 \begin_layout Plain Layout
-4 a 8 (válido de 0 a 14)
+\begin_inset Formula $4$
+\end_inset
+
+ a 
+\begin_inset Formula $8$
+\end_inset
+
+ (válido de 
+\begin_inset Formula $0$
+\end_inset
+
+ a 
+\begin_inset Formula $14$
+\end_inset
+
+)
 \end_layout
 
 \end_inset
@@ -1038,7 +901,11 @@ pH
 
 \begin_layout Plain Layout
 Mede a acidez da água.
- Quanto menor o pH,
+ Quanto menor o 
+\begin_inset Formula $pH$
+\end_inset
+
+,
  mais ácido e mais agressivo é o meio.
 \end_layout
 
@@ -1050,16 +917,21 @@ Mede a acidez da água.
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795990429
-CO₂
-\change_inserted 2029516212 1795990429
-
 \begin_inset Formula $CO₂$
 \end_inset
 
 
-\change_unchanged
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $ppm$
+\end_inset
+
 
 \end_layout
 
@@ -1069,16 +941,14 @@ CO₂
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
-\end_layout
-
+\begin_inset Formula $0$
 \end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
 
-\begin_layout Plain Layout
-0 a 1.000
+ a 
+\begin_inset Formula $1.000$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1088,11 +958,10 @@ ppm
 
 \begin_layout Plain Layout
 Dióxido de carbono dissolvido.
- Acima de 20 ppm
-\change_deleted 2029516212 1795990469
-,
+ Acima de 
+\begin_inset Formula $20ppm$
+\end_inset
 
-\change_unchanged
  o modelo considera corrosão doce (
 \emph on
 sweet
@@ -1108,16 +977,21 @@ sweet
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795990432
-H₂S
-\change_inserted 2029516212 1795990432
-
 \begin_inset Formula $H₂S$
 \end_inset
 
 
-\change_unchanged
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $ppm$
+\end_inset
+
 
 \end_layout
 
@@ -1127,16 +1001,14 @@ H₂S
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
-\end_layout
-
+\begin_inset Formula $0$
 \end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
 
-\begin_layout Plain Layout
-0 a 200
+ a 
+\begin_inset Formula $200$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1146,11 +1018,10 @@ ppm
 
 \begin_layout Plain Layout
 Sulfeto de hidrogênio dissolvido.
- Acima de 10 ppm
-\change_deleted 2029516212 1795990474
-,
+ Acima de 
+\begin_inset Formula $10ppm$
+\end_inset
 
-\change_unchanged
  o modelo considera corrosão ácida (
 \emph on
 sour
@@ -1175,7 +1046,10 @@ Salinidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
+\begin_inset Formula $ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1184,7 +1058,14 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.000 a 250.000
+\begin_inset Formula $1.000$
+\end_inset
+
+ a 
+\begin_inset Formula $250.000$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1194,7 +1075,11 @@ ppm
 
 \begin_layout Plain Layout
 Quantidade de sais dissolvidos.
- A água do mar tem cerca de 35.000 ppm.
+ A água do mar tem cerca de 
+\begin_inset Formula $35.000ppm.$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1214,16 +1099,9 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795990436
-°C
-\change_inserted 2029516212 1795990436
-
 \begin_inset Formula $°C$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1233,7 +1111,14 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-20 a 150
+\begin_inset Formula $20$
+\end_inset
+
+ a 
+\begin_inset Formula $150$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1263,7 +1148,10 @@ Pressão
 \begin_inset Text
 
 \begin_layout Plain Layout
-psi
+\begin_inset Formula $psi$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1272,7 +1160,14 @@ psi
 \begin_inset Text
 
 \begin_layout Plain Layout
-500 a 5.000
+\begin_inset Formula $500$
+\end_inset
+
+ a 
+\begin_inset Formula $5.000$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1301,16 +1196,9 @@ Vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 2029516212 1795990443
-m³/dia
-\change_inserted 2029516212 1795990443
-
 \begin_inset Formula $m³/dia$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1320,7 +1208,14 @@ m³/dia
 \begin_inset Text
 
 \begin_layout Plain Layout
-100 a 10.000
+\begin_inset Formula $100$
+\end_inset
+
+ a 
+\begin_inset Formula $10.000$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1374,46 +1269,28 @@ O Formulário consiste na forma mais simples de utilizar o programa.
  aparece um quadro de cor azul que mostra a unidade,
  a faixa normal de valores e uma sugestão (por exemplo,
  em qual valor o 
-\change_deleted 2029516212 1795990533
-CO₂
-\change_inserted 2029516212 1795990533
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  começa a valer o regime doce).
  Se o usuário clicar novamente,
  o quadro desaparece.
  A imagem 
-\change_inserted 2029516212 1795990543
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b794"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795990543
-8.2
-\change_unchanged
  ilustra a aba formulário,
  onde os parâmetros são inseridos,
  e a imagem 
-\change_inserted 2029516212 1795990553
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b797"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795990553
-8.3
-\change_unchanged
  mostra os sete campos e suas respectivas faixas de referência abertas.
 \end_layout
 
@@ -1518,49 +1395,25 @@ Fonte:
 
 \begin_layout Standard
 Os campos são preenchidos por valores iniciais (
-\change_deleted 2029516212 1795990610
-pH 7,00
-\change_inserted 2029516212 1795990610
-
 \begin_inset Formula $pH7,00$
 \end_inset
 
-
-\change_unchanged
 ;
  temperatura 
-\change_deleted 2029516212 1795990613
-25ºC
-\change_inserted 2029516212 1795990613
-
 \begin_inset Formula $25ºC$
 \end_inset
 
-
-\change_unchanged
 ;
  pressão 
-\change_deleted 2029516212 1795990618
-101,33psi
-\change_inserted 2029516212 1795990618
-
 \begin_inset Formula $101,33psi$
 \end_inset
 
-
-\change_unchanged
 ;
  os demais em zero).
  Os valores de 
-\change_deleted 2029516212 1795990621
-pH
-\change_inserted 2029516212 1795990621
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  temperatura,
  pressão e demais campos formam um fluido neutro sem gases,
@@ -1568,8 +1421,10 @@ pH
  Por essa razão,
  antes de efetuar a primeira simulação,
  deve-se alterar os valores.
+
+\change_deleted 1771135964 1796056795
  
-\change_inserted 2029516212 1795990633
+\change_unchanged
 
 \end_layout
 
@@ -1608,117 +1463,53 @@ Exemplo guiado
 \begin_layout Standard
 Para reproduzir a Amostra 1 do software no formulário,
  digite 
-\change_deleted 2029516212 1795990684
-pH= 5,5;
-\change_inserted 2029516212 1795990684
-
 \begin_inset Formula $pH=5,5;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990688
-CO₂= 60 ppm;
-\change_inserted 2029516212 1795990688
-
 \begin_inset Formula $CO₂=60ppm;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990691
-H₂S= 25 ppm;
-\change_inserted 2029516212 1795990691
-
 \begin_inset Formula $H₂S=25ppm;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990694
-salinidade= 80000 ppm;
-\change_inserted 2029516212 1795990694
-
 \begin_inset Formula $salinidade=80000ppm;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990697
-temperatura= 65ºC;
-\change_inserted 2029516212 1795990697
-
 \begin_inset Formula $temperatura=65ºC;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990701
-pressão= 4000 psi;
-\change_inserted 2029516212 1795990701
-
 \begin_inset Formula $pressão=4000psi;$
 \end_inset
 
-
-\change_unchanged
  
-\change_deleted 2029516212 1795990704
-vazão= 5000 m³/dia
-\change_inserted 2029516212 1795990704
-
 \begin_inset Formula $vazão=5000m³/dia$
 \end_inset
 
-
-\change_unchanged
 ,
  e clique em Simular.
- O relatório deve mostrar 
-\change_inserted 2029516212 1795990710
-a 
-\change_unchanged
-corrosão ácida (
+ O relatório deve mostrar a corrosão ácida (
 \emph on
 sour
 \emph default
 ),
  severidade alta,
  inibidor para 
-\change_deleted 2029516212 1795990716
-H₂S
-\change_inserted 2029516212 1795990716
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  com eficiência de 
-\change_deleted 2029516212 1795990720
-93
-\change_inserted 2029516212 1795990720
-
 \begin_inset Formula $93$
 \end_inset
 
-
-\change_unchanged
  e dosagem recomendada de 
-\change_deleted 2029516212 1795990723
-1384,86 ppm
-\change_inserted 2029516212 1795990723
-
 \begin_inset Formula $1384,86ppm$
 \end_inset
 
-
-\change_unchanged
 .
  Se o resultado for esse,
  o formulário está funcionando como esperado.
@@ -1736,31 +1527,13 @@ Esta aba reúne sete fluidos típicos da indústria de óleo e gás,
  No alto da aba há uma lista para escolher uma amostra e dois botões ao lado direito:
  Simular amostra selecionada e Simular todas as amostras padrão.
  Abaixo fica a área de resultados,
- que está vazia até 
-\change_inserted 2029516212 1795990762
-que 
-\change_unchanged
-a primeira simulação 
-\change_inserted 2029516212 1795990766
-seja realizada
-\change_deleted 2029516212 1795990767
-iniciada 
-\change_inserted 2029516212 1795990767
- 
-\change_unchanged
-(Figura 
-\change_inserted 2029516212 1795990774
-
+ que está vazia até que a primeira simulação seja realizada (Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b806"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795990774
-8.3
-\change_unchanged
 )
 \end_layout
 
@@ -1957,17 +1730,21 @@ Sour
 ,
  Alta;
  inibidor 
-\change_deleted 2029516212 1795990808
-H₂S
-\change_inserted 2029516212 1795990808
-
 \begin_inset Formula $H₂S$
+\end_inset
+
+;
+
+\change_deleted 1771135964 1796056841
+ 1.384,86 ppm
+\change_inserted 1771135964 1796056841
+
+\begin_inset Formula $1.384,86ppm$
 \end_inset
 
 
 \change_unchanged
-;
- 1.384,86 ppm
+
 \end_layout
 
 \end_inset
@@ -1977,15 +1754,9 @@ H₂S
 
 \begin_layout Plain Layout
 H₂S acima de 10 ppm define o inibidor para 
-\change_deleted 2029516212 1795990817
-H₂S
-\change_inserted 2029516212 1795990817
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2038,25 +1809,13 @@ Sweet
 \begin_layout Plain Layout
 Mesmo com salinidade alta,
  
-\change_deleted 2029516212 1795990821
-CO₂
-\change_inserted 2029516212 1795990821
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795990823
-pH
-\change_inserted 2029516212 1795990823
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  são avaliados antes.
 \end_layout
 
@@ -2098,7 +1857,17 @@ Sweet
 ,
  Alta;
  inibidor orgânico;
- 3.822,76 ppm
+ 
+\change_deleted 1771135964 1796056846
+3.822,76 ppm
+\change_inserted 1771135964 1796056846
+
+\begin_inset Formula $3.822,76ppm$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -2108,25 +1877,23 @@ Sweet
 
 \begin_layout Plain Layout
 Temperatura acima de 
-\change_deleted 2029516212 1795990826
-80 °C
-\change_inserted 2029516212 1795990826
-
 \begin_inset Formula $80°C$
 \end_inset
 
+ (
+\change_deleted 1771135964 1796056833
+FT = 1,8
+\change_inserted 1771135964 1796056833
 
-\change_unchanged
- (FT = 1,8) e 
-\change_deleted 2029516212 1795990829
-CO₂
-\change_inserted 2029516212 1795990829
-
-\begin_inset Formula $CO₂$
+\begin_inset Formula $F_{T}=1,8$
 \end_inset
 
 
 \change_unchanged
+) e 
+\begin_inset Formula $CO₂$
+\end_inset
+
  elevado.
 \end_layout
 
@@ -2160,7 +1927,17 @@ Leve / baixo risco
 Leve,
  Baixa;
  inibidor geral;
- 0,58 ppm
+ 
+\change_deleted 1771135964 1796056850
+0,58 ppm
+\change_inserted 1771135964 1796056850
+
+\begin_inset Formula $0,58ppm$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -2203,7 +1980,17 @@ Leve / catódico (baixa)
 Leve,
  Baixa;
  inibidor catódico;
- 1,56 ppm
+ 
+\change_deleted 1771135964 1796056853
+1,56 ppm
+\change_inserted 1771135964 1796056853
+
+\begin_inset Formula $1,56ppm$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -2245,7 +2032,17 @@ Leve / catódico (média)
 Leve,
  Média;
  inibidor catódico;
- 10,49 ppm
+ 
+\change_deleted 1771135964 1796056855
+10,49 ppm
+\change_inserted 1771135964 1796056855
+
+\begin_inset Formula $10,49ppm$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -2254,7 +2051,27 @@ Leve,
 \begin_inset Text
 
 \begin_layout Plain Layout
-Compara o efeito da severidade (Fs) com a Amostra 5.
+Compara o efeito da severidade (
+\change_deleted 1771135964 1796056866
+Fs
+\change_inserted 1771135964 1796056866
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+) com a Amostra 
+\change_deleted 1771135964 1796056871
+5
+\change_inserted 1771135964 1796056871
+
+\begin_inset Formula $5$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \end_inset
@@ -2287,17 +2104,21 @@ Extremo combinado
 Sour,
  Alta;
  inibidor 
-\change_deleted 2029516212 1795990835
-H₂S
-\change_inserted 2029516212 1795990835
-
 \begin_inset Formula $H₂S$
+\end_inset
+
+;
+ 
+\change_deleted 1771135964 1796056859
+17.293,09 ppm
+\change_inserted 1771135964 1796056859
+
+\begin_inset Formula $17.293,09ppm$
 \end_inset
 
 
 \change_unchanged
-;
- 17.293,09 ppm
+
 \end_layout
 
 \end_inset
@@ -2394,11 +2215,7 @@ reference "fig:SimulacaoAmostra7"
 
 .
  Para comparar todos os cenários de uma vez,
- clique no botão Simular todas as amostras pad
-\change_inserted 2029516212 1795990985
-r
-\change_unchanged
-ão,
+ clique no botão Simular todas as amostras padrão,
  que os relatórios das sete amostras serão exibidos um após o outro,
  cada um iniciando com uma faixa azul com o número da amostra,
  como na Figura 
@@ -2619,37 +2436,19 @@ Digite o valor no campo inferior e pressione Enter ou clique em Enviar.
 Responda às sete perguntas,
  que seguem a ordem:
  
-\change_deleted 2029516212 1795991143
-pH
-\change_inserted 2029516212 1795991143
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 2029516212 1795991145
-CO₂
-\change_inserted 2029516212 1795991145
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 2029516212 1795991147
-H₂S
-\change_inserted 2029516212 1795991147
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  salinidade,
  temperatura,
@@ -2659,8 +2458,10 @@ H₂S
 \begin_layout Enumerate
 Após a última resposta,
  o software apresenta o relatório completo na própria conversa e a mensagem “Simulação concluída!”.
+
+\change_deleted 1771135964 1796056897
  
-\change_inserted 2029516212 1795991158
+\change_unchanged
 
 \end_layout
 
@@ -2680,25 +2481,13 @@ Se alguma resposta não for um número,
  Tente novamente”) e repete a pergunta.
  Se o conjunto das respostas for fisicamente inválido (por exemplo,
  um 
-\change_deleted 2029516212 1795991174
-pH
-\change_inserted 2029516212 1795991174
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  de 
-\change_deleted 2029516212 1795991177
-15
-\change_inserted 2029516212 1795991177
-
 \begin_inset Formula $15$
 \end_inset
 
-
-\change_unchanged
 ),
  o software explica o motivo e recomeça a conversa do início.
 \end_layout
@@ -2724,18 +2513,12 @@ reference "fig:GraficosParte1"
 \end_inset
 
  e 
-\change_inserted 2029516212 1795991361
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:GraficosParte2"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795991360
-8.10
-\change_unchanged
 .
  Abaixo dela,
  aparecem os gráficos,
@@ -2941,9 +2724,49 @@ Fatores de correção da taxa de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-Barras com Fs (severidade),
- FT (temperatura),
- Fc (corrosivo) e Fq (vazão).
+Barras com 
+\change_deleted 1771135964 1796056926
+Fs
+\change_inserted 1771135964 1796056926
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+ (severidade),
+ 
+\change_deleted 1771135964 1796056929
+FT
+\change_inserted 1771135964 1796056929
+
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\change_unchanged
+ (temperatura),
+ 
+\change_deleted 1771135964 1796056934
+Fc
+\change_inserted 1771135964 1796056934
+
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\change_unchanged
+ (corrosivo) e
+\change_deleted 1771135964 1796056938
+ Fq
+\change_inserted 1771135964 1796056938
+
+\begin_inset Formula $F_{q}$
+\end_inset
+
+
+\change_unchanged
+ (vazão).
  Barras mais altas indicam fatores que mais ampliam a taxa e a dose.
  É o gráfico que mostra “o que pesa mais” no cenário.
 \end_layout
@@ -2965,8 +2788,38 @@ Evolução da taxa de corrosão por etapa
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mostra como a taxa base vai crescendo ao ser multiplicada por Fs,
- FT e Fc até chegar à taxa final.
+Mostra como a taxa base vai crescendo ao ser multiplicada por 
+\change_deleted 1771135964 1796056952
+Fs
+\change_inserted 1771135964 1796056952
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796056955
+FT
+\change_inserted 1771135964 1796056955
+
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796056959
+Fc
+\change_inserted 1771135964 1796056959
+
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\change_unchanged
+ até chegar à taxa final.
 \end_layout
 
 \end_inset
@@ -3009,7 +2862,17 @@ Eficiência do inibidor selecionado
 
 \begin_layout Plain Layout
 Medidor circular com a eficiência do inibidor (por exemplo,
- 93 % para o inibidor de 
+ 
+\change_deleted 1771135964 1796056964
+93 %
+\change_inserted 1771135964 1796056964
+
+\begin_inset Formula $93\%$
+\end_inset
+
+
+\change_unchanged
+ para o inibidor de 
 \change_deleted 2029516212 1795991563
 H₂S
 \change_inserted 2029516212 1795991563
@@ -3078,9 +2941,49 @@ Esta aba funciona como uma consulta rápida,
 \begin_layout Enumerate
 As fórmulas do modelo,
  com a taxa base,
- os fatores Fs,
- FT,
- Fc e Fq,
+ os fatores 
+\change_deleted 1771135964 1796056999
+Fs
+\change_inserted 1771135964 1796056999
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796057003
+FT
+\change_inserted 1771135964 1796057003
+
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796057009
+Fc
+\change_inserted 1771135964 1796057009
+
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796057012
+Fq
+\change_inserted 1771135964 1796057012
+
+\begin_inset Formula $F_{q}$
+\end_inset
+
+
+\change_unchanged
+,
  e a equação da dose.
 \end_layout
 
@@ -3544,30 +3447,18 @@ Mecanismo predominante:
 Sour
 \emph default
 ) se 
-\change_deleted 2029516212 1795991858
-H₂S > 10 ppm
-\change_inserted 2029516212 1795991858
-
 \begin_inset Formula $H₂S>10ppm$
 \end_inset
 
-
-\change_unchanged
 ;
  Corrosão Doce (
 \emph on
 Sweet
 \emph default
 ) se 
-\change_deleted 2029516212 1795991870
-CO₂ > 20 ppm
-\change_inserted 2029516212 1795991870
-
 \begin_inset Formula $CO₂>20ppm$
 \end_inset
 
-
-\change_unchanged
 ;
  Leve nos demais casos.
 \end_layout
@@ -3613,26 +3504,14 @@ Taxa base de corrosão
 
 \begin_layout Plain Layout
 Índice calculado só com 
-\change_deleted 2029516212 1795991877
-CO₂
-\change_inserted 2029516212 1795991877
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  temperatura e 
-\change_deleted 2029516212 1795991880
-pH
-\change_inserted 2029516212 1795991880
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 .
  É o ponto de partida do modelo.
 \end_layout
@@ -3720,15 +3599,9 @@ Fator de vazão Fq
 
 \begin_layout Plain Layout
 Correção da dose pela vazão (
-\change_deleted 2029516212 1795991888
-Fq = 1 + vazão/1000
-\change_inserted 2029516212 1795991888
-
 \begin_inset Formula $Fq=1+vazão/1000$
 \end_inset
 
-
-\change_unchanged
 ).
 \end_layout
 
@@ -3750,7 +3623,17 @@ Dose recomendada
 
 \begin_layout Plain Layout
 Quantidade estimada de inibidor,
- em ppm.
+ em 
+\change_deleted 1771135964 1796057034
+ppm
+\change_inserted 1771135964 1796057034
+
+\begin_inset Formula $ppm$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \end_inset
@@ -3781,7 +3664,17 @@ Duas observações auxiliam o usuário a evitar interpretações equivocadas.
 ,
 
 \change_unchanged
- a interface escreve a unidade “mm/ano” junto à taxa de corrosão,
+ a interface escreve a unidade 
+\change_deleted 1771135964 1796057040
+“mm/ano”
+\change_inserted 1771135964 1796057040
+
+\begin_inset Formula $“mm/ano”$
+\end_inset
+
+
+\change_unchanged
+ junto à taxa de corrosão,
  mas a taxa do modelo é um índice relativo e serve para comparar cenários entre si e a influência de cada parâmetro,
  ela não mede a perda real de espessura do aço.
  A segunda é que,
@@ -3817,29 +3710,13 @@ Problemas comuns e mensagens de erro
 \end_layout
 
 \begin_layout Standard
-A 
-\change_deleted 2029516212 1795991928
-t
-\change_inserted 2029516212 1795991928
-T
-\change_unchanged
-abela
-\change_inserted 2029516212 1795991935
- 
-\change_deleted 2029516212 1795991937
- 
-\change_inserted 2029516212 1795991937
-
+A Tabela 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:Duvidas"
 
 \end_inset
 
-
-\change_deleted 2029516212 1795991937
-8.6
-\change_unchanged
  reúne as situações mais frequentes de erros possíveis na simulação e como solucioná-los.
 \end_layout
 
@@ -3919,7 +3796,37 @@ O que fazer
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mensagem “pH deve estar entre 0 e 14.”
+Mensagem “
+\change_deleted 1771135964 1796057053
+pH
+\change_inserted 1771135964 1796057053
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ deve estar entre 
+\change_deleted 1771135964 1796057049
+0
+\change_inserted 1771135964 1796057049
+
+\begin_inset Formula $0$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796057056
+14
+\change_inserted 1771135964 1796057056
+
+\begin_inset Formula $14$
+\end_inset
+
+
+\change_unchanged
+.”
 \end_layout
 
 \end_inset
@@ -3950,8 +3857,28 @@ Corrija o valor.
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mensagens de que CO₂,
- H₂S,
+Mensagens de que 
+\change_deleted 1771135964 1796057072
+CO₂
+\change_inserted 1771135964 1796057072
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796057075
+H₂S
+\change_inserted 1771135964 1796057075
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+,
  salinidade,
  pressão ou vazão “não pode ser negativo(a)”
 \end_layout
@@ -3991,7 +3918,17 @@ Mensagem “Temperatura não pode ser menor que o zero absoluto.”
 \begin_inset Text
 
 \begin_layout Plain Layout
-Foi informada uma temperatura abaixo de −273,15 °C.
+Foi informada uma temperatura abaixo de 
+\change_deleted 1771135964 1796057045
+−273,15 °C
+\change_inserted 1771135964 1796057045
+
+\begin_inset Formula $−273,15°C$
+\end_inset
+
+
+\change_unchanged
+.
 \end_layout
 
 \end_inset
@@ -4051,8 +3988,38 @@ Taxa de corrosão e dose iguais a zero
 \begin_inset Text
 
 \begin_layout Plain Layout
-O pH informado é 7 ou maior,
- ou o CO₂ é zero.
+O 
+\change_deleted 1771135964 1796057083
+pH
+\change_inserted 1771135964 1796057083
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ informado é 
+\change_deleted 1771135964 1796057085
+7
+\change_inserted 1771135964 1796057085
+
+\begin_inset Formula $7$
+\end_inset
+
+
+\change_unchanged
+ ou maior,
+ ou o 
+\change_deleted 1771135964 1796057090
+CO₂
+\change_inserted 1771135964 1796057090
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ é zero.
 \end_layout
 
 \end_inset
@@ -4061,7 +4028,27 @@ O pH informado é 7 ou maior,
 \begin_inset Text
 
 \begin_layout Plain Layout
-Reduza o pH ou aumente o CO₂.
+Reduza o 
+\change_deleted 1771135964 1796057093
+pH
+\change_inserted 1771135964 1796057093
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ ou aumente o 
+\change_deleted 1771135964 1796057106
+CO₂
+\change_inserted 1771135964 1796057106
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+.
  O modelo prevê corrosão apenas em meio ácido.
 \end_layout
 
@@ -4213,63 +4200,33 @@ Como o software foi estruturado como material complementar da disciplina,
  propõe-se um roteiro de exercícios em que o discente altera um parâmetro por vez e interpreta o efeito sobre a taxa,
  a severidade,
  o inibidor sugerido e sua respectiva dosagem.
- Todos os exercícios abaixo parte
-\change_inserted 2029516212 1795991959
-m
-\change_unchanged
- de um mesmo cenário base na aba Formulário:
+ Todos os exercícios abaixo partem de um mesmo cenário base na aba Formulário:
  
-\change_deleted 2029516212 1795991966
-pH= 5,5
-\change_inserted 2029516212 1795991966
-
 \begin_inset Formula $pH=5,5$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795991969
-H₂S=0
-\change_inserted 2029516212 1795991969
-
 \begin_inset Formula $H₂S=0$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795991972
-salinidade= 5000 ppm
-\change_inserted 2029516212 1795991972
-
 \begin_inset Formula $salinidade=5000ppm$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795991975
-pressão= 2000psi
-\change_inserted 2029516212 1795991975
-
 \begin_inset Formula $pressão=2000psi$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795991979
-vazão 1000 m³/dia
-\change_inserted 2029516212 1795991982
-
 \begin_inset Formula $vazão1000m³/dia$
 \end_inset
 
+
+\change_inserted 2029516212 1795991982
 
 \begin_inset Note Note
 status open
@@ -4309,70 +4266,32 @@ name "subsec:Exercício-1--Efeito"
 
 \end_inset
 
-Exercício 1
-\change_inserted 2029516212 1795992135
- 
-\change_unchanged
-- Efeito da concent
-\change_inserted 2029516212 1795992139
-r
-\change_unchanged
-ação de 
-\change_inserted 2029516212 1795992081
-
+Exercício 1 - Efeito da concentração de 
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_deleted 2029516212 1795992081
-CO2
-\change_unchanged
 
 \end_layout
 
 \begin_layout Standard
 Mantenha 
-\change_deleted 2029516212 1795992090
-temperatura = 30 °C
-\change_inserted 2029516212 1795992090
-
 \begin_inset Formula $temperatura=30°C$
 \end_inset
 
-
-\change_unchanged
  e varie o 
-\change_deleted 2029516212 1795992093
-CO₂
-\change_inserted 2029516212 1795992093
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 .
  Pergunta:
  o que acontece quando o 
-\change_deleted 2029516212 1795992077
-CO₂
-\change_inserted 2029516212 1795992077
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  ultrapassa 
-\change_deleted 2029516212 1795992085
-20 ppm
-\change_inserted 2029516212 1795992085
-
 \begin_inset Formula $20ppm$
 \end_inset
 
-
-\change_unchanged
 ?
 \end_layout
 
@@ -4419,9 +4338,10 @@ name "tab:Exercicio1"
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $CO₂(ppm)$
+\end_inset
 
-\series bold
-CO₂ (ppm)
+
 \end_layout
 
 \end_inset
@@ -4476,7 +4396,10 @@ Inibidor e dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-10
+\begin_inset Formula $10$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4485,7 +4408,10 @@ Inibidor e dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-27,33
+\begin_inset Formula $27,33$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4513,7 +4439,11 @@ Leve
 
 \begin_layout Plain Layout
 Geral;
- 11,71 ppm
+ 
+\begin_inset Formula $11,71ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4524,7 +4454,10 @@ Geral;
 \begin_inset Text
 
 \begin_layout Plain Layout
-50
+\begin_inset Formula $50$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4533,7 +4466,10 @@ Geral;
 \begin_inset Text
 
 \begin_layout Plain Layout
-136,66
+\begin_inset Formula $136,66$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4565,7 +4501,11 @@ Sweet
 
 \begin_layout Plain Layout
 Orgânico;
- 120,58 ppm
+ 
+\begin_inset Formula $120,58ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4576,7 +4516,10 @@ Orgânico;
 \begin_inset Text
 
 \begin_layout Plain Layout
-100
+\begin_inset Formula $100$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4585,7 +4528,10 @@ Orgânico;
 \begin_inset Text
 
 \begin_layout Plain Layout
-273,32
+\begin_inset Formula $273,32$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4617,7 +4563,11 @@ Sweet
 
 \begin_layout Plain Layout
 Orgânico;
- 241,16 ppm
+ 
+\begin_inset Formula $241,16ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -4643,41 +4593,47 @@ Fonte:
 
 \begin_layout Standard
 Discussão:
- ao passar de 20 ppm de 
-\change_deleted 2029516212 1795992116
-CO₂
-\change_inserted 2029516212 1795992116
+ ao passar de 
+\begin_inset Formula $20ppm$
+\end_inset
 
+ de 
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  a corrosão passa a ser classificada como doce,
- o fator Fc sobe de 1,0 para 1,5 e o inibidor muda de geral para orgânico.
- Observe também que a taxa base é proporcional ao 
-\change_deleted 2029516212 1795992124
-CO₂
-\change_inserted 2029516212 1795992124
+ o fator 
+\begin_inset Formula $F_{c}$
+\end_inset
 
+ sobe de 
+\begin_inset Formula $1,0$
+\end_inset
+
+ para 
+\begin_inset Formula $1,5$
+\end_inset
+
+ e o inibidor muda de geral para orgânico.
+ Observe também que a taxa base é proporcional ao 
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 :
  dobrar o 
-\change_deleted 2029516212 1795992128
-CO₂
-\change_inserted 2029516212 1795992128
-
 \begin_inset Formula $CO₂$
 \end_inset
 
+ de 
+\begin_inset Formula $50$
+\end_inset
 
-\change_unchanged
- de 50 para 100 ppm dobra a taxa e a dose.
+ para 
+\begin_inset Formula $100$
+\end_inset
+
+ ppm dobra a taxa e a dose.
 \end_layout
 
 \begin_layout Subsection
@@ -4690,67 +4646,31 @@ Exercício 2
 
 \begin_layout Standard
 Mantenha 
-\change_deleted 2029516212 1795992149
-CO₂ = 50 ppm
-\change_inserted 2029516212 1795992149
-
 \begin_inset Formula $CO₂=50ppm$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795992152
-temperatura = 30 °C
-\change_inserted 2029516212 1795992152
-
 \begin_inset Formula $temperatura=30°C$
 \end_inset
 
-
-\change_unchanged
  e varie o 
-\change_deleted 2029516212 1795992156
-pH
-\change_inserted 2029516212 1795992156
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  de 
-\change_deleted 2029516212 1795992158
-4
-\change_inserted 2029516212 1795992158
-
 \begin_inset Formula $4$
 \end_inset
 
-
-\change_unchanged
  a 
-\change_deleted 2029516212 1795992160
-7
-\change_inserted 2029516212 1795992160
-
 \begin_inset Formula $7$
 \end_inset
 
-
-\change_unchanged
 .
  Pergunta:
  por que a dose cai quando o 
-\change_deleted 2029516212 1795992167
-pH
-\change_inserted 2029516212 1795992167
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  aumenta?
 \end_layout
 
@@ -4798,8 +4718,18 @@ name "tab:Exercicio2"
 
 \begin_layout Plain Layout
 
+\change_deleted 1771135964 1796057280
+
 \series bold
 pH
+\change_inserted 1771135964 1796057280
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4843,7 +4773,17 @@ Inibidor
 \begin_layout Plain Layout
 
 \series bold
-Dose (ppm)
+Dose (
+\change_deleted 1771135964 1796057285
+ppm
+\change_inserted 1771135964 1796057285
+
+\begin_inset Formula $ppm$
+\end_inset
+
+
+\change_unchanged
+)
 \end_layout
 
 \end_inset
@@ -4854,7 +4794,17 @@ Dose (ppm)
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057341
 4,0
+\change_inserted 1771135964 1796057341
+
+\begin_inset Formula $4,0$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4863,7 +4813,17 @@ Dose (ppm)
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057308
 273,32
+\change_inserted 1771135964 1796057308
+
+\begin_inset Formula $273,32$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4890,7 +4850,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057289
 241,16
+\change_inserted 1771135964 1796057289
+
+\begin_inset Formula $241,16$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4901,7 +4871,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057337
 5,0
+\change_inserted 1771135964 1796057337
+
+\begin_inset Formula $5,0$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4910,7 +4890,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057313
 182,21
+\change_inserted 1771135964 1796057313
+
+\begin_inset Formula $182,21$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4937,7 +4927,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057292
 160,78
+\change_inserted 1771135964 1796057292
+
+\begin_inset Formula $160,78$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4948,7 +4948,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057333
 6,0
+\change_inserted 1771135964 1796057333
+
+\begin_inset Formula $6,0$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4957,7 +4967,17 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057317
 91,11
+\change_inserted 1771135964 1796057317
+
+\begin_inset Formula $91,11$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4984,7 +5004,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057297
 97,61
+\change_inserted 1771135964 1796057297
+
+\begin_inset Formula $97,61$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -4995,7 +5025,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057330
 6,5
+\change_inserted 1771135964 1796057330
+
+\begin_inset Formula $6,5$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5004,7 +5044,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057319
 45,55
+\change_inserted 1771135964 1796057320
+
+\begin_inset Formula $45,55$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5031,7 +5081,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057299
 29,28
+\change_inserted 1771135964 1796057299
+
+\begin_inset Formula $29,28$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5042,7 +5102,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057328
 7,0
+\change_inserted 1771135964 1796057328
+
+\begin_inset Formula $7,0$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5051,7 +5121,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057325
 0,00
+\change_inserted 1771135964 1796057325
+
+\begin_inset Formula $0,00$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5078,7 +5158,17 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057304
 0,00
+\change_inserted 1771135964 1796057304
+
+\begin_inset Formula $0,00$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -5105,105 +5195,53 @@ Fonte:
 \begin_layout Standard
 Discussão:
  quanto menor o 
-\change_deleted 2029516212 1795992173
-pH
-\change_inserted 2029516212 1795992173
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  maior o fator de acidez 
-\change_deleted 2029516212 1795992179
-(7 − pH)
-\change_inserted 2029516212 1795992179
-
 \begin_inset Formula $(7−pH)$
 \end_inset
 
-
-\change_unchanged
  e maior a taxa.
  Note que,
  a partir de 
-\change_deleted 2029516212 1795992184
-pH 6
-\change_inserted 2029516212 1795992184
-
 \begin_inset Formula $pH6$
 \end_inset
 
-
-\change_unchanged
 ,
  o critério do inibidor orgânico (
-\change_deleted 2029516212 1795992189
-pH < 6
-\change_inserted 2029516212 1795992189
-
 \begin_inset Formula $pH<6$
 \end_inset
 
-
-\change_unchanged
 ) deixa de ser atendido e o software passa a indicar o inibidor geral,
  de menor eficiência.
  Em 
-\change_deleted 2029516212 1795992198
-pH 7
-\change_inserted 2029516212 1795992198
-
 \begin_inset Formula $pH7$
 \end_inset
 
-
-\change_unchanged
 ,
  o fator de acidez se anula e a taxa e a dose são zero,
  o que permite discutir os limites do modelo.
 \end_layout
 
 \begin_layout Subsection
-Exercício 3
-\change_inserted 2029516212 1795992321
- 
-\change_unchanged
-- Efeito da temperatura
+Exercício 3 - Efeito da temperatura
 \end_layout
 
 \begin_layout Standard
 Use 
-\change_deleted 2029516212 1795992207
-CO₂ = 50 ppm
-\change_inserted 2029516212 1795992207
-
 \begin_inset Formula $CO₂=50ppm$
 \end_inset
 
-
-\change_unchanged
  e varie a temperatura em torno dos limites de 
-\change_deleted 2029516212 1795992210
-40 °C
-\change_inserted 2029516212 1795992210
-
 \begin_inset Formula $40°C$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795992213
-80 °C
-\change_inserted 2029516212 1795992213
-
 \begin_inset Formula $80°C$
 \end_inset
 
-
-\change_unchanged
 .
  Pergunta:
  por que um pequeno aumento de temperatura pode causar um salto na dose?
@@ -5253,7 +5291,10 @@ name "tab:Exercicio3"
 \begin_layout Plain Layout
 
 \series bold
-T (°C)
+\begin_inset Formula $T(°C)$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5264,7 +5305,11 @@ T (°C)
 \begin_layout Plain Layout
 
 \series bold
-Fator FT
+Fator 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5286,7 +5331,11 @@ Taxa base
 \begin_layout Plain Layout
 
 \series bold
-Dose (ppm),
+Dose (
+\begin_inset Formula $ppm$
+\end_inset
+
+),
  inibidor orgânico
 \end_layout
 
@@ -5298,7 +5347,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-39,9
+\begin_inset Formula $39,9$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5307,7 +5359,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-1,0
+\begin_inset Formula $1,0$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5316,7 +5371,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-166,58
+\begin_inset Formula $166,58$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5325,45 +5383,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-146,98
-\end_layout
-
+\begin_inset Formula $146,98$
 \end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
 
-\begin_layout Plain Layout
-40,0
-\end_layout
 
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1,3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-166,92
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-191,46
 \end_layout
 
 \end_inset
@@ -5374,7 +5397,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-80,0
+\begin_inset Formula $40,0$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5383,7 +5409,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-1,3
+\begin_inset Formula $1,3$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5392,7 +5421,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-371,48
+\begin_inset Formula $166,92$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5401,7 +5433,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-426,11
+\begin_inset Formula $191,46$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5412,7 +5447,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-80,1
+\begin_inset Formula $80,0$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5421,7 +5459,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-1,8
+\begin_inset Formula $1,3$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5430,7 +5471,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-372,22
+\begin_inset Formula $371,48$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5439,7 +5483,60 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-591,17
+\begin_inset Formula $426,11$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $80,1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1,8$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $372,22$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $591,17$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5466,85 +5563,85 @@ Fonte:
 \begin_layout Standard
 Discussão:
  a taxa base cresce de forma contínua com a temperatura (exponencial),
- mas o fator FT é um degrau:
- ele muda de 1,0 para 1,3 em 40 °C e de 1,3 para 1,8 acima de 80 °C.
- Entre 39,9 °C e 40 °C a taxa praticamente não muda,
- mas a dose sobe cerca de 30 %,
+ mas o fator 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+ é um degrau:
+ ele muda de 
+\begin_inset Formula $1,0$
+\end_inset
+
+ para 
+\begin_inset Formula $1,3$
+\end_inset
+
+ em 
+\begin_inset Formula $40°C$
+\end_inset
+
+ e de 
+\begin_inset Formula $1,3$
+\end_inset
+
+ para 
+\begin_inset Formula $1,8$
+\end_inset
+
+ acima de 
+\begin_inset Formula $80°C$
+\end_inset
+
+.
+ Entre 
+\begin_inset Formula $39,9°C$
+\end_inset
+
+ e 
+\begin_inset Formula $40°C$
+\end_inset
+
+ a taxa praticamente não muda,
+ mas a dose sobe cerca de 
+\begin_inset Formula $30\%$
+\end_inset
+
+,
  por causa do degrau.
  É uma boa oportunidade para discutir que fatores em degraus são simplificações de uma variação real que é contínua.
 \end_layout
 
 \begin_layout Subsection
-Exercício 4
-\change_inserted 2029516212 1795992318
- 
-\change_unchanged
-- Introdução do 
-\change_deleted 2029516212 1795992248
-H₂S
-\change_inserted 2029516212 1795992248
-
+Exercício 4 - Introdução do 
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
 \begin_layout Standard
 Use 
-\change_deleted 2029516212 1795992253
-pH = 5,5
-\change_inserted 2029516212 1795992253
-
 \begin_inset Formula $pH=5,5$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795992263
-CO₂ = 50 ppm
-\change_inserted 2029516212 1795992263
-
 \begin_inset Formula $CO₂=50ppm$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795992266
-temperatura = 60 °C
-\change_inserted 2029516212 1795992266
-
 \begin_inset Formula $temperatura=60°C$
 \end_inset
 
-
-\change_unchanged
 .
  Simule com 
-\change_deleted 2029516212 1795992270
-H₂S = 0
-\change_inserted 2029516212 1795992270
-
 \begin_inset Formula $H₂S=0$
 \end_inset
 
-
-\change_unchanged
  e depois com 
-\change_deleted 2029516212 1795992274
-H₂S = 15 ppm
-\change_inserted 2029516212 1795992274
-
 \begin_inset Formula $H₂S=15ppm$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -5592,17 +5689,10 @@ name "tab:Exercicio4"
 
 \begin_layout Plain Layout
 
-\change_deleted 2029516212 1795992284
-
 \series bold
-H₂S (ppm)
-\change_inserted 2029516212 1795992284
-
 \begin_inset Formula $H₂S(ppm)$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5658,7 +5748,10 @@ Dose (ppm)
 \begin_inset Text
 
 \begin_layout Plain Layout
-0
+\begin_inset Formula $0$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5667,7 +5760,10 @@ Dose (ppm)
 \begin_inset Text
 
 \begin_layout Plain Layout
-249,01
+\begin_inset Formula $249,01$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5694,7 +5790,10 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-285,63
+\begin_inset Formula $285,63$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5705,7 +5804,10 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-15
+\begin_inset Formula $15$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5714,7 +5816,10 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-249,01
+\begin_inset Formula $249,01$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5732,7 +5837,10 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-H₂S
+\begin_inset Formula $H₂S$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5741,7 +5849,10 @@ H₂S
 \begin_inset Text
 
 \begin_layout Plain Layout
-348,08
+\begin_inset Formula $348,08$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5768,124 +5879,72 @@ Fonte:
 \begin_layout Standard
 Discussão:
  o 
-\change_deleted 2029516212 1795992289
-H₂S
-\change_inserted 2029516212 1795992289
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  não altera a taxa base,
  que depende apenas de 
-\change_deleted 2029516212 1795992292
-CO₂
-\change_inserted 2029516212 1795992292
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  temperatura e 
-\change_deleted 2029516212 1795992294
-pH
-\change_inserted 2029516212 1795992294
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 .
  O efeito aparece no tipo de corrosão,
- no fator Fc (de 1,5 para 2,0) e na troca do inibidor para o de 
-\change_deleted 2029516212 1795992299
-H₂S
-\change_inserted 2029516212 1795992299
+ no fator 
+\begin_inset Formula $F_{c}$
+\end_inset
 
+ (de 
+\begin_inset Formula $1,5$
+\end_inset
+
+ para 
+\begin_inset Formula $2,0$
+\end_inset
+
+) e na troca do inibidor para o de 
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  mais eficiente (
-\change_deleted 2029516212 1795992303
-η
-\change_inserted 2029516212 1795992303
-
 \begin_inset Formula $η$
 \end_inset
 
-
-\change_unchanged
  de 
-\change_deleted 2029516212 1795992306
-0,85
-\change_inserted 2029516212 1795992306
-
 \begin_inset Formula $0,85$
 \end_inset
 
-
-\change_unchanged
  para 
-\change_deleted 2029516212 1795992308
-0,93
-\change_inserted 2029516212 1795992308
-
 \begin_inset Formula $0,93$
 \end_inset
 
-
-\change_unchanged
 ).
  Vale perguntar à turma se essa simplificação do modelo é realista.
 \end_layout
 
 \begin_layout Subsection
-Exercício 5
-\change_inserted 2029516212 1795992313
- 
-\change_unchanged
-- Efeito da vazão
+Exercício 5 - Efeito da vazão
 \end_layout
 
 \begin_layout Standard
 Use 
-\change_deleted 2029516212 1795992330
-pH = 5,5
-\change_inserted 2029516212 1795992330
-
 \begin_inset Formula $pH=5,5$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 2029516212 1795992333
-CO₂ = 50 ppm
-\change_inserted 2029516212 1795992333
-
 \begin_inset Formula $CO₂=50ppm$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795992336
-temperatura = 60 °C
-\change_inserted 2029516212 1795992336
-
 \begin_inset Formula $temperatura=60°C$
 \end_inset
 
-
-\change_unchanged
 ,
  e varie a vazão.
 \end_layout
@@ -5933,7 +5992,10 @@ name "tab:Exercicio5"
 \begin_layout Plain Layout
 
 \series bold
-Vazão (m³/dia)
+\begin_inset Formula $Vazão(m³/dia)$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5944,7 +6006,11 @@ Vazão (m³/dia)
 \begin_layout Plain Layout
 
 \series bold
-Fator Fq
+Fator 
+\begin_inset Formula $F_{q}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5967,7 +6033,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-100
+\begin_inset Formula $100$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5976,7 +6045,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-1,1
+\begin_inset Formula $1,1$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -5985,36 +6057,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-157,10
-\end_layout
-
+\begin_inset Formula $157,10$
 \end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
 
-\begin_layout Plain Layout
-1.000
-\end_layout
 
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2,0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-285,63
 \end_layout
 
 \end_inset
@@ -6025,7 +6071,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-10.000
+\begin_inset Formula $1.000$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -6034,7 +6083,10 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-11,0
+\begin_inset Formula $2,0$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -6043,7 +6095,48 @@ Dose (ppm),
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.570,95
+\begin_inset Formula $285,63$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $10.000$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $11,0$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1.570,95$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -6071,7 +6164,11 @@ Fonte:
 Discussão:
  a dose é diretamente proporcional ao fator de vazão,
  o que reflete a ideia de que vazões altas removem o filme protetor e exigem mais produto.
- Peça ao estudante que verifique que Fq = 1 + vazão/1000 e que a taxa de corrosão não muda com a vazão,
+ Peça ao estudante que verifique que 
+\begin_inset Formula $F_{q}=1+vazão/1000$
+\end_inset
+
+ e que a taxa de corrosão não muda com a vazão,
  pois ela só afeta a dose.
 \end_layout
 
@@ -6085,16 +6182,10 @@ Como atividade final,
 
 \begin_layout Section
 Documentação para o desenvolvedor
-\change_inserted 2029516212 1795992387
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795992419
 Apresenta-se aqui a documentação para quem pretende atualizar ou modificar este software.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -6107,11 +6198,31 @@ Para compilar o projeto são necessários um compilador C++ compatível com o pa
 \family typewriter
 CMake
 \family default
- versão 3.27 ou superior e,
+ versão 
+\change_deleted 1771135964 1796057814
+3.27
+\change_inserted 1771135964 1796057814
+
+\begin_inset Formula $3.27$
+\end_inset
+
+
+\change_unchanged
+ ou superior e,
  para a interface gráfica,
  o 
 \family typewriter
-Qt 6
+Qt 
+\change_deleted 1771135964 1796057817
+6
+\change_inserted 1771135964 1796057817
+
+\begin_inset Formula $6$
+\end_inset
+
+
+\change_unchanged
+
 \family default
  com o módulo 
 \family typewriter
@@ -6123,8 +6234,18 @@ CMake
 \family default
  também aceita o 
 \family typewriter
-Qt 5
+Qt 
+\change_deleted 1771135964 1796057822
+5
+\change_inserted 1771135964 1796057822
+
 \family default
+
+\begin_inset Formula $5$
+\end_inset
+
+
+\change_unchanged
 ).
  Em sistemas Ubuntu e Debian,
  o Qt pode ser instalado com o pacote qt6-base-dev.
@@ -6179,10 +6300,6 @@ cmake -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/mingw_64" -B build
 \end_layout
 
 \begin_layout Standard
-
-\change_deleted 2029516212 1795992555
-O
-\change_unchanged
 O comando gera dois executáveis dentro da pasta 
 \emph on
 build
@@ -6197,8 +6314,10 @@ SoftwareDeCorrosao
 SoftwareCorrosaoGUI 
 \family default
 (interface gráfica).
+
+\change_deleted 1771135964 1796057643
  
-\change_inserted 2029516212 1795992568
+\change_unchanged
 
 \end_layout
 
@@ -6210,8 +6329,10 @@ Se o Qt não for encontrado,
 assets 
 \family default
 é copiada automaticamente para junto do executável da interface gráfica.
+
+\change_deleted 1771135964 1796057643
  
-\change_inserted 2029516212 1795992582
+\change_unchanged
 
 \end_layout
 
@@ -6319,16 +6440,14 @@ Como estender o sistema
 \begin_layout Standard
 Para adicionar um novo inibidor,
  siga quatro passos:
+
+\change_deleted 1771135964 1796057643
  
-\change_inserted 2029516212 1795992684
+\change_unchanged
 
 \end_layout
 
 \begin_layout Enumerate
-
-\change_deleted 2029516212 1795992687
-(1) 
-\change_unchanged
 criar em 
 \family typewriter
 Inibidor.h
@@ -6340,10 +6459,10 @@ Inibidor.cpp
 uma classe derivada de Inibidor,
  definindo nome,
  eficiência e descrição no construtor;
+
+\change_deleted 1771135964 1796057643
  
-\change_deleted 2029516212 1795992691
-(2) 
-\change_inserted 2029516212 1795992691
+\change_unchanged
 
 \end_layout
 
@@ -6355,12 +6474,10 @@ Tipo()
 e 
 \family typewriter
 EhAplicavel();
- 
-\change_deleted 2029516212 1795992694
 
-\family default
-(3) 
-\change_inserted 2029516212 1795992694
+\change_deleted 1771135964 1796057643
+ 
+\change_unchanged
 
 \end_layout
 
@@ -6371,20 +6488,15 @@ SeletorInibidor::Selecionar()
 \family default
 ,
  na posição de prioridade desejada;
- e 
-\change_inserted 2029516212 1795992723
+ e
+\change_deleted 1771135964 1796057643
+ 
+\change_unchanged
 
 \end_layout
 
 \begin_layout Enumerate
-
-\change_deleted 2029516212 1795992724
-(4) 
-\change_unchanged
 acrescentar os casos de teste correspondentes.
- 
-\change_inserted 2029516212 1795992735
-
 \end_layout
 
 \begin_layout Enumerate
@@ -6436,30 +6548,30 @@ reference "tab:ParametrosAjustaveis"
 ,
  que indica onde cada valor está programado.
  Depois de qualquer alteração,
- é necessário atualizar a Seção 2.2
-\change_inserted 2029516212 1795992790
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-
-\change_inserted 2029516212 1795992802
-coloque referencia cruzada
-\change_unchanged
-
-\end_layout
+ é necessário atualizar a 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:formulacao-teorica"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
 
 \end_inset
 
 
-\change_unchanged
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+coloque referencia cruzada
+\end_layout
+
+\end_inset
+
 ,
  o texto da aba Material de Apoio e os casos de teste do Capítulo 
-\change_deleted 2029516212 1795992823
-7
-\change_inserted 2029516212 1795992822
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Ciclos-Construcao-Implementacao"
@@ -6471,8 +6583,6 @@ tuple "list"
 
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -6561,7 +6671,17 @@ Constante b da exponencial de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796057885
 0,02
+\change_inserted 1771135964 1796057885
+
+\begin_inset Formula $0,02$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6596,7 +6716,27 @@ Limites de severidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-10 e 50
+
+\change_deleted 1771135964 1796057895
+10
+\change_inserted 1771135964 1796057896
+
+\begin_inset Formula $10$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796057899
+50
+\change_inserted 1771135964 1796057899
+
+\begin_inset Formula $50$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6618,7 +6758,17 @@ AnaliseCorrosao::DeterminarSeveridade
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fatores de severidade Fs
+Fatores de severidade 
+\change_deleted 1771135964 1796057882
+Fs
+\change_inserted 1771135964 1796057882
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6629,7 +6779,11 @@ Fatores de severidade Fs
 \begin_layout Plain Layout
 1,0;
  1,5;
- 2,5Cap7-Teste.lyx
+ 2,5
+\change_deleted 1771135964 1796057906
+Cap7-Teste.lyx
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6651,7 +6805,17 @@ AnaliseCorrosao::CalcularFatorSeveridade
 \begin_inset Text
 
 \begin_layout Plain Layout
-Limites e fatores de temperatura FT
+Limites e fatores de temperatura 
+\change_deleted 1771135964 1796057879
+FT
+\change_inserted 1771135964 1796057879
+
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6660,10 +6824,60 @@ Limites e fatores de temperatura FT
 \begin_inset Text
 
 \begin_layout Plain Layout
-40 e 80 °C;
- 1,0;
- 1,3;
- 1,8
+
+\change_deleted 1771135964 1796057913
+40
+\change_inserted 1771135964 1796057913
+
+\begin_inset Formula $40$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796057920
+80 °C
+\change_inserted 1771135964 1796057920
+
+\begin_inset Formula $80°C$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057931
+1,0
+\change_inserted 1771135964 1796057931
+
+\begin_inset Formula $1,0$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057934
+1,3
+\change_inserted 1771135964 1796057934
+
+\begin_inset Formula $1,3$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057939
+1,8
+\change_inserted 1771135964 1796057939
+
+\begin_inset Formula $1,8$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6685,7 +6899,17 @@ AnaliseCorrosao::CalcularFatorTemperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-Limiares e fatores Fc
+Limiares e fatores 
+\change_deleted 1771135964 1796057875
+Fc
+\change_inserted 1771135964 1796057875
+
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6694,11 +6918,81 @@ Limiares e fatores Fc
 \begin_inset Text
 
 \begin_layout Plain Layout
-H₂S > 10;
- CO₂ > 20;
- 2,0;
- 1,5;
- 1,0
+
+\change_deleted 1771135964 1796057945
+H₂S
+\change_inserted 1771135964 1796057945
+
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\change_unchanged
+ > 
+\change_deleted 1771135964 1796057963
+10
+\change_inserted 1771135964 1796057963
+
+\begin_inset Formula $10$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057954
+CO₂
+\change_inserted 1771135964 1796057954
+
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_unchanged
+ > 
+\change_deleted 1771135964 1796057958
+20
+\change_inserted 1771135964 1796057958
+
+\begin_inset Formula $20$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057967
+2,0
+\change_inserted 1771135964 1796057967
+
+\begin_inset Formula $2,0$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057973
+1,5
+\change_inserted 1771135964 1796057973
+
+\begin_inset Formula $1,5$
+\end_inset
+
+
+\change_unchanged
+;
+ 
+\change_deleted 1771135964 1796057976
+1,0
+\change_inserted 1771135964 1796057976
+
+\begin_inset Formula $1,0$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6733,7 +7027,25 @@ Critérios e eficiências dos inibidores
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796058008
 Tabela 6.4
+\change_inserted 1771135964 1796058008
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:7.4"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6760,7 +7072,17 @@ e
 \begin_inset Text
 
 \begin_layout Plain Layout
-Constante empírica K
+Constante empírica 
+\change_deleted 1771135964 1796057867
+K
+\change_inserted 1771135964 1796057867
+
+\begin_inset Formula $K$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6769,7 +7091,17 @@ Constante empírica K
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796058017
 0,1
+\change_inserted 1771135964 1796058017
+
+\begin_inset Formula $0,1$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6800,7 +7132,17 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796058021
 1 + vazão/1000
+\change_inserted 1771135964 1796058021
+
+\begin_inset Formula $1+vazão/1000$
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -6846,7 +7188,23 @@ da classe do inibidor e no método
 \family typewriter
 Selecionar() 
 \family default
-(Seção 6.4
+(
+\change_deleted 1771135964 1796058056
+Seção 6.4
+\change_inserted 1771135964 1796058056
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ciclo-3-inibidores-e-selecao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+
 \change_inserted 2029516212 1795992872
 
 \begin_inset Note Note
