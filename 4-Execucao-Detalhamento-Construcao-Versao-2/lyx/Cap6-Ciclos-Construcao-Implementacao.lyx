@@ -220,45 +220,12 @@ Ciclo 4:
 
 \begin_layout Itemize
 Ciclo 5:
- 
-\change_deleted 1771135964 1795981491
-O simulador 
-\change_inserted 1771135964 1795981502
-criação do software terminal
+ o software em modo terminal (console) integra as classes dos ciclos anteriores.
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795981540
 Ciclo 6:
- i
-\change_unchanged
-nterface gráfica engloba
-\change_inserted 1771135964 1795981547
-ndo
-\change_deleted 1771135964 1795981545
-m
-\change_unchanged
- todas as classes anteriormente desenvolvidas.
-\change_inserted 2029516212 1795950433
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-
-\change_inserted 2029516212 1795950449
-ciclo 5 software terminal;
- ciclo 6 interface gráfica
-\change_unchanged
-
-\end_layout
-
-\end_inset
-
-
-\change_unchanged
-
+ a interface gráfica reutiliza todas as classes anteriormente desenvolvidas.
 \end_layout
 
 \begin_layout Section
@@ -276,16 +243,21 @@ name "sec:ambiente-de-desenvolvimento-e-organizaca"
 O código foi desenvolvido em C++,
  com configurações de compilação para o padrão C++20,
  e é construído usando o CMake (versão mínima 3.27).
+
+\change_deleted 1771135964 1796074093
  
-\change_inserted 2029516212 1795950485
+\change_unchanged
 
 \end_layout
 
 \begin_layout Standard
 A interface gráfica é implementada usando o Qt 6 (no módulo Qt Widgets),
  onde o arquivo 
+\emph on
+CMakeLists.txt
 \family typewriter
-CMakeLists.txt 
+\emph default
+ 
 \family default
 tenta localizar o Qt 6 e,
  caso não o encontre,
@@ -294,13 +266,15 @@ tenta localizar o Qt 6 e,
  o projeto continuará compilando o executável de console,
  e apenas o alvo gráfico será omitido,
  com um aviso no registro do 
-\family typewriter
+\emph on
 CMake
-\family default
+\emph default
 .
  Esta decisão evita que a ausência de uma biblioteca de interface impeça o uso do núcleo de cálculo.
+
+\change_deleted 1771135964 1796074093
  
-\change_inserted 2029516212 1795950510
+\change_unchanged
 
 \end_layout
 
@@ -316,15 +290,15 @@ CMake Tools
 ,
  no ambiente Windows com o compilador MinGW-w64,
  e o diretório de compilação agrupa os dois executáveis (
-\family typewriter
-SoftwareDeCorrosao
-\family default
-,
+\emph on
+SoftwareDeCorrosao,
+
+\emph default
  de console,
  e 
-\family typewriter
+\emph on
 SoftwareCorrosaoGUI
-\family default
+\emph default
 ,
  com interface gráfica) junto com as bibliotecas do Qt necessárias para a execução.
 \end_layout
@@ -450,7 +424,7 @@ Ciclo
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Fluido.h / Fluido.cpp
 \end_layout
 
@@ -461,7 +435,7 @@ Fluido.h / Fluido.cpp
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Fluido
 \end_layout
 
@@ -492,7 +466,7 @@ Modelo
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao.h / .cpp
 \end_layout
 
@@ -503,7 +477,7 @@ AnaliseCorrosao.h / .cpp
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao
 \end_layout
 
@@ -534,7 +508,7 @@ Modelo
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Inibidor.h / Inibidor.cpp
 \end_layout
 
@@ -545,32 +519,19 @@ Inibidor.h / Inibidor.cpp
 
 \begin_layout Plain Layout
 
+\emph on
+Inibidor,
+ InibidorOrganico,
+ InibidorH2S,
+ InibidorCatodico,
+ InibidorGeral e SeletorInibidor
+\change_deleted 1771135964 1796074300
+
 \family typewriter
-Inibidor
-\family default
-,
+\emph default
  
-\family typewriter
-InibidorOrganico
-\family default
-,
- 
-\family typewriter
-InibidorH2S
-\family default
-,
- 
-\family typewriter
-InibidorCatodico
-\family default
-,
- 
-\family typewriter
-InibidorGeral 
-\family default
-e 
-\family typewriter
-SeletorInibidor
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -600,7 +561,7 @@ Inibidores
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 CalculadoraDosagem.h / .cpp
 \end_layout
 
@@ -611,7 +572,7 @@ CalculadoraDosagem.h / .cpp
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 CalculadoraDosagem
 \end_layout
 
@@ -641,8 +602,6 @@ Dosagem
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
 SimuladorCorrosao.h / .cpp e main.cpp
 \end_layout
 
@@ -653,10 +612,10 @@ SimuladorCorrosao.h / .cpp e main.cpp
 
 \begin_layout Plain Layout
 
-\family typewriter
-SimuladorCorrosao
-\family default
- e menu de console
+\change_deleted 1771135964 1796074423
+ 
+\change_unchanged
+SimuladorCorrosao E Menu de console
 \end_layout
 
 \end_inset
@@ -686,9 +645,13 @@ Aplicação
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 gui/MainWindow.h / .cpp,
- gui/main_gui.cpp e gui/Estilo.h
+ gui/main_gui.cpp 
+\emph default
+e
+\emph on
+ gui/Estilo.h
 \end_layout
 
 \end_inset
@@ -697,11 +660,7 @@ gui/MainWindow.h / .cpp,
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
-MainWindow
-\family default
-,
+MainWindow,
  ponto de entrada gráfico e folha de estilos
 \end_layout
 
@@ -720,13 +679,7 @@ Aplicação
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795982509
 6
-\change_deleted 1771135964 1795982508
-5
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -737,8 +690,6 @@ Aplicação
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
 gui/GraficoResultados.h / .cpp
 \end_layout
 
@@ -748,8 +699,6 @@ gui/GraficoResultados.h / .cpp
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
 GraficoResultados
 \end_layout
 
@@ -768,13 +717,7 @@ Visualização
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795982511
 6
-\change_deleted 1771135964 1795982510
-5
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -806,25 +749,25 @@ Quanto às convenções de código,
  métodos e atributos foram criados em português,
  com iniciais maiúsculas nos métodos (por exemplo,
  
-\family typewriter
-CalcularDose
-\family default
+\emph on
+CalculadoraDose
+\emph default
 ) e minúsculas nos atributos (por exemplo,
  
-\family typewriter
+\emph on
 taxaCorrosao
-\family default
+\emph default
 ).
  Os métodos de consulta estão declarados como 
-\family typewriter
+\emph on
 const
-\family default
+\emph default
 ,
  os objetos são passados por referência constante e os números são representados pelo tipo 
-\family typewriter
-double
-\family default
-,
+\emph on
+double,
+
+\emph default
  cumprindo assim o requisito RNF07.
  As constantes empíricas estão isoladas no código,
  sendo um exemplo a constante 
@@ -833,14 +776,21 @@ K
 \family default
  da dosagem,
  declarada como 
-\family typewriter
-constexpr 
-\family default
-na classe 
-\family typewriter
+\emph on
+constexpr
+\emph default
+ na classe 
+\emph on
 CalculadoraDosagem
+\family typewriter
+\emph default
+.
+\change_deleted 1771135964 1796074531
+Dosagem
 \family default
 .
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -857,33 +807,41 @@ name "sec:ciclo-1-propriedades-do-fluido"
 
 \begin_layout Standard
 O primeiro ciclo foi implementado pela classe 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
 ,
  que é o meio corrosivo.
- Ela guarda sete parâmetros de entrada (pH,
- CO₂,
- H₂S,
+ Ela guarda sete parâmetros de entrada (
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ 
+\begin_inset Formula $CO₂$
+\end_inset
+
+,
+ 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
  salinidade,
  temperatura,
  pressão e vazão) e fornece um construtor padrão,
  um construtor completo,
  métodos de leitura e de modificação e o método privado 
-\family typewriter
-Validar()
-\family default
+\emph on
+Validar( )
+\emph default
 ,
  que valida os valores.
  O construtor padrão cria um fluido neutro com 
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_inserted 1771135964 1795981585
- 7
-\change_unchanged
-,
+ 7,
  temperatura de 
 \begin_inset Formula $25°C$
 \end_inset
@@ -904,10 +862,10 @@ Validar()
 
 ,
  salinidade ou vazão.
- O construtor completo chama 
-\family typewriter
-Validar()
-\family default
+ O construtor completo chama
+\emph on
+ Validar( )
+\emph default
  antes de terminar,
  de modo que não é possível criar um objeto Fluido com dados inválidos.
  Esse é o ponto de atendimento do requisito RF02 e a base para o tratamento de erros descrito na Seção 
@@ -922,11 +880,6 @@ nolink "false"
 \end_inset
 
 .
-
-\change_deleted 1771135964 1795981568
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -1363,7 +1316,7 @@ Fonte:
 
 \change_inserted 2029516212 1795951086
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -1493,14 +1446,12 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1771135964 1795982542
 O uso de exceções para sinalizar dados inválidos foi uma opção didática.
  Com ela,
  a detecção do erro fica concentrada na classe 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
 ,
  que conhece as regras físicas dos parâmetros,
  enquanto o tratamento fica a cargo da camada de apresentação,
@@ -1577,9 +1528,9 @@ Importante ressaltar o comportamento frente aos valores limites.
 \end_inset
 
  negativa geram uma exceção do tipo 
-\family typewriter
+\emph on
 std::invalid_argument
-\family default
+\emph default
 ,
  que é tratada pela camada de apresentação e convertida em uma mensagem para o usuário,
  não causando o encerramento do programa.
@@ -1642,8 +1593,11 @@ nolink "false"
  básico gere uma taxa negativa.
  Por último,
  o método 
+\emph on
+PressaoParcialCO2( )
 \family typewriter
-PressaoParcialCO2() 
+\emph default
+ 
 \family default
 resulta no produto entre a concentração de 
 \begin_inset Formula $CO₂$
@@ -1655,20 +1609,19 @@ resulta no produto entre a concentração de
 
 \begin_layout Standard
 Foram encontrados dois problemas com esse ciclo.
- O primeiro é que os métodos de modificação (
+ O primeiro é que os métodos de modificação 
+\emph on
+(DefinirPH,
+ DefinirCO2
 \family typewriter
-DefinirPH
-\family default
 ,
- 
-\family typewriter
-DefinirCO2
 \family default
-,
- etc.) mudam o valor e depois chamam 
-\begin_inset Formula $Validar();$
-\end_inset
-
+etc.
+\emph default
+) mudam o valor e depois chamam 
+\emph on
+Validar( )
+\emph default
  se o valor for inválido,
  a exceção é gerada,
  mas o objeto continua com o valor rejeitado.
@@ -1709,9 +1662,9 @@ name "sec:ciclo-2-analise-de-corrosao"
 \begin_layout Standard
 No segundo ciclo,
  foi criado um objeto 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
  que engloba as regras da Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -1725,20 +1678,20 @@ nolink "false"
 
 .
  O objeto 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
  recebe o fluido como referência constante e executa o método 
-\family typewriter
-Analisar()
-\family default
+\emph on
+Analisar( )
+\emph default
  durante a sua construção,
  para que no momento em que ele seja criado,
  ele já possua todos os dados calculados e não haja problemas em consultar um resultado ainda não calculado.
  O método 
-\family typewriter
-Analisar()
-\family default
+\emph on
+Analisar( )
+\emph default
  chama,
  em sequência,
  o cálculo da taxa base,
@@ -1760,6 +1713,8 @@ tuple "list"
 \end_inset
 
  mostra a essência dessa classe.
+\change_inserted 1771135964 1796074906
+
 \end_layout
 
 \begin_layout Standard
@@ -2097,37 +2052,19 @@ Tipo de corrosão
 
 \begin_layout Plain Layout
 
-\change_deleted 1771135964 1795981704
-
 \family typewriter
-H
-\change_deleted 2029516212 1795951463
-₂
-\change_inserted 1771135964 1795981704
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  > 10
 \end_layout
 
 \begin_layout Plain Layout
 
-\change_deleted 1771135964 1795981710
-
 \family typewriter
-CO
-\change_deleted 2029516212 1795951467
-₂
-\change_inserted 1771135964 1795981710
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  > 20
 \end_layout
 
@@ -2178,33 +2115,19 @@ Severidade
 
 \begin_layout Plain Layout
 
-\change_deleted 1771135964 1795981728
-
 \family typewriter
-CR_base
-\change_inserted 1771135964 1795981728
-
 \begin_inset Formula $CR_{base}$
 \end_inset
 
-
-\change_unchanged
  < 10
 \end_layout
 
 \begin_layout Plain Layout
 
-\change_deleted 1771135964 1795981751
-
 \family typewriter
-CR_base
-\change_inserted 1771135964 1795981751
-
 \begin_inset Formula $CR_{base}$
 \end_inset
 
-
-\change_unchanged
  < 50
 \end_layout
 
@@ -2237,7 +2160,11 @@ Alta (Fs = 2,5)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fator térmico FT
+Fator térmico 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -2246,21 +2173,24 @@ Fator térmico FT
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $T<40$
+\end_inset
 
-\family typewriter
-T < 40
+
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset Formula $40≤T≤80$
+\end_inset
 
-\family typewriter
-40 ≤ T ≤ 80
+
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset Formula $T>80$
+\end_inset
 
-\family typewriter
-T > 80
+
 \end_layout
 
 \end_inset
@@ -2269,20 +2199,14 @@ T > 80
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
 1,0
 \end_layout
 
 \begin_layout Plain Layout
-
-\family typewriter
 1,3
 \end_layout
 
 \begin_layout Plain Layout
-
-\family typewriter
 1,8
 \end_layout
 
@@ -2294,7 +2218,11 @@ T > 80
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fator corrosivo Fc
+Fator corrosivo 
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -2303,15 +2231,17 @@ Fator corrosivo Fc
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $H_{2}S>10$
+\end_inset
 
-\family typewriter
-H₂S > 10
+
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset Formula $CO_{2}>20$
+\end_inset
 
-\family typewriter
-CO₂ > 20
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -2324,20 +2254,14 @@ demais casos
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
 2,0
 \end_layout
 
 \begin_layout Plain Layout
-
-\family typewriter
 1,5
 \end_layout
 
 \begin_layout Plain Layout
-
-\family typewriter
 1,0
 \end_layout
 
@@ -2367,25 +2291,17 @@ Fonte:
 \begin_layout Standard
 Para que se possa entender melhor o encadeamento,
  veja a Amostra 1 do software
-\change_inserted 2029516212 1795951626
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795951648
 amostra do software?
  amostra do teste 1?
  a amostra não pertence ao software
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
  (pH 5,50;
  CO2 60 ppm;
  H2S 25 ppm;
@@ -2400,11 +2316,31 @@ amostra do software?
 \end_inset
 
 ,
- a severidade é Alta e Fs = 2,5.
- Uma vez que a temperatura se encontra na faixa de 40 °C a 80 °C,
- então FT = 1,3 e uma vez que o H2S excede 10 ppm,
+ a severidade é Alta e 
+\begin_inset Formula $F_{s}=2,5$
+\end_inset
+
+.
+ Uma vez que a temperatura se encontra na faixa de 
+\begin_inset Formula $40°C$
+\end_inset
+
+ a 
+\begin_inset Formula $80°C$
+\end_inset
+
+,
+ então 
+\begin_inset Formula $F_{T}=1,3$
+\end_inset
+
+e uma vez que o H2S excede 10 ppm,
  então o tipo é Sour e Fc = 2,0.
- A taxa final será de 330,24 × 2,5 × 1,3 × 2,0 ≈ 2.146,54.
+ A taxa final será de 
+\begin_inset Formula $330,24×2,5×1,3×2,0≈2.146,54$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -2436,25 +2372,40 @@ nolink "false"
 \end_inset
 
 ,
- já são multiplicadas a taxa base por Fs,
- FT e Fc,
+ já são multiplicadas a taxa base por 
+\begin_inset Formula $F_{s}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+ e 
+\begin_inset Formula $F_{c}$
+\end_inset
+
+,
  de modo explícito e,
  caso a taxa final fosse usada em vez da taxa base,
  estes fatores seriam aplicados duas vezes.
  Portanto,
  a 
+\emph on
+CalculadoraDosagem
 \family typewriter
-CalculadoraDosagem 
+\emph default
+ 
 \family default
 chama 
-\family typewriter
-TaxaCorrosao()
-\family default
-,
+\emph on
+TaxaCorrosao( )
+\emph default
+ ,
  e não 
-\family typewriter
-TaxaCorrosaoFinal()
-\family default
+\emph on
+TaxaCorrosaoFinal( )
+\emph default
 .
 \end_layout
 
@@ -2465,36 +2416,20 @@ Ainda cabe ressaltar uma deficiência de implementação:
  o que funciona,
  mas depende de uma grafia exata,
  inclusive do acento.
-
-\change_deleted 1771135964 1795982650
- Uma melhoria interessante seria trocar essas constantes de cadeia de caracteres por um tipo enumerado,
- o que eliminaria essa dependência e o risco de erro de digitação nas modificações futuras.
-\change_inserted 2029516212 1795951697
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795951711
 coloque em trabalhos futuros o uso de enumerações
-\change_inserted 1771135964 1795982644
-
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795982645
 Uma melhoria interessante seria trocar essas constantes de cadeia de caracteres por um tipo enumerado,
  o que eliminaria essa dependência e o risco de erro de digitação nas modificações futuras
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2512,42 +2447,41 @@ name "sec:ciclo-3-inibidores-e-selecao"
 
 \begin_layout Standard
 No terceiro ciclo foi implementado a hierarquia de inibidores,
- que é onde a orientação a objetos aparece mais claramente no projeto.
- A classe 
-\family typewriter
+ que é onde a orientação a objetos aparece mais claramente no projeto.A classe 
+\emph on
 Inibidor
-\family default
+\emph default
  é abstrata:
  possui o nome,
  a eficiência e a descrição,
  tem destrutor virtual e declara dois métodos virtuais puros 
-\family typewriter
-Tipo()
-\family default
+\emph on
+Tipo( )
+\emph default
  e 
-\family typewriter
-EhAplicavel()
-\family default
+\emph on
+EhAplicavel( )
+\emph default
 ,
  que devem ser implementados por cada classe derivada.
  As quatro classes concretas (
-\family typewriter
+\emph on
 InibidorOrganico
-\family default
+\emph default
 ,
  
-\family typewriter
+\emph on
 InibidorH2S
-\family default
+\emph default
 ,
  
-\family typewriter
+\emph on
 InibidorCatodico 
-\family default
+\emph default
 e 
-\family typewriter
+\emph on
 InibidorGeral
-\family default
+\emph default
 ) fixam,
  em seus construtores,
  o nome,
@@ -2631,7 +2565,6 @@ name "tab:7.4"
 \align center
 
 \series bold
-\size footnotesize
 Ordem
 \end_layout
 
@@ -2644,7 +2577,6 @@ Ordem
 \align center
 
 \series bold
-\size footnotesize
 Classe
 \end_layout
 
@@ -2657,8 +2589,10 @@ Classe
 \align center
 
 \series bold
-\size footnotesize
-η
+\begin_inset Formula $\eta$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -2670,7 +2604,6 @@ Classe
 \align center
 
 \series bold
-\size footnotesize
 Critério de aplicabilidade
 \end_layout
 
@@ -2683,7 +2616,6 @@ Critério de aplicabilidade
 \align center
 
 \series bold
-\size footnotesize
 Descrição no código
 \end_layout
 
@@ -2695,8 +2627,6 @@ Descrição no código
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 1
 \end_layout
 
@@ -2707,8 +2637,7 @@ Descrição no código
 
 \begin_layout Plain Layout
 
-\family typewriter
-\size footnotesize
+\emph on
 InibidorH2S
 \end_layout
 
@@ -2718,9 +2647,6 @@ InibidorH2S
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
-\size footnotesize
 0,93
 \end_layout
 
@@ -2730,12 +2656,10 @@ InibidorH2S
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $H₂S>10ppm$
+\begin_inset Formula $H_{2}S>10$
 \end_inset
 
-
+ ppm
 \end_layout
 
 \end_inset
@@ -2744,9 +2668,15 @@ InibidorH2S
 \begin_inset Text
 
 \begin_layout Plain Layout
+Indicado para ambientes 
+\emph on
+sour
+\emph default
+ com presença significativa de 
+\begin_inset Formula $H_{2}S$
+\end_inset
 
-\size footnotesize
-Indicado para ambientes sour com presença significativa de H₂S.
+.
 \end_layout
 
 \end_inset
@@ -2757,8 +2687,6 @@ Indicado para ambientes sour com presença significativa de H₂S.
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 2
 \end_layout
 
@@ -2769,8 +2697,7 @@ Indicado para ambientes sour com presença significativa de H₂S.
 
 \begin_layout Plain Layout
 
-\family typewriter
-\size footnotesize
+\emph on
 InibidorOrganico
 \end_layout
 
@@ -2780,9 +2707,6 @@ InibidorOrganico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
-\size footnotesize
 0,85
 \end_layout
 
@@ -2792,9 +2716,11 @@ InibidorOrganico
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $CO_{2}>20$
+\end_inset
 
-\size footnotesize
-\begin_inset Formula $CO₂>20ppmepH<6$
+ ppm e 
+\begin_inset Formula $pH<6$
 \end_inset
 
 
@@ -2806,8 +2732,6 @@ InibidorOrganico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 Forma filme adsorvido na superfície metálica,
  reduzindo o contato metal-fluido.
 \end_layout
@@ -2820,8 +2744,6 @@ Forma filme adsorvido na superfície metálica,
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 3
 \end_layout
 
@@ -2832,8 +2754,7 @@ Forma filme adsorvido na superfície metálica,
 
 \begin_layout Plain Layout
 
-\family typewriter
-\size footnotesize
+\emph on
 InibidorCatodico
 \end_layout
 
@@ -2843,9 +2764,6 @@ InibidorCatodico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
-\size footnotesize
 0,80
 \end_layout
 
@@ -2855,12 +2773,7 @@ InibidorCatodico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $Salinidade>15.000ppm$
-\end_inset
-
-
+Salinidade > 15.000 ppm
 \end_layout
 
 \end_inset
@@ -2869,8 +2782,6 @@ InibidorCatodico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 Reduz a reação catódica,
  sendo indicado para ambientes de alta salinidade.
 \end_layout
@@ -2883,8 +2794,6 @@ Reduz a reação catódica,
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 4
 \end_layout
 
@@ -2895,8 +2804,7 @@ Reduz a reação catódica,
 
 \begin_layout Plain Layout
 
-\family typewriter
-\size footnotesize
+\emph on
 InibidorGeral
 \end_layout
 
@@ -2906,9 +2814,6 @@ InibidorGeral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\family typewriter
-\size footnotesize
 0,70
 \end_layout
 
@@ -2918,8 +2823,6 @@ InibidorGeral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 Sempre verdadeiro
 \end_layout
 
@@ -2929,8 +2832,6 @@ Sempre verdadeiro
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\size footnotesize
 Aplicado em cenários leves ou como alternativa padrão.
 \end_layout
 
@@ -3055,9 +2956,9 @@ Fonte:
 
 \begin_layout Standard
 A seleção do inibidor é feita pelo método estático 
-\family typewriter
-SeletorInibidor::Selecionar()
-\family default
+\emph on
+SeletorInibidor::Selecionar( )
+\emph default
 ,
  que testa os critérios pela ordem de importância deles e retorna o primeiro que for verdadeiro (Código 
 \begin_inset CommandInset ref
@@ -3072,10 +2973,14 @@ tuple "list"
 \end_inset
 
 ).
- O retorno é um 
-\family typewriter
+ O retorno é um
+\change_deleted 1771135964 1796075849
+ 
+\change_unchanged
+ 
+\emph on
 std::unique_ptr<Inibidor>
-\family default
+\emph default
 ,
  isto é,
  um ponteiro inteligente que transfere a posse do objeto para quem chama a função.
@@ -3083,32 +2988,15 @@ std::unique_ptr<Inibidor>
  o objeto que retorna pode ser de qualquer classe derivada (polimorfismo) e a memória é liberada automaticamente quando o ponteiro sai de escopo,
  sem delete manual e sem risco de vazamento.
  
-\change_inserted 2029516212 1795952647
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795952709
 você deveria comentar os testes somente lá na frente poderia colocar aqui no capítulo de teste veremos o efeito da ordem de importância
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_deleted 1771135964 1795982702
-Os testes mostram o efeito da ordem de importância:
- na Amostra 2,
- a salinidade (120.000 ppm) satisfaria o critério catódico,
- mas o critério do inibidor orgânico,
- testado antes,
- é verdadeiro e prevalece;
- na Amostra 7,
- os três critérios são verdadeiros ao mesmo tempo e vence o inibidor para H₂S.
-\change_inserted 1771135964 1795982744
 No Capítulo 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3123,8 +3011,6 @@ tuple "list"
 
  será verificado o efeito dessa ordem de importância,
  em amostras nas quais mais de um critério é satisfeito ao mesmo tempo.
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -3206,30 +3092,31 @@ Deve-se fazer uma consideração de
 design
 \emph default
 :
- os limites de cada parâmetro de seleção ocorrem duas vezes no programa (nos métodos 
-\family typewriter
-EhAplicavel() 
-\family default
+ os limites de cada parâmetro de seleção ocorrem duas vezes no programa ,
+ nos métodos 
+\emph on
+EhAplicavel( ) 
+\emph default
 e 
-\family typewriter
-Selecionar()
-\family default
-.
- Desde que sejam sempre mantidos idênticos,
+\emph on
+Selecionar( )
+\emph default
+Desde que sejam sempre mantidos idênticos,
  não haverá problema,
  porém há o perigo de incompatibilidade quando algum deles for modificado posteriormente.
  Como melhoria,
  pode-se implementar o selecionador para que este busque uma série de inibidores ordenados e escolha aquele cujo 
+\emph on
+EhAplicavel( )
 \family typewriter
-EhAplicavel() 
+\emph default
+ 
 \family default
 retornar verdadeiro,
  desta forma,
  cada regra é definida num só lugar.
  No entanto,
- preferiu-se deixar a versão atual por ser mais clara de ser lida e de ser seguida no diagrama de atividades
-\change_inserted 1771135964 1795982791
-,
+ preferiu-se deixar a versão atual por ser mais clara de ser lida e de ser seguida no diagrama de atividades,
  a unificação das regras foi incluída como sugestão de trabalho futuro (Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3243,25 +3130,15 @@ tuple "list"
 \end_inset
 
 ).
-\change_deleted 1771135964 1795982773
-.
-\change_inserted 2029516212 1795952782
-
 \begin_inset Note Note
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795952791
 coloque em trabalhos futuros
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -3279,10 +3156,10 @@ name "sec:ciclo-4-calculo-da-dosagem"
 
 \begin_layout Standard
 Durante o quarto ciclo foi criada a classe 
-\family typewriter
-CalculadoraDosagem
-\family default
-,
+\emph on
+CalculadoraDosagem,
+
+\emph default
  que agrupa os dados dos três ciclos precedentes para determinar a dose a partir da equação 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3297,29 +3174,28 @@ nolink "false"
 .
  O cálculo não tem dependência de estados internos,
  por isso a classe possui apenas métodos estáticos e a constante empírica 
-\change_inserted 2029516212 1795952813
-
 \begin_inset Formula $K=0,1$
 \end_inset
 
-
-\change_unchanged
- é declarada como 
-\family typewriter
-constexpr
-\family default
+ é declarada como
+\emph on
+ constexpr
+\emph default
  em um único local.
  O método 
-\family typewriter
-CalcularDose()
-\family default
+\emph on
+CalcularDose( )
+\emph default
  recebe como parâmetros o fluido,
  a análise e o inibidor.
  Antes de fazer o cálculo,
  o método verifica a eficiência do inibidor,
- lançando uma exceção do tipo 
+ lançando uma exceção do tipo
+\emph on
+ std::invalid_argument
 \family typewriter
-std::invalid_argument 
+\emph default
+ 
 \family default
 se ela for igual ou inferior a zero,
  prevenindo dessa forma tanto uma divisão por zero quanto uma dose negativa.
@@ -3334,10 +3210,10 @@ nolink "false"
 
 \end_inset
 
- é obtido pelo método 
-\family typewriter
-FatorDeVazao()
-\family default
+ é obtido pelo método
+\emph on
+ FatorDeVazao( )
+\emph default
 ,
  público devido à sua utilização nos relatórios e nos gráficos.
 \end_layout
@@ -3442,11 +3318,35 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-Considerando ainda o caso da Amostra 1,
- a vazão de 5.000 m³/dia resulta em Fq = 1 + 5000/1000 = 6,0,
- e o inibidor escolhido é o de H₂S,
- sendo η = 0,93.
- A dose será então Dose = (0,1 × 330,24 × 2,5 × 1,3 × 2,0 × 6,0) / 0,93 ≈ 1.384,86 ppm,
+Considerando ainda o caso da Amostra 
+\begin_inset Formula $1$
+\end_inset
+
+,
+ a vazão de 
+\begin_inset Formula $5.000m³/dia$
+\end_inset
+
+ resulta em
+\begin_inset Formula $Fq=1+5000/1000=6,0$
+\end_inset
+
+,
+ e o inibidor escolhido é o de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ sendo 
+\begin_inset Formula $η=0,93$
+\end_inset
+
+.
+ A dose será então
+\begin_inset Formula $Dose=(0,1×330,24×2,5×1,3×2,0×6,0)/0,93≈1.384,86ppm$
+\end_inset
+
+,
  exatamente como se calcula manualmente na Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3461,8 +3361,20 @@ nolink "false"
 .
  Essa coincidência também evidencia a abrangência do modelo:
  nas amostras padrão,
- a dose muda de 0,58 ppm (Amostra 4,
- condição suave) para 17.293,09 ppm (Amostra 7,
+ a dose muda de 0,58 ppm (Amostra 
+\begin_inset Formula $4$
+\end_inset
+
+,
+ condição suave) para 
+\begin_inset Formula $17.293,09ppm$
+\end_inset
+
+ (Amostra 
+\begin_inset Formula $7$
+\end_inset
+
+,
  condição extrema),
  demonstrando que o programa responde em proporção à severidade do ambiente.
  Os ppm da condição extrema são muito maiores do que o que se usa normalmente no campo,
@@ -3483,13 +3395,7 @@ nolink "false"
 
 \begin_layout Section
 Ciclo 5:
- simulador 
-\change_deleted 1771135964 1795982852
-e apresentação dos resultados
-\change_inserted 1771135964 1795982859
-em modo terminal 
-\change_unchanged
-
+ simulador em modo terminal 
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:ciclo-5-simulador-e-apresentacao-dos-res"
@@ -3500,37 +3406,7 @@ name "sec:ciclo-5-simulador-e-apresentacao-dos-res"
 \end_layout
 
 \begin_layout Standard
-O quinto ciclo agregou os módulos 
-\change_deleted 1771135964 1795982898
-do ciclo anterior em um software viável,
- que foi segmentado em três componentes:
- o console-simulador,
- a interface gráfica baseada em Qt e o painel gráfico.
- Os testes e a documentação desse ciclo estão nos Capítulos 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Teste"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Documentacao-Desenvolvedor"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-.
-\change_inserted 1771135964 1795982898
-dos ciclos anteriores em um software executável em modo terminal (console),
+O quinto ciclo agregou os módulos dos ciclos anteriores em um software executável em modo terminal (console),
  coordenado pela classe 
 \family typewriter
 SimuladorCorrosao
@@ -3551,8 +3427,6 @@ tuple "list"
 \end_inset
 
 )
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -3567,66 +3441,65 @@ name "subsec:simulador-e-execucao-em-console"
 \end_layout
 
 \begin_layout Standard
-A classe 
-\family typewriter
+A classe
+\change_deleted 1771135964 1796076252
+ 
+\change_unchanged
+ 
+\emph on
 SimuladorCorrosao 
-\family default
+\emph default
 é a que coordena o fluxo de execução.
  O método estático 
-\family typewriter
-AmostrasPadrao()
-\family default
+\emph on
+AmostrasPadrao( )
+\emph default
  devolve um array com as sete amostras de referência,
  e esse conjunto é a única fonte de dados de amostras:
  tanto o menu de console quanto a interface gráfica o usam,
  o que evita que os dois executáveis tenham dados diferentes.
  O método 
-\family typewriter
-Executar() 
-\family default
+\emph on
+Executar( ) 
+\emph default
 passa por todas as amostras e,
  para cada uma,
  imprime o resumo do fluido,
  da corrosão,
  do inibidor e da dosagem;
  o método 
-\family typewriter
-ExecutarInterativo()
-\family default
+\emph on
+ExecutarInterativo( )
+\emph default
  pede os sete parâmetros ao usuário,
  valida a leitura e permite repetir a entrada em caso de erro.
  Os métodos de impressão são privados,
  porque fazem parte da apresentação e não da regra de negócio.
  O arquivo 
+\emph on
+main.cpp
 \family typewriter
-main.cpp 
+\emph default
+ 
 \family default
 mostra um menu com três opções (amostras padrão,
  dados informados pelo usuário e sair) e,
  no Windows,
  muda o console para UTF-8,
- o que resolveu o problema de exibição de acentos e do símbolo de grau que acontecia na página de código padrão.
-\change_inserted 1771135964 1795982993
-.
+ o que resolveu o problema de exibição de acentos e do símbolo de grau que acontecia na página de código padrão..
  Isso ocorre porque os arquivos-fonte podem ser salvos em diferentes codificações de caracteres e,
  na compilação,
  os textos com acentos mantêm a codificação em que o arquivo foi salvo.
  Para que os acentos sejam exibidos corretamente,
  a codificação dos arquivos-fonte (UTF-8,
  neste projeto) deve ser a mesma utilizada pelo terminal.
-\change_inserted 2029516212 1795953041
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795953102
 o código pode ser salvo usando diferentes codificacoes;
  quando compilado os acentos usam a codificação salva;
  para não ter problemas o terminal e a codificação de caracteres do código deve ser a mesma.
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -3651,8 +3524,6 @@ name "sec:ciclo-6-interface-grafica"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1771135964 1795983055
 O sexto ciclo acrescentou a interface gráfica ao software,
  reutilizando todas as classes desenvolvidas nos ciclos anteriores.
  Foi o ciclo mais trabalhoso e demorado do projeto,
@@ -3682,8 +3553,6 @@ nolink "false"
 \end_inset
 
 .
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -3718,10 +3587,13 @@ coloque como ciclo 6;
 
 \begin_layout Standard
 A interface gráfica foi feita em cima do Qt Widgets,
- tendo como centro a classe 
+ tendo como centro a classe
 \family typewriter
-MainWindow
+ 
 \family default
+\emph on
+MainWindow
+\emph default
  que junta cinco abas:
  Formulário,
  Amostras Padrão,
@@ -3743,27 +3615,27 @@ nolink "false"
 .
  Esta igualdade foi pensada desde o começo do projeto:
  o 
-\family typewriter
-MontarFluido() 
-\family default
+\emph on
+MontarFluido( ) 
+\emph default
 faz o objeto 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
  e portanto faz a mesma validação que o console,
  e o 
-\family typewriter
-GerarRelatorioHtml() 
-\family default
+\emph on
+GerarRelatorioHtml( ) 
+\emph default
 e o 
-\family typewriter
-AtualizarPainelGraficos() 
-\family default
+\emph on
+AtualizarPainelGraficos( ) 
+\emph default
 fazem a análise,
  a escolha e a dosagem um depois do outro.
  Então,
  se uma regra mudar numa classe do núcleo,
- ela vai valer para todas as maneiras de entrar com dados.
+ ela vai valer para todas as maneiras de entrar com dados
 \end_layout
 
 \begin_layout Standard
@@ -3777,10 +3649,9 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../imagens/cap6-fluxo-dados-interface.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/cap6-fluxo-dados-interface.png.png
 	width 100text%
 	height 80theight%
-	keepAspectRatio
 
 \end_inset
 
@@ -4213,7 +4084,11 @@ name "subsec:painel-de-graficos"
 \end_layout
 
 \begin_layout Standard
-Os gráficos são gerados diretamente pela classe GraficoResultados (uma subclasse da classe QWidget),
+Os gráficos são gerados diretamente pela classe 
+\emph on
+GraficoResultados
+\emph default
+ (uma subclasse da classe QWidget),
  usando a classe QPainter,
  sem o uso do módulo Qt Charts.
  Esta opção reduz as dependências de instalação,
@@ -4318,29 +4193,8 @@ name "subsec:escopo-implementado-e-limitacoes-do-cicl"
 \end_layout
 
 \begin_layout Standard
-É Importante
-\change_deleted 1771135964 1795981847
- 
-\change_unchanged
- de
-\change_inserted 1771135964 1795983119
-limitar
-\change_deleted 1771135964 1795983115
-finir
-\change_unchanged
- o que foi produzido pelo 
-\change_deleted 1771135964 1795983125
-quinto 
-\change_inserted 1771135964 1795983129
-sexto 
-\change_unchanged
-ciclo.
+É importante delimitar o que foi produzido pelo sexto ciclo.
  A representação visual obtida é a interpretação gráfica de um cenário de cada vez.
-
-\change_deleted 1771135964 1795981847
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -4506,9 +4360,9 @@ Critério de aceite
 
 \begin_layout Plain Layout
 Classe 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
  com validação e valores derivados
 \end_layout
 
@@ -4539,9 +4393,9 @@ Parâmetros válidos aceitos e inválidos rejeitados
 
 \begin_layout Plain Layout
 Classe 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
  com taxa,
  tipo,
  severidade e fatores
@@ -4574,7 +4428,7 @@ Resultados iguais aos do cálculo de referência
 
 \begin_layout Plain Layout
 Hierarquia de inibidores e 
-\family typewriter
+\emph on
 SeletorInibidor
 \end_layout
 
@@ -4605,9 +4459,9 @@ Inibidor conforme a ordem e os critérios definidos
 
 \begin_layout Plain Layout
 Classe 
-\family typewriter
+\emph on
 CalculadoraDosagem
-\family default
+\emph default
  com exceção para 
 \begin_inset Formula $η≤0$
 \end_inset
@@ -4641,14 +4495,7 @@ Dose conforme a equação e exceção para eficiência inválida
 \begin_inset Text
 
 \begin_layout Plain Layout
-Simulador
-\change_inserted 1771135964 1795983178
- e menu em modo terminal
-\change_deleted 1771135964 1795983174
-,
- interface gráfica Qt e painel de gráficos
-\change_unchanged
-
+Simulador e menu em modo terminal
 \end_layout
 
 \end_inset
@@ -4657,48 +4504,35 @@ Simulador
 \begin_inset Text
 
 \begin_layout Plain Layout
-Simulações
-\change_inserted 1771135964 1795983209
- e resultados em modo terminal
-\change_deleted 1771135964 1795983206
-,
- resultados e gráficos pela interface
-\change_unchanged
-
+Simulações e resultados em modo terminal
 \end_layout
 
 \end_inset
 </cell>
 </row>
-<row change="inserted 1771135964 1795981427">
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795983161
 6
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795983191
 Interface gráfica Qt e painel de gráficos
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795983219
 Simulações,
  resultados e gráficos pela interface
 \end_layout
@@ -4727,13 +4561,7 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-Com o encerramento do Ciclo 
-\change_inserted 1771135964 1795983229
-6
-\change_deleted 1771135964 1795983228
-5
-\change_unchanged
-,
+Com o encerramento do Ciclo 6,
  o software passou a atender os requisitos funcionais RF01 a RF09.
  O requisito RF09,
  de gráfico comparativo dos fatores,

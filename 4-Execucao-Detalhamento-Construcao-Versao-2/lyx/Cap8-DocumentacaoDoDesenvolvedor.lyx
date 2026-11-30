@@ -181,11 +181,6 @@ O Software Educacional para Análise e Seleção de Inibidores de Corrosão é u
  da caracterização do ambiente,
  da identificação do tipo de corrosão predominante,
  da seleção do inibidor mais adequado e de sua dosagem.
-
-\change_deleted 1771135964 1796056518
- 
-\change_inserted 2029516212 1795989775
-
 \end_layout
 
 \begin_layout Standard
@@ -244,14 +239,12 @@ Requisitos para execução do programa
 
 \begin_layout Standard
 A versão para Windows acompanha uma pasta pronta para o uso,
- que contém os dois executáveis e as bibliotecas do Qt necessárias para funcionamento do programa
-\change_inserted 2029516212 1795989864
- e o manual do usuário
-\change_unchanged
-.
+ que contém os dois executáveis e as bibliotecas do Qt necessárias para funcionamento do programa e o manual do usuário.
  Não se faz necessário instalar nada.
+
+\change_deleted 1771135964 1796077863
  
-\change_inserted 2029516212 1795989871
+\change_unchanged
 
 \end_layout
 
@@ -263,34 +256,24 @@ Para executar a interface gráfica:
 Copie a pasta completa do programa para o computador,
  sem separar o executável dos demais arquivos.
  As bibliotecas (arquivos com extensão .dll) e a pasta 
-\family typewriter
+\emph on
 assets
-\family default
+\emph default
 ,
  que guarda o logotipo da UENF,
- precisam ficar ao lado d
-\change_deleted 2029516212 1795989889
-i
-\change_inserted 2029516212 1795989889
-o
-\change_unchanged
- executável.
+ precisam ficar ao lado do executável.
 \end_layout
 
 \begin_layout Enumerate
 Dê um clique duplo no arquivo 
-\family typewriter
+\emph on
 SoftwareCorrosaoGUI.exe
-\family default
+\emph default
 .
 \end_layout
 
 \begin_layout Enumerate
-Aguarde a abertura da janela “Software Educacional
-\change_inserted 2029516212 1795989904
- 
-\change_unchanged
-- Análise e Seleção de Inibidores de Corrosão”.
+Aguarde a abertura da janela “Software Educacional - Análise e Seleção de Inibidores de Corrosão”.
  A janela abre com 1180 x 780 pixels e pode ser redimensionada,
  com tamanho mínimo de 980 x 640 pixels.
 \end_layout
@@ -298,36 +281,26 @@ Aguarde a abertura da janela “Software Educacional
 \begin_layout Standard
 Existe também uma versão em console,
  o arquivo 
-\family typewriter
+\emph on
 SoftwareDeCorrosao.exe
-\family default
+\emph default
 ,
  que apresente um menu em texto com as opções de rodar as amostras padrão,
  informar os dados de um fluido ou sair.
  Ela usa exatamente as mesmas classes de cálculo da interface gráfica.
  Para usuário de outros sistemas operacionais,
  a Seção 
-\change_deleted 2029516212 1795989953
-8
-\change_unchanged
-9.13.1
-\change_inserted 2029516212 1795989962
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-
-\change_inserted 2029516212 1795989984
-crie labels nas seções e uso inserir referencia cruzada
-\change_unchanged
-
-\end_layout
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:como-compilar,lis:Compilação,subsec:Como-estender-o"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
 
 \end_inset
 
-
-\change_unchanged
  explica como compilar o programa.
 \end_layout
 
@@ -353,7 +326,7 @@ reference "fig:Manual-JanelaPrincipal"
 \change_inserted 2029516212 1795990046
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -625,7 +598,7 @@ Para quem prefere ser guiado passo a passo.
 \change_inserted 2029516212 1795990277
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -1734,16 +1707,9 @@ Sour
 \end_inset
 
 ;
-
-\change_deleted 1771135964 1796056841
- 1.384,86 ppm
-\change_inserted 1771135964 1796056841
-
 \begin_inset Formula $1.384,86ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1858,15 +1824,9 @@ Sweet
  Alta;
  inibidor orgânico;
  
-\change_deleted 1771135964 1796056846
-3.822,76 ppm
-\change_inserted 1771135964 1796056846
-
 \begin_inset Formula $3.822,76ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1881,15 +1841,9 @@ Temperatura acima de
 \end_inset
 
  (
-\change_deleted 1771135964 1796056833
-FT = 1,8
-\change_inserted 1771135964 1796056833
-
 \begin_inset Formula $F_{T}=1,8$
 \end_inset
 
-
-\change_unchanged
 ) e 
 \begin_inset Formula $CO₂$
 \end_inset
@@ -1928,15 +1882,9 @@ Leve,
  Baixa;
  inibidor geral;
  
-\change_deleted 1771135964 1796056850
-0,58 ppm
-\change_inserted 1771135964 1796056850
-
 \begin_inset Formula $0,58ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -1981,15 +1929,9 @@ Leve,
  Baixa;
  inibidor catódico;
  
-\change_deleted 1771135964 1796056853
-1,56 ppm
-\change_inserted 1771135964 1796056853
-
 \begin_inset Formula $1,56ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2033,15 +1975,9 @@ Leve,
  Média;
  inibidor catódico;
  
-\change_deleted 1771135964 1796056855
-10,49 ppm
-\change_inserted 1771135964 1796056855
-
 \begin_inset Formula $10,49ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2052,25 +1988,13 @@ Leve,
 
 \begin_layout Plain Layout
 Compara o efeito da severidade (
-\change_deleted 1771135964 1796056866
-Fs
-\change_inserted 1771135964 1796056866
-
 \begin_inset Formula $F_{s}$
 \end_inset
 
-
-\change_unchanged
 ) com a Amostra 
-\change_deleted 1771135964 1796056871
-5
-\change_inserted 1771135964 1796056871
-
 \begin_inset Formula $5$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2109,15 +2033,9 @@ Sour,
 
 ;
  
-\change_deleted 1771135964 1796056859
-17.293,09 ppm
-\change_inserted 1771135964 1796056859
-
 \begin_inset Formula $17.293,09ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2342,7 +2260,7 @@ Esta aba Modo Perguntas funciona como uma conversa.
 \change_inserted 2029516212 1795991056
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -2725,47 +2643,23 @@ Fatores de correção da taxa de corrosão
 
 \begin_layout Plain Layout
 Barras com 
-\change_deleted 1771135964 1796056926
-Fs
-\change_inserted 1771135964 1796056926
-
 \begin_inset Formula $F_{s}$
 \end_inset
 
-
-\change_unchanged
  (severidade),
  
-\change_deleted 1771135964 1796056929
-FT
-\change_inserted 1771135964 1796056929
-
 \begin_inset Formula $F_{T}$
 \end_inset
 
-
-\change_unchanged
  (temperatura),
  
-\change_deleted 1771135964 1796056934
-Fc
-\change_inserted 1771135964 1796056934
-
 \begin_inset Formula $F_{c}$
 \end_inset
 
-
-\change_unchanged
  (corrosivo) e
-\change_deleted 1771135964 1796056938
- Fq
-\change_inserted 1771135964 1796056938
-
 \begin_inset Formula $F_{q}$
 \end_inset
 
-
-\change_unchanged
  (vazão).
  Barras mais altas indicam fatores que mais ampliam a taxa e a dose.
  É o gráfico que mostra “o que pesa mais” no cenário.
@@ -2789,36 +2683,18 @@ Evolução da taxa de corrosão por etapa
 
 \begin_layout Plain Layout
 Mostra como a taxa base vai crescendo ao ser multiplicada por 
-\change_deleted 1771135964 1796056952
-Fs
-\change_inserted 1771135964 1796056952
-
 \begin_inset Formula $F_{s}$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 1771135964 1796056955
-FT
-\change_inserted 1771135964 1796056955
-
 \begin_inset Formula $F_{T}$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1796056959
-Fc
-\change_inserted 1771135964 1796056959
-
 \begin_inset Formula $F_{c}$
 \end_inset
 
-
-\change_unchanged
  até chegar à taxa final.
 \end_layout
 
@@ -2863,25 +2739,13 @@ Eficiência do inibidor selecionado
 \begin_layout Plain Layout
 Medidor circular com a eficiência do inibidor (por exemplo,
  
-\change_deleted 1771135964 1796056964
-93 %
-\change_inserted 1771135964 1796056964
-
 \begin_inset Formula $93\%$
 \end_inset
 
-
-\change_unchanged
  para o inibidor de 
-\change_deleted 2029516212 1795991563
-H₂S
-\change_inserted 2029516212 1795991563
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ).
 \end_layout
 
@@ -2942,47 +2806,23 @@ Esta aba funciona como uma consulta rápida,
 As fórmulas do modelo,
  com a taxa base,
  os fatores 
-\change_deleted 1771135964 1796056999
-Fs
-\change_inserted 1771135964 1796056999
-
 \begin_inset Formula $F_{s}$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 1771135964 1796057003
-FT
-\change_inserted 1771135964 1796057003
-
 \begin_inset Formula $F_{T}$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 1771135964 1796057009
-Fc
-\change_inserted 1771135964 1796057009
-
 \begin_inset Formula $F_{c}$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1796057012
-Fq
-\change_inserted 1771135964 1796057012
-
 \begin_inset Formula $F_{q}$
 \end_inset
 
-
-\change_unchanged
 ,
  e a equação da dose.
 \end_layout
@@ -3002,12 +2842,7 @@ As principais referências de apoio.
 \end_layout
 
 \begin_layout Itemize
-Esta aba reforça que
-\change_deleted 2029516212 1795991574
-,
-
-\change_unchanged
- as fórmulas do software são uma simplificação didática.
+Esta aba reforça que as fórmulas do software são uma simplificação didática.
 \end_layout
 
 \begin_layout Standard
@@ -3102,7 +2937,7 @@ name "fig:AbaMaterialApoioParte2"
 \change_inserted 2029516212 1795991612
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -3238,7 +3073,19 @@ status open
 
 \begin_layout Plain Layout
 Relatório da simulação da Amostra 1,
- blocos 1 e 2:
+ blocos 1 
+\change_inserted 1771135964 1796077994
+a
+\change_deleted 1771135964 1796077994
+e
+\change_unchanged
+ 
+\change_inserted 1771135964 1796077998
+4
+\change_deleted 1771135964 1796077997
+2
+\change_unchanged
+:
  propriedades do fluido e análise de corrosão
 \begin_inset CommandInset label
 LatexCommand label
@@ -3258,7 +3105,15 @@ name "fig:RelatorioSimulacaoAmostra1"
 \align center
 \begin_inset Graphics
 	filename ../imagens/fig-48.png
-	width 100col%
+	scale 80
+
+\end_inset
+
+
+\change_inserted 1771135964 1796077955
+
+\begin_inset Graphics
+	filename ../imagens/fig-49.png
 
 \end_inset
 
@@ -3266,7 +3121,7 @@ name "fig:RelatorioSimulacaoAmostra1"
 \change_inserted 2029516212 1795991827
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -3293,57 +3148,7 @@ Fonte:
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-\begin_inset Float figure
-placement H
-alignment document
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-\align center
-\begin_inset Caption Standard
-
-\begin_layout Plain Layout
-Relatório da simulação da Amostra 1,
- blocos 3 e 4:
- inibidor selecionado e dosagem recomendada
-\begin_inset CommandInset label
-LatexCommand label
-name "fig:RelatorioSimulacaoAmostra1Parte2"
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\align center
-\begin_inset Graphics
-	filename ../imagens/fig-49.png
-	width 100col%
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\align center
-Fonte:
- Autoria própria (2026).
-\end_layout
-
-\end_inset
-
+\change_deleted 1771135964 1796077979
 
 \end_layout
 
@@ -3624,15 +3429,9 @@ Dose recomendada
 \begin_layout Plain Layout
 Quantidade estimada de inibidor,
  em 
-\change_deleted 1771135964 1796057034
-ppm
-\change_inserted 1771135964 1796057034
-
 \begin_inset Formula $ppm$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -3659,45 +3458,22 @@ Fonte:
 
 \begin_layout Standard
 Duas observações auxiliam o usuário a evitar interpretações equivocadas.
- A primeira é que
-\change_deleted 2029516212 1795991898
-,
-
-\change_unchanged
- a interface escreve a unidade 
-\change_deleted 1771135964 1796057040
-“mm/ano”
-\change_inserted 1771135964 1796057040
-
+ A primeira é que a interface escreve a unidade 
 \begin_inset Formula $“mm/ano”$
 \end_inset
 
-
-\change_unchanged
  junto à taxa de corrosão,
  mas a taxa do modelo é um índice relativo e serve para comparar cenários entre si e a influência de cada parâmetro,
  ela não mede a perda real de espessura do aço.
  A segunda é que,
  em fluidos com 
-\change_deleted 2029516212 1795991913
-pH
-\change_inserted 2029516212 1795991913
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  igual ou superior a 
-\change_deleted 2029516212 1795991917
-7
-\change_inserted 2029516212 1795991917
-
 \begin_inset Formula $7$
 \end_inset
 
-
-\change_unchanged
 ,
  o fator de acidez será zero,
  de modo que a taxa base e a dose resultam em zero,
@@ -3797,35 +3573,17 @@ O que fazer
 
 \begin_layout Plain Layout
 Mensagem “
-\change_deleted 1771135964 1796057053
-pH
-\change_inserted 1771135964 1796057053
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  deve estar entre 
-\change_deleted 1771135964 1796057049
-0
-\change_inserted 1771135964 1796057049
-
 \begin_inset Formula $0$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1796057056
-14
-\change_inserted 1771135964 1796057056
-
 \begin_inset Formula $14$
 \end_inset
 
-
-\change_unchanged
 .”
 \end_layout
 
@@ -3858,26 +3616,14 @@ Corrija o valor.
 
 \begin_layout Plain Layout
 Mensagens de que 
-\change_deleted 1771135964 1796057072
-CO₂
-\change_inserted 1771135964 1796057072
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ,
  
-\change_deleted 1771135964 1796057075
-H₂S
-\change_inserted 1771135964 1796057075
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  salinidade,
  pressão ou vazão “não pode ser negativo(a)”
@@ -3919,15 +3665,9 @@ Mensagem “Temperatura não pode ser menor que o zero absoluto.”
 
 \begin_layout Plain Layout
 Foi informada uma temperatura abaixo de 
-\change_deleted 1771135964 1796057045
-−273,15 °C
-\change_inserted 1771135964 1796057045
-
 \begin_inset Formula $−273,15°C$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -3989,36 +3729,18 @@ Taxa de corrosão e dose iguais a zero
 
 \begin_layout Plain Layout
 O 
-\change_deleted 1771135964 1796057083
-pH
-\change_inserted 1771135964 1796057083
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  informado é 
-\change_deleted 1771135964 1796057085
-7
-\change_inserted 1771135964 1796057085
-
 \begin_inset Formula $7$
 \end_inset
 
-
-\change_unchanged
  ou maior,
  ou o 
-\change_deleted 1771135964 1796057090
-CO₂
-\change_inserted 1771135964 1796057090
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  é zero.
 \end_layout
 
@@ -4029,25 +3751,13 @@ CO₂
 
 \begin_layout Plain Layout
 Reduza o 
-\change_deleted 1771135964 1796057093
-pH
-\change_inserted 1771135964 1796057093
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  ou aumente o 
-\change_deleted 1771135964 1796057106
-CO₂
-\change_inserted 1771135964 1796057106
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 .
  O modelo prevê corrosão apenas em meio ácido.
 \end_layout
@@ -4229,7 +3939,7 @@ Como o software foi estruturado como material complementar da disciplina,
 \change_inserted 2029516212 1795991982
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -4718,17 +4428,10 @@ name "tab:Exercicio2"
 
 \begin_layout Plain Layout
 
-\change_deleted 1771135964 1796057280
-
 \series bold
-pH
-\change_inserted 1771135964 1796057280
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4774,15 +4477,9 @@ Inibidor
 
 \series bold
 Dose (
-\change_deleted 1771135964 1796057285
-ppm
-\change_inserted 1771135964 1796057285
-
 \begin_inset Formula $ppm$
 \end_inset
 
-
-\change_unchanged
 )
 \end_layout
 
@@ -4794,17 +4491,10 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057341
-4,0
-\change_inserted 1771135964 1796057341
-
 \begin_inset Formula $4,0$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -4813,17 +4503,10 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057308
-273,32
-\change_inserted 1771135964 1796057308
-
 \begin_inset Formula $273,32$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -4850,17 +4533,10 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057289
-241,16
-\change_inserted 1771135964 1796057289
-
 \begin_inset Formula $241,16$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -4871,16 +4547,9 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057337
-5,0
-\change_inserted 1771135964 1796057337
-
 \begin_inset Formula $5,0$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4890,16 +4559,9 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057313
-182,21
-\change_inserted 1771135964 1796057313
-
 \begin_inset Formula $182,21$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4927,16 +4589,9 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057292
-160,78
-\change_inserted 1771135964 1796057292
-
 \begin_inset Formula $160,78$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4948,16 +4603,9 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057333
-6,0
-\change_inserted 1771135964 1796057333
-
 \begin_inset Formula $6,0$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4967,16 +4615,9 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057317
-91,11
-\change_inserted 1771135964 1796057317
-
 \begin_inset Formula $91,11$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5004,16 +4645,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057297
-97,61
-\change_inserted 1771135964 1796057297
-
 \begin_inset Formula $97,61$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5025,16 +4659,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057330
-6,5
-\change_inserted 1771135964 1796057330
-
 \begin_inset Formula $6,5$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5044,16 +4671,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057319
-45,55
-\change_inserted 1771135964 1796057320
-
 \begin_inset Formula $45,55$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5081,16 +4701,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057299
-29,28
-\change_inserted 1771135964 1796057299
-
 \begin_inset Formula $29,28$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5102,16 +4715,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057328
-7,0
-\change_inserted 1771135964 1796057328
-
 \begin_inset Formula $7,0$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5121,16 +4727,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057325
-0,00
-\change_inserted 1771135964 1796057325
-
 \begin_inset Formula $0,00$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5158,16 +4757,9 @@ Geral
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057304
-0,00
-\change_inserted 1771135964 1796057304
-
 \begin_inset Formula $0,00$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -6194,58 +5786,40 @@ Como compilar e executar
 
 \begin_layout Standard
 Para compilar o projeto são necessários um compilador C++ compatível com o padrão C++20 (no desenvolvimento foi usado o MinGW-w64),
- o 
-\family typewriter
-CMake
-\family default
+ o
+\emph on
+ CMake
+\emph default
  versão 
-\change_deleted 1771135964 1796057814
-3.27
-\change_inserted 1771135964 1796057814
-
 \begin_inset Formula $3.27$
 \end_inset
 
-
-\change_unchanged
  ou superior e,
  para a interface gráfica,
  o 
 \family typewriter
 Qt 
-\change_deleted 1771135964 1796057817
-6
-\change_inserted 1771135964 1796057817
-
 \begin_inset Formula $6$
 \end_inset
 
 
-\change_unchanged
-
 \family default
- com o módulo 
-\family typewriter
-Qt Widgets
-\family default
- (o 
-\family typewriter
+ com o módulo
+\emph on
+ Qt Widgets
+\emph default
+(o 
+\emph on
 CMake
-\family default
+\emph default
  também aceita o 
 \family typewriter
 Qt 
-\change_deleted 1771135964 1796057822
-5
-\change_inserted 1771135964 1796057822
-
 \family default
 
 \begin_inset Formula $5$
 \end_inset
 
-
-\change_unchanged
 ).
  Em sistemas Ubuntu e Debian,
  o Qt pode ser instalado com o pacote qt6-base-dev.
@@ -6306,34 +5880,31 @@ build
 \emph default
 :
  
+\emph on
+SpftwareDeCorrosao
 \family typewriter
-SoftwareDeCorrosao 
+\emph default
+ 
 \family default
 (console) e 
-\family typewriter
-SoftwareCorrosaoGUI 
-\family default
-(interface gráfica).
-
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
+\emph on
+SoftwareCorrosaoGUI
+\emph default
+ interface gráfica).
 \end_layout
 
 \begin_layout Standard
 Se o Qt não for encontrado,
- apenas o executável de console é gerado e o CMake registra um aviso.
+ apenas o executável de console é gerado e o 
+\emph on
+CMake
+\emph default
+ registra um aviso.
  A pasta 
-\family typewriter
-assets 
-\family default
-é copiada automaticamente para junto do executável da interface gráfica.
-
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
+\emph on
+assets
+\emph default
+ é copiada automaticamente para junto do executável da interface gráfica.
 \end_layout
 
 \begin_layout Standard
@@ -6341,9 +5912,9 @@ No Windows,
  para distribuir o programa a quem não tem o Qt instalado,
  é preciso copiar também as bibliotecas do Qt para a pasta do executável,
  o que pode ser feito com a ferramenta 
-\family typewriter
+\emph on
 windeployqt
-\family default
+\emph default
 ,
  fornecida com o Qt.
  No Visual Studio Code,
@@ -6380,51 +5951,27 @@ tuple "list"
 
 .
  Em resumo,
- as classes do núcleo de cálculo (
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao
-\family default
-,
- 
-\family typewriter
-Inibidor
-\family default
-,
- 
-\family typewriter
-SeletorInibidor
-\family default
-,
- 
-\family typewriter
-CalculadoraDosagem
-\family default
- e 
-\family typewriter
-SimuladorCorrosao
-\family default
-) ficam na raiz do projeto e não dependem do Qt,
+ as classes do núcleo de cálculo 
+\emph on
+(Fluido,
+ AnaliseCorrosao,
+ Inibidor,
+ SeletorInibidor,
+ CalculadoraDosagem e SimuladorCorrosao)
+\emph default
+ ficam na raiz do projeto e não dependem do Qt,
  o que permite reutilizá-las em outros programas.
- O código da interface fica na pasta 
-\family typewriter
-gui
-\family default
-,
- e a pasta 
-\family typewriter
-assets
-\family default
- guarda o logotipo.
- O arquivo LICENSE traz a licença do código e o 
-\family typewriter
-README_GUI.md 
-\family default
-traz instruções de compilação da interface.
+ O código da interface fica na pasta gui,
+ e a pasta assets guarda o logotipo.
+ O arquivo 
+\emph on
+LICENSE
+\emph default
+ traz a licença do código e o 
+\emph on
+README_GUI.md
+\emph default
+ traz instruções de compilação da interface.
 \end_layout
 
 \begin_layout Subsection
@@ -6440,59 +5987,40 @@ Como estender o sistema
 \begin_layout Standard
 Para adicionar um novo inibidor,
  siga quatro passos:
-
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Enumerate
 criar em 
-\family typewriter
+\emph on
 Inibidor.h
-\family default
+\emph default
  e 
-\family typewriter
+\emph on
 Inibidor.cpp 
-\family default
+\emph default
 uma classe derivada de Inibidor,
  definindo nome,
  eficiência e descrição no construtor;
-
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Enumerate
 implementar os métodos 
-\family typewriter
-Tipo() 
-\family default
+\emph on
+Tipo( ) 
+\emph default
 e 
-\family typewriter
-EhAplicavel();
-
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
+\emph on
+EhAplicavel( );
 \end_layout
 
 \begin_layout Enumerate
 incluir o critério de seleção no método 
-\family typewriter
-SeletorInibidor::Selecionar()
-\family default
+\emph on
+SeletorInibidor::Selecionar( )
+\emph default
 ,
  na posição de prioridade desejada;
  e
-\change_deleted 1771135964 1796057643
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Enumerate
@@ -6501,37 +6029,37 @@ acrescentar os casos de teste correspondentes.
 
 \begin_layout Enumerate
 Como a interface gráfica usa apenas a interface comum da classe 
-\family typewriter
+\emph on
 Inibidor
-\family default
+\emph default
 ,
  o novo inibidor já aparece nos relatórios e gráficos.
  Há uma exceção:
  o texto explicativo da aba Gráficos escolhe a descrição pelo tipo do inibidor,
  e por isso é preciso acrescentar a descrição do novo tipo na função 
-\family typewriter
+\emph on
 DescricaoTipoInibidor
-\family default
+\emph default
 ,
  em 
-\family typewriter
+\emph on
 gui/MainWindow.cpp
-\family default
+\emph default
 .
 \end_layout
 
 \begin_layout Standard
 Para adicionar ou alterar amostras padrão,
  edite o método 
-\family typewriter
-SimuladorCorrosao::AmostrasPadrao()
-\family default
+\emph on
+SimuladorCorrosao::AmostrasPadrao( )
+\emph default
 ,
  que alimenta o console e a lista da interface.
  Os nomes exibidos na lista e os comentários explicativos de cada cenário estão em 
-\family typewriter
+\emph on
 gui/MainWindow.cpp 
-\family default
+\emph default
 e devem ser atualizados em conjunto,
  para que fiquem coerentes com os dados.
 \end_layout
@@ -6671,16 +6199,9 @@ Constante b da exponencial de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057885
-0,02
-\change_inserted 1771135964 1796057885
-
 \begin_inset Formula $0,02$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -6691,11 +6212,11 @@ Constante b da exponencial de temperatura
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Fluido::FatorTemperatura 
-\family default
+\emph default
 e
-\family typewriter
+\emph on
  AnaliseCorrosao::CalcularTaxaBaseCorrosao
 \end_layout
 
@@ -6716,26 +6237,13 @@ Limites de severidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057895
-10
-\change_inserted 1771135964 1796057896
-
 \begin_inset Formula $10$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1796057899
-50
-\change_inserted 1771135964 1796057899
-
 \begin_inset Formula $50$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -6746,7 +6254,7 @@ Limites de severidade
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao::DeterminarSeveridade
 \end_layout
 
@@ -6759,15 +6267,9 @@ AnaliseCorrosao::DeterminarSeveridade
 
 \begin_layout Plain Layout
 Fatores de severidade 
-\change_deleted 1771135964 1796057882
-Fs
-\change_inserted 1771135964 1796057882
-
 \begin_inset Formula $F_{s}$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -6780,10 +6282,6 @@ Fs
 1,0;
  1,5;
  2,5
-\change_deleted 1771135964 1796057906
-Cap7-Teste.lyx
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -6793,7 +6291,7 @@ Cap7-Teste.lyx
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao::CalcularFatorSeveridade
 \end_layout
 
@@ -6806,16 +6304,10 @@ AnaliseCorrosao::CalcularFatorSeveridade
 
 \begin_layout Plain Layout
 Limites e fatores de temperatura 
-\change_deleted 1771135964 1796057879
-FT
-\change_inserted 1771135964 1796057879
-
 \begin_inset Formula $F_{T}$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -6824,60 +6316,29 @@ FT
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057913
-40
-\change_inserted 1771135964 1796057913
-
 \begin_inset Formula $40$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1796057920
-80 °C
-\change_inserted 1771135964 1796057920
-
 \begin_inset Formula $80°C$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057931
-1,0
-\change_inserted 1771135964 1796057931
-
 \begin_inset Formula $1,0$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057934
-1,3
-\change_inserted 1771135964 1796057934
-
 \begin_inset Formula $1,3$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057939
-1,8
-\change_inserted 1771135964 1796057939
-
 \begin_inset Formula $1,8$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -6887,7 +6348,7 @@ FT
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao::CalcularFatorTemperatura
 \end_layout
 
@@ -6900,16 +6361,10 @@ AnaliseCorrosao::CalcularFatorTemperatura
 
 \begin_layout Plain Layout
 Limiares e fatores 
-\change_deleted 1771135964 1796057875
-Fc
-\change_inserted 1771135964 1796057875
-
 \begin_inset Formula $F_{c}$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -6918,81 +6373,38 @@ Fc
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796057945
-H₂S
-\change_inserted 1771135964 1796057945
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  > 
-\change_deleted 1771135964 1796057963
-10
-\change_inserted 1771135964 1796057963
-
 \begin_inset Formula $10$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057954
-CO₂
-\change_inserted 1771135964 1796057954
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  > 
-\change_deleted 1771135964 1796057958
-20
-\change_inserted 1771135964 1796057958
-
 \begin_inset Formula $20$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057967
-2,0
-\change_inserted 1771135964 1796057967
-
 \begin_inset Formula $2,0$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057973
-1,5
-\change_inserted 1771135964 1796057973
-
 \begin_inset Formula $1,5$
 \end_inset
 
-
-\change_unchanged
 ;
  
-\change_deleted 1771135964 1796057976
-1,0
-\change_inserted 1771135964 1796057976
-
 \begin_inset Formula $1,0$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -7002,11 +6414,11 @@ CO₂
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AnaliseCorrosao::CalcularFatorCorrosivo 
-\family default
+\emph default
 e
-\family typewriter
+\emph on
  DeterminarTipoCorrosao
 \end_layout
 
@@ -7027,11 +6439,6 @@ Critérios e eficiências dos inibidores
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796058008
-Tabela 6.4
-\change_inserted 1771135964 1796058008
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:7.4"
@@ -7044,8 +6451,6 @@ tuple "list"
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -7055,12 +6460,12 @@ tuple "list"
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Inibidor.cpp (construtores,
  EhAplicavel 
-\family default
+\emph default
 e
-\family typewriter
+\emph on
  Selecionar)
 \end_layout
 
@@ -7073,16 +6478,10 @@ e
 
 \begin_layout Plain Layout
 Constante empírica 
-\change_deleted 1771135964 1796057867
-K
-\change_inserted 1771135964 1796057867
-
 \begin_inset Formula $K$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -7091,17 +6490,10 @@ K
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796058017
-0,1
-\change_inserted 1771135964 1796058017
-
 \begin_inset Formula $0,1$
 \end_inset
 
 
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -7111,7 +6503,7 @@ K
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 CalculadoraDosagem.h (constanteEmpirica)
 \end_layout
 
@@ -7132,16 +6524,9 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_deleted 1771135964 1796058021
-1 + vazão/1000
-\change_inserted 1771135964 1796058021
-
 \begin_inset Formula $1+vazão/1000$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -7152,7 +6537,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 CalculadoraDosagem::FatorDeVazao
 \end_layout
 
@@ -7181,18 +6566,17 @@ Fonte:
 Ao alterar um limiar de seleção,
  lembre-se de que ele aparece em dois lugares,
  no método 
-\family typewriter
-EhAplicavel() 
-\family default
+\emph on
+EhAplicavel( ) 
+\emph default
 da classe do inibidor e no método 
+\emph on
+Selecionar( )
 \family typewriter
-Selecionar() 
+\emph default
+ 
 \family default
 (
-\change_deleted 1771135964 1796058056
-Seção 6.4
-\change_inserted 1771135964 1796058056
-
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:ciclo-3-inibidores-e-selecao"
@@ -7205,23 +6589,15 @@ tuple "list"
 \end_inset
 
 
-\change_inserted 2029516212 1795992872
-
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795992911
 citar - Ctrl-J R - inserir referencia cruzada
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 ),
  e que ambos devem ser atualizados.
 \end_layout
@@ -7233,8 +6609,16 @@ Licença
 \begin_layout Standard
 O código do projeto é distribuído como software livre,
  de acordo com as normas da disciplina,
- sob a licença MIT,
- cujo texto integral está no arquivo LICENSE na pasta do projeto.
+ sob a licença 
+\emph on
+MIT
+\emph default
+,
+ cujo texto integral está no arquivo
+\emph on
+ LICENSE
+\emph default
+ na pasta do projeto.
  Essa licença permite usar,
  copiar,
  modificar e distribuir o código,

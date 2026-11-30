@@ -206,7 +206,7 @@ features
 \change_inserted 2029516212 1795948205
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -255,12 +255,11 @@ name "tab:6.1"
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="5">
+<lyxtabular version="3" rows="7" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="1.5cm">
 <column alignment="block" valignment="top" width="7.8cm">
 <column alignment="block" valignment="top" width="3.2cm">
-<column alignment="center" valignment="top" width="1.5cm">
 <column alignment="center" valignment="top" width="1.5cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -307,17 +306,6 @@ Requisitos
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-Capítulo
-\end_layout
-
-\end_inset
-</cell>
 </row>
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -342,6 +330,8 @@ Implementação e validação dos parâmetros do fluido
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 Fluido
 \end_layout
 
@@ -353,15 +343,6 @@ Fluido
 \begin_layout Plain Layout
 RF01,
  RF02
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6.2
 \end_layout
 
 \end_inset
@@ -393,6 +374,8 @@ Implementação da análise de corrosão,
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 AnaliseCorrosao
 \end_layout
 
@@ -403,15 +386,6 @@ AnaliseCorrosao
 
 \begin_layout Plain Layout
 RF03 a RF05
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6.3
 \end_layout
 
 \end_inset
@@ -440,8 +414,14 @@ Implementação da hierarquia de inibidores e das regras de seleção
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 Inibidor,
- subclasses e SeletorInibidor
+ subclasses 
+\emph default
+e
+\emph on
+ SeletorInibidor
 \end_layout
 
 \end_inset
@@ -451,15 +431,6 @@ Inibidor,
 
 \begin_layout Plain Layout
 RF06
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6.4
 \end_layout
 
 \end_inset
@@ -488,6 +459,8 @@ Implementação do cálculo da dosagem e dos fatores associados
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 CalculadoraDosagem
 \end_layout
 
@@ -498,15 +471,6 @@ CalculadoraDosagem
 
 \begin_layout Plain Layout
 RF07
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6.5
 \end_layout
 
 \end_inset
@@ -538,6 +502,8 @@ Integração dos componentes,
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 SimuladorCorrosao,
  MainWindow,
  GraficoResultados e demais classes
@@ -554,23 +520,12 @@ RF08 a RF11
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6.6 a 8
-\end_layout
-
-\end_inset
-</cell>
 </row>
-<row change="inserted 1771135964 1795971360">
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795980721
 6
 \end_layout
 
@@ -580,8 +535,6 @@ RF08 a RF11
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795980721
 Desenvolvimento da interface gráfica com o Qt 6 e do painel de gráficos,
  testes finais e documentação
 \end_layout
@@ -593,7 +546,7 @@ Desenvolvimento da interface gráfica com o Qt 6 e do painel de gráficos,
 
 \begin_layout Plain Layout
 
-\change_inserted 1771135964 1795980721
+\emph on
 MainWindow e GraficoResultados
 \end_layout
 
@@ -603,21 +556,8 @@ MainWindow e GraficoResultados
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795980721
 RF08,
  RF09
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\change_inserted 1771135964 1795980721
-6.6.2 a 8
 \end_layout
 
 \end_inset
@@ -945,7 +885,7 @@ nolink "false"
 \change_inserted 2029516212 1795948369
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -1000,7 +940,7 @@ name "tab:6.3"
 <column alignment="block" valignment="top" width="3cm">
 <column alignment="block" valignment="top" width="7.7cm">
 <column alignment="block" valignment="top" width="4.8cm">
-<column alignment="block" change="inserted 1771135964 1795971360" valignment="top" width="4.8cm">
+<column alignment="block" valignment="top" width="4.8cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -1039,8 +979,6 @@ Resultado esperado
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795981140
 
 \series bold
 Período (mês/ano)
@@ -1085,8 +1023,6 @@ Estrutura do projeto documentada.
 
 \begin_layout Plain Layout
 
-\change_inserted 1771135964 1795981231
-
 \color red
 03/2026 a 05/2026
 \end_layout
@@ -1128,8 +1064,6 @@ Modelo de dados e análise de corrosão implementados.
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795981247
 
 \color red
 05/2026 a 08/2026
@@ -1173,8 +1107,6 @@ Funcionalidades de seleção e cálculo implementadas.
 
 \begin_layout Plain Layout
 
-\change_inserted 1771135964 1795981203
-
 \color red
 08/2026
 \end_layout
@@ -1217,8 +1149,6 @@ Aplicação integrada e utilizável.
 
 \begin_layout Plain Layout
 
-\change_inserted 1771135964 1795981190
-
 \color red
 09/2026
 \end_layout
@@ -1260,8 +1190,6 @@ Versão final do software e documentação do projeto.
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795981174
 
 \color red
 09/2026 a 12/2026

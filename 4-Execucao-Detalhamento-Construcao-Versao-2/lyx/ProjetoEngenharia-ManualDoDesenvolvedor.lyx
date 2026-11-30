@@ -460,14 +460,6 @@ literal "true"
 \end_inset
 
 
-\begin_inset CommandInset include
-LatexCommand include
-filename "Cap-Referencias.lyx"
-literal "true"
-
-\end_inset
-
-
 \begin_inset CommandInset bibtex
 LatexCommand bibtex
 btprint "btPrintCited"
