@@ -120,6 +120,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
@@ -128,7 +129,7 @@
 \begin_layout Chapter
 Conclusões
 \change_deleted 2029516212 1796035473
- e Sugestões para Trabalhos Futuros
+ 
 \change_unchanged
 
 \begin_inset CommandInset label
@@ -168,19 +169,13 @@ name "sec:conclusoes"
 \end_inset
 
 
-\change_inserted 2029516212 1796035689
-
 \end_layout
 
 \begin_layout Subsection*
-
-\change_inserted 2029516212 1796035972
 Sobre os objetivos
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1796036095
 Nosso objetivo geral era 
 \begin_inset Quotes eld
 \end_inset
@@ -196,617 +191,27 @@ criar um programa educacional para análise e escolha de inibidores de corrosão
 .
  Este objetivo foi atendido,
  temos agora uma ferramenta computacional leve e rápida para uso em sala de aula ou em casa por alunos da disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
-\end_layout
-
-\begin_layout Standard
-
-\change_inserted 2029516212 1796037075
-Para avaliar os objetivos específicos montamos a Tabela 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "tab:10.1"
-
-\end_inset
-
-,
- cada item é discutido a seguir:
-\change_unchanged
+\change_inserted 1771135964 1796060274
 
 \end_layout
 
 \begin_layout Standard
 
-\change_deleted 2029516212 1796035836
-O objetivo do presente trabalho projetar,
- desenvolver e implementar um software educacional para análise e seleção de inibidores de corrosão,
- com aplicação para o setor de óleo e gás,
- para a disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
- 
-\change_inserted 2029516212 1796035510
-
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1796035952
-O desenvolvimento do software foi uma oportunidade de integrar em uma única ferramenta computacional,
- as fases relacionadas à caracterização do meio corrosivo,
- de análise da corrosão,
- de seleção de inibidor de corrosão e de estimativa de sua dosagem necessária.
- Com os desafios na disciplina,
- o software foi planejado e estruturado com o objetivo de ser uma ferramenta para aplicação prática de conhecimentos teóricos adquiridos na disciplina,
- sendo um material extra para a disciplina.
- Com o desenvolvimento do software,
- o sistema procurou contribuir para o ensino através de recursos lúdicos que possibilitam a correlação de parâmetros operacionais e de propriedades do fluido com as decisões tomadas para mitigação da corrosão.
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1796035952
-O desenvolvimento foi realizado em C++,
- usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
- Esta abordagem permitiu a estruturação do sistema de forma modular,
- separando o recebimento e a validação dos parâmetros do fluido a análise da corrosão,
- a seleção do inibidor e o cálculo da dosagem.
- A utilização desta estrutura e arquitetura,
- ajudou na organização do código e na limitação das responsabilidades de cada um dos componentes,
- auxiliando assim em futuras manutenções do programa e possibilitando futuras implementações de novas funcionalidades.
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1796035952
-Ainda dentro do processo de desenvolvimento,
- a modelagem do sistema,
- por meio da utilização da linguagem de modelagem unificada (Unified Modeling Language - UML),
- teve papel fundamental.
- Foram elaborados diagramas que auxiliam na representação dos requisitos e no fluxo de funcionamento do software,
- além das interações entre os objetos e a seqüência de operações executadas.
-\end_layout
-
-\begin_layout Standard
-
-\change_deleted 2029516212 1796035952
-O programa desenvolvido recebe sete parâmetros do fluido (pH,
- CO₂,
- H₂S,
- salinidade,
- temperatura,
- pressão e vazão),
- valida os dados,
- estima a taxa de corrosão,
- classifica o tipo e a severidade,
- escolhe a classe de inibidor,
- estima a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
- Dessa forma,
- o objetivo geral foi atingido,
- respeitadas as limitações de um modelo de caráter didático.
- Em relação aos objetivos específicos,
- a tabela 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "tab:10.1"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- resume a situação de cada um e indica onde está a evidência correspondente.
- Os comentários que seguem detalham os referidos resultados.
-\change_unchanged
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Float table
-placement H
-alignment document
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-\align center
-\begin_inset Caption Standard
-
-\begin_layout Plain Layout
-Situação dos objetivos específicos ao final do trabalho
-\begin_inset CommandInset label
-LatexCommand label
-name "tab:10.1"
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\align center
-\begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="3">
-<features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="6.2cm">
-<column alignment="left" valignment="top" width="3.6cm">
-<column alignment="left" valignment="top" width="6.2cm">
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\align center
-
-\series bold
-Objetivo específico (Seção 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:objetivos-especificos"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\align center
-
-\series bold
-Situação
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\align center
-
-\series bold
-Evidência ao trabalho
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Reexaminar os princípios de corrosão,
- os ambientes corrosivos e a atuação dos inibidores
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Seções 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Análise-de-domínio"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:formulacao-teorica"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-;
- premissas na Seção 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:premissas-e-limitacoes-do-modelo"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Identificar os requisitos e mapeá-los em UML
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Seções 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Requisitos"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Casos-de-uso"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-;
- Seção 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Identificação-de-pacotes"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-;
- Capítulos 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Analise-Orientada-a-Objeto"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Projeto-do-Sistema"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Codificar em C++ a validação,
- a análise,
- a seleção,
- a dosagem e os resultados
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido,
- com ressalvas
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Capítulo 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Ciclos-Construcao-Implementacao"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-;
- exportação de relatórios e perfil por profundidade fora do escopo (Seção 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:escopo-implementado-e-limitacoes-do-cicl"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-)
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Organizar o código com herança e polimorfismo
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Seções 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:padroes-e-decisoes-de-projeto"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-,
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:extensibilidade"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:como-estender-o-sistema,subsec:Como-estender-o"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-tuple "list"
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Validar por cenários,
- com cálculos independentes e tendências da literatura
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido em nível da TRL 3 e 4
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Seções 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:testes-unitarios"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-,
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:cenarios-de-validacao"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
- e 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:analise-dos-resultados-e-limitacoes"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-;
- sem dados experimentais
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Associar o programa à disciplina LEP01550
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Atingido quanto ao material;
- uso com turma não avaliado
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Seção 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:como-estender-o-sistema,subsec:Exercício-1--Efeito"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-tuple "list"
-
-\end_inset
-
- e aba Material de Apoio (Capítulo 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Documentacao-Desenvolvedor"
-plural "false"
-caps "false"
-noprefix "false"
-nolink "false"
-
-\end_inset
-
-)
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\align center
-
-\size small
-Fonte:
- Autoria própria (2026).
-\end_layout
-
-\end_inset
-
+\change_inserted 1771135964 1796060275
+Os objetivos específicos são discutidos a seguir.
+\change_deleted 1771135964 1796060233
 
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796037092
 Reexaminar os princípios da corrosão,
  os ambientes corrosivos da extração de petróleo e os modos de atuação dos inibidores que servem de base para o modelo computacional;
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796037134
 podemos considerar eliminar a tabela depois que o texto abaixo,
  que analisa cada objetivo for satisfatório
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -864,8 +269,6 @@ nolink "false"
 
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796036486
 Identificar os requisitos do sistema e mapeá-lo em UML (diagramas de casos de uso,
  pacotes,
  classes,
@@ -927,8 +330,6 @@ nolink "false"
 
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796036500
 Codificar em C++ os componentes de salvamento e verificação dos dados do fluido,
  avaliação de corrosão,
  escolha do inibidor,
@@ -936,8 +337,6 @@ Codificar em C++ os componentes de salvamento e verificação dos dados do fluid
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796036500
 Organizar o código por herança e polimorfismo,
  de forma que novas classes de inibidores possam ser adicionadas futuramente sem reescrever o programa;
 \end_layout
@@ -1010,8 +409,6 @@ nolink "false"
 
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796036512
 Validar o programa através de cenários de teste,
  comparando as saídas com cálculos independentes e com as tendências relatadas na literatura;
 \end_layout
@@ -1072,8 +469,6 @@ nolink "false"
 
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796036522
 Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
  sugerindo cenários para aulas e exercícios.
 \end_layout
@@ -1136,15 +531,9 @@ nolink "false"
 
 \begin_layout Itemize
 A taxa de corrosão é relativa (adimensional) e a constante 
-\change_deleted 2029516212 1796036553
-K
-\change_inserted 2029516212 1796036553
-
 \begin_inset Formula $K$
 \end_inset
 
-
-\change_unchanged
 ,
  os parâmetros e as eficiências dos inibidores não foram calibrados empiricamente;
  por isso,
@@ -1156,28 +545,16 @@ K
 
 \begin_layout Itemize
 O 
-\change_deleted 2029516212 1796036566
-H₂S
-\change_inserted 2029516212 1796036566
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
  não tem uma variável específica na equação da taxa de corrosão,
  atuando somente pelo parâmetro corrosivo e pela escolha do inibidor,
  e,
  para 
-\change_deleted 2029516212 1796036575
-pH
-\change_inserted 2029516212 1796036575
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  superior ou igual a 7,
  a taxa e a concentração são nulas;
 \end_layout
@@ -1238,21 +615,78 @@ nolink "false"
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted 2029516212 1796036076
 Sobre o processo de desenvolvimento
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796041962
 Visão de Engenharia e Integração de Disciplinas
+\change_inserted 1771135964 1796060430
+
 \end_layout
 
-\begin_deeper
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060430
+Diferentemente das disciplinas teóricas do curso,
+ em que os problemas costumam ser fechados e ter uma resposta única,
+ este trabalho partiu de um problema aberto:
+ oferecer aos alunos da disciplina LEP01550 uma ferramenta que relacione as condições do fluido com a seleção e a dosagem de inibidores.
+ Para isso,
+ foi necessário definir premissas,
+ escolher modelos simplificados,
+ lidar com incertezas e,
+ ao final,
+ entregar um produto funcional,
+ testado e documentado.
+ Essa é também a principal diferença entre um projeto de engenharia e uma monografia:
+ enquanto a monografia busca responder a uma pergunta científica,
+ o projeto de engenharia percorre um ciclo completo,
+ com início,
+ meio e fim (concepção,
+ elaboração,
+ análise,
+ projeto,
+ implementação,
+ testes e documentação),
+ e o seu resultado é um produto que pode ser usado,
+ avaliado e mantido por outras pessoas.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060470
+O projeto também exigiu a integração de duas áreas distintas.
+ Os fenômenos físico-químicos estudados na disciplina de corrosão (o efeito do 
+\begin_inset Formula $CO₂$
+\end_inset
+
+,
+ do 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ do 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ da salinidade e da temperatura) e os critérios de seleção de inibidores precisaram ser traduzidos em equações,
+ faixas de decisão e regras implementadas em classes C++.
+ Nesse processo,
+ a definição clara do escopo e das limitações do modelo (taxa de corrosão relativa,
+ constantes não calibradas e nível de maturidade TRL 3 a 4) foi essencial para viabilizar a entrega dentro do prazo,
+ sem perder o valor didático da solução.
+ O desenvolvimento foi desafiador,
+ principalmente por exigir o domínio simultâneo do conteúdo de corrosão,
+ da modelagem orientada a objetos,
+ da linguagem C++ e da construção da interface gráfica,
+ que foi a etapa mais longa do projeto.
+\end_layout
+
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796041967
+\change_deleted 1771135964 1796060423
 O que diferencia o desenvolvimento deste projeto de engenharia das disciplinas teóricas e dos trabalhos acadêmicos tradicionais do curso?
  
 \end_layout
@@ -1260,17 +694,16 @@ O que diferencia o desenvolvimento deste projeto de engenharia das disciplinas t
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796041974
+\change_deleted 1771135964 1796060423
 (Foco:
  sair de problemas fechados com resposta única para um problema aberto,
  onde é preciso definir premissas,
  lidar com incertezas e entregar um produto funcional).
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796041978
+\change_deleted 1771135964 1796060423
 Como o projeto promoveu a integração entre os conhecimentos específicos de Engenharia de Petróleo/Corrosão (LEP01550) e as práticas de Computação e Engenharia de Software?
  
 \end_layout
@@ -1278,7 +711,7 @@ Como o projeto promoveu a integração entre os conhecimentos específicos de En
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796041984
+\change_deleted 1771135964 1796060423
 (Foco:
  traduzir fenômenos físico-químicos —
  $CO_2$,
@@ -1292,7 +725,7 @@ Como o projeto promoveu a integração entre os conhecimentos específicos de En
 \end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796041954
+\change_deleted 1771135964 1796060423
 Em que medida a definição clara do escopo e das limitações do modelo (como o caráter didático adimensional e o nível de maturidade TRL 3-4) foi essencial para viabilizar a entrega do produto?
  (Foco:
  capacidade de engenhar dentro de restrições de tempo e recursos,
@@ -1301,17 +734,15 @@ Em que medida a definição clara do escopo e das limitações do modelo (como o
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036804
+\change_deleted 1771135964 1796060423
 O desenvolvimento deste projeto de engenharia foi desafiador?
+\change_unchanged
+
 \begin_inset Note Note
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796036643
 responda as perguntas
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -1321,16 +752,83 @@ responda as perguntas
 
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796042046
 Modelagem,
  Arquitetura e Desenvolvimento
+\change_inserted 1771135964 1796060510
+
 \end_layout
 
-\begin_deeper
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060511
+A especificação dos requisitos e a modelagem em UML,
+ realizadas antes da codificação,
+ permitiram pensar e projetar a solução antes de programar.
+ Os diagramas de casos de uso,
+ de pacotes e de classes definiram as responsabilidades de cada classe,
+ e os diagramas de sequência,
+ de estados e de atividades anteciparam o fluxo de execução e os casos de erro,
+ o que reduziu o retrabalho durante a implementação.
+ Além do efeito sobre o software,
+ a modelagem desenvolveu a capacidade de representar um sistema em diferentes níveis de abstração e de comunicar decisões de projeto de forma padronizada.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060511
+Os princípios da programação orientada a objetos trouxeram benefícios práticos ao sistema.
+ O encapsulamento concentrou a validação dos dados na classe 
+\family typewriter
+Fluido
+\family default
+;
+ a herança e o polimorfismo,
+ na hierarquia de inibidores,
+ permitem tratar qualquer inibidor pela interface comum;
+ e a separação entre o núcleo de cálculo e a interface gráfica fez com que as versões em modo terminal e em Qt utilizassem exatamente as mesmas classes.
+ Essa organização facilita a manutenção do código e a inclusão de novas funcionalidades,
+ como as sugeridas na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060511
+A verificação e a validação deram confiabilidade ao software dentro do seu propósito.
+ Os testes de valores de fronteira,
+ a comparação com cálculos manuais independentes e a análise das tendências da literatura mostraram que o programa implementa corretamente o modelo proposto,
+ ainda que,
+ sem dados experimentais,
+ não seja possível afirmar que o modelo represente a corrosão real.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060511
+Na interface gráfica,
+ buscou-se adequar a apresentação ao público-alvo:
+ as três formas de entrada de dados (formulário,
+ amostras padrão e modo perguntas),
+ a indicação das faixas típicas de cada parâmetro,
+ o painel de gráficos e a aba de material de apoio foram pensados para que o estudante explore os cenários e relacione os resultados ao conteúdo da disciplina.
+ A avaliação dessa usabilidade com estudantes e docentes,
+ entretanto,
+ ainda precisa ser realizada.
+\end_layout
+
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042064
+\change_deleted 1771135964 1796060505
 De que maneira a etapa de especificação de requisitos e modelagem em UML (diagramas de casos de uso,
  pacotes,
  classes,
@@ -1342,16 +840,15 @@ De que maneira a etapa de especificação de requisitos e modelagem em UML (diag
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042046
+\change_deleted 1771135964 1796060505
 (Foco:
  pensar e projetar a solução antes de programar,
  evitando retrabalho).
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042067
+\change_deleted 1771135964 1796060505
 Quais benefícios práticos a arquitetura modular e os princípios da Programação Orientada a Objetos (encapsulamento,
  herança e polimorfismo na hierarquia de inibidores) trouxeram para o sistema?
  
@@ -1360,7 +857,7 @@ Quais benefícios práticos a arquitetura modular e os princípios da Programaç
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042288
+\change_deleted 1771135964 1796060505
 (Foco:
  desacoplamento entre o núcleo de cálculo e a interface gráfica Qt,
  facilidade de manutenção e extensibilidade futura).
@@ -1368,7 +865,7 @@ Quais benefícios práticos a arquitetura modular e os princípios da Programaç
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042288
+\change_deleted 1771135964 1796060505
 O desenvolvimento foi realizado em C++,
  usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
  Esta abordagem permitiu a estruturação do sistema de forma modular,
@@ -1382,7 +879,7 @@ O desenvolvimento foi realizado em C++,
 \end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042070
+\change_deleted 1771135964 1796060505
 Como o processo de verificação e validação (testes unitários de fronteira,
  comparação com cálculos manuais e análise de tendências da literatura) contribuiu para garantir a confiabilidade do software?
  
@@ -1391,7 +888,7 @@ Como o processo de verificação e validação (testes unitários de fronteira,
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042046
+\change_deleted 1771135964 1796060505
 (Foco:
  rigor técnico de engenharia para provar que o modelo faz o que se propõe a fazer,
  mesmo sem dados experimentais de campo).
@@ -1400,7 +897,7 @@ Como o processo de verificação e validação (testes unitários de fronteira,
 \end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042076
+\change_deleted 1771135964 1796060505
 Como você avalia a usabilidade e o resultado visual da interface gráfica desenvolvida em Qt para o público-alvo (estudantes e docentes)?
  (Foco:
  empatia com o usuário final e adequação da apresentação numérica e gráfica ao propósito pedagógico).
@@ -1408,7 +905,7 @@ Como você avalia a usabilidade e o resultado visual da interface gráfica desen
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042046
+\change_deleted 1771135964 1796060505
 A modelagem do sistema usando UML lhe agregou que tipo de conhecimentos e habilidades?
  
 \end_layout
@@ -1416,28 +913,57 @@ A modelagem do sistema usando UML lhe agregou que tipo de conhecimentos e habili
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036904
+\change_deleted 1771135964 1796060505
 Resposta?
  A modelagem do sistema,
  por meio da utilização da linguagem de modelagem unificada (Unified Modeling Language - UML),
  teve papel fundamental.
  Foram elaborados diagramas que auxiliam na representação dos requisitos e no fluxo de funcionamento do software,
  além das interações entre os objetos e a seqüência de operações executadas.
+\change_unchanged
+
 \end_layout
 
 \end_deeper
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796042133
 Ferramentas,
  Documentação e Processo de Trabalho
+\change_inserted 1771135964 1796060535
+
 \end_layout
 
-\begin_deeper
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060536
+A documentação técnica (manual do desenvolvedor,
+ manual do usuário,
+ exercícios propostos e diagramas mantidos como código no PlantUML) é o que transforma o programa em um produto reutilizável.
+ Ela registra as decisões tomadas e permite que outros alunos compreendam,
+ modifiquem e estendam o software,
+ distribuído como código aberto.
+ Assim,
+ engenhar não se limita a fazer o programa funcionar:
+ inclui deixar rastreabilidade e condições para que o trabalho tenha continuidade.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060536
+Entre as maiores dificuldades enfrentadas estiveram a configuração do ambiente de desenvolvimento (compilador MinGW-w64,
+ CMake e Visual Studio Code no Windows),
+ a integração da biblioteca Qt ao projeto,
+ o tratamento da codificação de caracteres no terminal e o uso do LyX para a redação de um documento técnico extenso.
+ O uso dessas ferramentas,
+ inicialmente um desafio,
+ contribuiu para a autonomia técnica e para a adaptação a um fluxo de trabalho próximo ao profissional.
+\change_unchanged
+
+\end_layout
+
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042189
+\change_deleted 1771135964 1796060533
 Qual será o papel da documentação técnica (manual do desenvolvedor,
  manual do usuário,
  exercícios propostos e Diagrams as Code com PlantUML) para consolidar o software como um produto reutilizável e de código aberto?
@@ -1447,16 +973,15 @@ Qual será o papel da documentação técnica (manual do desenvolvedor,
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042133
+\change_deleted 1771135964 1796060533
 (Foco:
  entender que engenhar não é apenas "fazer funcionar",
  mas deixar rastreabilidade e condições para que outros continuem o trabalho).
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042147
+\change_deleted 1771135964 1796060533
 Quais foram os maiores desafios enfrentados ao longo dos ciclos iterativos de desenvolvimento e como o domínio de ferramentas profissionais (Linux,
  terminal,
  compiladores C++,
@@ -1468,20 +993,20 @@ Quais foram os maiores desafios enfrentados ao longo dos ciclos iterativos de de
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042220
+\change_deleted 1771135964 1796060533
 (Foco:
  superação de barreiras técnicas e adaptação a um fluxo profissional de desenvolvimento).
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042225
+\change_deleted 1771135964 1796060533
 Quais foram as maiores dificuldades ao longo do processo?
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042217
+\change_deleted 1771135964 1796060533
 O uso de diferentes ferramentas computacionais foram um grande desafio?
  
 \end_layout
@@ -1489,48 +1014,76 @@ O uso de diferentes ferramentas computacionais foram um grande desafio?
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042217
+\change_deleted 1771135964 1796060533
 (ex:
  linux,
  lyx,
  terminal,
  git,
  compilador).
+\change_unchanged
+
 \end_layout
 
 \end_deeper
 \end_deeper
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796042321
 Produto final
+\change_inserted 1771135964 1796060568
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060563
+O produto final reúne o software,
+ nas versões em modo terminal e com interface gráfica,
+ e este documento,
+ que funciona como manual técnico-científico e inclui o manual do usuário.
+ O programa recebe sete parâmetros do fluido (pH,
+ CO₂,
+ H₂S,
+ salinidade,
+ temperatura,
+ pressão e vazão),
+ valida os dados,
+ estima a taxa de corrosão,
+ classifica o tipo e a severidade,
+ escolhe a classe de inibidor,
+ estima a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
+ O manual do usuário apresenta as instruções de instalação e de uso,
+ de modo que pessoas sem experiência em programação consigam executar o software.
+ O resultado é considerado satisfatório e pode ser apresentado como exemplo de um projeto completo de engenharia,
+ inclusive em processos seletivos.
+\change_deleted 1771135964 1796060561
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_deleted 1771135964 1796060561
+O resultado final manual do desenvolvedor (manual técnico científico) apresenta um resultado final que lhe agrada?
+ mostraria numa entrevista de emprego?
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042402
-O resultado final manual do desenvolvedor (manual técnico científico) apresenta um resultado final que lhe agrada?
- mostraria numa entrevista de emprego?
-\end_layout
-
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796042431
+\change_deleted 1771135964 1796060561
 O resultado final manual do usuário apresenta todas as informações para que leigos consigam instalar e usar o software?
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042367
+\change_deleted 1771135964 1796060561
 O resultado final tem uma interface que lhe agrada?
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796037558
+\change_deleted 1771135964 1796060561
 O programa desenvolvido recebe sete parâmetros do fluido (pH,
  CO₂,
  H₂S,
@@ -1559,32 +1112,60 @@ nolink "false"
 
  resume a situação de cada um e indica onde está a evidência correspondente.
  Os comentários que seguem detalham os referidos resultados.
+\change_unchanged
+
 \end_layout
 
 \end_deeper
 \end_deeper
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796042329
 Competências,
  Habilidades e Formação Profissional
+\change_inserted 1771135964 1796060601
+
 \end_layout
 
-\begin_deeper
+\begin_layout Standard
+
+\change_inserted 1771135964 1796060602
+Ao conduzir um projeto completo do início ao fim,
+ foram desenvolvidas competências técnicas,
+ como a modelagem de sistemas em UML,
+ a programação orientada a objetos em C++,
+ a construção de interfaces gráficas e a tradução de fenômenos físico-químicos em modelos computacionais,
+ e competências comportamentais,
+ como planejamento,
+ autogestão do tempo,
+ resolução de problemas e pensamento sistêmico.
+ A experiência mostrou,
+ na prática,
+ o que significa engenhar uma solução:
+ definir um problema,
+ tomar decisões sob restrições de tempo e de conhecimento,
+ verificar o resultado e documentá-lo para outras pessoas.
+ Por isso,
+ o trabalho representa uma etapa importante na formação da autora como futura engenheira.
+\change_unchanged
+
+\end_layout
+
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042329
+\change_deleted 1771135964 1796060577
 Quais competências técnicas (hard skills) e habilidades comportamentais ou de gestão (soft skills,
  como planejamento,
  resolução de problemas,
  pensamento sistêmico e autogestão) você considera que mais desenvolveu ao conduzir um projeto completo do início ao fim?
 \end_layout
 
+\begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796042329
+\change_deleted 1771135964 1796060577
 Olhando para o produto final e para toda a trajetória percorrida,
  o que você achou da experiência e de que forma a construção deste projeto completo agregou valor à sua identidade e formação como futura engenheira?
+\change_inserted 2029516212 1796042329
+
 \end_layout
 
 \end_deeper
@@ -1624,162 +1205,18 @@ name "sec:sugestoes-trabalhos-futuros"
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1796037238
 Alguns objetivos específicos não foram plenamente atingidos e,
  ao longo do processo,
  várias ideias surgiram mas não foram implementadas em função do tempo.
  Apresenta-se a seguir uma séria de sugestões para trabalhos a serem desenvolvidos por outros colegas,
  alunos do curso.
-\change_unchanged
+\change_inserted 1771135964 1796060666
 
-\end_layout
-
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037441
-Usar modelos mais complexos
-\end_layout
-
-\begin_layout Itemize
-
-\change_deleted 2029516212 1796037285
-Calibração da taxa de corrosão e a constante K com dados experimentais ou de campo,
- e validar a ferramenta com resultados de laboratório;
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Incorporação de modelos de corrosão mais completos,
- por exemplo com a pressão parcial de 
-\change_deleted 2029516212 1796037266
-CO₂
-\change_inserted 2029516212 1796037266
-
-\begin_inset Formula $CO₂$
-\end_inset
-
-
-\change_unchanged
-,
- o efeito do filme de 
-\change_deleted 2029516212 1796037269
-FeCO₃
-\change_inserted 2029516212 1796037269
-
-\begin_inset Formula $FeCO₃$
-\end_inset
-
-
-\change_unchanged
- e o regime de escoamento;
-\change_inserted 2029516212 1796037380
-
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-
-\change_inserted 2029516212 1796037391
-cite artigos/livros
-\change_unchanged
-
-\end_layout
-
-\end_inset
-
-
-\change_unchanged
-
-\end_layout
-
-\begin_layout Itemize
-Inclusão de mecanismos de corrosão localizada e novos tipos de inibidores,
- incluindo os de origem vegetal e biodegradáveis,
- que vêm ganhando destaque por razões ambientais;
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037456
-Calibrar e ajustar os modelos
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037488
-Calibração da taxa de corrosão e a constante K com dados experimentais ou de campo;
-\end_layout
-
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037360
-Validar a ferramenta com resultados de laboratório;
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037340
-Usabilidade
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Criação de um banco de dados de produtos e de eficiências,
- com consulta e comparação;
-\change_deleted 2029516212 1796037357
-
-\end_layout
-
-\begin_layout Itemize
-Desenvolvimento da interface gráfica completa e a exportação de relatórios;
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-
-\change_inserted 2029516212 1796037427
-Teste
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Avaliação do software com estudantes e docentes,
- medindo ganho de aprendizagem
-\change_inserted 2029516212 1796037498
-;
-\change_deleted 2029516212 1796037498
-.
-\change_inserted 2029516212 1796042844
-
-\end_layout
-
-\end_deeper
-\begin_layout Section
-
-\change_inserted 2029516212 1796043176
-
-\lang portuguese
-Sugestões da IA Gemine para Trabalhos Futuros
-\end_layout
-
-\begin_layout Standard
-
-\change_inserted 2029516212 1796043010
-
-\lang portuguese
-Com base nas limitações identificadas na versão atual do software educacional e nas oportunidades de expansão levantadas durante as etapas de concepção,
- análise,
- projeto e implementação,
- destacam-se as seguintes propostas para trabalhos futuros:
 \end_layout
 
 \begin_layout Subsection
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \lang portuguese
 Aprimoramento dos Modelos Físico-Químicos e de Corrosão
@@ -1787,7 +1224,7 @@ Aprimoramento dos Modelos Físico-Químicos e de Corrosão
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1799,12 +1236,20 @@ Adoção do modelo completo de De Waard e Milliams:
 \begin_inset Formula $\text{CO}_{2}$
 \end_inset
 
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "corrosao-DeWaardMilliams1975,corrosao-Nesic2007"
+literal "false"
+
+\end_inset
+
 .
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1829,7 +1274,7 @@ Cálculo físico da pressão parcial e solubilidade de gases:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1858,7 +1303,7 @@ Inclusão de efeito quantitativo do
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1876,7 +1321,7 @@ Modelagem do regime de escoamento:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1890,7 +1335,7 @@ Inclusão de mecanismos de corrosão localizada:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
+\change_inserted 1771135964 1796060667
 
 \series bold
 \lang portuguese
@@ -1902,12 +1347,12 @@ Diferenciação de materiais e equipamentos:
  ligas de níquel e titânio) e geometrias ou equipamentos específicos (colunas de produção,
  dutos,
  válvulas,
- flanges e equipamentos submarinos).
+ flanges e equipamentos submarinos)
+\change_deleted 1771135964 1796060707
+
 \end_layout
 
 \begin_layout Subsection
-
-\change_inserted 2029516212 1796043010
 
 \lang portuguese
 Evolução da Seleção,
@@ -1915,8 +1360,6 @@ Evolução da Seleção,
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -1936,8 +1379,6 @@ Modelagem da eficiência via isotermas de adsorção:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -1969,8 +1410,6 @@ Calibração empírica e ajuste de fatores:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Novas classes de inibidores e sinergia (combinações):
@@ -1993,8 +1432,6 @@ Novas classes de inibidores e sinergia (combinações):
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Banco de dados de produtos comerciais:
@@ -2008,8 +1445,6 @@ Banco de dados de produtos comerciais:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Outros métodos de controle e mitigação:
@@ -2022,15 +1457,11 @@ Outros métodos de controle e mitigação:
 
 \begin_layout Subsection
 
-\change_inserted 2029516212 1796043010
-
 \lang portuguese
 Melhorias na Arquitetura de Software e Qualidade de Código
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2057,8 +1488,6 @@ AnaliseCorrosao
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796043010
 "
 \end_layout
 
@@ -2069,8 +1498,6 @@ Baixa
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796043010
 "
 \end_layout
 
@@ -2085,8 +1512,6 @@ status collapsed
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796043010
 "
 \end_layout
 
@@ -2097,8 +1522,6 @@ Média
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1796043010
 "
 \end_layout
 
@@ -2111,8 +1534,6 @@ status collapsed
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2142,8 +1563,6 @@ Fluido
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Revisão do fluxo de tratamento de erros:
@@ -2154,8 +1573,6 @@ Revisão do fluxo de tratamento de erros:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2177,8 +1594,6 @@ Parametrização externa das regras de negócio:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Automação da suíte de testes unitários:
@@ -2196,8 +1611,6 @@ CMakeLists.txt
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2217,16 +1630,12 @@ skinparam dpi 300
 
 \begin_layout Subsection
 
-\change_inserted 2029516212 1796043010
-
 \lang portuguese
 Interface Gráfica,
  Usabilidade e Aplicação Pedagógica
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2243,8 +1652,6 @@ Comparação simultânea de múltiplos cenários e análise de sensibilidade:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Simulação de perfil ao longo da profundidade do poço:
@@ -2255,8 +1662,6 @@ Simulação de perfil ao longo da profundidade do poço:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 2029516212 1796043010
 
 \series bold
 \lang portuguese
@@ -2270,8 +1675,6 @@ Exportação de relatórios e histórico de simulações:
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796043010
-
 \series bold
 \lang portuguese
 Avaliação pedagógica em sala de aula:
@@ -2283,6 +1686,8 @@ Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550)
 \shape default
 ,
  realizando avaliações diagnósticas antes e depois do uso para mensurar quantitativamente o ganho de aprendizagem e coletar retorno de usabilidade de alunos e docentes.
+
+\change_deleted 1771135964 1796060994
  
 \change_unchanged
 
