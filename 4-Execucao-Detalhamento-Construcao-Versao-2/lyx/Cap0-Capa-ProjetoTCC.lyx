@@ -1299,7 +1299,7 @@ Dezembro - 2026
 \size default
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -1729,19 +1729,10 @@ lhead{Dedicatória}
 
 \begin_layout Standard
 \align right
-coloque aqui a dedicação
-\begin_inset Index idx
-range none
-pageformat default
-status open
-
-\begin_layout Plain Layout
-dedicação
-\end_layout
-
-\end_inset
-
- do projeto.
+Dedico este trabalho à minha família,
+ que,
+ sob o sol intenso,
+ abriu caminhos para que eu pudesse caminhar até aqui pela sombra.
 \end_layout
 
 \begin_layout Standard
@@ -1768,14 +1759,6 @@ lhead{Agradecimentos}
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-\paragraph_spacing double
-Dedico este trabalho à minha família,
- que,
- sob o sol intenso,
- abriu caminhos para que eu pudesse caminhar até aqui pela sombra.
 \end_layout
 
 \begin_layout Standard
