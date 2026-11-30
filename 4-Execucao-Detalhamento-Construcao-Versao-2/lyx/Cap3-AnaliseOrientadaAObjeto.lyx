@@ -202,18 +202,10 @@ Um paradigma de programação é uma forma lógica de como pensar um software,
  como modelar o mesmo.
  No paradigma da orientação a objeto a construção do software é baseada na AOO - Análise Orientada a Objetos a mesma visa a construção de objetos que se relacionam.
  Em engenharia tenta-se fazer uma ponte conceitual entre objetos do mundo real e objetos na memória do computador.
-
-\change_inserted 1771135964 1795978486
- 
-\change_unchanged
-A AOO utiliza regras para identificar os objetos de interesse,
+ A AOO utiliza regras para identificar os objetos de interesse,
  as relações entre os pacotes(conjunto de objetos fortemente inter-relacionados),
  as classes(o projeto de como o objeto será construído,
- incluindo seus
-\change_inserted 2029516212 1795890660
- 
-\change_unchanged
-atributos e métodos/funções),
+ incluindo seus atributos e métodos/funções),
  as relações e as dependências entre as classes,
  incluindo agregações,
  heranças,
@@ -222,23 +214,15 @@ atributos e métodos/funções),
  sem se preocupar com a forma como será implementado.
  O resultado é um conjunto de diagramas que identificam os objetos que irão compor o software e seus relacionamentos.
  Importante notar que o modelo final poderá ser implementador em diferentes linguagens de programação que dão suporte a orientação a objetos.
-\change_inserted 2029516212 1795890769
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795890789
 como é da área de geologia deixei mais claro o que se faz neste capítulo
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -267,88 +251,98 @@ nolink "false"
 
  ilustra o diagrama de classes,
  o qual representa a estrutura estática do software educacional criado.
- 
-\change_inserted 1771135964 1795978706
-Cabe destacar que,
+ Cabe destacar que,
  por convenção de programação,
  os identificadores utilizados no código-fonte (nomes de classes,
  atributos,
  métodos e variáveis) não possuem acentos nem espaços.
  Por esse motivo,
  ao longo deste capítulo,
- aparecem nomes como GraficoResultados e SimuladorCorrosao,
+ aparecem nomes como 
+\emph on
+GraficoResultados
+\emph default
+ e 
+\emph on
+SimuladorCorrosao
+\emph default
+,
  escritos sem acentuação e com as palavras unidas,
  cada uma iniciada por letra maiúscula.
  Para diferenciá-los do texto corrido,
  os termos que pertencem ao programa são apresentados em fonte monoespaçada.
- 
-\change_unchanged
-Este diagrama mostra as classes,
+ Este diagrama mostra as classes,
  os seus atributos,
  os seus métodos e os seus relacionamentos.
  A classe 
-\family typewriter
+\emph on
 MainWindow
-\change_deleted 1771135964 1795980250
- 
-\change_inserted 1771135964 1795978716
-
-\family default
- 
-\change_unchanged
-é o elemento mais importante da interface gráfica,
+\emph default
+ é o elemento mais importante da interface gráfica,
  pois permite que o usuário interaja com o sistema.
  O usuário pode passar parâmetros de entrada,
  executar as simulações e ver os resultados.
- A classe SimuladorCorrosao é responsável por gerenciar o processo de simulação,
+ A classe 
+\emph on
+SimuladorCorrosao
+\emph default
+ é responsável por gerenciar o processo de simulação,
  seja com os dados pré-sugeridos,
  seja com o cenário definido no sistema.
 \end_layout
 
 \begin_layout Standard
-A classe Fluido representa as condições físico-químicas e operacionais do cenário analisado.
+A classe 
+\emph on
+Fluido
+\emph default
+ representa as condições físico-químicas e operacionais do cenário analisado.
  Ela guarda parâmetros como o 
-\change_inserted 1771135964 1795978498
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  as concentrações de 
-\change_inserted 1771135964 1795978502
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_inserted 1771135964 1795978507
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  a salinidade,
  a temperatura,
  a pressão e a vazão.
- Estes dados são usados depois pela classe AnaliseCorrosao.
+ Estes dados são usados depois pela classe
+\emph on
+ AnaliseCorrosao
+\emph default
+.
  Ela é responsável por calcular a taxa de corrosão,
  determinar o seu tipo,
  a sua gravidade de obter os fatores de correção que o modelo usa.
 \end_layout
 
 \begin_layout Standard
-A classe SeletorInibidor é responsável por escolher o inibidor mais adequado para usar de acordo com as necessidades do cenário definido.
+A classe
+\emph on
+ SeletorInibidor
+\emph default
+ é responsável por escolher o inibidor mais adequado para usar de acordo com as necessidades do cenário definido.
  Para isso,
  usa-se a classe abstrata Inibidor.
- Ela estabelece atributos e comportamentos comuns às classes concretas InibidorOrganico,
+ Ela estabelece atributos e comportamentos comuns às classes concretas 
+\emph on
+InibidorOrganico,
  InibidorH2S,
- InibidorCatodico e InibidorGeral.
+ InibidorCatodico
+\emph default
+ e
+\emph on
+ InibidorGeral.
+
+\emph default
  Estas subclasses são responsáveis por implementar os métodos específicos de identificação do tipo e avaliação da aplicabilidade do inibidor.
  Isso mostra o uso de herança e polimorfismo.
 \end_layout
@@ -358,36 +352,26 @@ A classe CalculadoraDosagem,
  é responsável por estimar a dosagem com base nas propriedades do fluido,
  nos resultados da análise de corrosão e na eficiência do inibidor escolhido.
  Por fim,
- a classe GraficoResultados é responsável por uma apresentação gráfica dos dados.
+ a classe 
+\emph on
+GraficoResultados
+\emph default
+ é responsável por uma apresentação gráfica dos dados.
  Ela oferece para fazer gráficos comparativos.
  Assim,
  toda a estrutura que sugerimos ajuda a separar as responsabilidades de cada classe.
-\change_inserted 2029516212 1795890977
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795891009
-Tarefas
-\change_deleted 1771135964 1795979085
-s
-\change_inserted 2029516212 1795891009
-:
+Tarefas:
  precisa imprimir uma cópia e verificar a qualidade das imagens;
  provavel que precise melhorar a resolução.
-
-\change_inserted 1771135964 1795978531
  Ok testarei amanhã imprimindo.
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -422,10 +406,11 @@ name "fig:classes"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_classes.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_classes.png.png
 	lyxscale 50
 	width 100text%
 	height 80theight%
+	keepAspectRatio
 	scaleBeforeRotation
 	rotateAngle 360
 
@@ -447,33 +432,24 @@ Fonte:
 
 \begin_layout Standard
 A Tabela
-\change_inserted 2029516212 1795892352
-
 \begin_inset Foot
 status open
 
 \begin_layout Plain Layout
-Importante frisar que nomes de variáveis de programas não usam acentos e não tem espaços.
- Por isso veremos nomes como 
-\family typewriter
+É importante destacar que nomes de variáveis,
+ funções e identificadores de programas não utilizam acentos nem espaços.
+ Por isso,
+ ao longo do texto e do código,
+ aparecem nomes como 
+\emph on
 graficoResultados
-\family default
- e 
-\family typewriter
-corrosao
-\family default
- sem acentos.
- Termos usados no programa aparecem com fonte 
-\family typewriter
-monoespaçada
-\family default
-.
+\emph default
+ e AnaliseCorrosao (sem acentuação),
+ sempre destacados em fonte monoespaçada quando se referem a elementos do programa.
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -828,10 +804,14 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe 
-\family typewriter
+Análise Classe
+\change_inserted 1771135964 1796067694
+ 
+\change_unchanged
+
+\emph on
 MainWindow
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -913,7 +893,11 @@ Atributos principais
 
 \begin_layout Plain Layout
 graficoResultados:
- objeto do tipo GraficoResultados.
+ objeto do tipo 
+\emph on
+GraficoResultados
+\emph default
+.
 \end_layout
 
 \end_inset
@@ -934,40 +918,36 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
+\emph on
+MainWindow( )
 \family typewriter
-MainWindow();
+\emph default
+;
 
 \family default
  métodos de resposta às ações do usuário,
  como 
-\family typewriter
-OnSimularFormulario()
-\family default
+\emph on
+OnSimularFormulario( )
+\emph default
 ,
  
-\family typewriter
-OnEnviarParametros()
-\family default
+\emph on
+OnEnviarParametros( )
+\emph default
 ,
  
-\family typewriter
-OnReiniciarAmostra()
-\family default
+\emph on
+OnReiniciarAmostra( )
+\emph default
 ,
  
+\emph on
+OnCarregarAmostras( ),
+ OnMostrarAmostras( ) e AtualizarPainelGraficos(
 \family typewriter
-OnCarregarAmostras()
-\family default
-,
- 
-\family typewriter
-OnMostrarAmostras()
-\family default
- e 
-\family typewriter
-AtualizarPainelGraficos()
-\family default
-.
+\emph default
+ ).
 \end_layout
 
 \end_inset
@@ -988,13 +968,14 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 GraficoResultados
-\family default
+\emph default
  e 
-\family typewriter
+\emph on
 SimuladorCorrosao
-\family default
+\family typewriter
+\emph default
 .
 \end_layout
 
@@ -1033,8 +1014,11 @@ status open
 
 \begin_layout Plain Layout
 Análise Classe 
-\family typewriter
+\emph on
 SimuladorCorrosao
+\family typewriter
+\emph default
+o
 \family default
 
 \begin_inset CommandInset label
@@ -1139,13 +1123,13 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
-\family typewriter
-SimuladorCorrosao()
-\family default
+\emph on
+SimuladorCorrosao ( )
+\emph default
  e 
-\family typewriter
-Executar()
-\family default
+\emph on
+Executar ( )
+\emph default
 ,
  responsável por iniciar o processamento
 \end_layout
@@ -1168,23 +1152,15 @@ Métodos complementares
 
 \begin_layout Plain Layout
 
-\family typewriter
-CarregarAmostrasPadrao()
-\family default
-,
- 
-\family typewriter
-ExecutarSimulacao()
-\family default
-,
- 
-\family typewriter
-ExecutarInterativo()
-\family default
+\emph on
+CarregarAmostrasPadrao( ),
+ ExecutarSimulacao( ),
+ ExecutarInterativo( )
+\emph default
  e métodos 
-\family typewriter
-Imprimir...()
-\family default
+\emph on
+Imprimir...( )
+\emph default
 ,
  destinados à execução,
  à apresentação e à organização dos resultados.
@@ -1208,29 +1184,15 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao
-\family default
-,
- 
-\family typewriter
-SeletorInibidor
-\family default
-,
- 
-\family typewriter
-Inibidor
-\family default
- e 
-\family typewriter
-CalculadoraDosagem
-\family default
-.
+\emph on
+Fluido,
+ AnaliseCorrosao,
+ SeletorInibidor,
+ Inibidor 
+\emph default
+e
+\emph on
+ CalculadoraDosagem.
 \end_layout
 
 \end_inset
@@ -1268,9 +1230,9 @@ status open
 
 \begin_layout Plain Layout
 Análise Classe 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -1381,42 +1343,18 @@ Métodos públicos
 \begin_layout Plain Layout
 Construtores,
  métodos de consulta (
-\family typewriter
-PH()
-\family default
-,
- 
-\family typewriter
-CO2()
-\family default
-,
- 
-\family typewriter
-H2S()
-\family default
-,
- 
-\family typewriter
-Salinidade()
-\family default
-,
-
-\change_inserted 2029516212 1795892067
- 
-\change_unchanged
-
-\family typewriter
-Temperatura()
-\family default
-,
- 
-\family typewriter
-Pressao()
-\family default
+\emph on
+PH( ),
+ CO2( ),
+ H2S( ),
+ Salinidade( ),
+ Temperatura( ),
+ Pressao( )
+\emph default
  e 
-\family typewriter
-Vazao()
-\family default
+\emph on
+Vazao( )
+\emph default
 ,
  e métodos de definição dos parâmetros.
 \end_layout
@@ -1439,39 +1377,17 @@ Métodos complementares
 
 \begin_layout Plain Layout
 
-\family typewriter
-FatorTemperatura()
-\family default
-,
- 
-\family typewriter
-PressaoParcialCO2()
-\family default
-,
- 
-\family typewriter
-FatorAcidez()
-\family default
-,
- 
-\family typewriter
-FatorCorrosivo()
-\family default
-,
- 
-\family typewriter
-FatorSeveridade()
-\family default
-,
- 
-\family typewriter
-Imprimir()
-\family default
- e 
-\family typewriter
-Validar()
-\family default
-.
+\emph on
+FatorTemperatura( ),
+ PressaoParcialCO2( ),
+ FatorAcidez( ),
+ FatorCorrosivo( ),
+ FatorSeveridade( ),
+ Imprimir( ) 
+\emph default
+e
+\emph on
+ Validar( ).
 \end_layout
 
 \end_inset
@@ -1492,29 +1408,15 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-SimuladorCorrosao
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao
-\family default
-,
- 
-\family typewriter
-CalculadoraDosagem
-\family default
-,
- 
-\family typewriter
-SeletorInibidor 
-\family default
-e 
-\family typewriter
-Inibidor
-\family default
-.
+\emph on
+SimuladorCorrosao,
+ AnaliseCorrosao,
+ CalculadoraDosagem,
+ SeletorInibidor 
+\emph default
+e
+\emph on
+ Inibidor.
 \end_layout
 
 \end_inset
@@ -1552,9 +1454,9 @@ status open
 
 \begin_layout Plain Layout
 Análise Classe 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -1636,44 +1538,14 @@ Atributos principais
 
 \begin_layout Plain Layout
 
-\family typewriter
-fluido
-\family default
-,
- 
-\family typewriter
-taxaCorrosao
-\family default
-,
- 
-\family typewriter
-taxaCorrosaoFinal
-\family default
-,
- 
-\family typewriter
-tipoCorrosao
-\family default
-,
- 
-\family typewriter
-severidade
-\family default
-,
- 
-\family typewriter
-fatorSeveridade
-\family default
-,
- 
-\family typewriter
-fatorTemperatura 
-\family default
-e 
-\family typewriter
-fatorCorrosivo
-\family default
-.
+\emph on
+fluido,
+ taxaCorrosao,
+ taxaCorrosaoFinal,
+ tipoCorrosao,
+ severidade,
+ fatorSeveridade,
+ fatorTemperatura e fatorCorrosivo.
 \end_layout
 
 \end_inset
@@ -1693,31 +1565,69 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\change_deleted 1771135964 1796068612
+C
+\change_unchanged
 Construtor 
-\family typewriter
-AnaliseCorrosao()
-\family default
+\emph on
+AnaliseCorrosao(
+\change_inserted 1771135964 1796068616
+ 
+\change_unchanged
+)
+\emph default
 ,
  consultas 
-\family typewriter
-TaxaCorrosao()
-\family default
-,
+\emph on
+TaxaCorrosao(
+\change_inserted 1771135964 1796068620
  
-\family typewriter
-TaxaCorrosaoFinal()
-\family default
-,
- TipoCorrosao(),
- Severidade(),
- FatorSeveridade(),
- FatorTemperatura(),
- FatorCorrosivo(),
- Analisar() e 
-\family typewriter
-Imprimir()
-\family default
-.
+\change_unchanged
+),
+ TaxaCorrosaoFinal(
+\change_inserted 1771135964 1796068621
+ 
+\change_unchanged
+),
+ TipoCorrosao(
+\change_inserted 1771135964 1796068630
+ 
+\change_unchanged
+),
+ Severidade(
+\change_inserted 1771135964 1796068628
+ 
+\change_unchanged
+),
+ FatorSeveridade(
+\change_inserted 1771135964 1796068625
+ 
+\change_unchanged
+),
+ FatorTemperatura(
+\change_inserted 1771135964 1796068623
+ 
+\change_unchanged
+),
+ FatorCorrosivo(
+\change_inserted 1771135964 1796068633
+ 
+\change_unchanged
+),
+ Analisar(
+\change_inserted 1771135964 1796068635
+ 
+\change_unchanged
+) 
+\emph default
+e 
+\emph on
+Imprimir(
+\change_inserted 1771135964 1796068637
+ 
+\change_unchanged
+).
 \end_layout
 
 \end_inset
@@ -1738,12 +1648,12 @@ Métodos complementares
 
 \begin_layout Plain Layout
 
-\family typewriter
-CalcularTaxaBaseCorrosao(),
- DeterminarTipoCorrosao(),
- DeterminarSeveridade() 
-\family default
-e os métodos de cálculo dos fatores de correção.
+\emph on
+CalcularTaxaBaseCorrosao( ),
+ DeterminarTipoCorrosao( ),
+ DeterminarSeveridade( )
+\emph default
+ e os métodos de cálculo dos fatores de correção.
 \end_layout
 
 \end_inset
@@ -1764,16 +1674,16 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Fluido
-\family default
-,
- utilizada para obter os parâmetros de entrada,
+\emph on
+Fluido,
+ 
+\emph default
+utilizada para obter os parâmetros de entrada,
  e 
-\family typewriter
+\emph on
 SimuladorCorrosao
-\family default
-,
+\emph default
+ ,
  que coordena a execução da análise.
 \end_layout
 
@@ -1811,9 +1721,19 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe 
+Análise Classe
+\change_inserted 1771135964 1796068739
+ 
+\emph on
+CalculadoraDosagem
+\change_deleted 1771135964 1796068743
+
+\emph default
+ 
 \family typewriter
 CalculadoraDosagem
+\change_unchanged
+
 \family default
 
 \begin_inset CommandInset label
@@ -1897,15 +1817,15 @@ Atributos principais
 
 \begin_layout Plain Layout
 
-\family typewriter
-constanteEmpirica
-\family default
-:
+\emph on
+constanteEmpirica:
+
+\emph default
  constante empírica do tipo 
-\family typewriter
+\emph on
 double
-\family default
-,
+\emph default
+ ,
  utilizada no cálculo.
 \end_layout
 
@@ -1927,18 +1847,12 @@ Métodos públicos
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 CalcularDose(fluido,
  analise,
  inibidor):
- double 
-\family default
-e 
-\family typewriter
-FatorDeVazao(fluido):
- double
-\family default
-.
+ double e FatorDeVazao(fluido):
+ double.
 \end_layout
 
 \end_inset
@@ -1959,15 +1873,14 @@ Métodos internos complementares
 
 \begin_layout Plain Layout
 
-\family typewriter
-FatorDeVazao() 
-\family default
-determina o fator associado à vazão;
- 
-\family typewriter
-CalcularDose()
-\family default
- combina a taxa de corrosão e os fatores considerados no modelo para estimar a dosagem.
+\emph on
+FatorDeVazao( )
+\emph default
+ determina o fator associado à vazão;
+\emph on
+CalcularDose ( )
+\emph default
+combina a taxa de corrosão e os fatores considerados no modelo para estimar a dosagem.
 \end_layout
 
 \end_inset
@@ -1987,15 +1900,15 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 Fluido,
- 
-\family typewriter
-AnaliseCorrosao 
-\family default
-e 
-\family typewriter
+ AnaliseCorrosao
+\emph default
+ e 
+\emph on
 Inibidor
-\family default
+\emph default
 ,
  cujos dados são utilizados como entradas para os cálculos.
 \end_layout
@@ -2035,9 +1948,9 @@ status open
 
 \begin_layout Plain Layout
 Análise Classe 
-\family typewriter
+\emph on
 SeletorInibidor
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -2139,12 +2052,10 @@ Métodos públicos
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 Selecionar(fluido:
  Fluido):
  Inibidor
-\family default
-.
 \end_layout
 
 \end_inset
@@ -2165,13 +2076,13 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Fluido
-\family default
- e a classe abstrata 
-\family typewriter
+\emph on
+Fluido 
+\emph default
+e a classe abstrata 
+\emph on
 Inibidor
-\family default
+\emph default
 ,
  incluindo suas subclasses especializadas.
 \end_layout
@@ -2211,9 +2122,9 @@ status open
 
 \begin_layout Plain Layout
 Análise 
-\family typewriter
+\emph on
 Inibidor
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -2295,22 +2206,16 @@ Atributos principais
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 nome:
- string
-\family default
-,
- 
-\family typewriter
-eficiencia:
+ string,
+ eficiencia:
  double 
-\family default
-e 
-\family typewriter
-descricao:
- string
-\family default
-.
+\emph default
+e
+\emph on
+ descricao:
+ string.
 \end_layout
 
 \end_inset
@@ -2331,31 +2236,29 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
-\family typewriter
+\emph on
 Inibidor(nome,
  eficiencia,
- descricao);
-
-\family default
+ descricao)
+\emph default
+;
  métodos de consulta 
-\family typewriter
-Nome(),
- Eficiencia() 
-\family default
-e 
-\family typewriter
-Descricao();
+\emph on
+Nome( ),
+ Eficiencia( )
+\emph default
+ e
+\emph on
+ Descricao( );
 
-\family default
+\emph default
  métodos virtuais 
-\family typewriter
-Tipo() 
-\family default
-e 
-\family typewriter
-EhAplicavel(fluido)
-\family default
-.
+\emph on
+Tipo( )
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido).
 \end_layout
 
 \end_inset
@@ -2397,33 +2300,19 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-SeletorInibidor 
-\family default
-e as subclasses 
-\family typewriter
-InibidorH2S
-\family default
-,
- 
-\family typewriter
-InibidorCatodico
-\family default
-,
- 
-\family typewriter
-InibidorGeral 
-\family default
-e 
-\family typewriter
-InibidorOrganico
-\family default
-.
+\emph on
+Fluido,
+ SeletorInibidor
+\emph default
+ e as subclasses 
+\emph on
+InibidorH2S,
+ InibidorCatodico,
+ InibidorGeral
+\emph default
+ e 
+\emph on
+InibidorOrganico.
 \end_layout
 
 \end_inset
@@ -2460,10 +2349,10 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe 
-\family typewriter
-InibidorH2S
-\family default
+Análise Classe
+\emph on
+ InibidorH2S
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -2524,7 +2413,11 @@ Responsabilidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-Representar uma categoria de inibidor cuja aplicabilidade é avaliada para condições relacionadas à presença de H₂S.
+Representar uma categoria de inibidor cuja aplicabilidade é avaliada para condições relacionadas à presença de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+.
 \end_layout
 
 \end_inset
@@ -2544,19 +2437,15 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos 
-\family typewriter
-nome
-\family default
-,
- 
-\family typewriter
-eficiencia 
-\family default
-e 
-\family typewriter
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
 descricao
-\family default
+\emph default
 .
 \end_layout
 
@@ -2578,22 +2467,16 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
-\family typewriter
-InibidorH2S()
-\family default
-,
- 
-\family typewriter
-Tipo():
- string 
-\family default
-e 
-\family typewriter
+\emph on
+InibidorH2S( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
 EhAplicavel(fluido:
  Fluido):
- bool
-\family default
-.
+ bool.
 \end_layout
 
 \end_inset
@@ -2614,9 +2497,13 @@ Critério de aplicabilidade
 
 \begin_layout Plain Layout
 O método 
-\family typewriter
-EhAplicavel() 
-\family default
+\emph on
+EhAplicavel(
+\change_inserted 1771135964 1796069480
+ 
+\change_unchanged
+) 
+\emph default
 retorna verdadeiro quando a concentração de H₂S é superior a 10 ppm.
 \end_layout
 
@@ -2638,17 +2525,17 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Inibidor
-\family default
-,
- da qual herda os atributos e comportamentos comuns,
+\emph on
+Inibidor,
+ 
+\emph default
+da qual herda os atributos e comportamentos comuns,
  e 
-\family typewriter
-Fluido
-\family default
-,
- utilizado na avaliação de aplicabilidade.
+\emph on
+Fluido,
+ 
+\emph default
+utilizado na avaliação de aplicabilidade.
 \end_layout
 
 \end_inset
@@ -2686,9 +2573,9 @@ status open
 
 \begin_layout Plain Layout
 Análise Classe 
-\family typewriter
+\emph on
 InibidorCatodico
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -2769,19 +2656,15 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos 
-\family typewriter
-nome
-\family default
-,
- 
-\family typewriter
-eficiencia 
-\family default
-e 
-\family typewriter
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
 descricao
-\family default
+\emph default
 .
 \end_layout
 
@@ -2803,22 +2686,16 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
-\family typewriter
-InibidorCatodico()
-\family default
-,
- 
-\family typewriter
-Tipo():
- string 
-\family default
-e 
-\family typewriter
+\emph on
+InibidorCatodico( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
 EhAplicavel(fluido:
  Fluido):
- bool
-\family default
-.
+ bool.
 \end_layout
 
 \end_inset
@@ -2839,8 +2716,15 @@ Critérios de aplicabilidade
 
 \begin_layout Plain Layout
 O método 
+\emph on
+EhAplicavel(
+\change_inserted 1771135964 1796069477
+ 
+\change_unchanged
+)
 \family typewriter
-EhAplicavel() 
+\emph default
+ 
 \family default
 retorna verdadeiro quando a salinidade é superior a 15.000,
  conforme a unidade adotada no código.
@@ -2864,16 +2748,16 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Inibidor
-\family default
-,
+\emph on
+Inibidor,
+
+\emph default
  como classe-base,
  e 
-\family typewriter
-Fluido
-\family default
-,
+\emph on
+Fluido,
+
+\emph default
  utilizado na avaliação das condições do cenário.
 \end_layout
 
@@ -2912,9 +2796,9 @@ status open
 
 \begin_layout Plain Layout
 Análise 
-\family typewriter
+\emph on
 InibidorGeral
-\family default
+\emph default
 
 \begin_inset CommandInset label
 LatexCommand label
@@ -2995,15 +2879,15 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos nome,
- 
-\family typewriter
-eficiencia
-\family default
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
  e 
-\family typewriter
+\emph on
 descricao
-\family default
+\emph default
 .
 \end_layout
 
@@ -3024,9 +2908,15 @@ Métodos públicos
 \begin_inset Text
 
 \begin_layout Plain Layout
-Construtor InibidorGeral(),
- Tipo():
- string e EhAplicavel(fluido:
+Construtor 
+\emph on
+InibidorGeral( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido:
  Fluido):
  bool.
 \end_layout
@@ -3048,7 +2938,11 @@ Critérios de aplicabilidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-O método EhAplicavel() retorna verdadeiro para qualquer objeto Fluido,
+O método 
+\emph on
+EhAplicavel( )
+\emph default
+ retorna verdadeiro para qualquer objeto Fluido,
  funcionando como alternativa geral.
 \end_layout
 
@@ -3069,9 +2963,17 @@ Colaboradores
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\emph on
 Inibidor,
+
+\emph default
  como classe-base,
- e Fluido,
+ e 
+\emph on
+Fluido
+\emph default
+,
  utilizado na avaliação de aplicabilidade.
 \end_layout
 
@@ -3109,7 +3011,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe InibidorOrganico
+Análise Classe 
+\emph on
+InibidorOrganico
+\emph default
+
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:4.12"
@@ -3189,8 +3095,16 @@ Atributos principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Herda de Inibidor os atributos nome,
- eficiencia e descricao.
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
+descricao
+\emph default
+.
 \end_layout
 
 \end_inset
@@ -3211,22 +3125,16 @@ Métodos públicos
 
 \begin_layout Plain Layout
 Construtor 
-\family typewriter
-InibidorOrganico()
-\family default
-,
- 
-\family typewriter
-Tipo():
- string 
-\family default
-e 
-\family typewriter
+\emph on
+InibidorOrganico( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
 EhAplicavel(fluido:
  Fluido):
- bool
-\family default
-.
+ bool.
 \end_layout
 
 \end_inset
@@ -3247,10 +3155,29 @@ Critérios de aplicabilidade
 
 \begin_layout Plain Layout
 O método 
+\emph on
+EhAplicavel( )
 \family typewriter
-EhAplicavel() 
+\emph default
+ 
 \family default
-retorna verdadeiro quando a concentração de CO₂ é superior a 20 ppm e o pH é inferior a 6,0.
+retorna verdadeiro quando a concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ é superior a 
+\begin_inset Formula $20ppm$
+\end_inset
+
+ e o 
+\begin_inset Formula $pH$
+\end_inset
+
+ é inferior a 
+\begin_inset Formula $6,0$
+\end_inset
+
+.
 \end_layout
 
 \end_inset
@@ -3271,15 +3198,15 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-Inibidor
-\family default
-,
+\emph on
+Inibidor,
+
+\emph default
  como classe-base,
  e 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
 ,
  utilizado na avaliação de aplicabilidade.
 \end_layout
@@ -3318,9 +3245,19 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Análise Classe 
+Análise Classe
+\change_inserted 1771135964 1796069567
+ 
+\emph on
+GraficoResultados
+\change_deleted 1771135964 1796069581
+
+\emph default
+ 
 \family typewriter
 GraficoResultados
+\change_unchanged
+
 \family default
 
 \begin_inset CommandInset label
@@ -3404,52 +3341,26 @@ Atributos principais
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 temDados:
- bool
-\family default
-,
- 
-\family typewriter
-tipoCorrosao:
- QString
-\family default
-,
- 
-\family typewriter
-severidade:
- QString
-\family default
-,
- 
-\family typewriter
-taxaCorrosaoBase:
- double
-\family default
-,
- 
-\family typewriter
-taxaCorrosaoFinal:
- double
-\family default
-,
- 
-\family typewriter
-nomeInibidor:
- QString
-\family default
-,
- 
-\family typewriter
-eficienciaInibidor:
+ bool,
+ tipoCorrosao:
+ QString,
+ severidade:
+ QString,
+ taxaCorrosaoBase:
+ double,
+ taxaCorrosaoFinal:
+ double,
+ nomeInibidor:
+ QString,
+ eficienciaInibidor:
  double 
-\family default
-e 
-\family typewriter
-doseRecomendada:
- double
-\family default
-.
+\emph default
+e
+\emph on
+ doseRecomendada:
+ double.
 \end_layout
 
 \end_inset
@@ -3470,23 +3381,19 @@ Métodos públicos
 
 \begin_layout Plain Layout
 
-\family typewriter
+\emph on
 AtualizarResultados(fluido,
  analise,
  inibidor,
  fatorVazao,
  dose):
  void;
-
-\family default
- 
-\family typewriter
-Limpar():
+ Limpar( ):
  void;
  paintEvent(evento):
  void;
  
-\family default
+\emph default
 e métodos para desenhar gráficos comparativos,
  barras verticais e cartões de dose.
 \end_layout
@@ -3509,17 +3416,15 @@ Métodos complementares
 
 \begin_layout Plain Layout
 
-\family typewriter
-DesenharGraficoComparativo(),
- DesenharBarrasVerticais(),
- DesenharComparativo(),
- DesenharGaugeEficiencia() 
-\family default
+\emph on
+DesenharGraficoComparativo( ),
+ DesenharBarrasVerticais( ),
+ DesenharComparativo( ),
+ DesenharGaugeEficiencia( ) 
+\emph default
 e
-\family typewriter
- DesenharCartaoDose()
-\family default
-.
+\emph on
+ DesenharCartaoDose( ).
 \end_layout
 
 \end_inset
@@ -3540,19 +3445,19 @@ Colaboradores
 
 \begin_layout Plain Layout
 
-\family typewriter
-MainWindow
-\family default
-,
- que atualiza e apresenta os gráficos,
+\emph on
+MainWindow,
+ 
+\emph default
+que atualiza e apresenta os gráficos,
  e as classes 
-\family typewriter
+\emph on
 Fluido
-\family default
+\emph default
  e 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
 ,
  cujos dados são utilizados na representação dos resultados.
 \end_layout
@@ -3666,8 +3571,16 @@ nolink "false"
 
  é mostrado o diagrama de sequência geral do software educacional para análise e escolha de inibidores de corrosão,
  que vai desde a entrada de dados até o retorno dos resultados ao usuário.
- A primeira coisa que acontece é que a função principal (main) cria um objeto da classe SimuladorCorrosao,
- que vai preparar as amostras padrão por meio do método AmostrasPadrao().
+ A primeira coisa que acontece é que a função principal (main) cria um objeto da classe 
+\emph on
+SimuladorCorrosao
+\emph default
+,
+ que vai preparar as amostras padrão por meio do método 
+\emph on
+AmostrasPadrao( )
+\emph default
+.
  Depois,
  o usuário vai escolher uma das duas opções de execução,
  que são:
@@ -3677,14 +3590,30 @@ nolink "false"
 
 \begin_layout Standard
 Se o usuário escolher a opção entrada manual,
- o simulador vai pedir os valores de pH,
- as concentrações de CO₂ e H₂S,
+ o simulador vai pedir os valores de 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ as concentrações de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
  a salinidade,
  a temperatura,
  a pressão e a vazão.
  Com esses dados,
  um objeto da classe Fluido vai ser criado,
- e os parâmetros vão ser passados para o método Validar().
+ e os parâmetros vão ser passados para o método 
+\emph on
+Validar( )
+\emph default
+.
  Se o software achar algum valor inválido,
  uma exceção vai ser lançada,
  o problema vai ser mostrado e os dados vão ser pedidos novamente,
@@ -3696,63 +3625,81 @@ Depois que a validação for feita,
  o simulador vai processar as amostras uma a uma e vai fazer uma única simulação,
  dependendo da opção que o usuário escolheu.
  Para cada cenário,
- uma instância de AnaliseCorrosao vai ser criada,
- e o método Analisar() vai determinar os indicadores que vão ser usados para avaliar as condições corrosivas.
+ uma instância de 
+\emph on
+AnaliseCorrosao
+\emph default
+ vai ser criada,
+ e o método
+\emph on
+ Analisar(
+\change_inserted 1771135964 1796070802
+ 
+\change_unchanged
+)
+\emph default
+ vai determinar os indicadores que vão ser usados para avaliar as condições corrosivas.
  Depois,
- a classe SeletorInibidor vai receber as propriedades do fluido e vai escolher uma instância da categoria de inibidor que melhor se encaixe nos critérios que foram implementados.
+ a classe 
+\emph on
+SeletorInibidor
+\emph default
+ vai receber as propriedades do fluido e vai escolher uma instância da categoria de inibidor que melhor se encaixe nos critérios que foram implementados.
 \end_layout
 
 \begin_layout Standard
 Depois que a análise e o inibidor estiverem definidos,
- o simulador vai usar a classe CalculadoraDosagem através do método CalcularDose().
- A calculadora vai retornar a dosagem que foi estimada em partes por milhão (ppm),
+ o simulador vai usar a classe 
+\emph on
+CalculadoraDosagem
+\emph default
+ através do método 
+\emph on
+CalcularDose( )
+\emph default
+.
+ A calculadora vai retornar a dosagem que foi estimada em partes por milhão 
+\begin_inset Formula $(ppm)$
+\end_inset
+
+,
  e com isso o simulador vai poder juntar todas as informações que obteve e mostrar para o usuário o tipo e a severidade da corrosão,
  o inibidor que foi escolhido para ser usado e a dose que foi calculada.
  Com tudo isso,
  esse diagrama serve para mostrar tanto o caminho principal de execução do software,
  quanto os mecanismos que são usados para validar e tratar as entradas que não são válidas.
-\change_inserted 2029516212 1795892803
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795892870
 precisa melhorar a precisão dos diagramas;
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795892880
 adicione nos arquivos do plantuml a linha:
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795893011
 skinparam dpi 300
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795893077
 precisa adicionar na pasta uml os arquivos com texto,
  arquivos nomeDiagrama.pml,
  assim é possível editar diretamente e gerar novamente em png usando o comando:
+
+\change_deleted 1771135964 1796070798
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795893076
 plantuml nomeDiagrama.pml
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -3789,8 +3736,6 @@ name "fig:seq-geral"
 \begin_inset Graphics
 	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/seq_geral.png
 	lyxscale 150
-	width 100text%
-	height 80theight%
 	rotateAngle 360
 
 \end_inset
@@ -3835,43 +3780,34 @@ nolink "false"
 
 ,
  com a colaboração entre as classes 
-\family typewriter
-SimuladorCorrosao
-\family default
-,
- 
-\family typewriter
-CalculadoraDosagem
-\family default
-,
- 
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao 
-\family default
-e 
-\family typewriter
+\emph on
+SimuladorCorrosao,
+ CalculadoraDosagem,
+ Fluido,
+ AnaliseCorrosao
+\emph default
+ e 
+\emph on
 Inibidor
-\family default
+\emph default
 .
  O simulador inicia o cálculo chamando o método 
-\family typewriter
+\emph on
 CalcularDose(fluido,
  analise,
  inibidor)
-\family default
+\emph default
 .
  A calculadora consulta o método 
+\emph on
+Eficiencia( ) 
+\emph default
+do objeto 
+\emph on
+Inibidor
 \family typewriter
-Eficiencia()
-\family default
- do objeto 
-\family typewriter
-Inibidor 
+\emph default
+ 
 \family default
 para obter a eficiência 
 \begin_inset Formula $η$
@@ -3906,9 +3842,9 @@ F_{q}=1+\frac{Q}{1000}
 
 \begin_layout Standard
 e utiliza o objeto 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
  para obter os seguintes parâmetros:
  a taxa de corrosão (
 \begin_inset Formula $CR$
@@ -3950,10 +3886,18 @@ AnaliseCorrosao
 
 \begin_layout Standard
 No modelo implementado e mostrado no gráfico,
- a constante empírica é definida como K=0,1.
+ a constante empírica é definida como 
+\begin_inset Formula $K=0,1$
+\end_inset
+
+.
  Depois disso,
  o cálculo da dose estimada,
- em partes por milhão (ppm),
+ em partes por milhão 
+\begin_inset Formula $(ppm)$
+\end_inset
+
+,
  é devolvido ao simulador para ser mostrado ao usuário mais tarde.
 \end_layout
 
@@ -4120,17 +4064,23 @@ nolink "false"
 A princípio,
  o usuário seleciona a aba de execução que quer seguir,
  que aciona o método 
+\emph on
+Executar( )
 \family typewriter
-Executar() 
+\emph default
+ 
 \family default
 ou 
+\emph on
+ExecutarInterativo( )
 \family typewriter
-ExecutarInterativo() 
+\emph default
+ 
 \family default
 da classe 
-\family typewriter
+\emph on
 SimuladorCorrosao
-\family default
+\emph default
 .
  De acordo,
  com a opção decidida,
@@ -4152,28 +4102,31 @@ Validar()
 \begin_layout Standard
 Após dados validados,
  o simulador cria um objeto 
+\emph on
+AnaliseCorrosao
+\emph default
+ e aciona o método 
+\emph on
+Analisar( )
 \family typewriter
-AnaliseCorrosao 
-\family default
-e aciona o método 
-\family typewriter
-Analisar().
+\emph default
+.
 
 \family default
  Posteriormente,
  encaminha o fluido ao 
-\family typewriter
+\emph on
 SeletorInibidor
-\family default
+\emph default
 ,
  que consulta as propriedades relevantes e cria uma instância da classe concreta de inibidor aplicável.
  O simulador solicita,
  então,
  à 
-\family typewriter
-CalculadoraDosagem 
-\family default
-o cálculo da dosagem,
+\emph on
+CalculadoraDosagem
+\emph default
+ o cálculo da dosagem,
  fornecendo as referências ao fluido,
  à análise e ao inibidor selecionado.
 \end_layout
@@ -4265,48 +4218,50 @@ nolink "false"
 
  mostra o diagrama de comunicação que faz o cálculo da dosagem.
  Esse diagrama explica as informações que vão e vêm entre a classe 
-\family typewriter
-CalculadoraDosagem
-\family default
- e os objetos 
-\family typewriter
-Inibidor
-\family default
-,
- 
-\family typewriter
-Fluido 
-\family default
-e AnaliseCorrosao.
+\emph on
+CalculdoraDosagem
+\emph default
+ e os objetos
+\emph on
+ Inibidor,
+ Fluido 
+\emph default
+e 
+\emph on
+AnaliseCorrosao
+\emph default
+.
  O processo começa quando o simulador chama 
-\family typewriter
-CalcularDose(fluido,
+\emph on
+CalcularDose (fluido,
  analise,
  inibidor)
-\family default
+\emph default
 .
  Depois,
  a calculadora diz quanto o inibidor funciona usando 
-\family typewriter
-Eficiencia()
-\family default
+\emph on
+Eficiencia( )
+\emph default
 .
  Se o número for zero ou menos que zero,
  a execução é parada por um problema chamado 
-\family typewriter
+\emph on
 invalid_argument
-\family default
+\emph default
 .
  Isso significa que as outras perguntas que são necessárias para fazer o cálculo não são feitas.
  Quando o número do inibidor é aceito,
  a calculadora faz 
-\family typewriter
+\emph on
 FatorDeVazao(fluido)
-\family default
+\emph default
  e vê quanto é a vazão usando 
 \family typewriter
-Vazao()
+\emph on
+Vazao( )
 \family default
+\emph default
 .
  Assim,
  ela encontra o número 
@@ -4316,8 +4271,11 @@ Vazao()
 .
  Depois disso,
  ela pede para a classe 
+\emph on
+AnaliseCorrosao
 \family typewriter
-AnaliseCorrosao 
+\emph default
+ 
 \family default
 a taxa que o material corrói,
  o número de severidade,
@@ -4334,13 +4292,9 @@ nolink "false"
 \end_inset
 
  junto com o número empírico 
-\change_inserted 2029516212 1795893862
-
 \begin_inset Formula $K=0,1$
 \end_inset
 
-
-\change_unchanged
  e o número do inibidor.
 \end_layout
 
@@ -4348,10 +4302,14 @@ nolink "false"
 Quando a calculadora termina o cálculo,
  ela mostra para o simulador o número da dosagem do inibidor em ppm.
  Como a 
-\family typewriter
+\emph on
 CalculadoraDosagem
-\family default
- é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
+\change_inserted 1771135964 1796071253
+
+\emph default
+ 
+\change_unchanged
+é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
  ela aparece no diagrama sem nenhum objeto criado.
 \end_layout
 
@@ -4447,14 +4405,10 @@ O diagrama de máquina de estados é um diagrama comportamental da UML que mostr
  juntamente com as transições que ocorrem devido a eventos,
  condições ou operações.
  Isso possibilita determinar quais são as condições necessárias para progredir de um estado para o próximo e quais são as opções disponíveis caso ocorram situações fora do comum.
- O estado de um objeto esta relacionado aos valores quantativos de suas propriedades,
+ O estado de um objeto esta relacionado aos valores quantitativos de suas propriedades,
  mas é mais descritivo.
  Por exemplo,
- o comportamento de uma gar
-\change_inserted 1771135964 1795979008
-r
-\change_unchanged
-afa com água pura depende do estado da água (sólida/líquida/gasosa),
+ o comportamento de uma garrafa com água pura depende do estado da água (sólida/líquida/gasosa),
  que esta associado ao valor da temperatura e pressão da água.
  Note que o estado nos ajuda a identificar de forma mais clara como estamos e para onde podemos ir.
 \end_layout
@@ -4474,78 +4428,81 @@ nolink "false"
  mostra como se dá o ciclo de vida de uma simulação,
  desde quando são informados os parâmetros do fluido até quando são mostrados os resultados ou quando ocorre o fim do ciclo por causa de um erro.
  O processo começa no estado 
-\family typewriter
+\emph on
 DadosInformados
-\family default
+\emph default
 ,
  que é quando o usuário informa os parâmetros.
  A validação desses valores,
  de acordo com as faixas de valores permitidas pelo software,
  é feita por meio da operação 
-\family typewriter
-Validar()
-\family default
+\emph on
+Validar( )
+\emph default
 .
  Se os parâmetros forem válidos,
  o sistema passa para o estado 
-\family typewriter
+\emph on
 Validado
-\family default
+\emph default
 .
  Caso contrário,
- ocorre uma exceção e o cenário passa para 
-\family typewriter
-Invalido
-\family default
+ ocorre uma exceção e o cenário passa para
+\emph on
+ Invalido
+\emph default
 ,
  o que exige que os dados sejam corrigidos e inseridos novamente de forma correta para que a validação seja refeita.
  Uma vez validada a informação,
  a análise dos indicadores de corrosão é realizada pela operação 
-\family typewriter
-Analisar()
-\family default
+\emph on
+Analisar( )
+\emph default
 ,
  que leva o processo para o estado 
-\family typewriter
+\emph on
 CorrosaoAnalisada
-\family default
+\emph default
 .
  Depois disso,
  o inibidor adequado para o cenário analisado é definido pelo método 
-\family typewriter
+\emph on
 Selecionar(fluido)
-\family default
+\emph default
 ,
  que leva ao estado 
-\family typewriter
+\emph on
 InibidorSelecionado
-\family default
+\emph default
 .
  Em seguida,
  o caminho que o fluxo vai tomar depende do resultado da operação 
-\family typewriter
-CalcularDose()
-\family default
+\emph on
+CalcularDose( )
+\emph default
 .
  Se a eficiência do inibidor for maior do que zero e o cálculo for terminado,
  o processo passa para 
-\family typewriter
+\emph on
 DosagemCalculada
-\family default
+\emph default
 .
  Com isso,
  o sistema mostra o tipo e a gravidade da corrosão,
  o inibidor que foi escolhido e a dose que foi calculada,
  chegando ao estado 
-\family typewriter
+\emph on
 ResultadoApresentado
-\family default
+\family typewriter
+\emph default
 .
+
+\family default
  Se a eficiência for inválida e a calculadora gerar uma exceção,
  o processo passa para 
-\family typewriter
+\emph on
 ErroDosagem
-\family default
+\emph default
 ,
  o que faz com que o fluxo seja encerrado sem que uma dosagem calculada com sucesso seja mostrada.
  Dessa forma,
@@ -4566,9 +4523,19 @@ status open
 
 \begin_layout Plain Layout
 Diagrama de máquina de estados do cenário de simulação:
- classe 
+ classe
+\change_inserted 1771135964 1796071551
+ 
+\emph on
+SimuladorCorrosao
+\change_deleted 1771135964 1796071556
+
+\emph default
+ 
 \family typewriter
 SimuladorCorrosao
+\change_unchanged
+
 \family default
 
 \begin_inset CommandInset label
@@ -4645,34 +4612,26 @@ nolink "false"
 \end_inset
 
 ,
- onde as responsabilidades são divididas entre as classes 
-\family typewriter
-SimuladorCorrosao
-\family default
-,
+ onde as responsabilidades são divididas entre as classes
+\change_inserted 1771135964 1796071624
  
-\family typewriter
+\change_unchanged
 
-\begin_inset Newline newline
-\end_inset
-
-CalculadoraDosagem
-\family default
-,
- 
-\family typewriter
-Inibidor
-\family default
-,
- 
-\family typewriter
-Fluido 
-\family default
+\emph on
+SimuladorCorrosao,
+ CalculadoraDosagem,
+ Inibidor,
+ Fluido 
+\emph default
 e 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
 .
+\change_deleted 1771135964 1796071643
+.
+
+\change_unchanged
  O processo começa com o pedido do cálculo,
  seguido pela obtenção da eficiência do inibidor.
  Se a eficiência for menor ou igual a zero 
@@ -4847,10 +4806,11 @@ name "fig:atividades"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/atividades_dosagem.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/atividades_dosagem.png.png
 	lyxscale 150
 	width 100text%
 	height 80theight%
+	keepAspectRatio
 	rotateAngle 360
 
 \end_inset

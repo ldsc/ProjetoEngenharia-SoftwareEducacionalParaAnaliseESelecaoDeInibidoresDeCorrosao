@@ -217,17 +217,17 @@ Este trabalho objetiva,
 
 \end_inset
 
+
+\change_deleted 1771135964 1796064586
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
 A corrosão se apresenta como um dos maiores problemas de integridade de equipamentos na indústria de óleo e gás,
- e a injeção de inibidores se apresenta como uma das
-\change_deleted 1771135964 1795964113
- 
-\change_unchanged
- formas de combater a corrosão.
- A escolha do inibidor e de sua dosagem dependem da análise conjunta de variáveis,
+ e a injeção de inibidores se apresenta como uma das formas de combater a corrosão.
+ A escolha do inibidor e de sua dosagem depende da análise conjunta de variáveis,
  tais como pH,
  concentrações de 
 \begin_inset Formula $CO_{2}$
@@ -240,7 +240,7 @@ A corrosão se apresenta como um dos maiores problemas de integridade de equipam
 ,
  
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 para equaçoes selecione o trecho e digite ctrl-m ou clique no icone inserir matemática,
@@ -257,11 +257,7 @@ temperatura,
 design
 \emph default
  e a implementação de um software educacional em C++,
- desenvolvido usando o paradigma de
-\change_inserted 643308733 1795453480
- 
-\change_unchanged
-programação orientada a objetos,
+ desenvolvido usando o paradigma de programação orientada a objetos,
  para a análise de corrosão e seleção de classes de inibidores em sistemas de produção de óleo.
  Com base nos dados de um cenário,
  o programa valida os dados,
@@ -270,15 +266,12 @@ programação orientada a objetos,
  escolhe a classe de inibidor,
  de acordo com critérios sequenciais,
  estima a dosagem em 
-\change_inserted 643308733 1795453524
-
 \begin_inset Formula $ppm$
 \end_inset
 
-
-\change_unchanged
  e apresenta os resultados de maneira numérica e gráfica.
- O sistema foi modelado em UML - Linguagem de Modelagem Unificada incluindo diagramas de casos de uso,
+ O sistema foi modelado em UML - Linguagem de Modelagem Unificada,
+ incluindo diagramas de casos de uso,
  pacotes,
  classes,
  sequência,

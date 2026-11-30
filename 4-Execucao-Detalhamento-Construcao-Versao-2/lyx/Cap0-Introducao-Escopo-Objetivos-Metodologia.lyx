@@ -199,7 +199,7 @@ thepage}
 \begin_layout Plain Layout
 
 \backslash
-fancyfoot[L]{NomeProfessor-Cliente}
+fancyfoot[L]{LENEP/UENF}
 \end_layout
 
 \begin_layout Plain Layout
@@ -226,7 +226,7 @@ pagenumbering{arabic}
 
 
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 Jamais retire o 
@@ -255,7 +255,7 @@ Veremos neste Capítulo o escopo do problema,
 
 \change_inserted 2029516212 1795808469
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 
@@ -285,7 +285,7 @@ name "sec:Escopo-do-Problema"
 
 \begin_layout Standard
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 leia esta seção numa tacada só e verifique se esta fluido
@@ -293,20 +293,7 @@ leia esta seção numa tacada só e verifique se esta fluido
 
 \end_inset
 
-A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas
-\change_inserted 1771135964 1795969325
- ou
-\change_deleted 1771135964 1795967878
-,
-
-\change_unchanged
- eletroquímicas 
-\change_deleted 1771135964 1795967891
-ou mecânicas entre o 
-\change_inserted 1771135964 1795967894
-de um 
-\change_unchanged
-material e o meio onde se encontra (GENTIL,
+A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas ou eletroquímicas de um material e o meio onde se encontra (GENTIL,
  1996).
  Popoola et al.
  (2013) a definem como 
@@ -344,7 +331,7 @@ Nos sistemas de produção,
 
  
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 ** Equacoes como CO₂ selecione e pressione Ctrl-M,
@@ -357,15 +344,9 @@ status open
 \end_inset
 
 e 
-\change_deleted 1771135964 1795969679
-H₂S
-\change_inserted 1771135964 1795969679
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores,
  revestimentos e seleção de materiais (AHMED;
@@ -374,67 +355,33 @@ H₂S
  2025).
  Altas pressões e temperaturas se associam com a presença de espécies agressivas,
  tais como o dióxido de carbono 
-\change_deleted 1771135964 1795969688
-(CO₂)
-\change_inserted 1771135964 1795969688
-
 \begin_inset Formula $(CO₂)$
 \end_inset
 
-
-\change_unchanged
 ,
  o sulfeto de hidrogênio 
-\change_deleted 1771135964 1795969692
-(H₂S)
-\change_inserted 1771135964 1795969692
-
 \begin_inset Formula $(H₂S)$
 \end_inset
 
-
-\change_unchanged
  e os íons cloreto 
-\change_deleted 1771135964 1795969697
-(Cl
-\begin_inset Formula $^{-}$
-\end_inset
-
-)
-\change_inserted 1771135964 1795969697
-
 \begin_inset Formula $(Cl^{-})$
 \end_inset
 
-
-\change_unchanged
  (POPOOLA et al,
  2013),
  em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
  2014).
  O 
-\change_deleted 1771135964 1795976934
-CO₂
-\change_inserted 1771135964 1795976934
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
  denominada sweet corrosion (NEŠIC,
  2007).
  O 
-\change_deleted 1771135964 1795976943
-H₂S
-\change_inserted 1771135964 1795976943
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  por sua vez,
  está relacionado à corrosão sulfídrica e à fragilização do aço por hidrogênio.
@@ -486,8 +433,10 @@ Esta necessidade de integrar conceitos também aparece no ensino.
 
 \begin_layout Standard
 O desafio tecnológico deste projeto é transformar os conhecimentos teóricos da engenharia de corrosão em um modelo computacional organizado para a sala de aula.
+
+\change_deleted 1771135964 1796064761
  
-\change_inserted 2029516212 1795808351
+\change_unchanged
 
 \end_layout
 
@@ -634,8 +583,10 @@ O grande diferencial do projeto está na possibilidade de reunir,
  em um único meio de ensino aplicado,
  os conteúdos de Engenharia de Petróleo,
  Engenharia de Corrosão e Computação.
+
+\change_deleted 1771135964 1796064792
  
-\change_inserted 2029516212 1795808884
+\change_unchanged
 
 \end_layout
 
@@ -643,25 +594,13 @@ O grande diferencial do projeto está na possibilidade de reunir,
 Como a corrosão em sistema de produção não se dá por apenas uma única variável,
  seu estudo inclui a análise simultânea do pH,
  concentração de 
-\change_deleted 1771135964 1795967618
-CO₂
-\change_inserted 1771135964 1795967618
-
 \begin_inset Formula $CO₂\text{}$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1795967624
-H₂S
-\change_inserted 1771135964 1795967624
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  temperatura,
  pressão,
@@ -669,15 +608,9 @@ H₂S
  Por exemplo,
  na análise,
  o estudante pode comparar um caso de baixa concentração de 
-\change_deleted 1771135964 1795976969
-CO₂
-\change_inserted 1771135964 1795976969
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  com um de alta concentração,
  observar o efeito de uma queda de pH ou até mesmo analisar e estudar a influência da temperatura na dosagem de inibidor de corrosão sugerida.
 \end_layout
@@ -771,7 +704,7 @@ name "fig:metodologia"
 Fonte:
  Autoria própria (2026) – Criado no Software PlantUML
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 RETIRAR PONTOS FINAIS DE TODOS OS TITULOS
@@ -1323,7 +1256,7 @@ name "fig:crl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../imagens/crl.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/crl.png.png
 	lyxscale 50
 	width 100text%
 

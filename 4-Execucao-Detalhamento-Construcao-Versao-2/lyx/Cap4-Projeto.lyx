@@ -120,7 +120,6 @@
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
 \author 1771135964 "Arthur Versiani"
-\author 2029516212 "Andr'e Duarte Bueno"
 \end_header
 
 \begin_body
@@ -194,24 +193,11 @@ name "subsec:plataforma-linguagem-e-bibliotecas"
 \begin_layout Standard
 A plataforma escolhida esta associada as disciplinas do setor de modelagem matemática computacional.
  A mesma usa o paradigma de programação orientada a objetos (POO),
-
-\change_deleted 1771135964 1795979482
- 
-\change_deleted 2029516212 1795945914
-
-\end_layout
-
-\begin_layout Standard
-a linguagem de programação C++ e as interfaces gráficas são implementadas usando a biblioteca Qt.
+ a linguagem de programação C++ e as interfaces gráficas são implementadas usando a biblioteca Qt.
  Estas escolhas se justificam pelo alto desempenho e por serem sistemas multiplataforma,
  funcionando em Windows,
  GNU/Linux,
  Mac OS.
-
-\change_deleted 1771135964 1795979487
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Subsection
@@ -253,56 +239,33 @@ tuple "list"
 \end_inset
 
 ).
-\change_inserted 2029516212 1795946483
-
 \end_layout
 
 \begin_layout Itemize
 caracterização do fluido,
-
-\change_deleted 1771135964 1795979506
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 análise de corrosão,
-
-\change_deleted 1771135964 1795979506
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 escolha de inibidores,
-
-\change_deleted 1771135964 1795979506
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 determinação da dose e
-\change_deleted 1771135964 1795979506
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 visualização dos resultados.
-\change_inserted 2029516212 1795946410
-
 \end_layout
 
 \begin_layout Standard
 O controle do fluxo de execução é feito na classe 
-\family typewriter
-SimuladorCorrosao
-\family default
+\emph on
+SimuladorCorossao
+\emph default
 ,
  que chama,
  em cada fase do processo,
@@ -323,50 +286,37 @@ nolink "false"
 \end_inset
 
 .
+\end_layout
 
-\change_deleted 1771135964 1795979514
+\begin_layout Standard
+A divisão das funções em classes com responsabilidades .
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+A interface com o usuário foi criada com o Qt 6 usando o componente Qt Widgets,
+ enquanto os gráficos com os resultados são exibidos no interior do próprio programa.
+
+\change_deleted 1771135964 1796073007
  
 \change_unchanged
 
 \end_layout
 
-\begin_layout Standard
-A divisão das funções em classes com responsabilidades .
-\change_inserted 2029516212 1795946251
-
-\end_layout
-
-\begin_layout Standard
-
-\change_inserted 2029516212 1795946576
-\begin_inset Note Note
-status open
-
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795946576
-A interface com o usuário foi criada com o Qt 6 usando o componente Qt Widgets,
- enquanto os gráficos com os resultados são exibidos no interior do próprio programa.
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-\change_inserted 2029516212 1795946576
 Os cálculos são efetuados com o tipo de dados 
 \family typewriter
 double
 \family default
 ,
  e as funções de processamento e manipulação de dados utilizam os recursos da biblioteca padrão de C++.
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -387,18 +337,14 @@ A validação dos parâmetros do fluido é realizada pela própria classe que ar
  Já no cálculo da dosagem,
  a eficiência do inibidor é também verificada,
  caso 
-\change_inserted 2029516212 1795946594
-
 \begin_inset Formula $η≤0$
 \end_inset
 
-
-\change_unchanged
 ,
  é lançado o erro 
-\family typewriter
+\emph on
 std::invalid_argument
-\family default
+\emph default
 ,
  evitando a divisão por zero ou por um valor negativo.
 \end_layout
@@ -422,30 +368,18 @@ name "subsec:entrada-e-saida-de-dados"
 \begin_layout Standard
 O software educacional permite que o usuário faça uma simulação de ensaios com amostras de dados que ele próprio entra,
  por meio de parâmetros do fluido (
-\change_inserted 2029516212 1795946626
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  concentrações de 
-\change_inserted 2029516212 1795946629
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_inserted 2029516212 1795946632
-
 \begin_inset Formula $H₂S$
 \end_inset
 
-
-\change_unchanged
 ,
  salinidade,
  temperatura,
@@ -471,19 +405,19 @@ name "subsec:padroes-e-decisoes-de-projeto"
 \begin_layout Itemize
 Herança e polimorfismo:
  a classe abstrata 
-\family typewriter
-Inibidor 
-\family default
-possui uma interface comum às classes concretas,
+\emph on
+Inibidor
+\emph default
+ possui uma interface comum às classes concretas,
  permitindo a existência de várias classes de inibidores de forma uniforme.
 \end_layout
 
 \begin_layout Itemize
 Centralização da seleção:
  a classe 
-\family typewriter
+\emph on
 SeletorInibidor
-\family default
+\emph default
  concentra as regras de escolha e devolve uma instância concreta de Inibidor de acordo com as características do fluido.
 \end_layout
 
@@ -531,10 +465,6 @@ name "subsec:efeitos-do-projeto-na-analise"
 \end_layout
 
 \begin_layout Standard
-
-\change_deleted 1771135964 1795979641
- 
-\change_unchanged
 Foi necessário incorporar as bibliotecas de C++,
  como a biblioteca de containers e o uso de compiladores e linker de C++ (CMake).
  Também incorporamos as bibliotecas de Qt.
@@ -553,7 +483,7 @@ name "subsec:associacoes-e-dependencias"
 
 \begin_layout Standard
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 As relações entre as classes expressam a colaboração exigida para a realização de uma simulação.
@@ -603,26 +533,22 @@ name "subsec:extensibilidade"
 
 \begin_layout Standard
 A estrutura de herança permite adicionar novos tipos de inibidores adicionando classes herdeiras da classe base 
-\family typewriter
+\emph on
 Inibidor
-\family default
+\emph default
 .
- Estas classes novas
-\change_deleted 1771135964 1795979769
- 
-\change_unchanged
- precisam implementar os métodos virtuais criados pela classe-base.
+ Estas classes novas precisam implementar os métodos virtuais criados pela classe-base.
  Para que um novo tipo possa ser escolhido pelo sistema,
  é preciso incluir o seu critério na lógica de 
-\family typewriter
+\emph on
 SeletorInibidor
-\family default
+\emph default
 .
  Além disso,
  os modelos de análise de corrosão podem ser melhorados na classe 
-\family typewriter
+\emph on
 AnaliseCorrosao
-\family default
+\emph default
 ,
  desde que se mantenham as interfaces usadas pelos outros componentes.
  Essa forma de organizar fornece uma base para futuras melhorias e expansões,
@@ -672,8 +598,10 @@ O diagrama de componentes mostra a forma como os componentes do software se rela
  executáveis,
  arquivos de disco,
  código-fonte.
+
+\change_deleted 1771135964 1796073395
  
-\change_inserted 2029516212 1795947562
+\change_unchanged
 
 \end_layout
 
@@ -681,56 +609,43 @@ O diagrama de componentes mostra a forma como os componentes do software se rela
 O código-fonte do sistema é organizado em um par de arquivos (cabeçalho e implementação) para cada classe,
  e esses arquivos formam dois grupos de componentes.
  O primeiro é o núcleo de cálculo,
- que reúne as classes 
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao
-\family default
-,
- 
-\family typewriter
-Inibidor 
-\family default
-(com suas subclasses e o 
-\family typewriter
-SeletorInibidor
-\family default
+ que reúne as classes
+\emph on
+ Fluido,
+ AnaliseCorrosao,
+ Inibidor
+\emph default
+ (com suas subclasses e o
+\emph on
+ SeletorInibidor
+\emph default
 ),
  
-\family typewriter
-CalculadoraDosagem 
-\family default
-e 
-\family typewriter
+\emph on
+CalculadoraDosagem
+\emph default
+ e 
+\emph on
 SimuladorCorrosao
-\family default
+\emph default
 .
  O segundo é a interface gráfica,
- localizada na pasta gui e composta por 
-\family typewriter
-MainWindow
-\family default
-,
- 
-\family typewriter
-GraficoResultados
-\family default
-,
- 
-\family typewriter
-Estilo.h
-\family default
- e 
-\family typewriter
+ localizada na pasta 
+\emph on
+gui
+\emph default
+ e composta por 
+\emph on
+MainWindow,
+ GraficoResultados,
+ Estilo.h 
+\emph default
+e 
+\emph on
 main_gui.cpp
-\change_deleted 2029516212 1795947594
+\family typewriter
+\emph default
 .
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -742,47 +657,46 @@ nolink "false"
 
 \end_inset
 
-
-\change_deleted 1771135964 1795979761
- 
-\change_unchanged
  as dependências entre os componentes.
  O 
+\emph on
+SimuladorCorrosao
 \family typewriter
-SimuladorCorrosao 
+\emph default
+ 
 \family default
 coordena o núcleo de cálculo:
  utiliza 
-\family typewriter
-Fluido
-\family default
-,
- 
-\family typewriter
-AnaliseCorrosao
-\family default
+\emph on
+Fluido,
+ AnaliseCorrosao
+\emph default
 ,
  os inibidores e a 
-\family typewriter
+\emph on
 CalculadoraDosagem
-\family default
+\emph default
 .
  Por isso o mesmo núcleo é reutilizado por dois executáveis:
  o de console (
-\family typewriter
-SoftwareDeCorrosao
-\family default
-),
- cujo ponto de entrada é o main.cpp,
+\emph on
+SoftwareDeCorrosao)
+\emph default
+,
+ cujo ponto de entrada é o 
+\emph on
+main.cpp
+\emph default
+,
  e o gráfico (
-\family typewriter
-SoftwareCorrosaoGUI
-\family default
-),
+\emph on
+SoftwareDeCorrosaoGUI)
+\emph default
+,
  em que a 
-\family typewriter
+\emph on
 MainWindow
-\family default
+\emph default
  utiliza o núcleo para realizar as simulações.
  A interface gráfica depende ainda do módulo Qt Widgets,
  enquanto o núcleo de cálculo não depende do Qt.
@@ -791,10 +705,10 @@ MainWindow
 
 \begin_layout Standard
 O arquivo 
-\family typewriter
-CMakeLists.txt 
-\family default
-define os dois alvos de compilação e,
+\emph on
+CMakeLists.txt
+\emph default
+ efine os dois alvos de compilação e,
  na ausência do Qt,
  gera apenas o executável de console.
 \end_layout
@@ -895,9 +809,12 @@ nolink "false"
 
 \begin_layout Standard
 No ambiente de desenvolvimento,
- o código-fonte em C++20 e o arquivo 
+ o código-fonte em C++20 e o arquivo
+\emph on
+CMakeLists.txt
 \family typewriter
-CMakeLists.txt 
+\emph default
+ 
 \family default
 são compilados com o 
 \emph on
@@ -918,19 +835,19 @@ MinGW-w64
 
 \begin_layout Standard
 No computador do usuário ficam o executável de console (
-\family typewriter
-SoftwareDeCorrosao.exe
-\family default
-),
+\emph on
+SoftwareDeCorrosao.exe)
+\emph default
+,
  o executável gráfico (
-\family typewriter
-SoftwareCorrosaoGUI.exe
-\family default
-),
+\emph on
+SoftwareCorrosaoGUI.exe)
+\emph default
+,
  as bibliotecas dinâmicas do Qt 6 utilizadas pela interface e a pasta 
-\family typewriter
+\emph on
 assets
-\family default
+\emph default
 ,
  de onde a interface lê o logotipo da UENF.
  O executável de console não depende do Qt e pode ser usado de forma independente.

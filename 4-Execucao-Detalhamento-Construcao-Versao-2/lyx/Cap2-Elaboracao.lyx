@@ -239,62 +239,29 @@ A corrosão é a degradação gradual dos materiais,
 
 \begin_layout Standard
 Nunes (2007) afirma que os mecanismos podem ser classificados em eletroquímicos e químicos.
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 A corrosão eletroquímica é a forma mais comum de corrosão e depende da presença de um eletrólito,
  geralmente água líquida,
  que favorece a formação de células de corrosão.Uma célula de corrosão necessita de quatro componentes:
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 região anódica (onde ocorre a oxidação e dissolução do metal),
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 região catódica (onde ocorrem as reações de redução),
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
 eletrólito (que permite a condução iônica)
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 e uma conexão elétrica entre ânodo e cátodo (que permite o fluxo de elétrons).
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \end_deeper
@@ -303,11 +270,6 @@ A corrosão química,
  por sua vez,
  acontece na falta de água líquida,
  por meio de uma reação direta entre o metal e o meio.
-
-\change_deleted 1771135964 1795971375
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -355,85 +317,42 @@ Segundo Gentil (1996),
  servem de barreira de proteção e,
  quando porosos,
  podem incrementar o ataque.
+
+\change_deleted 1771135964 1796066078
  
-\change_inserted 2029516212 1795871415
-
-\end_layout
-
-\begin_layout Standard
-
-\change_inserted 2029516212 1795871447
-\begin_inset Note Note
-status open
-
-\begin_layout Itemize
-
-\change_inserted 2029516212 1795871581
-se estas classificações (uniforme...) serão usadas no software ou resultados,
- coloque como itens (alt-p-i ;
- alt-p para informar que vai manuipular paragrafo e i para itemizer)
-\change_inserted 1771135964 1795973248
-Q
 \change_unchanged
 
 \end_layout
 
-\end_inset
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
 
-
-\change_inserted 1771135964 1795973406
-
+\begin_layout Itemize
+se estas classificações (uniforme...) serão usadas no software ou resultados,
+ coloque como itens (alt-p-i ;
+ alt-p para informar que vai manuipular paragrafo e i para itemizer)Q
 \end_layout
 
-\begin_layout Standard
+\end_inset
 
-\change_inserted 1771135964 1795973404
 Quanto à morfologia,
  a corrosão pode ser classificada em:
 \end_layout
 
 \begin_layout Itemize
-
-\change_deleted 1771135964 1795973301
-A corrosão pode ser 
-\change_inserted 1771135964 1795973302
-U
-\change_deleted 1771135964 1795973301
-u
-\change_unchanged
-niforme
-\change_deleted 1771135964 1795973291
-,
- em que o ataque se dá de forma homogênea
-\change_inserted 1771135964 1795973298
-:
+Uniforme:
  O ataque ocorre de forma homogênea em toda a superfície exposta,
- com perda de espessura aproximadamente constante;
-\change_unchanged
-,
-\change_inserted 1771135964 1795973262
-
+ com perda de espessura aproximadamente constante;,
 \end_layout
 
 \begin_layout Itemize
-
-\change_deleted 1771135964 1795973305
- ou 
-\change_inserted 1771135964 1795973305
-L
-\change_deleted 1771135964 1795973305
-l
-\change_unchanged
-ocalizada
-\change_inserted 1771135964 1795980365
-:O ataque se concentra em regiões determinadas da superfície,
+Localizada:O ataque se concentra em regiões determinadas da superfície,
  como ocorre nos pites
 \begin_inset Foot
 status open
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795980409
 pites:
  são cavidades pequenas e profundas que se formam em pontos isolados da superfície metálica,
  geralmente pela ruptura local do filme protetor,
@@ -441,34 +360,20 @@ pites:
  Por terem pequena área e grande profundidade,
  podem perfurar tubulações e equipamentos mesmo quando a perda de massa total é pequena,
  o que torna esse tipo de corrosão especialmente perigoso.
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
 .
-\change_deleted 1771135964 1795973327
-,
- em que a corrosão se concentra em regiões determinadas,
- como é o caso dos pites
-\change_inserted 2029516212 1795871595
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795871607
 coloque nota de rodapé explicando o que é um pites
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 .
 
 \change_deleted 1771135964 1795973414
@@ -480,8 +385,6 @@ coloque nota de rodapé explicando o que é um pites
 \begin_layout Standard
 Essa diferença é relevante para o software educacional desenvolvido,
  uma vez que o modelo adotado estima uma taxa de corrosão generalizada e não o mecanismo localizado.
-
-\change_inserted 1771135964 1795976518
  Como continuidade deste trabalho,
  sugere-se,
  em primeiro lugar,
@@ -527,7 +430,9 @@ Essa diferença é relevante para o software educacional desenvolvido,
  Por fim,
  recomenda-se aplicar o software em turmas da disciplina LEP01550,
  com avaliações antes e depois do uso,
- para medir o ganho de aprendizagem proporcionado pela ferramenta.
+ para medir o ganho de aprendizagem proporcionado pela ferramenta
+\change_inserted 1771135964 1795976518
+.
 \change_inserted 2029516212 1795871639
 
 \begin_inset Note Note
@@ -577,66 +482,32 @@ Dióxido de carbono (
 \end_inset
 
 )
-\change_deleted 1771135964 1795971418
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
 O dióxido de carbono (
-\change_deleted 1771135964 1795976477
-CO₂
-\change_inserted 1771135964 1795976477
-
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
 ),
  ou gás carbônico,
  é um produto químico que surge da combinação de um átomo de carbono e dois de oxigênio.
- Quando o
-\change_inserted 1771135964 1795976548
- 
-\change_deleted 1771135964 1795976542
- CO₂
-\change_inserted 1771135964 1795976542
-
+ Quando o 
 \begin_inset Formula $CO₂$
 \end_inset
 
-
-\change_unchanged
  é dissolvido na água,
  cria ácido carbônico,
  que se separa em bicarbonato e carbonato e torna o meio ácido.
  O ácido carbônico reage com o ferro e gera íons 
-\change_deleted 1771135964 1795976472
-Fe
-\begin_inset Formula $^{2+}$
-\end_inset
-
-
-\change_inserted 1771135964 1795976472
-
 \begin_inset Formula $Fe^{2+}$
 \end_inset
 
-
-\change_unchanged
 ,
  que podem se transformar em carbonato de ferro (
-\change_deleted 1771135964 1795976467
-FeCO₃
-\change_inserted 1771135964 1795976467
-
 \begin_inset Formula $FeCO₃$
 \end_inset
 
-
-\change_unchanged
 ).
  Dependendo da densidade e da aderência desta camada,
  ela serve como uma barreira parcial,
@@ -680,11 +551,7 @@ O sulfeto de hidrogênio (H₂S),
 \end_inset
 
 ,
- que vão reagir com o ferro e
-\change_deleted 1771135964 1795971448
- 
-\change_unchanged
- formar sulfetos de ferro na superfície.
+ que vão reagir com o ferro e formar sulfetos de ferro na superfície.
  O filme resultante pode ser protetor ou não.
  O 
 \begin_inset Formula $H₂S$
@@ -722,30 +589,18 @@ Os íons cloreto quebram os filmes protetores e favorecem a corrosão localizada
 \end_deeper
 \begin_layout Itemize
 Potencial hidrogeniônico (
-\change_deleted 1771135964 1795976763
-pH
-\change_inserted 1771135964 1795976763
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 )
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 O 
-\change_deleted 1771135964 1795976773
-pH
-\change_inserted 1771135964 1795976773
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  potencial hidrogeniônico,
  é o que indica se uma solução aquosa está ácida,
@@ -796,27 +651,13 @@ Vazão
 \begin_layout Itemize
 A vazão influencia tanto a corrosão quanto a eficácia do inibidor,
  que depende da presença de um filme na superfície.
-
-\change_inserted 1771135964 1795973752
  Em regime laminar,
  o transporte das espécies corrosivas e do inibidor até a parede é menor e o filme tende a permanecer estável.
- Em
-\change_deleted 1771135964 1795973748
-Os
-\change_unchanged
- regimes de escoamento turbulentos
-\change_inserted 1771135964 1795973781
-,
+ Em regimes de escoamento turbulentos,
 \begin_inset space ~
 \end_inset
 
-a maior tensão de cisalhamento na parede
-\change_unchanged
- pode
-\change_deleted 1771135964 1795973790
-m
-\change_unchanged
- retirar os filmes de 
+a maior tensão de cisalhamento na parede pode retirar os filmes de 
 \begin_inset Formula $FeCO₃$
 \end_inset
 
@@ -827,7 +668,7 @@ m
  e produzir corrosão-erosão (GROYSMAN,
  2017).
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 vazão também acontece em regime laminar;
@@ -859,14 +700,9 @@ Todos esses efeitos se manifestam de formas diferentes nos equipamentos.
  a corrosão sob depósito e a corrosão galvânica são muito comuns.
  Nos equipamentos submarinos,
  além da corrosão interna,
- ocorre também a corrosão externa em ambiente marinho (GROYSMAN,
-
-\change_deleted 1771135964 1795974767
- 
-\change_unchanged
-2017).
+ ocorre também a corrosão externa em ambiente marinho (GROYSMAN,2017).
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 inclua abaixo imagem mostrando estes equipamentos;
@@ -881,8 +717,6 @@ inclua abaixo imagem mostrando estes equipamentos;
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1771135964 1795974725
 \begin_inset Float figure
 placement H
 alignment document
@@ -892,13 +726,9 @@ status open
 
 \begin_layout Plain Layout
 \align center
-
-\change_inserted 1771135964 1795974725
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-
-\change_inserted 1771135964 1795974725
 Corrosão em equipamentos da indústria de óleo e gás:
  (a) duto de transferência com furo causado por corrosão interna;
  (b) flange com a ranhura de vedação corroída;
@@ -919,8 +749,6 @@ name "fig:corrosao-equipamentos"
 
 \begin_layout Plain Layout
 \align center
-
-\change_inserted 1771135964 1795974725
 \begin_inset Graphics
 	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/corrosao-equipamentos.png
 	width 100text%
@@ -932,8 +760,6 @@ name "fig:corrosao-equipamentos"
 
 \begin_layout Plain Layout
 \align center
-
-\change_inserted 1771135964 1795974725
 Fonte:
  (a) Mujiono e Mubarok (2024);
  (b) Ji et al.
@@ -954,24 +780,16 @@ Fonte:
 \begin_layout Standard
 Para facilitar,
  o software educacional não diferenciará os equipamentos e a análise será baseada no aço carbono em contato com o fluido do cenário informado.
-\change_inserted 2029516212 1795872747
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795872767
 Coloque em trabalhos futuros;
  diferentes materiais e diferentes equipamentos
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -989,35 +807,15 @@ name "subsec:metodos-de-controle-e-mitigacao"
 \begin_layout Standard
 A corrosão não é eliminável,
  mas pode ser controlada.
- Os métodos mais usados na indústria são
-\change_inserted 2029516212 1795873036
-:
-
-\change_unchanged
- 
-\change_inserted 2029516212 1795873051
-i) 
-\change_unchanged
-a seleção de materiais e revestimentos,
- 
-\change_inserted 2029516212 1795873059
-ii) 
-\change_unchanged
-a proteção catódica e o 
-\change_inserted 2029516212 1795873067
-iii) 
-\change_unchanged
-uso de inibidores químicos que devem ser considerados complementares (POPOOLA et al.,
+ Os métodos mais usados na indústria são:
+ i) a seleção de materiais e revestimentos,
+ ii) a proteção catódica e o iii) uso de inibidores químicos que devem ser considerados complementares (POPOOLA et al.,
  2013).
  
-\change_inserted 2029516212 1795872929
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795873154
 textos corridos são mais fáceis de ler e mais fluidos;
  mas este também é um problema,
  lê-se rápido e nem sempre pontuamos os itens;
@@ -1025,8 +823,6 @@ textos corridos são mais fáceis de ler e mais fluidos;
  leia o item e pense nele isoladamente;
  a frase acima conecta eles;
  em textos técnicos prefiro sentenças por ordenar as coisas
-\change_unchanged
-
 \end_layout
 
 \end_inset
@@ -1044,11 +840,6 @@ revestimentos
  aços inoxidáveis martensíticos,
  ligas de níquel e titânio) deve levar em consideração a composição do fluido,
  a pressão e a temperatura.
-
-\change_deleted 2029516212 1795872862
- 
-\change_inserted 2029516212 1795872836
-
 \end_layout
 
 \begin_layout Itemize
@@ -1061,11 +852,6 @@ transforma toda a superfície metálica em cátodo,
  tais como zinco,
  alumínio ou magnésio,
  ou por corrente impressa.
-
-\change_deleted 2029516212 1795872862
- 
-\change_inserted 2029516212 1795872850
-
 \end_layout
 
 \begin_layout Itemize
@@ -1080,13 +866,9 @@ inibidores químicos
 ,
  revestimentos e ligas adequadas é a estratégia mais discutida,
  e cada uma delas apresenta vantagens e limitações próprias.
-\change_inserted 1771135964 1795974807
-
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1771135964 1795976793
 Dentre esses métodos,
  este trabalho concentra-se nos inibidores de corrosão,
  por três motivos:
@@ -1123,39 +905,41 @@ Dentre esses métodos,
  os revestimentos e a proteção catódica são apresentados apenas como contexto,
  e a subseção seguinte aprofunda os inibidores de corrosão.
  A incorporação desses outros métodos ao software é sugerida como trabalho futuro.
-\change_unchanged
+\change_deleted 1771135964 1796066160
 
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 2029516212 1795873224
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795873262
 acima tem:
  revestimentos/catodos/inibidores;
+
+\change_deleted 1771135964 1796066155
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795873267
 e abaixo só vai ter a seção para inibidor?
+
+\change_deleted 1771135964 1796066155
  
+\change_unchanged
+
 \end_layout
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795873264
 coloque aqui um parágrafo justificando
 \end_layout
 
 \end_inset
 
+
+\change_inserted 2029516212 1795873224
 
 \end_layout
 
@@ -1334,11 +1118,6 @@ fluidos de perfuração
 \emph default
 e completação,
  os inibidores devem apresentar compatibilidade com sais e outros aditivos químicos.
-
-\change_deleted 1771135964 1795971495
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
@@ -1348,8 +1127,6 @@ estimulação ácida
 \emph default
 ,
  em presença de 
-\change_deleted 1771135964 1795976449
-HCl
 \change_inserted 1771135964 1795976449
 
 \begin_inset Formula $HCl$
@@ -1359,8 +1136,6 @@ HCl
 \change_unchanged
 ,
  os inibidores são necessários para reduzir a solubilização do aço até mesmo quando a temperatura excede 120 °
-\change_deleted 1771135964 1795976441
-C
 \change_inserted 1771135964 1795976441
 
 \begin_inset Formula $C$
@@ -1369,11 +1144,6 @@ C
 
 \change_unchanged
 .
-
-\change_deleted 1771135964 1795971495
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
@@ -1552,15 +1322,9 @@ Influência principal
 \begin_layout Plain Layout
 Acidez do meio;
  quanto menor o 
-\change_deleted 1771135964 1795976806
-pH
-\change_inserted 1771135964 1795976806
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 ,
  maior a agressividade
 \end_layout
@@ -1585,7 +1349,10 @@ pH
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
+\begin_inset Formula $ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1629,7 +1396,10 @@ Formação de ácido carbônico (corrosão doce)
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
+\begin_inset Formula $ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1670,7 +1440,10 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-°C
+\begin_inset Formula $°C$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1711,7 +1484,10 @@ Pressão
 \begin_inset Text
 
 \begin_layout Plain Layout
-psi
+\begin_inset Formula $psi$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1752,7 +1528,10 @@ Salinidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-ppm
+\begin_inset Formula $ppm$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -1793,11 +1572,10 @@ Vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-m
-\begin_inset Formula $^{3}$
+\begin_inset Formula $m^{3}/dia$
 \end_inset
 
-/dia
+
 \end_layout
 
 \end_inset
@@ -2047,8 +1825,7 @@ O
 \end_inset
 
  a 
-\begin_inset Formula $15%\%
-$
+\begin_inset Formula $15\%$
 \end_inset
 
  (SMITH,
@@ -2057,8 +1834,7 @@ $
 \end_inset
 
  a 
-\begin_inset Formula $25%\%
-$
+\begin_inset Formula $25\%$
 \end_inset
 
  no campo de Lula (BRASIL,
@@ -2202,39 +1978,19 @@ Onde:
 \end_inset
 
  é a variação de energia livre de Gibbs 
-\change_deleted 1771135964 1795976417
-(J mol
-\begin_inset Formula $^{-1}$
-\end_inset
-
-
-\change_inserted 1771135964 1795976417
-
 \begin_inset Formula $[(Jmol^{-1}]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976417
-)
-\change_unchanged
 ;
-\change_inserted 2029516212 1795874305
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795874318
 unidades dentro de [unidade]
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -2249,29 +2005,11 @@ unidades dentro de [unidade]
 \begin_inset Formula $F$
 \end_inset
 
- é a constante de Faraday
-\change_inserted 1771135964 1795975509
-,
- 
-\change_deleted 1771135964 1795975508
- (
-\change_unchanged
-aproximadamente 96 500 
-\change_deleted 1771135964 1795976427
-C mol
-\begin_inset Formula $^{-1}$
-\end_inset
-
-
-\change_inserted 1771135964 1795976427
-
+ é a constante de Faraday,
+ aproximadamente 96 500 
 \begin_inset Formula $[Cmol^{-1}]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976427
-)
-\change_unchanged
 ;
 \end_layout
 
@@ -2280,17 +2018,9 @@ C mol
 \end_inset
 
  é o potencial da célula de corrosão 
-\change_deleted 1771135964 1795976432
-(V
-\change_inserted 1771135964 1795976432
-
 \begin_inset Formula $[(V]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976432
-)
-\change_unchanged
 .
 \end_layout
 
@@ -2325,17 +2055,9 @@ Onde:
 \end_inset
 
  é o potencial padrão 
-\change_deleted 1771135964 1795976403
-(V
-\change_inserted 1771135964 1795976403
-
 \begin_inset Formula $[(V]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976403
-)
-\change_unchanged
 ;
 \end_layout
 
@@ -2343,33 +2065,10 @@ Onde:
 \begin_inset Formula $R$
 \end_inset
 
- é a constante universal dos gases
-\change_inserted 1771135964 1795975536
-,
-
-\change_deleted 1771135964 1795975535
- (
-\change_unchanged
-8,314 J 
-\change_deleted 1771135964 1795976407
-mol
-\begin_inset Formula $^{-1}$
-\end_inset
-
- K
-\begin_inset Formula $^{-1}$
-\end_inset
-
-
-\change_inserted 1771135964 1795976407
-
+ é a constante universal dos gases,8,314 J 
 \begin_inset Formula $[mol^{-1}K^{-1}]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976407
-)
-\change_unchanged
 ;
 \end_layout
 
@@ -2378,17 +2077,9 @@ mol
 \end_inset
 
  é a temperatura absoluta
-\change_deleted 1771135964 1795976411
- (K
-\change_inserted 1771135964 1795976411
-
 \begin_inset Formula $[(K]$
 \end_inset
 
-
-\change_deleted 1771135964 1795976411
-)
-\change_unchanged
 ;
 \end_layout
 
@@ -2396,11 +2087,7 @@ mol
 \begin_inset Formula $a_{i}$
 \end_inset
 
- é a atividade da espécie i
-\change_inserted 1771135964 1795975555
- [adimensional]
-\change_unchanged
-.
+ é a atividade da espécie i [adimensional].
 \end_layout
 
 \begin_layout Standard
@@ -2430,15 +2117,9 @@ E=E^{\circ}-\frac{0{,}0591}{n}\log\left(\frac{{a_{R}}^{r}\cdot{a_{Q}}^{q}}{{a_{L
 \begin_layout Standard
 Estes conceitos dão sustentação aos diagramas de Pourbaix,
  que mostram a relação entre potencial e 
-\change_deleted 1771135964 1795976692
-pH
-\change_inserted 1771135964 1795976692
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  e dividem as áreas de imunidade,
  corrosão e passivação.
  No caso do ferro,
@@ -2459,25 +2140,13 @@ nolink "false"
 \end_inset
 
  apresenta um diagrama simplificado de potencial e 
-\change_deleted 1771135964 1795976812
-pH
-\change_inserted 1771135964 1795976812
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
  para o sistema 
-\change_deleted 1771135964 1795976641
-Fe – H₂O
-\change_inserted 1771135964 1795976641
-
 \begin_inset Formula $Fe–H₂O$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2610,14 +2279,10 @@ E=E^{\circ}-0{,}0591\mathrm{pH}
 \end_layout
 
 \begin_layout Standard
-
-\change_inserted 1771135964 1795975653
 Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976384
 \begin_inset Formula $E$
 \end_inset
 
@@ -2629,8 +2294,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976387
 \begin_inset Formula $E^{\circ}$
 \end_inset
 
@@ -2642,8 +2305,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976393
 \begin_inset Formula $0{,}0591$
 \end_inset
 
@@ -2655,12 +2316,12 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795975653
 \begin_inset Formula $\mathrm{pH}$
 \end_inset
 
  é o potencial hidrogeniônico [adimensional].
+\change_inserted 1771135964 1795975653
+
 \end_layout
 
 \begin_layout Standard
@@ -2851,8 +2512,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795975791
 \begin_inset Formula $f_{T}$
 \end_inset
 
@@ -2864,42 +2523,22 @@ Onde:
 \end_inset
 
  é uma constante empírica,
- adotada como 
-\change_deleted 1771135964 1795975836
-
-\begin_inset Formula $0,02[°C^{-1}]$
-\end_inset
-
-
-\change_inserted 1771135964 1795976308
-0,02 
+ adotada como 0,02 
 \begin_inset Formula $[°C^{-1}]$
 \end_inset
 
-;
-\change_unchanged
-;
+;;
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $T$
 \end_inset
 
- é a temperatura (
-\change_inserted 1771135964 1795976312
-[
-\change_unchanged
-
+ é a temperatura ([
 \begin_inset Formula $°\text{C}$
 \end_inset
 
-
-\change_inserted 1771135964 1795976316
-]
-\change_deleted 1771135964 1795976315
-)
-\change_unchanged
-.
+].
 \end_layout
 
 \begin_layout Subsection
@@ -2923,15 +2562,9 @@ As taxas de corrosão base são obtidas a partir de um modelo empírico simples 
  1986):
  a taxa aumenta com a concentração de CO₂,
  aumenta com a temperatura e diminui com o aumento do 
-\change_deleted 1771135964 1795976818
-pH
-\change_inserted 1771135964 1795976818
-
 \begin_inset Formula $pH$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -2955,72 +2588,42 @@ Onde:
 \end_inset
 
  é a taxa de corrosão base,
- em unidade relativa 
-\change_deleted 1771135964 1795975860
-(adimensional)
-\change_inserted 1771135964 1795975860
-[adimensional]
-\change_unchanged
-;
+ em unidade relativa [adimensional];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $CO₂$
 \end_inset
 
- é a concentração de dióxido de carbono
-\change_deleted 1771135964 1795975877
- (ppm)
-\change_inserted 1771135964 1795975877
-[ppm]
-\change_unchanged
-;
+ é a concentração de dióxido de carbono[ppm];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $T$
 \end_inset
 
- é a temperatura 
-\change_deleted 1771135964 1795976348
-(
-\begin_inset Formula $°C$
-\end_inset
-
-);
-\change_inserted 1771135964 1795976350
-[
+ é a temperatura [
 \begin_inset Formula $°\text{C}$
 \end_inset
 
 ];
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $pH$
 \end_inset
 
- é o potencial hidrogeniônico
-\change_inserted 1771135964 1795975926
- [adimensional]
-\change_unchanged
-;
+ é o potencial hidrogeniônico [adimensional];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $b$
 \end_inset
 
- é a constante empírica (0,02)
-\change_inserted 1771135964 1795976297
- 
+ é a constante empírica (0,02) 
 \begin_inset Formula $[°C^{-1}]$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -3103,7 +2706,7 @@ nolink "false"
 
  foram estabelecidos para essa escala.
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 trabalhos futuros usar a equação de De Waard completa
@@ -3880,7 +3483,25 @@ Condição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20ppm(eH₂S≤10ppm)$
+\begin_inset Formula $CO₂>20ppm$
+\end_inset
+
+ e 
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+
+\begin_inset Formula $H₂S≤10ppm$
 \end_inset
 
 
@@ -3999,7 +3620,7 @@ O efeito da temperatura indica que o inibidor perde eficiência quando aquecido.
 
  são educativos e muito mais suaves do que as diferenças medidas nestas pesquisas
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 trabalhos futuros analisar outros valores para tabela fator corrosividade 
@@ -4060,8 +3681,6 @@ nolink "false"
  Depois,
  são avaliadas as condições do inibidor orgânico,
  que cria um filme adsorvido e é recomendado para ambientes com CO₂ e 
-\change_deleted 1771135964 1795976737
-pH
 \change_inserted 1771135964 1795976737
 
 \begin_inset Formula $pH$
@@ -4187,16 +3806,9 @@ Inibidor para H₂S
 \begin_inset Text
 
 \begin_layout Plain Layout
-H₂S > 10 
-\change_deleted 1771135964 1795976746
-ppm
-\change_inserted 1771135964 1795976746
-
-\begin_inset Formula $ppm$
+\begin_inset Formula $H₂S>10ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4235,27 +3847,14 @@ Inibidor orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-CO₂>20 
-\change_deleted 1771135964 1795976749
-ppm
-\change_inserted 1771135964 1795976749
-
-\begin_inset Formula $ppm$
+\begin_inset Formula $CO₂>20ppm$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 1771135964 1795976743
-pH
-\change_inserted 1771135964 1795976743
-
-\begin_inset Formula $pH$
+\begin_inset Formula $pH<6$
 \end_inset
 
 
-\change_unchanged
- < 6
 \end_layout
 
 \end_inset
@@ -4293,16 +3892,10 @@ Inibidor catódico
 \begin_inset Text
 
 \begin_layout Plain Layout
-Salinidade > 15 000 
-\change_deleted 1771135964 1795976753
-ppm
-\change_inserted 1771135964 1795976753
-
-\begin_inset Formula $ppm$
+Salinidade >
+\begin_inset Formula $15000ppm$
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4409,45 +4002,27 @@ Onde:
 \begin_inset Formula $\eta$
 \end_inset
 
- é a eficiência do inibidor
-\change_inserted 1771135964 1795973031
- [adimensional]
-\change_deleted 1771135964 1795973020
- (decimal)
-\change_unchanged
-;
+ é a eficiência do inibidor [adimensional];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $CR_{sem}$
 \end_inset
 
- é a taxa de corrosão sem inibidor
-\change_inserted 1771135964 1795973048
- 
+ é a taxa de corrosão sem inibidor 
 \begin_inset Formula $[mm/ano]$
 \end_inset
 
-
-\change_unchanged
 ;
-\change_inserted 2029516212 1795875277
-
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795875294
 coloque unidades dentro de [] se não tem coloque [admensional]
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -4456,8 +4031,6 @@ coloque unidades dentro de [] se não tem coloque [admensional]
 \end_inset
 
  é a taxa de corrosão com inibidor
-\change_inserted 1771135964 1795976274
-
 \family roman
 \series medium
 \shape up
@@ -4489,8 +4062,6 @@ coloque unidades dentro de [] se não tem coloque [admensional]
 \begin_inset Formula $[mm/ano]$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -4528,11 +4099,7 @@ Onde:
 \begin_inset Formula $1$
 \end_inset
 
-)
-\change_inserted 1771135964 1795976067
- [adimensional]
-\change_unchanged
-;
+) [adimensional];
 \end_layout
 
 \begin_layout Itemize
@@ -4540,13 +4107,9 @@ Onde:
 \end_inset
 
  é a constante de equilíbrio de adsorção
-\change_inserted 1771135964 1795976269
-
 \begin_inset Formula $[L/mol]$
 \end_inset
 
-
-\change_unchanged
 ;
 \end_layout
 
@@ -4554,14 +4117,10 @@ Onde:
 \begin_inset Formula $C$
 \end_inset
 
- é a concentração do inibidor
-\change_inserted 1771135964 1795976263
- 
+ é a concentração do inibidor 
 \begin_inset Formula $[mol/L]$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -4727,33 +4286,21 @@ nolink "false"
 
 \end_inset
 
-)
-\change_inserted 1771135964 1795976188
-[adimensional]
-\change_unchanged
-;
+)[adimensional];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $F_{q}$
 \end_inset
 
- é o fator de vazão
-\change_inserted 1771135964 1795976195
- [adimensional]
-\change_unchanged
-;
+ é o fator de vazão [adimensional];
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $\eta$
 \end_inset
 
- é a eficiência do inibidor selecionado (decimal)
-\change_inserted 1771135964 1795976202
- [adimensional]
-\change_unchanged
-.
+ é a eficiência do inibidor selecionado (decimal) [adimensional].
 \end_layout
 
 \begin_layout Standard
@@ -4776,8 +4323,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976222
 \begin_inset Formula $F_{q}$
 \end_inset
 
@@ -4789,19 +4334,9 @@ Onde:
 \end_inset
 
  é a vazão
-\change_deleted 1771135964 1795976253
- (m
-\begin_inset Formula $^{3}$
-\end_inset
-
-/dia)
-\change_inserted 1771135964 1795976253
-
 \begin_inset Formula $[(m^{3}/dia])$
 \end_inset
 
-
-\change_unchanged
 .
 \end_layout
 
@@ -4862,7 +4397,7 @@ Para estimar a vazão do fluido foi usado um índice de velocidade do fluido,
 
  são adotados por motivos didáticos
 \begin_inset Note Note
-status open
+status collapsed
 
 \begin_layout Plain Layout
 trabalhos futuros;
@@ -5012,30 +4547,31 @@ Aplicação
 \series default
 :
  reúne os componentes que são responsáveis por inicializar e gerenciar o sistema,
- incluindo a função principal (
-\family typewriter
-main
-\family default
-),
+ incluindo a função principal 
+\emph on
+(main)
+\emph default
+,
  a interface gráfica (
-\family typewriter
+\emph on
 main_gui
-\family default
+\emph default
  e 
-\family typewriter
+\emph on
 MainWindow
-\family default
-) e o simulador (
-\family typewriter
-SimuladorCorrosao
-\family default
+\emph default
 )
-\change_inserted 2029516212 1795875613
-.
+\change_deleted 1771135964 1796067289
+ 
 \change_unchanged
-
+ e o simulador (
+\emph on
+SimuladorCorossao
+\emph default
+).
 \end_layout
 
+\begin_deeper
 \begin_layout Itemize
 
 \series bold
@@ -5043,13 +4579,14 @@ Visualização
 \series default
 :
  contém a classe 
-\family typewriter
+\emph on
 GraficoResultados
-\family default
+\emph default
 ,
  que é responsável por exibir os resultados obtidos na simulação realizada no software.
 \end_layout
 
+\end_deeper
 \begin_layout Itemize
 
 \series bold
@@ -5057,9 +4594,9 @@ Dosagem
 \series default
 :
  reúne a classe 
-\family typewriter
+\emph on
 CalculadoraDosagem
-\family default
+\emph default
 ,
  responsável por estimar a dosagem do inibidor com base nos parâmetros fornecidos no momento de supor o cenário,
  nas informações da análise de corrosão e nas características do inibidor selecionado.
@@ -5073,35 +4610,31 @@ Inibidores
 :
  reúne a classe abstrata Inibidor,
  suas implementações específicas 
-\change_inserted 2029516212 1795876072
-
 \begin_inset Newline newline
 \end_inset
 
-
-\change_unchanged
 (
-\family typewriter
+\emph on
 InibidorOrganico
-\family default
+\emph default
+,
+
+\emph on
+ InibidorH2S
+\emph default
 ,
  
-\family typewriter
-InibidorH2S
-\family default
-,
- 
-\family typewriter
-InibidorCatodico 
-\family default
-e 
-\family typewriter
+\emph on
+InibidorCatodico
+\emph default
+ e 
+\emph on
 InibidorGeral
-\family default
+\emph default
 ) e a classe 
-\family typewriter
+\emph on
 SeletorInibidor
-\family default
+\emph default
 ,
  que é responsável por escolher o tipo de inibidor de acordo com os critérios estabelecidos no software.
 \end_layout
@@ -5113,21 +4646,13 @@ Modelo
 \series default
 :
  reúne as classes 
-\family typewriter
-Fluido
-\family default
- e 
-\family typewriter
-AnaliseCorrosao
-\family default
+\emph on
+Fluido e AnaliseCorrosao
+\emph default
 ,
  que representam,
  respectivamente,
- as propriedades do fluido e as informações relacionadas à análise do processo corrosivo
-\change_inserted 2029516212 1795875617
-.
-\change_unchanged
-
+ as propriedades do fluido e as informações relacionadas à análise do processo corrosivo.
 \end_layout
 
 \begin_layout Section
@@ -5220,50 +4745,53 @@ Fonte:
 
 \begin_layout Standard
 O pacote 
-\family typewriter
+\emph on
 Aplicação
-\family default
+\emph default
  tem dependências com os pacotes 
-\family typewriter
+\emph on
 Visualização
-\family default
+\emph default
 ,
  
-\family typewriter
-Dosagem 
-\family default
-e 
-\family typewriter
+\emph on
+Dosagem
+\emph default
+ e 
+\emph on
 Inibidores
-\family default
+\emph default
 ,
  refletindo sua função de coordenador a execução do sistema.
  O pacote 
-\family typewriter
+\emph on
 Visualização
-\family default
+\emph default
  possui dependência com o pacote 
-\family typewriter
-Inibidores
-\family default
- para acessar as informações necessárias para geração de resultado,
+\emph on
+Inibidores 
+\emph default
+para acessar as informações necessárias para geração de resultado,
  em contrapartida o pacote 
 \family typewriter
+\emph on
 Dosagem
+\emph default
+ 
 \family default
- utiliza recursos dos pacotes 
-\family typewriter
+utiliza recursos dos pacotes 
+\emph on
 Inibidores
-\family default
+\emph default
  e 
-\family typewriter
+\emph on
 Modelo
-\family default
+\emph default
  para que possa realizar os cálculos.
  O pacote 
-\family typewriter
+\emph on
 Inibidores
-\family default
+\emph default
 ,
  por sua vez,
  possui dependência com o pacote 
