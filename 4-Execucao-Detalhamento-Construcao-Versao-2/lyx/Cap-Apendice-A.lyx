@@ -191,7 +191,7 @@ Listagem A.1 – main.cpp (Ponto de entrada (modo console))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -537,7 +537,7 @@ Listagem A.2 – SimuladorCorrosao.h (Pacote Simulação e Interface)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -743,7 +743,7 @@ Listagem A.3 – SimuladorCorrosao.cpp (Pacote Simulação e Interface)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -1121,7 +1121,7 @@ n';
 
 \begin_layout Plain Layout
     std::cout << "Temperatura:
-          " << fluido.Temperatura() << " °C" << '
+          " << fluido.Temperatura() << " oC" << '
 \backslash
 n';
 \end_layout
@@ -1135,7 +1135,7 @@ n';
 
 \begin_layout Plain Layout
     std::cout << "Vazão:
-                " << fluido.Vazao() << " m³/dia" << '
+                " << fluido.Vazao() << " m3/dia" << '
 \backslash
 n';
 \end_layout
@@ -1666,7 +1666,7 @@ n';
 \end_layout
 
 \begin_layout Plain Layout
-        const double temperatura = LerDouble("Temperatura em °C (típico 20 a 150):
+        const double temperatura = LerDouble("Temperatura em oC (típico 20 a 150):
  ");
 \end_layout
 
@@ -1676,7 +1676,7 @@ n';
 \end_layout
 
 \begin_layout Plain Layout
-        const double vazao = LerDouble("Vazão em m³/dia (típico 100 a 10.000):
+        const double vazao = LerDouble("Vazão em m3/dia (típico 100 a 10.000):
  ");
 \end_layout
 
@@ -1793,7 +1793,7 @@ Listagem A.4 – Fluido.h (Pacote Dados do Fluido)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -2033,7 +2033,7 @@ Listagem A.5 – Fluido.cpp (Pacote Dados do Fluido)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -2715,7 +2715,7 @@ n';
 
 \begin_layout Plain Layout
     std::cout << "Temperatura:
-          " << temperatura << " °C" << '
+          " << temperatura << " oC" << '
 \backslash
 n';
 \end_layout
@@ -2729,7 +2729,7 @@ n';
 
 \begin_layout Plain Layout
     std::cout << "Vazão:
-                " << vazao << " m³/dia" << '
+                " << vazao << " m3/dia" << '
 \backslash
 n';
 \end_layout
@@ -2775,7 +2775,7 @@ Listagem A.6 – AnaliseCorrosao.h (Pacote Análise de Corrosão)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -2999,7 +2999,7 @@ Listagem A.7 – AnaliseCorrosao.cpp (Pacote Análise de Corrosão)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -3599,7 +3599,7 @@ Listagem A.8 – Inibidor.h (Pacote Seleção de Inibidores)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -3923,7 +3923,7 @@ Listagem A.9 – Inibidor.cpp (Pacote Seleção de Inibidores)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -4386,7 +4386,7 @@ Listagem A.10 – CalculadoraDosagem.h (Pacote Cálculo de Dosagem)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -4498,7 +4498,7 @@ Listagem A.11 – CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -4626,7 +4626,7 @@ Listagem A.12 – CMakeLists.txt (Configuração de compilação)
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -4935,7 +4935,7 @@ Listagem A.13 – gui/main_gui.cpp (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -5025,7 +5025,7 @@ Listagem A.14 – gui/Estilo.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -5767,7 +5767,7 @@ Listagem A.15 – gui/MainWindow.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -6257,7 +6257,7 @@ Listagem A.16 – gui/MainWindow.cpp (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -6547,7 +6547,7 @@ MainWindow::MainWindow(QWidget* parent)
 
 \begin_layout Plain Layout
         "Qual a temperatura do fluido?
- (°C;
+ (oC;
  típico 20 a 150)",
 \end_layout
 
@@ -6559,7 +6559,7 @@ MainWindow::MainWindow(QWidget* parent)
 
 \begin_layout Plain Layout
         "Qual a vazão do fluido?
- (m³/dia;
+ (m3/dia;
  típico 100 a 10.000)"
 \end_layout
 
@@ -7317,8 +7317,8 @@ u2212  Ocultar faixa de referência")
 
 \begin_layout Plain Layout
                          "Faixa válida:
- 0 – 14  |  Típico em água de produção:
- 4 – 8");
+ 0 - 14  |  Típico em água de produção:
+ 4 - 8");
 \end_layout
 
 \begin_layout Plain Layout
@@ -7332,7 +7332,7 @@ u2212  Ocultar faixa de referência")
 \begin_layout Plain Layout
                          "Unidade:
  ppm  |  Típico:
- 0 – 1.000 (regime doce/sweet se > 20 ppm)");
+ 0 - 1.000 (regime doce/sweet se > 20 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
@@ -7346,7 +7346,7 @@ u2212  Ocultar faixa de referência")
 \begin_layout Plain Layout
                          "Unidade:
  ppm  |  Típico:
- 0 – 200 (regime ácido/sour se > 10 ppm,
+ 0 - 200 (regime ácido/sour se > 10 ppm,
  ref.
  NACE MR0175)");
 \end_layout
@@ -7362,14 +7362,14 @@ u2212  Ocultar faixa de referência")
 \begin_layout Plain Layout
                          "Unidade:
  ppm  |  Típico:
- 1.000 – 250.000 (água do mar 
+ 1.000 - 250.000 (água do mar 
 \backslash
 u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
     spinTemperatura = criarCampo("Temperatura",
- " °C",
+ " oC",
  -273.15,
  1000.0,
  25.0,
@@ -7377,8 +7377,8 @@ u2248 35.000 ppm)");
 
 \begin_layout Plain Layout
                          "Unidade:
- °C  |  Típico em reservatórios de petróleo:
- 20 – 150 °C");
+ oC  |  Típico em reservatórios de petróleo:
+ 20 - 150 oC");
 \end_layout
 
 \begin_layout Plain Layout
@@ -7392,12 +7392,12 @@ u2248 35.000 ppm)");
 \begin_layout Plain Layout
                          "Unidade:
  psi  |  Típico em sistemas de produção:
- 500 – 5.000 psi");
+ 500 - 5.000 psi");
 \end_layout
 
 \begin_layout Plain Layout
     spinVazao = criarCampo("Vazão",
- " m³/dia",
+ " m3/dia",
  0.0,
  1000000.0,
  0.0,
@@ -7405,8 +7405,8 @@ u2248 35.000 ppm)");
 
 \begin_layout Plain Layout
                          "Unidade:
- m³/dia  |  Típico em poços de produção:
- 100 – 10.000 m³/dia");
+ m3/dia  |  Típico em poços de produção:
+ 100 - 10.000 m3/dia");
 \end_layout
 
 \begin_layout Plain Layout
@@ -8735,7 +8735,7 @@ u00d7 FatorAcidez<br>"
 
 \begin_layout Plain Layout
         "(CO2 em ppm;
- T = temperatura em °C.
+ T = temperatura em oC.
  Se pH 
 \backslash
 u2265 7,
@@ -8800,7 +8800,7 @@ u2014 conforme a temperatura:<br>"
         "&nbsp;&nbsp;
 \backslash
 u2022 T &lt;
- 40 °C 
+ 40 oC 
 \backslash
 u2192 Ft = 1,0<br>"
 \end_layout
@@ -8808,11 +8808,11 @@ u2192 Ft = 1,0<br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 40 °C 
+u2022 40 oC 
 \backslash
 u2264 T 
 \backslash
-u2264 80 °C 
+u2264 80 oC 
 \backslash
 u2192 Ft = 1,3<br>"
 \end_layout
@@ -8821,7 +8821,7 @@ u2192 Ft = 1,3<br>"
         "&nbsp;&nbsp;
 \backslash
 u2022 T &gt;
- 80 °C 
+ 80 oC 
 \backslash
 u2192 Ft = 1,8<br><br>"
 \end_layout
@@ -8876,7 +8876,7 @@ u00d7 Fc &nbsp;(mm/ano)<br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "Fq = 1 + (Vazão / 1000) &nbsp;<span style='color:#5c7387;'>(Vazão em m³/dia)</span><br><br>"
+        "Fq = 1 + (Vazão / 1000) &nbsp;<span style='color:#5c7387;'>(Vazão em m3/dia)</span><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -9806,7 +9806,7 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 
 \begin_layout Plain Layout
                     "Temperatura:
- <b>%5</b> °C<br>"
+ <b>%5</b> oC<br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -9816,7 +9816,7 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 
 \begin_layout Plain Layout
                     "Vazão:
- <b>%7</b> m³/dia")
+ <b>%7</b> m3/dia")
 \end_layout
 
 \begin_layout Plain Layout
@@ -10765,7 +10765,7 @@ Listagem A.17 – gui/GraficoResultados.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -11250,7 +11250,7 @@ Listagem A.18 – gui/GraficoResultados.cpp (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -12219,7 +12219,7 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor,
 
 \begin_layout Plain Layout
         {"Temperatura",
- QString("%1 °C").arg(QString::number(valorTemperatura,
+ QString("%1 oC").arg(QString::number(valorTemperatura,
  'f',
  1))},
 \end_layout
@@ -12233,7 +12233,7 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor,
 
 \begin_layout Plain Layout
         {"Vazão",
- QString("%1 m³/dia").arg(QString::number(valorVazao,
+ QString("%1 m3/dia").arg(QString::number(valorVazao,
  'f',
  0))}
 \end_layout

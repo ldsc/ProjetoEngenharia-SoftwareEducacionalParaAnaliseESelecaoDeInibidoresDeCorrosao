@@ -1542,10 +1542,6 @@ baselineskip}
 \align left
 Prof.
  André Duarte Bueno (D.Sc.) - LENEP/UENF (Orientador)
-\begin_inset Newline newline
-\end_inset
-
-
 \begin_inset space ~
 \end_inset
 
@@ -1585,10 +1581,6 @@ baselineskip}
 \align left
 Prof.
  Georgiana Feitosa da Cruz (D.Sc.) - LENEP/UENF (Coorientadora)
-\begin_inset Newline newline
-\end_inset
-
-
 \begin_inset space ~
 \end_inset
 
@@ -1628,7 +1620,7 @@ baselineskip}
 \align left
 Prof.
  Eliane Soares de Souza (D.Sc.) - LENEP/UENF
-\begin_inset Newline newline
+\begin_inset space ~
 \end_inset
 
 
@@ -1667,6 +1659,10 @@ baselineskip}
 \align left
 Prof.
  Irineu de Azevedo Lima Neto (D.Sc.) - LENEP/UENF
+\begin_inset space ~
+\end_inset
+
+
 \begin_inset Newline newline
 \end_inset
 

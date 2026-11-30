@@ -406,11 +406,10 @@ name "fig:classes"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_classes.png.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_classes.png
 	lyxscale 50
 	width 100text%
 	height 80theight%
-	keepAspectRatio
 	scaleBeforeRotation
 	rotateAngle 360
 
@@ -4806,11 +4805,10 @@ name "fig:atividades"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/atividades_dosagem.png.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/atividades_dosagem.png
 	lyxscale 150
 	width 100text%
 	height 80theight%
-	keepAspectRatio
 	rotateAngle 360
 
 \end_inset

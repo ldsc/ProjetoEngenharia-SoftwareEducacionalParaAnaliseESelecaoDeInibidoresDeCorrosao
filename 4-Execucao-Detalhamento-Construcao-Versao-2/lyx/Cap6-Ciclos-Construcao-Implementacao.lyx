@@ -3407,10 +3407,14 @@ name "sec:ciclo-5-simulador-e-apresentacao-dos-res"
 
 \begin_layout Standard
 O quinto ciclo agregou os módulos dos ciclos anteriores em um software executável em modo terminal (console),
- coordenado pela classe 
-\family typewriter
-SimuladorCorrosao
-\family default
+ coordenado pela classe
+\change_inserted 1771135964 1796080344
+
+\emph on
+ SimuladorCorro
+\change_unchanged
+sao
+\emph default
 .
  A interface gráfica e o painel de gráficos,
  construídos sobre esse mesmo núcleo de cálculo,
@@ -3649,7 +3653,7 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/cap6-fluxo-dados-interface.png.png
+	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/cap6-fluxo-dados-interface.png
 	width 100text%
 	height 80theight%
 

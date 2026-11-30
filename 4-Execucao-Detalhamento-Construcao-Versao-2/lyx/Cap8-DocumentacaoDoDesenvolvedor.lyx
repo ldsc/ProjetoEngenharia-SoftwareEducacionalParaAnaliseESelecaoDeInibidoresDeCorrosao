@@ -292,7 +292,7 @@ SoftwareDeCorrosao.exe
  a Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:como-compilar,lis:Compilação,subsec:Como-estender-o"
+reference "subsec:como-compilar"
 plural "false"
 caps "false"
 noprefix "false"
@@ -3042,20 +3042,7 @@ reference "fig:RelatorioSimulacaoAmostra1"
 
 \end_inset
 
- e 
-\change_deleted 2029516212 1795991782
-8.15
-\change_inserted 2029516212 1795991782
-
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:RelatorioSimulacaoAmostra1Parte2"
-
-\end_inset
-
-
-\change_unchanged
-,
+ ,
  que corresponde a Amostra 1.
 \end_layout
 
@@ -3073,19 +3060,7 @@ status open
 
 \begin_layout Plain Layout
 Relatório da simulação da Amostra 1,
- blocos 1 
-\change_inserted 1771135964 1796077994
-a
-\change_deleted 1771135964 1796077994
-e
-\change_unchanged
- 
-\change_inserted 1771135964 1796077998
-4
-\change_deleted 1771135964 1796077997
-2
-\change_unchanged
-:
+ blocos 1 a 4:
  propriedades do fluido e análise de corrosão
 \begin_inset CommandInset label
 LatexCommand label
@@ -3110,32 +3085,22 @@ name "fig:RelatorioSimulacaoAmostra1"
 \end_inset
 
 
-\change_inserted 1771135964 1796077955
-
 \begin_inset Graphics
 	filename ../imagens/fig-49.png
 
 \end_inset
 
 
-\change_inserted 2029516212 1795991827
-
 \begin_inset Note Note
 status collapsed
 
 \begin_layout Plain Layout
-
-\change_inserted 2029516212 1795991837
 coloque aqui a imagem abaixo,
  vai caber
-\change_unchanged
-
 \end_layout
 
 \end_inset
 
-
-\change_unchanged
 
 \end_layout
 
@@ -5782,6 +5747,17 @@ Apresenta-se aqui a documentação para quem pretende atualizar ou modificar est
 
 \begin_layout Subsection
 Como compilar e executar
+\change_inserted 1771135964 1796080560
+
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:como-compilar"
+
+\end_inset
+
+
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
