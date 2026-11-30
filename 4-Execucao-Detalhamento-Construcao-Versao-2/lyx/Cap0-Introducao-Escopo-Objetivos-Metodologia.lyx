@@ -1002,7 +1002,7 @@ name "fig:trl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/trl.jpg
+	filename ../imagens/trl.jpg
 	lyxscale 50
 	width 70text%
 
@@ -1323,7 +1323,7 @@ name "fig:crl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/crl.png
+	filename ../imagens/crl.png
 	lyxscale 50
 	width 100text%
 

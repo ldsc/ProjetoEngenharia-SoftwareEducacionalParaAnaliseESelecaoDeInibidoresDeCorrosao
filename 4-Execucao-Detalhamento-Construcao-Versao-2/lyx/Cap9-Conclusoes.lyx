@@ -1245,7 +1245,63 @@ Sobre o processo de desenvolvimento
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036657
+\change_inserted 2029516212 1796041962
+Visão de Engenharia e Integração de Disciplinas
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796041967
+O que diferencia o desenvolvimento deste projeto de engenharia das disciplinas teóricas e dos trabalhos acadêmicos tradicionais do curso?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796041974
+(Foco:
+ sair de problemas fechados com resposta única para um problema aberto,
+ onde é preciso definir premissas,
+ lidar com incertezas e entregar um produto funcional).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796041978
+Como o projeto promoveu a integração entre os conhecimentos específicos de Engenharia de Petróleo/Corrosão (LEP01550) e as práticas de Computação e Engenharia de Software?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796041984
+(Foco:
+ traduzir fenômenos físico-químicos —
+ $CO_2$,
+ $H_2S$,
+ pH,
+ salinidade,
+ temperatura —
+ e critérios de seleção de inibidores em algoritmos e regras de negócio).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796041954
+Em que medida a definição clara do escopo e das limitações do modelo (como o caráter didático adimensional e o nível de maturidade TRL 3-4) foi essencial para viabilizar a entrega do produto?
+ (Foco:
+ capacidade de engenhar dentro de restrições de tempo e recursos,
+ sabendo o que incluir e o que deixar fora do escopo sem perder o valor da solução).
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796036804
 O desenvolvimento deste projeto de engenharia foi desafiador?
 \begin_inset Note Note
 status open
@@ -1263,23 +1319,96 @@ responda as perguntas
 
 \end_layout
 
+\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036804
-O que se caracteriza como 
-\begin_inset Quotes eld
-\end_inset
+\change_inserted 2029516212 1796042046
+Modelagem,
+ Arquitetura e Desenvolvimento
+\end_layout
 
-diferente
-\begin_inset Quotes erd
-\end_inset
+\begin_deeper
+\begin_layout Itemize
 
- do estudo das disciplinas e trabalhos tradicionais?
+\change_inserted 2029516212 1796042064
+De que maneira a etapa de especificação de requisitos e modelagem em UML (diagramas de casos de uso,
+ pacotes,
+ classes,
+ sequência,
+ estados e atividades) impactou a qualidade e a organização da codificação?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042046
+(Foco:
+ pensar e projetar a solução antes de programar,
+ evitando retrabalho).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042067
+Quais benefícios práticos a arquitetura modular e os princípios da Programação Orientada a Objetos (encapsulamento,
+ herança e polimorfismo na hierarquia de inibidores) trouxeram para o sistema?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042288
+(Foco:
+ desacoplamento entre o núcleo de cálculo e a interface gráfica Qt,
+ facilidade de manutenção e extensibilidade futura).
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036929
+\change_inserted 2029516212 1796042288
+O desenvolvimento foi realizado em C++,
+ usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
+ Esta abordagem permitiu a estruturação do sistema de forma modular,
+ separando o recebimento e a validação dos parâmetros do fluido a análise da corrosão,
+ a seleção do inibidor e o cálculo da dosagem.
+ A utilização desta estrutura e arquitetura,
+ ajudou na organização do código e na limitação das responsabilidades de cada um dos componentes,
+ auxiliando assim em futuras manutenções do programa e possibilitando futuras implementações de novas funcionalidades.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042070
+Como o processo de verificação e validação (testes unitários de fronteira,
+ comparação com cálculos manuais e análise de tendências da literatura) contribuiu para garantir a confiabilidade do software?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042046
+(Foco:
+ rigor técnico de engenharia para provar que o modelo faz o que se propõe a fazer,
+ mesmo sem dados experimentais de campo).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042076
+Como você avalia a usabilidade e o resultado visual da interface gráfica desenvolvida em Qt para o público-alvo (estudantes e docentes)?
+ (Foco:
+ empatia com o usuário final e adequação da apresentação numérica e gráfica ao propósito pedagógico).
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042046
 A modelagem do sistema usando UML lhe agregou que tipo de conhecimentos e habilidades?
  
 \end_layout
@@ -1297,15 +1426,62 @@ Resposta?
 \end_layout
 
 \end_deeper
+\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036833
+\change_inserted 2029516212 1796042133
+Ferramentas,
+ Documentação e Processo de Trabalho
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042189
+Qual será o papel da documentação técnica (manual do desenvolvedor,
+ manual do usuário,
+ exercícios propostos e Diagrams as Code com PlantUML) para consolidar o software como um produto reutilizável e de código aberto?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042133
+(Foco:
+ entender que engenhar não é apenas "fazer funcionar",
+ mas deixar rastreabilidade e condições para que outros continuem o trabalho).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042147
+Quais foram os maiores desafios enfrentados ao longo dos ciclos iterativos de desenvolvimento e como o domínio de ferramentas profissionais (Linux,
+ terminal,
+ compiladores C++,
+ controle de versão com Git,
+ LyX/LaTeX e Qt) influenciou sua autonomia técnica?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042220
+(Foco:
+ superação de barreiras técnicas e adaptação a um fluxo profissional de desenvolvimento).
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042225
 Quais foram as maiores dificuldades ao longo do processo?
 \end_layout
 
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036940
+\change_inserted 2029516212 1796042217
 O uso de diferentes ferramentas computacionais foram um grande desafio?
  
 \end_layout
@@ -1313,7 +1489,7 @@ O uso de diferentes ferramentas computacionais foram um grande desafio?
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036791
+\change_inserted 2029516212 1796042217
 (ex:
  linux,
  lyx,
@@ -1323,30 +1499,31 @@ O uso de diferentes ferramentas computacionais foram um grande desafio?
 \end_layout
 
 \end_deeper
+\end_deeper
+\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796037006
-A arquitetura orientada a objeto e modular trás que tipos de benefícios?
+\change_inserted 2029516212 1796042321
+Produto final
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796036961
-O desenvolvimento foi realizado em C++,
- usando os princípios da programação orientada a objetos e a organização das funcionalidades em classes com responsabilidades específicas.
- Esta abordagem permitiu a estruturação do sistema de forma modular,
- separando o recebimento e a validação dos parâmetros do fluido a análise da corrosão,
- a seleção do inibidor e o cálculo da dosagem.
- A utilização desta estrutura e arquitetura,
- ajudou na organização do código e na limitação das responsabilidades de cada um dos componentes,
- auxiliando assim em futuras manutenções do programa e possibilitando futuras implementações de novas funcionalidades.
+\change_inserted 2029516212 1796042402
+O resultado final manual do desenvolvedor (manual técnico científico) apresenta um resultado final que lhe agrada?
+ mostraria numa entrevista de emprego?
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796037011
+\change_inserted 2029516212 1796042431
+O resultado final manual do usuário apresenta todas as informações para que leigos consigam instalar e usar o software?
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042367
 O resultado final tem uma interface que lhe agrada?
 \end_layout
 
@@ -1385,13 +1562,33 @@ nolink "false"
 \end_layout
 
 \end_deeper
+\end_deeper
 \begin_layout Itemize
 
-\change_inserted 2029516212 1796037586
-O desenvolvimento deste projeto completo agregou valor a sua formação?
+\change_inserted 2029516212 1796042329
+Competências,
+ Habilidades e Formação Profissional
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796042329
+Quais competências técnicas (hard skills) e habilidades comportamentais ou de gestão (soft skills,
+ como planejamento,
+ resolução de problemas,
+ pensamento sistêmico e autogestão) você considera que mais desenvolveu ao conduzir um projeto completo do início ao fim?
 \end_layout
 
 \begin_layout Itemize
+
+\change_inserted 2029516212 1796042329
+Olhando para o produto final e para toda a trajetória percorrida,
+ o que você achou da experiência e de que forma a construção deste projeto completo agregou valor à sua identidade e formação como futura engenheira?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
 
 \change_inserted 2029516212 1796037588
 \begin_inset Note Note
@@ -1556,10 +1753,540 @@ Avaliação do software com estudantes e docentes,
 ;
 \change_deleted 2029516212 1796037498
 .
-\change_unchanged
+\change_inserted 2029516212 1796042844
 
 \end_layout
 
 \end_deeper
+\begin_layout Section
+
+\change_inserted 2029516212 1796043176
+
+\lang portuguese
+Sugestões da IA Gemine para Trabalhos Futuros
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 2029516212 1796043010
+
+\lang portuguese
+Com base nas limitações identificadas na versão atual do software educacional e nas oportunidades de expansão levantadas durante as etapas de concepção,
+ análise,
+ projeto e implementação,
+ destacam-se as seguintes propostas para trabalhos futuros:
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted 2029516212 1796043010
+
+\lang portuguese
+Aprimoramento dos Modelos Físico-Químicos e de Corrosão
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Adoção do modelo completo de De Waard e Milliams:
+
+\series default
+ substituir a expressão didática simplificada da taxa de corrosão base pela equação clássica de De Waard e Milliams,
+ relacionando o logaritmo da taxa de corrosão ao inverso da temperatura absoluta e à pressão parcial de 
+\begin_inset Formula $\text{CO}_{2}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Cálculo físico da pressão parcial e solubilidade de gases:
+
+\series default
+ substituir a entrada direta de 
+\begin_inset Formula $\text{CO}_{2}$
+\end_inset
+
+ em ppm (e a multiplicação direta 
+\begin_inset Formula $\text{CO}_{2}\times\text{pressão}$
+\end_inset
+
+) pelo cálculo rigoroso da pressão parcial a partir da fração molar na fase gasosa (
+\begin_inset Formula $P_{\text{CO}_{2}}=y_{\text{CO}_{2}}\cdot P$
+\end_inset
+
+) e da concentração dissolvida via Lei de Henry,
+ fazendo com que a pressão total passe a influenciar efetivamente os cálculos.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Inclusão de efeito quantitativo do 
+\begin_inset Formula $\text{H}_{2}\text{S}$
+\end_inset
+
+ e formação de filmes protetores:
+
+\series default
+ incorporar um termo cinético específico para a atuação do 
+\begin_inset Formula $\text{H}_{2}\text{S}$
+\end_inset
+
+ na taxa de corrosão,
+ além de modelar a formação e a estabilidade de camadas protetoras de carbonato de ferro (
+\begin_inset Formula $\text{FeCO}_{3}$
+\end_inset
+
+) e sulfeto de ferro (
+\begin_inset Formula $\text{FeS}$
+\end_inset
+
+) em temperaturas elevadas.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Modelagem do regime de escoamento:
+
+\series default
+ substituir o fator de vazão linear (
+\begin_inset Formula $F_{q}=1+Q/1000$
+\end_inset
+
+) por modelos hidrodinâmicos que considerem o diâmetro da tubulação,
+ o número de Reynolds,
+ a tensão de cisalhamento na parede (regimes laminar e turbulento) e a velocidade erosional (API RP 14E).
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Inclusão de mecanismos de corrosão localizada:
+
+\series default
+ expandir o núcleo de cálculo (atualmente restrito à corrosão uniforme) para prever riscos de corrosão por pites (considerando o efeito da concentração de íons cloreto e salinidade na quebra do filme passivo),
+ corrosão sob tensão (SSC/HIC),
+ erosão-corrosão e corrosão microbiológica.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Diferenciação de materiais e equipamentos:
+
+\series default
+ permitir que o usuário selecione diferentes ligas metálicas (além do aço carbono padrão,
+ como aços inoxidáveis martensíticos,
+ ligas de níquel e titânio) e geometrias ou equipamentos específicos (colunas de produção,
+ dutos,
+ válvulas,
+ flanges e equipamentos submarinos).
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted 2029516212 1796043010
+
+\lang portuguese
+Evolução da Seleção,
+ Eficiência e Dosagem de Inibidores
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Modelagem da eficiência via isotermas de adsorção:
+
+\series default
+ substituir o valor fixo de eficiência (
+\begin_inset Formula $\eta$
+\end_inset
+
+) atribuído a cada classe pela variação dinâmica da eficiência em função da concentração do inibidor,
+ utilizando a isoterma de adsorção de Langmuir (
+\begin_inset Formula $\theta=\frac{KC}{1+KC}$
+\end_inset
+
+) ou as isotermas de Temkin e Frumkin.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Calibração empírica e ajuste de fatores:
+
+\series default
+ calibrar a constante empírica 
+\begin_inset Formula $K$
+\end_inset
+
+,
+ os limiares de transição e os fatores de correção (
+\begin_inset Formula $F_{s}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $F_{c}$
+\end_inset
+
+) com dados laboratoriais ou de campo,
+ suavizando as descontinuidades entre faixas e tornando os valores de dosagem (em ppm) quantitativamente aplicáveis à prática industrial.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Novas classes de inibidores e sinergia (combinações):
+
+\series default
+ adicionar suporte a inibidores verdes,
+ renováveis e biodegradáveis (aminoácidos,
+ biopolímeros e extratos vegetais),
+ além de permitir a recomendação combinada de inibidores quando coexistirem múltiplos mecanismos agressivos (como 
+\begin_inset Formula $\text{CO}_{2}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\text{H}_{2}\text{S}$
+\end_inset
+
+ e alta salinidade simultaneamente).
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Banco de dados de produtos comerciais:
+
+\series default
+ implementar um repositório consultável (CSV,
+ JSON ou SQLite) contendo formulações comerciais reais,
+ suas faixas de temperatura e pressão suportadas,
+ compatibilidade química e curvas de eficiência.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Outros métodos de controle e mitigação:
+
+\series default
+ expandir o escopo do software para incluir módulos introdutórios de seleção de materiais,
+ revestimentos e dimensionamento básico de proteção catódica,
+ permitindo comparar estratégias complementares de mitigação.
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted 2029516212 1796043010
+
+\lang portuguese
+Melhorias na Arquitetura de Software e Qualidade de Código
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Substituição de 
+\shape italic
+strings
+\shape default
+ por tipos enumerados (
+\family typewriter
+enum class
+\family default
+):
+
+\series default
+ refatorar a classificação de severidade e tipo de corrosão na classe 
+\family typewriter
+AnaliseCorrosao
+\family default
+,
+ trocando comparações textuais sensíveis a acentuação e grafia (como 
+\family typewriter
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796043010
+"
+\end_layout
+
+\end_inset
+
+Baixa
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796043010
+"
+\end_layout
+
+\end_inset
+
+
+\family default
+ ou 
+\family typewriter
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796043010
+"
+\end_layout
+
+\end_inset
+
+Média
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1796043010
+"
+\end_layout
+
+\end_inset
+
+
+\family default
+) por tipos enumerados,
+ aumentando a segurança de tipos e evitando erros em futuras manutenções.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Correção da ordem de validação nos métodos modificadores (
+\shape italic
+setters
+\shape default
+):
+
+\series default
+ ajustar os métodos 
+\family typewriter
+DefinirPH()
+\family default
+,
+ 
+\family typewriter
+DefinirCO2()
+\family default
+ e correlatos da classe 
+\family typewriter
+Fluido
+\family default
+ para que validem o novo valor antes de alterar o estado interno do objeto,
+ garantindo invariância e segurança forte contra exceções.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Revisão do fluxo de tratamento de erros:
+
+\series default
+ aprimorar a estratégia de exceções para diferenciar erros de entrada do usuário de falhas internas de processamento,
+ oferecendo recuperação guiada na interface sem depender exclusivamente do encerramento ou descarte do objeto.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Parametrização externa das regras de negócio:
+
+\series default
+ centralizar os limiares de decisão (como os limites de severidade 10 e 50,
+ os cortes de 
+\begin_inset Formula $\text{H}_{2}\text{S}$
+\end_inset
+
+ e 
+\begin_inset Formula $\text{CO}_{2}$
+\end_inset
+
+ e as constantes empíricas) em um arquivo de configuração ou aba administrativa,
+ permitindo que o docente ajuste o nível de dificuldade dos exercícios sem recompilar o código.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Automação da suíte de testes unitários:
+
+\series default
+ integrar um 
+\shape italic
+framework
+\shape default
+ de testes automatizados (como GoogleTest ou Catch2) ao 
+\family typewriter
+CMakeLists.txt
+\family default
+ para executar continuamente os testes de valores de fronteira a cada alteração no código.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Automação e padronização dos diagramas UML:
+
+\series default
+ manter os arquivos-fonte 
+\family typewriter
+.pml
+\family default
+ (PlantUML) versionados no repositório com diretivas de alta resolução (
+\family typewriter
+skinparam dpi 300
+\family default
+) integradas ao fluxo de geração da documentação.
+\end_layout
+
+\begin_layout Subsection
+
+\change_inserted 2029516212 1796043010
+
+\lang portuguese
+Interface Gráfica,
+ Usabilidade e Aplicação Pedagógica
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Comparação simultânea de múltiplos cenários e análise de sensibilidade:
+
+\series default
+ permitir sobrepor curvas de diferentes cenários no mesmo gráfico e gerar curvas paramétricas automáticas,
+ mostrando a variação da taxa de corrosão e da dosagem em função da temperatura ou do 
+\begin_inset Formula $\text{pH}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Simulação de perfil ao longo da profundidade do poço:
+
+\series default
+ implementar a variação acoplada de pressão e temperatura em função da profundidade (já prevista na concepção do UC-01),
+ exibindo o perfil de corrosividade e a necessidade de inibição desde o fundo até a cabeça do poço.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Exportação de relatórios e histórico de simulações:
+
+\series default
+ adicionar funcionalidade para exportar os dados de entrada,
+ resultados numéricos e gráficos em formatos padronizados (PDF,
+ CSV ou planilhas) para entrega de listas de exercícios e relatórios de aula.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 2029516212 1796043010
+
+\series bold
+\lang portuguese
+Avaliação pedagógica em sala de aula:
+
+\series default
+ aplicar o software em turmas reais da disciplina 
+\shape italic
+Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550)
+\shape default
+,
+ realizando avaliações diagnósticas antes e depois do uso para mensurar quantitativamente o ganho de aprendizagem e coletar retorno de usabilidade de alunos e docentes.
+ 
+\change_unchanged
+
+\end_layout
+
 \end_body
 \end_document
