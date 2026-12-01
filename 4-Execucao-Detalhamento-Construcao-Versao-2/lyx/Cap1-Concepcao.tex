@@ -1,0 +1,608 @@
+\lhead{\thechapter\space - Especificação}  
+
+\chapter{Concepção\label{chap:Concep=0000E7=0000E3o}\index{Concepção}}
+
+Apresentam-se neste capítulo do projeto de engenharia a concepção
+do sistema, a especificação, os requisitos funcionais e não funcionais
+e os casos de uso que descrevem a interação do usuário com o Software
+Educacional para Análise e Seleção de Inibidores de Corrosão.
+
+\section{Nome do Sistema/Produto\label{sec:nome-sistema}}
+
+O sistema foi denominado \emph{Software Educacional para Análise e
+Seleção de Inibidores de Corrosão}. Ele foi construído com base em
+módulos de simulação e interface, dados do fluido, análise de corrosão,
+seleção de inibidores e cálculo de dosagem, retornando ao usuário.
+
+A Tabela \ref{tab:caracteristicas} apresenta as características básicas
+do software desenvolvido.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Características básicas do programa\label{tab:caracteristicas}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{3.5cm}||p{12cm}|}
+\hline 
+\textbf{Item} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & \emph{Software Educacional para Análise e Seleção de Inibidores de
+Corrosão}\tabularnewline
+\hline 
+\hline 
+Componentes principais & Módulo de dados do fluido (entrada e validação); 
+
+Módulo de análise de corrosão (taxa, tipo e severidade); 
+
+Módulo de seleção de inibidores; módulo de cálculo de dosagem; Módulo
+de simulação e interface, com apresentação dos resultados e gráficos.\tabularnewline
+\hline 
+\hline 
+Linguagem e paradigma & C++ com programação orientada a objetos.\tabularnewline
+\hline 
+\hline 
+Entrada de dados & $pH$, concentração de $CO{{}_2}$ $(ppm)$, concentração de $H{{}_2}S$
+$(ppm)$, temperatura (${^\circ}C$), pressão $(psi)$, salinidade
+$(ppm)$ e vazão $(m^{3}/dia)$.\tabularnewline
+\hline 
+\hline 
+Saída de dados & Taxa de corrosão, tipo de corrosão, severidade, classe de inibidor
+recomendada, dosagem estimada $(ppm)$ e gráficos.\tabularnewline
+\hline 
+\hline 
+Licença & GPL 2.0 - Software livre.\tabularnewline
+\hline 
+\hline 
+Missão & Fornecer uma ferramenta educacional que auxilie estudantes na compreensão
+dos fenômenos de corrosão em sistemas petrolíferos, permitindo a aplicação
+prática de conceitos teóricos e contribuindo para a formação de profissionais
+mais preparados para a indústria de óleo e gás.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\section{Especificação\label{sec:especificacao}}
+
+Os dados de $pH$, concentração de $CO{{}_2}$ $(ppm)$, concentração
+de $H{{}_2}S$ $(ppm)$, temperatura $({^\circ}C)$, pressão $(psi)$,
+salinidade $(ppm)$ e vazão $(m^{3}/dia)$ são fornecidos pelo usuário
+como parâmetros referentes ao cenário de produção do fluido e ao poço.
+Os dados são validados fisicamente pelo software que executa, são
+rejeitados valores de pH fora do intervalo de 0 a 14, concentrações,
+pressão e vazão negativas e temperaturas abaixo do zero absoluto (\textminus 273,15
+°C). Quando um valor é inválido, o programa prossegue com a simulação
+do cenário proposto e aguarda uma nova entrada, sem interromper a
+execução. As faixas típicas da indústria são apresentadas apenas como
+orientação, de modo que o estudante possa explorar cenários fora delas.Com
+os dados validados, o software executa a análise das condições de
+corrosão, a seleção da classe de inibidor, o cálculo da dosagem em
+ppm e a apresentação dos resultados. Os resultados são compostos pelo
+tipo de corrosão, severidade, taxa de corrosão, classe de inibidor
+recomendada e dosagem estimada, além de gráficos para a análise.
+
+
+\section{Requisitos\index{Requisitos}\label{sec:Requisitos} }
+
+Apresentam-se nesta seção os requisitos funcionais e não funcionais
+do sistema, bem como a delimitação do projeto. Os requisitos funcionais
+descrevem o que o sistema deve fazer, os serviços e as funções que
+ele oferece ao usuário, como receber os dados do fluido, calcular
+a taxa de corrosão, selecionar a classe de inibidor e estimar a dosagem.
+Em contrapartida, os requisitos não funcionais descrevem como o sistema
+deve se comportar ao executar essas funções. Eles estabelecem restrições
+e atributos de qualidade, como a linguagem de implementação, a portabilidade
+entre sistemas operacionais, a facilidade de manutenção, o desempenho
+e a clareza das mensagens de erro. Em suma, os requisitos funcionais
+definem as funções do programa, e os não funcionais definem as condições
+de qualidade com que essas funções devem ser cumpridas.
+
+\subsection{Requisitos funcionais\label{subsec:requisitos-funcionais}}
+
+A Tabela \ref{tab:2.2} apresenta os requisitos funcionais (RF). Cada
+requisito é identificado por um código que permite estabelecer uma
+relação de rastreabilidade entre ele, os casos de uso e os testes.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Requisitos funcionais do sistema\label{tab:2.2}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{1.6cm}||p{10.8cm}||>{\centering}p{1.6cm}||>{\centering}p{2.1cm}|}
+\hline 
+\textbf{Código} & \textbf{Descrição} & \textbf{Caso de uso} & \textbf{Prioridade}\tabularnewline
+\hline 
+\hline 
+RF01 & Permitir que os parâmetros do cenário sejam fornecidos como dados
+de entrada: $pH$, $CO{{}_2}$, $H{{}_2}S$, salinidade, temperatura,
+pressão e vazão. & UC-01 & Alta\tabularnewline
+\hline 
+\hline 
+RF02 & Validar os dados de entrada, rejeitando aqueles que estiverem fora
+das faixas operacionais definidas e justificando o porquê. & UC-02 & Alta\tabularnewline
+\hline 
+\hline 
+RF03 & Calcular a taxa de corrosão estimada ($CR$) a partir de $CO{{}_2}$,
+temperatura e $pH$. & UC-02 & Alta\tabularnewline
+\hline 
+\hline 
+RF04 & Identificar o tipo de corrosão predominante (sulfídrica, doce ou branda). & UC-02 & Alta\tabularnewline
+\hline 
+\hline 
+RF05 & Identificar a severidade da corrosão (baixa, média ou alta) com base
+na taxa de corrosão. & UC-02 & Alta\tabularnewline
+\hline 
+\hline 
+RF06 & Escolher a classe de inibidor ($H{{}_2}S$, orgânico, catódico ou
+geral) conforme a lógica de escolha. & UC-02 & Alta\tabularnewline
+\hline 
+\hline 
+RF07 & Estimar a dosagem do inibidor, em ppm, considerando severidade, temperatura,
+composição, vazão e eficiência. & UC-03 & Alta\tabularnewline
+\hline 
+\hline 
+RF08 & Mostrar ao usuário tipo, severidade, taxa de corrosão, inibidor recomendado
+e dosagem. & UC-04 & Alta\tabularnewline
+\hline 
+\hline 
+RF09 & Criar gráfico comparativo dos fatores (severidade ($F_{s}$), temperatura
+($F_{T}$), corrosividade ($F_{c}$) e vazão ($F_{q}$). & UC-04 & Média\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{Requisitos não funcionais\label{subsec:requisitos-nao-funcionais}}
+
+A Tabela \ref{tab:2.3} apresenta os requisitos não funcionais (RNF)
+do sistema.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Requisitos não funcionais do sistema\label{tab:2.3}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{1.7cm}||p{10.6cm}||p{3.2cm}|}
+\hline 
+\textbf{Código} & \textbf{Descrição} & \textbf{Categoria}\tabularnewline
+\hline 
+\hline 
+RNF01 & Implementação em C++ com programação orientada a objetos, utilizando
+herança e polimorfismo na hierarquia de inibidores. & Linguagem e paradigma\tabularnewline
+\hline 
+\hline 
+RNF02 & Arquitetura modular, estruturada em pacotes de baixo acoplamento,
+que permita adicionar novos inibidores e modelos sem reconstruir a
+aplicação. & Manutenibilidade e extensibilidade\tabularnewline
+\hline 
+\hline 
+RNF03 & Código portável entre sistemas operacionais, compilável com compilador
+C++ padrão e sem dependência de software proprietário. & Portabilidade\tabularnewline
+\hline 
+\hline 
+RNF04 & Código distribuído como software livre e documentado, com comentários
+e documentação gerada a partir do código. & Licença e documentação\tabularnewline
+\hline 
+\hline 
+RNF05 & Mensagens de erro claras para entradas inválidas, sem interromper
+abruptamente a execução. & Usabilidade e robustez\tabularnewline
+\hline 
+\hline 
+RNF06 & Resposta imediata para o cálculo de um cenário em computador pessoal
+comum. & Desempenho\tabularnewline
+\hline 
+\hline 
+RNF07 & Cálculos em ponto flutuante de precisão dupla, com constantes empíricas
+isoladas e identificadas no código. & Precisão e rastreabilidade\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{Delimitação\label{subsec:delimitacao}}
+
+Não fazem parte do âmbito deste projeto, a previsão de corrosão localizada
+(por exemplo, fendas e fendas devido a tensão) e a pesquisa em arquivos
+de dados comerciais de inibidores. O modelo mostra a corrosão de maneira
+simples e experimental, ideal para o uso educacional na sala de aula
+para entendimento de cenários práticos baseados na literatura.
+
+Versões posteriores a serem desenvolvidas por outras equipes devem
+considerar a adição destas funcionalidades.
+
+\section{Casos de uso\label{sec:Casos-de-uso}\index{Casos de uso} }
+
+Os casos de uso representam a maneira como o usuário interage com
+o sistema. O diagrama geral está mostrado na Figura \ref{fig:uc-geral}.
+O ator é o Usuário (aluno da disciplina ou professor) e as principais
+interações são a definição do cenário e o preenchimento dos parâmetros,
+que resultam na validação, na análise de corrosão, na seleção da classe
+de inibidor, no cálculo da dosagem, na produção de resultados e gráficos
+e na exibição dos resultados.
+
+A Tabela \ref{tab:2.4} descreve o caso de uso geral, com seus atores,
+pré-condições, fluxos e pós-condições.
+
+\subsection{Diagrama de caso de uso geral\label{subsec:uc-geral}}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Diagrama de casos de uso geral do sistema (em duas faixas: a segunda
+continua a primeira)\label{fig:uc-geral}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_a\string".png}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_b\string".png}
+\par\end{centering}
+\centering{}Fonte: Autoria própria no PlantUML (Agosto 2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Análise UC- Diagrama de casos de uso geral do sistema\label{tab:2.4}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{2.2cm}||p{13.3cm}|}
+\hline 
+\textbf{Campo} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & UC- Diagrama de casos de uso geral do sistema\tabularnewline
+\hline 
+\hline 
+Ator & Usuário.\tabularnewline
+\hline 
+\hline 
+Pré-condições & O software deve estar iniciado e disponível para utilização.\tabularnewline
+\hline 
+\hline 
+Fluxo principal & 1. O usuário define o cenário de análise.
+
+2. O usuário informa os parâmetros do cenário.
+
+3. O sistema valida os parâmetros informados.
+
+4. O sistema realiza a análise de corrosão.
+\begin{raggedright}
+5. O sistema seleciona a classe de inibidor recomendada.
+\par\end{raggedright}
+6. O sistema calcula a dosagem do inibidor.
+
+7. O sistema gera os resultados e os gráficos.
+
+8. O sistema disponibiliza os resultados ao usuário.\tabularnewline
+\hline 
+\hline 
+Fluxos alternativos & 1a. Caso os parâmetros informados sejam inválidos, o sistema não permite
+prosseguimento e exige a correção dos dados antes de prosseguir com
+a análise.
+
+1b. Caso não seja possível concluir alguma etapa por insuficiência
+de dados ou falha no processamento, o sistema não prossegue e impede
+a disponibilização de resultados incompletos como se fossem válidos.\tabularnewline
+\hline 
+\hline 
+Pós-condições & Os resultados da análise de corrosão, a classe de inibidor recomendada,
+a dosagem estimada e os gráficos são disponibilizados ao usuário,
+desde que o processamento seja concluído com sucesso.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{UC-01 -- Definição do cenário\label{subsec:uc-01-definicao-do-cenario}}
+
+O usuário estabelece o cenário especificando duas séries de dados
+(Figura \ref{fig:uc01}).
+\begin{itemize}
+\item A primeira consiste nas condições de operação: profundidade, vazão,
+pressão e temperatura.
+\item A segunda é composta pelas propriedades do fluido: salinidade, quantidade
+de $H{{}_2}S$, concentração de $CO{{}_2}$ e $pH$.
+\end{itemize}
+A Tabela \ref{tab:2.5} detalha o caso de uso UC-01, com seus atores,
+pré-condições, fluxos e pós-condições.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Caso de uso específico UC-01 -- Definição do cenário\label{fig:uc01}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc01_definicao_cenario\string".png}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Análise Caso de uso específico UC-01 -- Definição do cenário\label{tab:2.5}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{2.2cm}||p{13.3cm}|}
+\hline 
+\textbf{Campo} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & \raggedright{}Caso de uso específico UC-01 -- Definição do cenário\tabularnewline
+\hline 
+\hline 
+Ator & \raggedright{}Usuário.\tabularnewline
+\hline 
+\hline 
+Pré-condições & \raggedright{}O software está em execução, no modo console ou na
+interface gráfica.\tabularnewline
+\hline 
+\hline 
+Fluxo principal & \begin{raggedright}
+1. O usuário inicia a definição do cenário.
+\par\end{raggedright}
+\begin{raggedright}
+2. O usuário seleciona a opção de configuração dos parâmetros.
+\par\end{raggedright}
+\begin{raggedright}
+3. O usuário informa a profundidade, a vazão, a pressão e a temperatura
+de operação.
+\par\end{raggedright}
+\begin{raggedright}
+4. O usuário informa as propriedades do fluido: salinidade, concentração
+de $H{{}_2}S$, concentração de $CO{{}_2}$ e $pH$.
+\par\end{raggedright}
+\raggedright{}5. O sistema reúne os dados informados para a análise
+de corrosão.\tabularnewline
+\hline 
+\hline 
+Fluxos alternativos & \begin{raggedright}
+1a. Caso algum parâmetro obrigatório não seja informado, o sistema
+apenas prosseguirá após o preenchimento.
+\par\end{raggedright}
+\raggedright{}1b. Caso sejam identificados valores inconsistentes,
+o sistema aguarda a correção dos dados e não prossegue.\tabularnewline
+\hline 
+\hline 
+Pós-condições & \raggedright{}O cenário fica definido com os parâmetros operacionais
+e as propriedades do fluido informados, ficando disponível para validação
+e análise.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{UC-02 -- Análise de corrosão e seleção do inibidor\label{subsec:uc-02-analise-de-corrosao-e-selecao-do-inibidor}}
+
+Com base nesses parâmetros, o sistema faz a validação dos dados, calcula
+a taxa de corrosão $(CR)$, classifica o tipo e a severidade, escolhe
+a classe do inibidor, avalia as condições do cenário, compara os critérios
+de aplicabilidade, e decide qual classe de inibidor deve ser utilizada
+(Figura \ref{fig:uc02}).
+
+A Tabela \ref{tab:2.6} detalha o caso de uso UC-02, com seus atores,
+pré-condições, fluxos e pós-condições.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Caso de uso específico UC-02 -- Análise de corrosão e seleção do
+inibidor\label{fig:uc02}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[height=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc02_analise_selecao\string".png}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Análise Caso de uso específico UC-02 -- Análise de corrosão e seleção
+do inibidor\label{tab:2.6}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{2.2cm}||p{13.3cm}|}
+\hline 
+\textbf{Campo} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & Caso de uso específico UC-02 -- Análise de corrosão e seleção do
+inibidor\tabularnewline
+\hline 
+\hline 
+Ator & Usuário.\tabularnewline
+\hline 
+\hline 
+Pré-condições & O usuário deve ter definido o cenário e informado os parâmetros necessários
+à análise.\tabularnewline
+\hline 
+\hline 
+Fluxo principal & 1. O sistema recebe os parâmetros do cenário.
+
+2. O sistema valida os dados informados.
+
+3. O sistema analisa as condições de corrosão.
+
+4. O sistema calcula a taxa de corrosão $(CR$).
+
+5. O sistema classifica o tipo de corrosão.
+
+6. O sistema determina a severidade da corrosão.
+
+7. O sistema identifica as classes de inibidores potencialmente aplicáveis.
+
+8. O sistema avalia as condições do cenário.
+
+9. O sistema compara os critérios de aplicabilidade dos inibidores.
+
+10. O sistema determina a classe de inibidor recomendada.\tabularnewline
+\hline 
+\hline 
+Fluxos alternativos & 2a. Dados inválidos: caso a validação identifique dados ausentes,
+inconsistentes ou fora dos critérios estabelecidos, o sistema não
+segue com o processamento. Após a correção, o sistema retoma o processamento
+a partir da etapa de validação.\tabularnewline
+\hline 
+\hline 
+Pós-condições & Com dados válidos, a taxa, o tipo e a severidade da corrosão são determinados,
+e a classe de inibidor recomendada é definida. Caso os dados sejam
+inválidos, o sistema permanece no estado correspondente até que ocorra
+a correção.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{UC-03 -- Cálculo da dosagem do inibidor\label{subsec:uc-03-calculo-da-dosagem-do-inibidor}}
+
+O sistema obtém a taxa de corrosão e a eficiência do inibidor, calcula
+os fatores de severidade ($F_{s}$), temperatura ($F_{T}$), corrosividade
+($F_{c}$) e vazão ($F_{q}$), aplica a equação de dosagem e determina
+a dosagem final em ppm (Figura \ref{fig:uc03}).
+
+A Tabela \ref{tab:2.7} detalha o caso de uso UC-03, com seus atores,
+pré-condições, fluxos e pós-condições.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Caso de uso específico UC-03 -- Cálculo da dosagem do inibidor\label{fig:uc03}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=0.9\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc03_dosagem\string".png}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Análise Caso de uso específico UC-03 -- Cálculo da dosagem do inibidor\label{tab:2.7}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{2.2cm}||p{13.3cm}|}
+\hline 
+\textbf{Campo} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & Caso de uso específico UC-03 -- Cálculo da dosagem do inibidor\tabularnewline
+\hline 
+\hline 
+Ator & Usuário.\tabularnewline
+\hline 
+\hline 
+Pré-condições & O cenário deve estar definido, os parâmetros devem ter sido validados
+e a taxa de corrosão deve estar disponível.\tabularnewline
+\hline 
+\hline 
+Fluxo principal & 1. O usuário inicia o cálculo da dosagem.
+
+2. O sistema recupera os parâmetros necessários ao cálculo.
+
+3. O sistema determina ou obtém o fator de vazão ($F_{q}$).
+
+4. O sistema determina ou obtém o fator de corrosividade ($F_{c}$).
+
+5. O sistema determina ou obtém o fator de temperatura ($F_{T}$).
+
+6. O sistema determina ou obtém o fator de severidade ($F_{s}$).
+
+7. O sistema obtém a eficiência do inibidor (\textgreek{\texteta}).
+
+8. O sistema aplica a equação de dosagem definida no projeto.
+
+9. O sistema determina a dosagem final estimada, expressa em ppm.\tabularnewline
+\hline 
+\hline 
+Fluxos alternativos & 1a. Caso algum parâmetro necessário esteja ausente ou inválido, o
+sistema não prossegue até o preenchimento correto dos dados.
+
+1b. Caso não seja possível determinar algum fator ou a eficiência
+do inibidor, o sistema informa a impossibilidade de concluir o cálculo.\tabularnewline
+\hline 
+\hline 
+Pós-condições & A dosagem estimada do inibidor é calculada e disponibilizada para
+apresentação dos resultados, desde que todos os dados necessários
+sejam válidos.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\subsection{UC-04 -- Apresentação dos resultados\label{subsec:uc-04-apresentacao-dos-resultados}}
+
+Os resultados são apresentados ao usuário: taxa de corrosão, tipo,
+severidade, classe de inibidor recomendada e dosagem estimada. O sistema
+também gera os de comparativos dos fatores (severidade ($F_{s}$),
+temperatura ($F_{T}$), corrosividade ($F_{c}$) e vazão ($F_{q}$))
+(Figura \ref{fig:uc04}).
+
+A Tabela \ref{tab:2.8} detalha o caso de uso UC-04, com seus atores,
+pré-condições, fluxos e pós-condições.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Caso de uso específico UC-04 -- Apresentação dos resultados\label{fig:uc04}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=0.9\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc04_resultados\string".png}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Caso de uso específico UC-04 -- Apresentação dos resultados\label{tab:2.8}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{2.2cm}||p{13.3cm}|}
+\hline 
+\textbf{Campo} & \textbf{Descrição}\tabularnewline
+\hline 
+\hline 
+Nome & Caso de uso específico UC-04 -- Apresentação dos resultados\tabularnewline
+\hline 
+\hline 
+Ator & Usuário.\tabularnewline
+\hline 
+\hline 
+Pré-condições & A análise de corrosão e a seleção do inibidor devem ter sido concluídas,
+e os resultados necessários à apresentação devem estar disponíveis.\tabularnewline
+\hline 
+\hline 
+Fluxo principal & 1. O usuário solicita a apresentação dos resultados. 2.O sistema recupera
+os resultados da análise e do cálculo de dosagem. 3. O sistema apresenta
+a taxa de corrosão calculada. 4. O sistema apresenta o tipo de corrosão
+identificado. 5. O sistema apresenta a severidade da corrosão. 6.
+O sistema apresenta a classe de inibidor recomendada. 7. O sistema
+apresenta a dosagem estimada. 8. O sistema gera e apresenta o gráfico
+comparativo dos fatores de severidade ($F_{s}$), temperatura ($F_{T}$),
+corrosividade ($F_{c}$) e vazão ($F_{q}$).\tabularnewline
+\hline 
+\hline 
+Fluxos alternativos & 1a. Caso os resultados necessários não estejam disponíveis, o sistema
+não prossegue até completar as etapas anteriores.
+
+1b. Caso ocorra uma falha na geração do gráfico, o sistema informa
+a indisponibilidade da representação gráfica, preservando os demais
+resultados que puderem ser apresentados.\tabularnewline
+\hline 
+\hline 
+Pós-condições & Os resultados da análise e da seleção do inibidor são apresentados
+ao usuário, incluindo a dosagem estimada e o gráfico comparativo,
+quando sua geração for concluída com sucesso.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+

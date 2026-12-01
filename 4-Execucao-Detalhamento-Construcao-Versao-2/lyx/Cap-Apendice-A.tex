@@ -1,0 +1,3049 @@
+
+\chapter{Código-fonte}
+
+\lhead{Apêndice \thechapter: Código-fonte}\rhead{\thepage}
+
+Este apêndice reúne o código-fonte em C++ desenvolvido pela autora,
+organizado por pacote conforme a Seção 2.4. Cada arquivo é apresentado
+em uma listagem numerada. O código completo, com a documentação e
+os arquivos de compilação, está disponível no repositório do projeto.
+
+A biblioteca CGnuplot (CGnuplot.h e CGnuplot.cpp), de terceiros, usada
+para a geração de gráficos via Gnuplot, não foi reproduzida neste
+apêndice por não ser de autoria própria.
+
+\section{Listagem A.1 -- main.cpp (Ponto de entrada (modo console))}
+
+\begin{lstlisting}[caption={main.cpp (Ponto de entrada (modo console))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "SimuladorCorrosao.h"
+
+#include <iostream>
+#include <limits>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+int main()
+{
+#ifdef _WIN32
+    // Garante que os acentos (á, ã, ç, é, ...) apareçam corretamente
+    // no console do Windows, que por padrão usa uma code page diferente de UTF-8.
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
+    SimuladorCorrosao simulador;
+    int opcao = -1;
+
+    while (opcao != 0)
+    {
+        std::cout << '\n';
+        std::cout << "============================================================" << '\n';
+        std::cout << "        SIMULADOR DE CORROSÃO - INDÚSTRIA DE ÓLEO E GÁS      " << '\n';
+        std::cout << "============================================================" << '\n';
+        std::cout << "1 - Rodar simulação com amostras padrão" << '\n';
+        std::cout << "2 - Informar dados de um fluido e simular" << '\n';
+        std::cout << "0 - Sair" << '\n';
+        std::cout << "Escolha uma opção: ";
+
+        if (!(std::cin >> opcao))
+        {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Opção inválida." << '\n';
+            continue;
+        }
+
+        switch (opcao)
+        {
+            case 1:
+                simulador.Executar();
+                break;
+
+            case 2:
+                try
+                {
+                    simulador.ExecutarInterativo();
+                }
+                catch (const std::exception& erro)
+                {
+                    std::cout << '\n';
+                    std::cout << "Não foi possível concluir a simulação: " << erro.what() << '\n';
+                    opcao = 0;
+                }
+                break;
+
+            case 0:
+                std::cout << "Encerrando o simulador." << '\n';
+                break;
+
+            default:
+                std::cout << "Opção inválida." << '\n';
+                break;
+        }
+    }
+
+    return 0;
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.2 -- SimuladorCorrosao.h (Pacote Simulação e Interface)}
+
+\begin{lstlisting}[caption={SimuladorCorrosao.h (Pacote Simulação e Interface)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef SIMULADORCORROSAO_H
+#define SIMULADORCORROSAO_H
+
+#include <string>
+#include <vector>
+
+#include "Fluido.h"
+#include "AnaliseCorrosao.h"
+#include "Inibidor.h"
+
+class SimuladorCorrosao
+{
+private:
+    std::vector<Fluido> amostras;
+
+    void ImprimirCabecalho() const;
+    void ImprimirTituloSecao(const std::string& titulo) const;
+
+    void ImprimirResumoFluido(const Fluido& fluido) const;
+    void ImprimirResumoCorrosao(const AnaliseCorrosao& analise) const;
+    void ImprimirResumoInibidor(const Inibidor& inibidor) const;
+    void ImprimirResumoDosagem(const Fluido& fluido,
+                            const AnaliseCorrosao& analise,
+                            const Inibidor& inibidor) const;
+
+    void AnalisarEExibirResultados(const Fluido& fluido, const std::string& titulo) const;
+
+    void ExecutarSimulacao(const Fluido& fluido, int numeroAmostra) const;
+
+    static double LerDouble(const std::string& mensagem);
+    Fluido LerDadosDoUsuario() const;
+
+public:
+    SimuladorCorrosao();
+
+    // Retorna o conjunto de amostras padrao (tipicas de industria de oleo e gas),
+    // usado tanto pelo menu de console quanto pela interface grafica.
+    static std::vector<Fluido> AmostrasPadrao();
+
+    int Executar();
+    void ExecutarInterativo() const;
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.3 -- SimuladorCorrosao.cpp (Pacote Simulação e Interface)}
+
+\begin{lstlisting}[caption={SimuladorCorrosao.cpp (Pacote Simulação e Interface)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "SimuladorCorrosao.h"
+
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <memory>
+#include <stdexcept>
+
+#include "CalculadoraDosagem.h"
+
+SimuladorCorrosao::SimuladorCorrosao()
+{
+    amostras = AmostrasPadrao();
+}
+
+std::vector<Fluido> SimuladorCorrosao::AmostrasPadrao()
+{
+    return {
+        Fluido(5.50, 60.0, 25.0, 80000.0, 65.0, 4000.0, 5000.0),   // Sour acentuado
+        Fluido(5.20, 40.0, 5.0, 120000.0, 75.0, 3800.0, 8000.0),   // Sweet severa
+        Fluido(5.80, 120.0, 3.0, 20000.0, 95.0, 5000.0, 4000.0),   // Sweet intensa / T alta
+        Fluido(6.80, 5.0, 2.0, 5000.0, 35.0, 2000.0, 1000.0),      // Leve / baixo risco
+        Fluido(6.90, 8.0, 1.0, 180000.0, 55.0, 3000.0, 3000.0),    // Leve / catodico (baixa)
+        Fluido(6.50, 10.0, 2.0, 50000.0, 45.0, 2500.0, 2500.0),    // Leve / catodico (media)
+        Fluido(4.80, 90.0, 40.0, 150000.0, 110.0, 8000.0, 9000.0)  // Extremo combinado
+    };
+}
+
+int SimuladorCorrosao::Executar()
+{
+    try
+    {
+        ImprimirCabecalho();
+
+        for (std::size_t i = 0; i < amostras.size(); ++i)
+        {
+            ExecutarSimulacao(amostras[i], static_cast<int>(i + 1));
+        }
+    }
+    catch (const std::exception& erro)
+    {
+        std::cerr << "Erro na simulação: " << erro.what() << '\n';
+        return 1;
+    }
+
+    return 0;
+}
+
+void SimuladorCorrosao::ImprimirCabecalho() const
+{
+    std::cout << "============================================================" << '\n';
+    std::cout << "     SIMULADOR DE CORROSÃO - INDÚSTRIA DE ÓLEO E GÁS         " << '\n';
+    std::cout << "============================================================" << '\n';
+}
+
+void SimuladorCorrosao::ImprimirTituloSecao(const std::string& titulo) const
+{
+    std::cout << '\n';
+    std::cout << "------------------------------------------------------------" << '\n';
+    std::cout << titulo << '\n';
+    std::cout << "------------------------------------------------------------" << '\n';
+}
+
+void SimuladorCorrosao::ImprimirResumoFluido(const Fluido& fluido) const
+{
+    std::cout << std::fixed << std::setprecision(2);
+
+    std::cout << "pH:                   " << fluido.PH() << '\n';
+    std::cout << "CO2:                  " << fluido.CO2() << " ppm" << '\n';
+    std::cout << "H2S:                  " << fluido.H2S() << " ppm" << '\n';
+    std::cout << "Salinidade:           " << fluido.Salinidade() << " ppm" << '\n';
+    std::cout << "Temperatura:          " << fluido.Temperatura() << " oC" << '\n';
+    std::cout << "Pressão:              " << fluido.Pressao() << " psi" << '\n';
+    std::cout << "Vazão:                " << fluido.Vazao() << " m3/dia" << '\n';
+    std::cout << "Fator de temperatura: " << fluido.FatorTemperatura() << '\n';
+    std::cout << "Pressão parcial CO2:  " << fluido.PressaoParcialCO2() << '\n';
+    std::cout << "Fator de acidez:      " << fluido.FatorAcidez() << '\n';
+}
+
+void SimuladorCorrosao::ImprimirResumoCorrosao(const AnaliseCorrosao& analise) const
+{
+    std::cout << std::fixed << std::setprecision(2);
+
+    std::cout << "Tipo de corrosão:         " << analise.TipoCorrosao() << '\n';
+    std::cout << "Severidade:               " << analise.Severidade() << '\n';
+    std::cout << "Taxa base de corrosão:    " << analise.TaxaCorrosao() << '\n';
+    std::cout << "Fator de severidade Fs:   " << analise.FatorSeveridade() << '\n';
+    std::cout << "Fator térmico Ft:         " << analise.FatorCorrecaoTemperatura() << '\n';
+    std::cout << "Fator corrosivo Fc:       " << analise.FatorCorrosivo() << '\n';
+    std::cout << "Taxa final de corrosão:   " << analise.TaxaCorrosaoFinal() << '\n';
+}
+
+void SimuladorCorrosao::ImprimirResumoInibidor(const Inibidor& inibidor) const
+{
+    std::cout << std::fixed << std::setprecision(2);
+
+    std::cout << "Nome:         " << inibidor.Nome() << '\n';
+    std::cout << "Tipo:         " << inibidor.Tipo() << '\n';
+    std::cout << "Eficiência:   " << inibidor.Eficiencia() * 100.0 << " %" << '\n';
+    std::cout << "Descrição:    " << inibidor.Descricao() << '\n';
+}
+
+void SimuladorCorrosao::ImprimirResumoDosagem(const Fluido& fluido,
+                                            const AnaliseCorrosao& analise,
+                                            const Inibidor& inibidor) const
+{
+    const double fatorVazao = CalculadoraDosagem::FatorDeVazao(fluido);
+    const double dose = CalculadoraDosagem::CalcularDose(fluido, analise, inibidor);
+
+    std::cout << std::fixed << std::setprecision(2);
+
+    std::cout << "Fator de vazão Fq:   " << fatorVazao << '\n';
+    std::cout << "Dose recomendada:    " << dose << " ppm" << '\n';
+}
+
+void SimuladorCorrosao::AnalisarEExibirResultados(const Fluido& fluido, const std::string& titulo) const
+{
+    std::cout << '\n';
+    std::cout << "============================================================" << '\n';
+    std::cout << titulo << '\n';
+    std::cout << "============================================================" << '\n';
+
+    AnaliseCorrosao analise(fluido);
+    std::unique_ptr<Inibidor> inibidor = SeletorInibidor::Selecionar(fluido);
+
+    ImprimirTituloSecao("1. Propriedades do fluido");
+    ImprimirResumoFluido(fluido);
+
+    ImprimirTituloSecao("2. Análise de corrosão");
+    ImprimirResumoCorrosao(analise);
+
+    ImprimirTituloSecao("3. Inibidor selecionado");
+    ImprimirResumoInibidor(*inibidor);
+
+    ImprimirTituloSecao("4. Dosagem recomendada");
+    ImprimirResumoDosagem(fluido, analise, *inibidor);
+}
+
+void SimuladorCorrosao::ExecutarSimulacao(const Fluido& fluido, int numeroAmostra) const
+{
+    AnalisarEExibirResultados(fluido, "AMOSTRA " + std::to_string(numeroAmostra));
+}
+
+double SimuladorCorrosao::LerDouble(const std::string& mensagem)
+{
+    double valor;
+
+    while (true)
+    {
+        std::cout << mensagem;
+
+        if (std::cin >> valor)
+        {
+            return valor;
+        }
+
+        if (std::cin.eof())
+        {
+            throw std::runtime_error("Entrada de dados encerrada antes do esperado.");
+        }
+
+        std::cout << "Entrada inválida. Digite um número." << '\n';
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
+Fluido SimuladorCorrosao::LerDadosDoUsuario() const
+{
+    std::cout << '\n';
+    std::cout << "============================================================" << '\n';
+    std::cout << "              INFORME OS DADOS DO FLUIDO                    " << '\n';
+    std::cout << "============================================================" << '\n';
+    std::cout << "(faixas típicas de referência entre parênteses; use ponto decimal)" << '\n';
+    std::cout << '\n';
+
+    while (true)
+    {
+        const double pH = LerDouble("pH (0 a 14; típico 4 a 8): ");
+        const double co2 = LerDouble("CO2 em ppm (típico 0 a 1000; sweet se > 20): ");
+        const double h2s = LerDouble("H2S em ppm (típico 0 a 200; sour se > 10): ");
+        const double salinidade = LerDouble("Salinidade em ppm (típico 1.000 a 250.000): ");
+        const double temperatura = LerDouble("Temperatura em oC (típico 20 a 150): ");
+        const double pressao = LerDouble("Pressão em psi (típico 500 a 5.000): ");
+        const double vazao = LerDouble("Vazão em m3/dia (típico 100 a 10.000): ");
+
+        try
+        {
+            return Fluido(pH, co2, h2s, salinidade, temperatura, pressao, vazao);
+        }
+        catch (const std::invalid_argument& erro)
+        {
+            std::cout << '\n';
+            std::cout << "Dados inválidos: " << erro.what() << '\n';
+            std::cout << "Por favor, informe os dados novamente." << '\n';
+            std::cout << '\n';
+        }
+    }
+}
+
+void SimuladorCorrosao::ExecutarInterativo() const
+{
+    const Fluido fluido = LerDadosDoUsuario();
+    AnalisarEExibirResultados(fluido, "SIMULAÇÃO PERSONALIZADA");
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.4 -- Fluido.h (Pacote Dados do Fluido)}
+
+\begin{lstlisting}[caption={Fluido.h (Pacote Dados do Fluido)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef FLUIDO_H
+#define FLUIDO_H
+
+#include <string>
+
+class Fluido
+{
+private:
+    double pH;
+    double co2;
+    double h2s;
+    double salinidade;
+    double temperatura;
+    double pressao;
+    double vazao;
+
+    void Validar() const;
+
+public:
+    Fluido();
+
+    Fluido(double pH,
+                    double co2,
+                    double h2s,
+                    double salinidade,
+                    double temperatura,
+                    double pressao,
+                    double vazao);
+
+    double PH() const;
+    double CO2() const;
+    double H2S() const;
+    double Salinidade() const;
+    double Temperatura() const;
+    double Pressao() const;
+    double Vazao() const;
+
+    void DefinirPH(double pH);
+    void DefinirCO2(double co2);
+    void DefinirH2S(double h2s);
+    void DefinirSalinidade(double salinidade);
+    void DefinirTemperatura(double temperatura);
+    void DefinirPressao(double pressao);
+    void DefinirVazao(double vazao);
+
+    double FatorTemperatura() const;
+    double PressaoParcialCO2() const;
+    double FatorAcidez() const;
+
+    void Imprimir() const;
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.5 -- Fluido.cpp (Pacote Dados do Fluido)}
+
+\begin{lstlisting}[caption={Fluido.cpp (Pacote Dados do Fluido)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "Fluido.h"
+
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+
+Fluido::Fluido()
+    : pH(7.0),
+      co2(0.0),
+      h2s(0.0),
+      salinidade(0.0),
+      temperatura(25.0),
+      pressao(101.325),
+      vazao(0.0)
+{
+}
+
+Fluido::Fluido(double pH,
+                                 double co2,
+                                 double h2s,
+                                 double salinidade,
+                                 double temperatura,
+                                 double pressao,
+                                 double vazao)
+    : pH(pH),
+      co2(co2),
+      h2s(h2s),
+      salinidade(salinidade),
+      temperatura(temperatura),
+      pressao(pressao),
+      vazao(vazao)
+{
+    Validar();
+}
+
+void Fluido::Validar() const
+{
+    if (pH < 0.0 || pH > 14.0)
+        throw std::invalid_argument("pH deve estar entre 0 e 14.");
+
+    if (co2 < 0.0)
+        throw std::invalid_argument("CO2 não pode ser negativo.");
+
+    if (h2s < 0.0)
+        throw std::invalid_argument("H2S não pode ser negativo.");
+
+    if (salinidade < 0.0)
+        throw std::invalid_argument("Salinidade não pode ser negativa.");
+
+    if (temperatura < -273.15)
+        throw std::invalid_argument("Temperatura não pode ser menor que o zero absoluto.");
+
+    if (pressao < 0.0)
+        throw std::invalid_argument("Pressão não pode ser negativa.");
+
+    if (vazao < 0.0)
+        throw std::invalid_argument("Vazão não pode ser negativa.");
+}
+
+double Fluido::PH() const
+{
+    return pH;
+}
+
+double Fluido::CO2() const
+{
+    return co2;
+}
+
+double Fluido::H2S() const
+{
+    return h2s;
+}
+
+double Fluido::Salinidade() const
+{
+    return salinidade;
+}
+
+double Fluido::Temperatura() const
+{
+    return temperatura;
+}
+
+double Fluido::Pressao() const
+{
+    return pressao;
+}
+
+double Fluido::Vazao() const
+{
+    return vazao;
+}
+
+void Fluido::DefinirPH(double valor)
+{
+    pH = valor;
+    Validar();
+}
+
+void Fluido::DefinirCO2(double valor)
+{
+    co2 = valor;
+    Validar();
+}
+
+void Fluido::DefinirH2S(double valor)
+{
+    h2s = valor;
+    Validar();
+}
+
+void Fluido::DefinirSalinidade(double valor)
+{
+    salinidade = valor;
+    Validar();
+}
+
+void Fluido::DefinirTemperatura(double valor)
+{
+    temperatura = valor;
+    Validar();
+}
+
+void Fluido::DefinirPressao(double valor)
+{
+    pressao = valor;
+    Validar();
+}
+
+void Fluido::DefinirVazao(double valor)
+{
+    vazao = valor;
+    Validar();
+}
+
+double Fluido::FatorTemperatura() const
+{
+    return std::exp(0.02 * temperatura);
+}
+
+double Fluido::PressaoParcialCO2() const
+{
+    return co2 * pressao;
+}
+
+double Fluido::FatorAcidez() const
+{
+    const double acidez = 7.0 - pH;
+
+    if (acidez < 0.0)
+        return 0.0;
+
+    return acidez;
+}
+
+void Fluido::Imprimir() const
+{
+    std::cout << "========== Propriedades do Fluido ==========" << '\n';
+    std::cout << "pH:                   " << pH << '\n';
+    std::cout << "CO2:                  " << co2 << " ppm" << '\n';
+    std::cout << "H2S:                  " << h2s << " ppm" << '\n';
+    std::cout << "Salinidade:           " << salinidade << " ppm" << '\n';
+    std::cout << "Temperatura:          " << temperatura << " oC" << '\n';
+    std::cout << "Pressão:              " << pressao << " psi" << '\n';
+    std::cout << "Vazão:                " << vazao << " m3/dia" << '\n';
+    std::cout << "Fator temperatura:    " << FatorTemperatura() << '\n';
+    std::cout << "Pressão parcial CO2:  " << PressaoParcialCO2() << '\n';
+    std::cout << "Fator de acidez:      " << FatorAcidez() << '\n';
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.6 -- AnaliseCorrosao.h (Pacote Análise de Corrosão)}
+
+\begin{lstlisting}[caption={AnaliseCorrosao.h (Pacote Análise de Corrosão)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef ANALISECORROSAO_H
+#define ANALISECORROSAO_H
+
+#include <string>
+
+#include "Fluido.h"
+
+class AnaliseCorrosao
+{
+private:
+    const Fluido& fluido;
+
+    double taxaCorrosao;
+    double taxaCorrosaoFinal;
+
+    std::string tipoCorrosao;
+    std::string severidade;
+
+    double fatorSeveridade;
+    double fatorTemperatura;
+    double fatorCorrosivo;
+
+    void Analisar();
+
+    double CalcularTaxaBaseCorrosao() const;
+    std::string DeterminarTipoCorrosao() const;
+    std::string DeterminarSeveridade(double taxaCorrosao) const;
+
+    double CalcularFatorSeveridade(const std::string& severidade) const;
+    double CalcularFatorTemperatura() const;
+    double CalcularFatorCorrosivo() const;
+
+public:
+    explicit AnaliseCorrosao(const Fluido& fluido);
+
+    double TaxaCorrosao() const;
+    double TaxaCorrosaoFinal() const;
+
+    std::string TipoCorrosao() const;
+    std::string Severidade() const;
+
+    double FatorSeveridade() const;
+    double FatorCorrecaoTemperatura() const;
+    double FatorCorrosivo() const;
+
+    void Imprimir() const;
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.7 -- AnaliseCorrosao.cpp (Pacote Análise de Corrosão)}
+
+\begin{lstlisting}[caption={AnaliseCorrosao.cpp (Pacote Análise de Corrosão)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "AnaliseCorrosao.h"
+
+#include <cmath>
+#include <iostream>
+
+AnaliseCorrosao::AnaliseCorrosao(const Fluido& fluido)
+    : fluido(fluido),
+      taxaCorrosao(0.0),
+      taxaCorrosaoFinal(0.0),
+      tipoCorrosao("Indefinido"),
+      severidade("Indefinida"),
+      fatorSeveridade(1.0),
+      fatorTemperatura(1.0),
+      fatorCorrosivo(1.0)
+{
+    Analisar();
+}
+
+void AnaliseCorrosao::Analisar()
+{
+    taxaCorrosao = CalcularTaxaBaseCorrosao();
+    tipoCorrosao = DeterminarTipoCorrosao();
+    severidade = DeterminarSeveridade(taxaCorrosao);
+
+    fatorSeveridade = CalcularFatorSeveridade(severidade);
+    fatorTemperatura = CalcularFatorTemperatura();
+    fatorCorrosivo = CalcularFatorCorrosivo();
+
+    taxaCorrosaoFinal = taxaCorrosao * fatorSeveridade * fatorTemperatura * fatorCorrosivo;
+}
+
+double AnaliseCorrosao::CalcularTaxaBaseCorrosao() const
+{
+    return fluido.CO2() * std::exp(0.02 * fluido.Temperatura()) * fluido.FatorAcidez();
+}
+
+std::string AnaliseCorrosao::DeterminarTipoCorrosao() const
+{
+    if (fluido.H2S() > 10.0)
+        return "Corrosão Ácida (Sour)";
+
+    if (fluido.CO2() > 20.0)
+        return "Corrosão Doce (Sweet)";
+
+    return "Leve";
+}
+
+std::string AnaliseCorrosao::DeterminarSeveridade(double taxaCorrosao) const
+{
+    if (taxaCorrosao < 10.0)
+        return "Baixa";
+
+    if (taxaCorrosao < 50.0)
+        return "Média";
+
+    return "Alta";
+}
+
+double AnaliseCorrosao::CalcularFatorSeveridade(const std::string& severidade) const
+{
+    if (severidade == "Baixa")
+        return 1.0;
+
+    if (severidade == "Média")
+        return 1.5;
+
+    return 2.5;
+}
+
+double AnaliseCorrosao::CalcularFatorTemperatura() const
+{
+    if (fluido.Temperatura() < 40.0)
+        return 1.0;
+
+    if (fluido.Temperatura() <= 80.0)
+        return 1.3;
+
+    return 1.8;
+}
+
+double AnaliseCorrosao::CalcularFatorCorrosivo() const
+{
+    if (fluido.H2S() > 10.0)
+        return 2.0;
+
+    if (fluido.CO2() > 20.0)
+        return 1.5;
+
+    return 1.0;
+}
+
+double AnaliseCorrosao::TaxaCorrosao() const
+{
+    return taxaCorrosao;
+}
+
+double AnaliseCorrosao::TaxaCorrosaoFinal() const
+{
+    return taxaCorrosaoFinal;
+}
+
+std::string AnaliseCorrosao::TipoCorrosao() const
+{
+    return tipoCorrosao;
+}
+
+std::string AnaliseCorrosao::Severidade() const
+{
+    return severidade;
+}
+
+double AnaliseCorrosao::FatorSeveridade() const
+{
+    return fatorSeveridade;
+}
+
+double AnaliseCorrosao::FatorCorrecaoTemperatura() const
+{
+    return fatorTemperatura;
+}
+
+double AnaliseCorrosao::FatorCorrosivo() const
+{
+    return fatorCorrosivo;
+}
+
+void AnaliseCorrosao::Imprimir() const
+{
+    std::cout << "========== Análise de Corrosão ==========" << '\n';
+    std::cout << "Tipo de corrosão:        " << tipoCorrosao << '\n';
+    std::cout << "Severidade:              " << severidade << '\n';
+    std::cout << "Taxa base de corrosão:   " << taxaCorrosao << '\n';
+    std::cout << "Fator de severidade Fs:  " << fatorSeveridade << '\n';
+    std::cout << "Fator térmico Ft:        " << fatorTemperatura << '\n';
+    std::cout << "Fator corrosivo Fc:      " << fatorCorrosivo << '\n';
+    std::cout << "Taxa final de corrosão:  " << taxaCorrosaoFinal << '\n';
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.8 -- Inibidor.h (Pacote Seleção de Inibidores)}
+
+\begin{lstlisting}[caption={Inibidor.h (Pacote Seleção de Inibidores)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef INIBIDOR_H
+#define INIBIDOR_H
+
+#include <memory>
+#include <string>
+
+#include "Fluido.h"
+
+class Inibidor
+{
+protected:
+    std::string nome;
+    double eficiencia;
+    std::string descricao;
+
+public:
+    Inibidor(const std::string& nome,
+              double eficiencia,
+              const std::string& descricao);
+
+    virtual ~Inibidor() = default;
+
+    std::string Nome() const;
+    double Eficiencia() const;
+    std::string Descricao() const;
+
+    virtual std::string Tipo() const = 0;
+    virtual bool EhAplicavel(const Fluido& fluido) const = 0;
+};
+
+class InibidorOrganico : public Inibidor
+{
+public:
+    InibidorOrganico();
+
+    std::string Tipo() const override;
+    bool EhAplicavel(const Fluido& fluido) const override;
+};
+
+class InibidorH2S : public Inibidor
+{
+public:
+    InibidorH2S();
+
+    std::string Tipo() const override;
+    bool EhAplicavel(const Fluido& fluido) const override;
+};
+
+class InibidorCatodico : public Inibidor
+{
+public:
+    InibidorCatodico();
+
+    std::string Tipo() const override;
+    bool EhAplicavel(const Fluido& fluido) const override;
+};
+
+class InibidorGeral : public Inibidor
+{
+public:
+    InibidorGeral();
+
+    std::string Tipo() const override;
+    bool EhAplicavel(const Fluido& fluido) const override;
+};
+
+class SeletorInibidor
+{
+public:
+    static std::unique_ptr<Inibidor> Selecionar(const Fluido& fluido);
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.9 -- Inibidor.cpp (Pacote Seleção de Inibidores)}
+
+\begin{lstlisting}[caption={Inibidor.cpp (Pacote Seleção de Inibidores)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "Inibidor.h"
+
+Inibidor::Inibidor(const std::string& nome,
+                     double eficiencia,
+                     const std::string& descricao)
+    : nome(nome),
+      eficiencia(eficiencia),
+      descricao(descricao)
+{
+}
+
+std::string Inibidor::Nome() const
+{
+    return nome;
+}
+
+double Inibidor::Eficiencia() const
+{
+    return eficiencia;
+}
+
+std::string Inibidor::Descricao() const
+{
+    return descricao;
+}
+
+InibidorOrganico::InibidorOrganico()
+    : Inibidor("Inibidor Orgânico",
+                0.85,
+                "Forma filme adsorvido na superfície metálica, reduzindo o contato metal-fluido.")
+{
+}
+
+std::string InibidorOrganico::Tipo() const
+{
+    return "Orgânico";
+}
+
+bool InibidorOrganico::EhAplicavel(const Fluido& fluido) const
+{
+    return fluido.CO2() > 20.0 && fluido.PH() < 6.0;
+}
+
+InibidorH2S::InibidorH2S()
+    : Inibidor("Inibidor para H2S",
+                0.93,
+                "Indicado para ambientes sour com presença significativa de H2S.")
+{
+}
+
+std::string InibidorH2S::Tipo() const
+{
+    return "H2S";
+}
+
+bool InibidorH2S::EhAplicavel(const Fluido& fluido) const
+{
+    return fluido.H2S() > 10.0;
+}
+
+InibidorCatodico::InibidorCatodico()
+    : Inibidor("Inibidor Catódico",
+                0.80,
+                "Reduz a reação catódica, sendo indicado para ambientes de alta salinidade.")
+{
+}
+
+std::string InibidorCatodico::Tipo() const
+{
+    return "Catódico";
+}
+
+bool InibidorCatodico::EhAplicavel(const Fluido& fluido) const
+{
+    return fluido.Salinidade() > 15000.0;
+}
+
+InibidorGeral::InibidorGeral()
+    : Inibidor("Inibidor Geral",
+                0.70,
+                "Aplicado em cenários leves ou como alternativa padrão.")
+{
+}
+
+std::string InibidorGeral::Tipo() const
+{
+    return "Geral";
+}
+
+bool InibidorGeral::EhAplicavel(const Fluido&) const
+{
+    return true;
+}
+
+std::unique_ptr<Inibidor> SeletorInibidor::Selecionar(const Fluido& fluido)
+{
+    if (fluido.H2S() > 10.0)
+        return std::make_unique<InibidorH2S>();
+
+    if (fluido.CO2() > 20.0 && fluido.PH() < 6.0)
+        return std::make_unique<InibidorOrganico>();
+
+    if (fluido.Salinidade() > 15000.0)
+        return std::make_unique<InibidorCatodico>();
+
+    return std::make_unique<InibidorGeral>();
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.10 -- CalculadoraDosagem.h (Pacote Cálculo de Dosagem)}
+
+\begin{lstlisting}[caption={CalculadoraDosagem.h (Pacote Cálculo de Dosagem)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef CALCULADORADOSAGEM_H
+#define CALCULADORADOSAGEM_H
+
+#include "Fluido.h"
+#include "AnaliseCorrosao.h"
+#include "Inibidor.h"
+
+class CalculadoraDosagem
+{
+private:
+    static constexpr double constanteEmpirica = 0.1;
+
+public:
+    static double CalcularDose(const Fluido& fluido,
+                                const AnaliseCorrosao& analise,
+                                const Inibidor& inibidor);
+
+    static double FatorDeVazao(const Fluido& fluido);
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.11 -- CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)}
+
+\begin{lstlisting}[caption={CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "CalculadoraDosagem.h"
+
+#include <stdexcept>
+
+double CalculadoraDosagem::CalcularDose(const Fluido& fluido,
+                                       const AnaliseCorrosao& analise,
+                                       const Inibidor& inibidor)
+{
+    if (inibidor.Eficiencia() <= 0.0)
+        throw std::invalid_argument("A eficiencia do inibidor deve ser maior que zero.");
+
+    const double fatorVazao = FatorDeVazao(fluido);
+
+    return (constanteEmpirica *
+            analise.TaxaCorrosao() *
+            analise.FatorSeveridade() *
+            analise.FatorCorrecaoTemperatura() *
+            analise.FatorCorrosivo() *
+            fatorVazao) / inibidor.Eficiencia();
+}
+
+double CalculadoraDosagem::FatorDeVazao(const Fluido& fluido)
+{
+    return 1.0 + (fluido.Vazao() / 1000.0);
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.12 -- CMakeLists.txt (Configuração de compilação)}
+
+\begin{lstlisting}[caption={CMakeLists.txt (Configuração de compilação)},language={},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+CMAKE_MINIMUM_REQUIRED(VERSION 3.27)
+
+project(SoftwareDeCorrosao
+        LANGUAGES C CXX)
+
+SET(CMAKE_CXX_STANDARD 20)
+
+# ---------------------------------------------------------------------------
+# Executavel de console (menu no terminal) - ja existia, mantido como esta.
+# ---------------------------------------------------------------------------
+SET(SOURCES
+    main.cpp
+    Fluido.cpp
+    AnaliseCorrosao.cpp
+    Inibidor.cpp
+    CalculadoraDosagem.cpp
+    SimuladorCorrosao.cpp
+    CGnuplot.cpp
+)
+
+add_executable(${PROJECT_NAME} ${SOURCES})
+
+# ---------------------------------------------------------------------------
+# Executavel com interface grafica (Qt).
+# Requer o Qt instalado (Qt6 ou Qt5). Se o CMake nao encontrar o Qt sozinho,
+# aponte o caminho da instalacao, por exemplo:
+#   cmake -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/mingw_64" ..
+# ---------------------------------------------------------------------------
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
+
+find_package(Qt6 COMPONENTS Widgets QUIET)
+
+if (NOT Qt6_FOUND)
+    find_package(Qt5 COMPONENTS Widgets QUIET)
+endif()
+
+if (Qt6_FOUND OR Qt5_FOUND)
+    SET(FONTES_GUI
+        gui/main_gui.cpp
+        gui/MainWindow.cpp
+        gui/GraficoResultados.cpp
+        Fluido.cpp
+        AnaliseCorrosao.cpp
+        Inibidor.cpp
+        CalculadoraDosagem.cpp
+        SimuladorCorrosao.cpp
+    )
+
+    add_executable(SoftwareCorrosaoGUI ${FONTES_GUI})
+
+    target_include_directories(SoftwareCorrosaoGUI PRIVATE ${CMAKE_SOURCE_DIR})
+
+    if (Qt6_FOUND)
+        target_link_libraries(SoftwareCorrosaoGUI PRIVATE Qt6::Widgets)
+    else()
+        target_link_libraries(SoftwareCorrosaoGUI PRIVATE Qt5::Widgets)
+    endif()
+
+    # Copia a pasta assets/ (logos) para perto do executavel apos cada build.
+    add_custom_command(TARGET SoftwareCorrosaoGUI POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+                ${CMAKE_SOURCE_DIR}/assets
+                $<TARGET_FILE_DIR:SoftwareCorrosaoGUI>/assets)
+else()
+    message(STATUS "Qt nao encontrado: o alvo SoftwareCorrosaoGUI nao sera compilado. "
+                    "Instale o Qt (Widgets) para habilitar a interface grafica.")
+endif()
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.13 -- gui/main\_gui.cpp (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/main\_gui.cpp (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include <QApplication>
+
+#include "Estilo.h"
+#include "MainWindow.h"
+
+int main(int argc, char* argv[])
+{
+    QApplication app(argc, argv);
+    app.setStyleSheet(ObterFolhaDeEstilos());
+
+    MainWindow janela;
+    janela.show();
+
+    return app.exec();
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.14 -- gui/Estilo.h (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/Estilo.h (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef ESTILO_H
+#define ESTILO_H
+
+#include <QString>
+
+// Folha de estilos (QSS) com tema azul, usada em toda a aplicacao.
+// Mantida em um unico lugar para facilitar ajustes de cor/identidade visual
+// sem precisar mexer na logica das telas.
+inline QString ObterFolhaDeEstilos()
+{
+    return QStringLiteral(R"(
+QWidget {
+    color: #1c2b39;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+}
+
+QMainWindow {
+    background-color: #eef3f8;
+}
+
+/* ---------- Cabecalho ---------- */
+
+QFrame#cabecalhoFrame {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                       stop:0 #0b3d63, stop:1 #14639e);
+    border-radius: 12px;
+}
+
+QLabel#tituloLabel {
+    color: #ffffff;
+    font-size: 17pt;
+    font-weight: 700;
+}
+
+QLabel#subtituloLabel {
+    color: #cfe3f5;
+    font-size: 9.5pt;
+}
+
+QLabel#legendaLogoLabel {
+    color: #eaf3fb;
+    font-size: 8pt;
+    font-weight: 600;
+}
+
+/* ---------- Abas ---------- */
+
+QTabWidget::pane {
+    border: 1px solid #cddceb;
+    border-radius: 10px;
+    background-color: #ffffff;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background: #dce8f5;
+    color: #0b3d63;
+    padding: 9px 20px;
+    margin-right: 3px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: 600;
+}
+
+QTabBar::tab:selected {
+    background: #0b3d63;
+    color: #ffffff;
+}
+
+QTabBar::tab:hover {
+    background: #14639e;
+    color: #ffffff;
+}
+
+/* ---------- Formulario ---------- */
+
+QLabel#rotuloFormulario {
+    font-weight: 600;
+    color: #0b3d63;
+    padding-top: 4px;
+}
+
+QDoubleSpinBox, QLineEdit {
+    background-color: #ffffff;
+    border: 1px solid #c3d3e3;
+    border-radius: 6px;
+    padding: 5px 8px;
+    min-height: 22px;
+    selection-background-color: #14639e;
+}
+
+QDoubleSpinBox:focus, QLineEdit:focus {
+    border: 1px solid #14639e;
+}
+
+/* ---------- Botoes ---------- */
+
+QPushButton {
+    background-color: #14639e;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #1a78bf;
+}
+
+QPushButton:pressed {
+    background-color: #0b3d63;
+}
+
+QPushButton:disabled {
+    background-color: #a9bccf;
+    color: #eef3f8;
+}
+
+QPushButton#botaoReiniciarChat {
+    background-color: #4a7fa8;
+}
+
+QPushButton#botaoReiniciarChat:hover {
+    background-color: #5c94c0;
+}
+
+/* ---------- Areas de texto / chat ---------- */
+
+QTextEdit {
+    background-color: #ffffff;
+    border: 1px solid #c3d3e3;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+QScrollBar:vertical {
+    background: #eef3f8;
+    width: 10px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #a9c2d9;
+    border-radius: 5px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #7fa7c9;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+)");
+}
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.15 -- gui/MainWindow.h (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/MainWindow.h (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <vector>
+
+#include <QMainWindow>
+#include <QVector>
+#include <QString>
+
+#include "Fluido.h"
+
+class QLabel;
+class QDoubleSpinBox;
+class QTextEdit;
+class QLineEdit;
+class QPushButton;
+class QTabWidget;
+class QComboBox;
+class GraficoResultados;
+class AnaliseCorrosao;
+class Inibidor;
+
+// Janela principal do software educacional.
+// Possui tres formas de entrada de dados, que levam ao mesmo calculo:
+//  - Aba "Formulario": caixinhas (QDoubleSpinBox) para cada propriedade do fluido.
+//  - Aba "Amostras Padrao": conjunto de fluidos pre-definidos (como no console).
+//  - Aba "Modo Perguntas": um fluxo estilo chat, uma pergunta por vez.
+// Os resultados de qualquer uma delas tambem atualizam a aba "Graficos".
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit MainWindow(QWidget* parent = nullptr);
+
+private slots:
+    void OnSimularFormulario();
+    void OnEnviarRespostaChat();
+    void OnReiniciarChat();
+    void OnRodarAmostraSelecionada();
+    void OnRodarTodasAmostras();
+
+private:
+    // ---------- Construcao da interface ----------
+    QWidget* CriarCabecalho();
+    QWidget* CriarAbaFormulario();
+    QWidget* CriarAbaAmostrasPadrao();
+    QWidget* CriarAbaChat();
+    QWidget* CriarAbaGraficos();
+    QWidget* CriarAbaMaterialApoio();
+
+    QLabel* CarregarLogo(const QString& caminhoArquivo, const QString& textoAlternativo) const;
+
+    // ---------- Logica compartilhada ----------
+    // Tenta criar um Fluido a partir dos 7 valores informados.
+    // Lanca std::invalid_argument se algum valor for invalido (mesma validacao do console).
+    static Fluido MontarFluido(double pH,
+                                double co2,
+                                double h2s,
+                                double salinidade,
+                                double temperatura,
+                                double pressao,
+                                double vazao);
+
+    // Roda AnaliseCorrosao + SeletorInibidor + CalculadoraDosagem e monta um relatorio em HTML
+    // (com estilo visual: cartoes, cores por severidade etc).
+    static QString GerarRelatorioHtml(const Fluido& fluido);
+
+    // Concatena o relatorio HTML de varias amostras, uma apos a outra (usado na aba
+    // "Amostras Padrao" ao simular todas de uma vez).
+    static QString GerarRelatorioAmostrasHtml(const std::vector<Fluido>& amostras);
+
+    // Roda a mesma simulacao (AnaliseCorrosao + SeletorInibidor + CalculadoraDosagem)
+    // e envia os resultados para o painel de graficos ser redesenhado.
+    void AtualizarPainelGraficos(const Fluido& fluido);
+
+    // ---------- Widgets do formulario ----------
+    QDoubleSpinBox* spinPH;
+    QDoubleSpinBox* spinCO2;
+    QDoubleSpinBox* spinH2S;
+    QDoubleSpinBox* spinSalinidade;
+    QDoubleSpinBox* spinTemperatura;
+    QDoubleSpinBox* spinPressao;
+    QDoubleSpinBox* spinVazao;
+    QTextEdit* areaResultadoFormulario;
+
+    // ---------- Widgets da aba "Amostras Padrao" ----------
+    QComboBox* comboAmostras;
+    QTextEdit* descricaoCenario;
+    QTextEdit* areaResultadoAmostras;
+
+
+    // ---------- Widgets do modo chat ----------
+    QTextEdit* areaChat;
+    QLineEdit* campoRespostaChat;
+    QPushButton* botaoEnviarChat;
+    QPushButton* botaoReiniciarChat;
+
+    // ---------- Estado do modo chat ----------
+    QVector<QString> perguntasChat;
+    QVector<double> respostasChat;
+    int indicePerguntaAtual;
+
+    // ---------- Widget da aba "Graficos" ----------
+    GraficoResultados* graficoResultados;
+    QLabel* explicacaoGraficos;
+
+    void ExibirMensagemSoftware(const QString& texto);
+    void ExibirMensagemUsuario(const QString& texto);
+    void IniciarOuReiniciarChat();
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.16 -- gui/MainWindow.cpp (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/MainWindow.cpp (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "MainWindow.h"
+
+#include <memory>
+#include <stdexcept>
+
+#include <QComboBox>
+#include <QDoubleSpinBox>
+#include <QFont>
+#include <QFormLayout>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QPixmap>
+#include <QPushButton>
+#include <QScrollArea>
+#include <QSplitter>
+#include <QTabWidget>
+#include <QTextEdit>
+#include <QToolButton>
+#include <QVBoxLayout>
+
+#include "AnaliseCorrosao.h"
+#include "CalculadoraDosagem.h"
+#include "GraficoResultados.h"
+#include "Inibidor.h"
+#include "SimuladorCorrosao.h"
+
+// ============================================================================
+// Construcao da janela
+// ============================================================================
+
+MainWindow::MainWindow(QWidget* parent)
+    : QMainWindow(parent),
+      indicePerguntaAtual(0),
+      graficoResultados(nullptr)
+{
+    setWindowTitle("Software Educacional - Análise e Seleção de Inibidores de Corrosão");
+    resize(1180, 780);
+    setMinimumSize(980, 640);
+
+    QWidget* central = new QWidget(this);
+    QVBoxLayout* layoutPrincipal = new QVBoxLayout(central);
+    layoutPrincipal->setContentsMargins(0, 0, 0, 0);
+    layoutPrincipal->setSpacing(0);
+
+    layoutPrincipal->addWidget(CriarCabecalho());
+
+    QTabWidget* abas = new QTabWidget(this);
+    abas->addTab(CriarAbaFormulario(), "Formulário");
+    abas->addTab(CriarAbaAmostrasPadrao(), "Amostras Padrão");
+    abas->addTab(CriarAbaChat(), "Modo Perguntas");
+    abas->addTab(CriarAbaGraficos(), "Gráficos");
+    abas->addTab(CriarAbaMaterialApoio(), "Material de Apoio");
+    layoutPrincipal->addWidget(abas, 1);
+
+    setCentralWidget(central);
+
+    perguntasChat = {
+        "Qual o pH do fluido? (0 a 14; típico 4 a 8)",
+        "Qual a concentração de CO2? (ppm; típico 0 a 1000)",
+        "Qual a concentração de H2S? (ppm; típico 0 a 200)",
+        "Qual a salinidade do fluido? (ppm; típico 1.000 a 250.000)",
+        "Qual a temperatura do fluido? (oC; típico 20 a 150)",
+        "Qual a pressão do sistema? (psi; típico 500 a 5.000)",
+        "Qual a vazão do fluido? (m3/dia; típico 100 a 10.000)"
+    };
+
+    IniciarOuReiniciarChat();
+}
+
+QWidget* MainWindow::CriarCabecalho()
+{
+    QFrame* container = new QFrame();
+    container->setObjectName("cabecalhoFrame");
+
+    QHBoxLayout* layout = new QHBoxLayout(container);
+    layout->setContentsMargins(22, 16, 22, 16);
+    layout->setSpacing(20);
+
+    // ---------- Logo da UENF ----------
+    QLabel* logoUenf = CarregarLogo("assets/uenf.png", "UENF");
+    logoUenf->setAlignment(Qt::AlignCenter);
+
+    // ---------- Titulo e subtitulo, centralizados ----------
+    QVBoxLayout* colunaTitulo = new QVBoxLayout();
+    colunaTitulo->setSpacing(4);
+
+    QLabel* titulo = new QLabel("Software Educacional para Análise e\nSeleção de Inibidores de Corrosão");
+    titulo->setObjectName("tituloLabel");
+    titulo->setAlignment(Qt::AlignCenter);
+    titulo->setWordWrap(true);
+
+    QLabel* subtitulo = new QLabel(
+        "LENEP \u2022 Engenharia de Exploração e Produção de Petróleo \u2022 UENF\n"
+        "Material de apoio à disciplina LEP01550 \u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo");
+    subtitulo->setObjectName("subtituloLabel");
+    subtitulo->setAlignment(Qt::AlignCenter);
+    subtitulo->setWordWrap(true);
+
+    colunaTitulo->addStretch();
+    colunaTitulo->addWidget(titulo);
+    colunaTitulo->addWidget(subtitulo);
+    colunaTitulo->addStretch();
+
+    layout->addWidget(logoUenf);
+    layout->addLayout(colunaTitulo, 1);
+
+    return container;
+}
+
+QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& textoAlternativo) const
+{
+    QLabel* label = new QLabel();
+
+    const QPixmap pixmap(caminhoArquivo);
+
+    if (!pixmap.isNull())
+    {
+        label->setPixmap(pixmap.scaledToHeight(84, Qt::SmoothTransformation));
+    }
+    else
+    {
+        // Se a imagem ainda nao foi colocada em assets/, mostra um texto no lugar
+        // para nao quebrar a interface. Basta colocar o arquivo .png/.jpg no caminho
+        // indicado que o logo real passa a aparecer automaticamente.
+        label->setText(textoAlternativo);
+        label->setAlignment(Qt::AlignCenter);
+        label->setMinimumSize(110, 70);
+        label->setStyleSheet(
+            "border: 1px solid rgba(255,255,255,120);"
+            "border-radius: 8px;"
+            "background-color: rgba(255,255,255,30);"
+            "color: #ffffff;"
+            "font-weight: bold;");
+    }
+
+    return label;
+}
+
+// ============================================================================
+// Aba "Formulario"
+// ============================================================================
+
+QWidget* MainWindow::CriarAbaFormulario()
+{
+    QWidget* aba = new QWidget();
+    QHBoxLayout* layoutAba = new QHBoxLayout(aba);
+    layoutAba->setContentsMargins(0, 0, 0, 0);
+    layoutAba->setSpacing(0);
+
+    QSplitter* splitter = new QSplitter(Qt::Horizontal);
+    splitter->setChildrenCollapsible(false);
+
+        // ---------- Painel esquerdo: dados de entrada ----------
+    QWidget* painelEntrada = new QWidget();
+    QVBoxLayout* layoutPainel = new QVBoxLayout(painelEntrada);
+    layoutPainel->setContentsMargins(16, 16, 8, 16);
+    layoutPainel->setSpacing(8);
+
+    QLabel* instrucao = new QLabel("Propriedades do fluido:");
+    instrucao->setStyleSheet("font-weight: 700; color: #0b3d63; font-size: 13px;");
+    layoutPainel->addWidget(instrucao);
+
+    // Os campos ficam dentro de uma area de rolagem: se a janela for baixa,
+    // nada e espremido nem cortado, apenas aparece a barra de rolagem.
+    QWidget* conteudoCampos = new QWidget();
+    conteudoCampos->setObjectName("conteudoCampos");
+    conteudoCampos->setStyleSheet("#conteudoCampos { background: transparent; }");
+
+    QVBoxLayout* layoutEntrada = new QVBoxLayout(conteudoCampos);
+    layoutEntrada->setContentsMargins(0, 0, 8, 0);
+    layoutEntrada->setSpacing(2);
+
+    // Cria um campo: rotulo, spinbox e um botao "+" que abre/fecha a orientacao
+    // (faixa de referencia teorica) logo abaixo da caixa.
+    auto criarCampo = [layoutEntrada](const QString& rotuloTexto,
+                                      const QString& sufixoUnidade,
+                                      double minimo,
+                                      double maximo,
+                                      double padrao,
+                                      const QString& textoFaixa) {
+        QLabel* rotulo = new QLabel(rotuloTexto);
+        rotulo->setStyleSheet("font-weight: 600; color: #0b3d63; font-size: 12px;");
+
+        QDoubleSpinBox* spin = new QDoubleSpinBox();
+        spin->setRange(minimo, maximo);
+        spin->setDecimals(2);
+        spin->setValue(padrao);
+        spin->setSuffix(sufixoUnidade);
+        spin->setMinimumHeight(30);
+        spin->setToolTip(textoFaixa);
+
+        // Botao "+" / "-" que mostra ou esconde a orientacao
+        QToolButton* botaoDica = new QToolButton();
+        botaoDica->setText("+  Ver faixa de referência");
+        botaoDica->setCheckable(true);
+        botaoDica->setCursor(Qt::PointingHandCursor);
+        botaoDica->setToolButtonStyle(Qt::ToolButtonTextOnly);
+        botaoDica->setStyleSheet(
+            "QToolButton { border: none; background: transparent; color: #14639e;"
+            "              font-size: 11px; font-weight: 600; padding: 3px 0px; }"
+            "QToolButton:hover { color: #0b3d63; text-decoration: underline; }");
+
+        QLabel* faixa = new QLabel(textoFaixa);
+        faixa->setWordWrap(true);
+        faixa->setVisible(false);   // comeca recolhida
+        faixa->setStyleSheet(
+            "background-color: #e6f1fb;"
+            "color: #14497a;"
+            "font-size: 11px;"
+            "padding: 6px 8px;"
+            "border-radius: 6px;"
+            "border: 1px solid #cfe0ee;");
+
+        QObject::connect(botaoDica, &QToolButton::toggled, faixa,
+                         [botaoDica, faixa](bool aberto) {
+            faixa->setVisible(aberto);
+            botaoDica->setText(aberto ? QString::fromUtf8("\u2212  Ocultar faixa de referência")
+                                      : QString::fromUtf8("+  Ver faixa de referência"));
+        });
+
+        layoutEntrada->addWidget(rotulo);
+        layoutEntrada->addWidget(spin);
+        layoutEntrada->addWidget(botaoDica, 0, Qt::AlignLeft);
+        layoutEntrada->addWidget(faixa);
+        layoutEntrada->addSpacing(8);
+
+        return spin;
+    };
+
+    spinPH = criarCampo("pH", "", 0.0, 14.0, 7.0,
+                         "Faixa válida: 0 - 14  |  Típico em água de produção: 4 - 8");
+    spinCO2 = criarCampo("CO2", " ppm", 0.0, 1000000.0, 0.0,
+                         "Unidade: ppm  |  Típico: 0 - 1.000 (regime doce/sweet se > 20 ppm)");
+    spinH2S = criarCampo("H2S", " ppm", 0.0, 1000000.0, 0.0,
+                         "Unidade: ppm  |  Típico: 0 - 200 (regime ácido/sour se > 10 ppm, ref. NACE MR0175)");
+    spinSalinidade = criarCampo("Salinidade", " ppm", 0.0, 1000000.0, 0.0,
+                         "Unidade: ppm  |  Típico: 1.000 - 250.000 (água do mar \u2248 35.000 ppm)");
+    spinTemperatura = criarCampo("Temperatura", " oC", -273.15, 1000.0, 25.0,
+                         "Unidade: oC  |  Típico em reservatórios de petróleo: 20 - 150 oC");
+    spinPressao = criarCampo("Pressão", " psi", 0.0, 1000000.0, 101.325,
+                         "Unidade: psi  |  Típico em sistemas de produção: 500 - 5.000 psi");
+    spinVazao = criarCampo("Vazão", " m3/dia", 0.0, 1000000.0, 0.0,
+                         "Unidade: m3/dia  |  Típico em poços de produção: 100 - 10.000 m3/dia");
+
+    layoutEntrada->addStretch(1);
+
+    QScrollArea* rolagemCampos = new QScrollArea();
+    rolagemCampos->setWidgetResizable(true);
+    rolagemCampos->setFrameShape(QFrame::NoFrame);
+    rolagemCampos->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rolagemCampos->setStyleSheet("QScrollArea { background: transparent; }");
+    rolagemCampos->setWidget(conteudoCampos);
+    layoutPainel->addWidget(rolagemCampos, 1);
+
+    // Botao Simular fica FORA da rolagem: sempre visivel embaixo
+    QPushButton* botaoSimular = new QPushButton("Simular");
+    botaoSimular->setCursor(Qt::PointingHandCursor);
+    botaoSimular->setMinimumHeight(36);
+    botaoSimular->setStyleSheet("font-weight: 600;");
+    connect(botaoSimular, &QPushButton::clicked, this, &MainWindow::OnSimularFormulario);
+    layoutPainel->addWidget(botaoSimular);
+
+    painelEntrada->setMinimumWidth(270);
+    painelEntrada->setMaximumWidth(340);
+
+    // ---------- Painel direito: resultados (bem maior/legivel) ----------
+    QWidget* painelResultado = new QWidget();
+    QVBoxLayout* layoutResultado = new QVBoxLayout(painelResultado);
+    layoutResultado->setContentsMargins(14, 16, 16, 16);
+    layoutResultado->setSpacing(8);
+
+    QLabel* rotuloResultado = new QLabel("Resultado da simulação:");
+    rotuloResultado->setStyleSheet("font-weight: 700; color: #0b3d63; font-size: 14px;");
+    layoutResultado->addWidget(rotuloResultado);
+
+    areaResultadoFormulario = new QTextEdit();
+    areaResultadoFormulario->setReadOnly(true);
+    areaResultadoFormulario->setMinimumHeight(440);
+    areaResultadoFormulario->setStyleSheet("QTextEdit { font-size: 13px; }");
+    layoutResultado->addWidget(areaResultadoFormulario, 1);
+
+    splitter->addWidget(painelEntrada);
+    splitter->addWidget(painelResultado);
+    splitter->setStretchFactor(0, 0);
+    splitter->setStretchFactor(1, 1);
+    splitter->setSizes({290, 880});
+
+    layoutAba->addWidget(splitter);
+
+    return aba;
+}
+
+void MainWindow::OnSimularFormulario()
+{
+    try
+    {
+        const Fluido fluido = MontarFluido(
+            spinPH->value(),
+            spinCO2->value(),
+            spinH2S->value(),
+            spinSalinidade->value(),
+            spinTemperatura->value(),
+            spinPressao->value(),
+            spinVazao->value());
+
+        areaResultadoFormulario->setHtml(GerarRelatorioHtml(fluido));
+        AtualizarPainelGraficos(fluido);
+    }
+    catch (const std::invalid_argument& erro)
+    {
+        QMessageBox::warning(this, "Dados inválidos", QString::fromStdString(erro.what()));
+    }
+}
+
+// ============================================================================
+// Aba "Amostras Padrao"
+// ============================================================================
+
+QWidget* MainWindow::CriarAbaAmostrasPadrao()
+{
+    QWidget* aba = new QWidget();
+    QVBoxLayout* layout = new QVBoxLayout(aba);
+    layout->setContentsMargins(18, 18, 18, 18);
+    layout->setSpacing(10);
+
+    QLabel* instrucao = new QLabel(
+        "Amostras padrão, típicas da indústria de óleo e gás, prontas para simular sem "
+        "precisar digitar nenhum dado (o mesmo conjunto usado no modo console):");
+    instrucao->setWordWrap(true);
+    instrucao->setStyleSheet("font-weight: 600; color: #0b3d63;");
+    layout->addWidget(instrucao);
+
+    QHBoxLayout* linhaSelecao = new QHBoxLayout();
+    linhaSelecao->setSpacing(10);
+
+    comboAmostras = new QComboBox();
+    comboAmostras->setMinimumHeight(30);
+
+    const std::vector<Fluido> amostras = SimuladorCorrosao::AmostrasPadrao();
+
+    // Lista de nomes exibidos exclusivamente na interface
+    const std::vector<QString> nomesAmostras = {
+        "Sour acentuado",
+        "Sweet severa",
+        "Sweet intensa / T alta",
+        "Leve / baixo risco",
+        "Leve / catodico (baixa)",
+        "Leve / catodico (media)",
+        "Extremo combinado"
+    };
+
+    for (std::size_t i = 0; i < amostras.size(); ++i)
+    {
+        QString nome = (i < nomesAmostras.size()) ? nomesAmostras[i] : "";
+
+        comboAmostras->addItem(
+            QString("Amostra %1 - %2 (pH %3 | CO2 %4 ppm | H2S %5 ppm)")
+                .arg(static_cast<int>(i + 1))
+                .arg(nome)
+                .arg(amostras[i].PH(), 0, 'f', 2)
+                .arg(amostras[i].CO2(), 0, 'f', 1)
+                .arg(amostras[i].H2S(), 0, 'f', 1));
+    }
+
+    QPushButton* botaoSimularUma = new QPushButton("Simular amostra selecionada");
+    botaoSimularUma->setCursor(Qt::PointingHandCursor);
+    botaoSimularUma->setMinimumHeight(30);
+    connect(botaoSimularUma, &QPushButton::clicked, this, &MainWindow::OnRodarAmostraSelecionada);
+
+    QPushButton* botaoSimularTodas = new QPushButton("Simular todas as amostras padrão");
+    botaoSimularTodas->setCursor(Qt::PointingHandCursor);
+    botaoSimularTodas->setMinimumHeight(30);
+    connect(botaoSimularTodas, &QPushButton::clicked, this, &MainWindow::OnRodarTodasAmostras);
+
+    linhaSelecao->addWidget(comboAmostras, 1);
+    linhaSelecao->addWidget(botaoSimularUma);
+    linhaSelecao->addWidget(botaoSimularTodas);
+    layout->addLayout(linhaSelecao);
+
+    areaResultadoAmostras = new QTextEdit();
+    areaResultadoAmostras->setReadOnly(true);
+    areaResultadoAmostras->setMinimumHeight(440);
+    areaResultadoAmostras->setStyleSheet("QTextEdit { font-size: 13px; }");
+    layout->addWidget(areaResultadoAmostras, 1);
+
+    return aba;
+}
+
+void MainWindow::OnRodarAmostraSelecionada()
+{
+    const std::vector<Fluido> amostras = SimuladorCorrosao::AmostrasPadrao();
+    const int indice = comboAmostras->currentIndex();
+
+    if (indice < 0 || indice >= static_cast<int>(amostras.size()))
+        return;
+
+    const Fluido& fluido = amostras[static_cast<std::size_t>(indice)];
+
+    areaResultadoAmostras->setHtml(
+        QString("<h2 style='color:#0b3d63;'>Amostra %1</h2>").arg(indice + 1) +
+        GerarRelatorioHtml(fluido));
+
+    AtualizarPainelGraficos(fluido);
+}
+
+void MainWindow::OnRodarTodasAmostras()
+{
+    const std::vector<Fluido> amostras = SimuladorCorrosao::AmostrasPadrao();
+
+    areaResultadoAmostras->setHtml(GerarRelatorioAmostrasHtml(amostras));
+
+    if (!amostras.empty())
+    {
+        const int indice = comboAmostras->currentIndex();
+        const std::size_t indiceValido =
+            (indice >= 0 && indice < static_cast<int>(amostras.size()))
+                ? static_cast<std::size_t>(indice)
+                : 0;
+
+        // O painel de graficos mostra sempre um fluido por vez: ao rodar todas as
+        // amostras, ele reflete a amostra atualmente selecionada no combo acima.
+        AtualizarPainelGraficos(amostras[indiceValido]);
+    }
+}
+
+// ============================================================================
+// Aba "Modo Perguntas" (chat)
+// ============================================================================
+
+QWidget* MainWindow::CriarAbaChat()
+{
+    QWidget* aba = new QWidget();
+    QVBoxLayout* layout = new QVBoxLayout(aba);
+    layout->setContentsMargins(18, 18, 18, 18);
+    layout->setSpacing(12);
+
+    areaChat = new QTextEdit();
+    areaChat->setReadOnly(true);
+    layout->addWidget(areaChat, 1);
+
+    QHBoxLayout* linhaEntrada = new QHBoxLayout();
+    linhaEntrada->setSpacing(10);
+
+    campoRespostaChat = new QLineEdit();
+    campoRespostaChat->setPlaceholderText("Digite um número e pressione Enter...");
+    connect(campoRespostaChat, &QLineEdit::returnPressed, this, &MainWindow::OnEnviarRespostaChat);
+
+    botaoEnviarChat = new QPushButton("Enviar");
+    botaoEnviarChat->setCursor(Qt::PointingHandCursor);
+
+    connect(botaoEnviarChat, &QPushButton::clicked, this, &MainWindow::OnEnviarRespostaChat);
+
+    linhaEntrada->addWidget(campoRespostaChat, 1);
+    linhaEntrada->addWidget(botaoEnviarChat);
+    layout->addLayout(linhaEntrada);
+
+    botaoReiniciarChat = new QPushButton("Nova simulação");
+    botaoReiniciarChat->setObjectName("botaoReiniciarChat");
+    botaoReiniciarChat->setCursor(Qt::PointingHandCursor);
+    connect(botaoReiniciarChat, &QPushButton::clicked, this, &MainWindow::OnReiniciarChat);
+    layout->addWidget(botaoReiniciarChat);
+
+    return aba;
+}
+
+void MainWindow::IniciarOuReiniciarChat()
+{
+    respostasChat.clear();
+    indicePerguntaAtual = 0;
+
+    areaChat->clear();
+    campoRespostaChat->clear();
+    campoRespostaChat->setEnabled(true);
+    botaoEnviarChat->setEnabled(true);
+
+    ExibirMensagemSoftware(
+        "Olá! Vou te fazer algumas perguntas sobre o fluido para simular a corrosão "
+        "e sugerir um inibidor.");
+    ExibirMensagemSoftware(perguntasChat[indicePerguntaAtual]);
+}
+
+void MainWindow::OnReiniciarChat()
+{
+    IniciarOuReiniciarChat();
+}
+
+// ============================================================================
+// Aba "Graficos"
+// ============================================================================
+
+QWidget* MainWindow::CriarAbaGraficos()
+{
+    QWidget* conteudo = new QWidget();
+    QVBoxLayout* layout = new QVBoxLayout(conteudo);
+    layout->setContentsMargins(20, 18, 20, 18);
+    layout->setSpacing(12);
+
+    explicacaoGraficos = new QLabel();
+    explicacaoGraficos->setWordWrap(true);
+    explicacaoGraficos->setTextFormat(Qt::RichText);
+    explicacaoGraficos->setStyleSheet(
+        "background-color: #e6f1fb;"
+        "color: #16324f;"
+        "padding: 12px 16px;"
+        "border-radius: 10px;"
+        "font-size: 12px;");
+    explicacaoGraficos->setText(
+        "<b>Explicação didática</b><br>"
+        "Rode uma simulação (Formulário, Amostras Padrão ou Modo Perguntas) para ver aqui "
+        "uma explicação do tipo de corrosão identificado e do inibidor selecionado.");
+    layout->addWidget(explicacaoGraficos);
+
+    graficoResultados = new GraficoResultados();
+    layout->addWidget(graficoResultados);
+
+    QScrollArea* areaRolagem = new QScrollArea();
+    areaRolagem->setWidgetResizable(true);
+    areaRolagem->setFrameShape(QFrame::NoFrame);
+    areaRolagem->setWidget(conteudo);
+
+    return areaRolagem;
+}
+
+// ============================================================================
+// Aba "Material de Apoio"
+// ============================================================================
+
+QWidget* MainWindow::CriarAbaMaterialApoio()
+{
+    const QString estiloCartaoClaro =
+        "<table width='100%' cellpadding='14' cellspacing='0' style='margin:10px 0;'>"
+        "<tr><td style='background-color:#f4f8fc; color:#1c2b39; border-radius:10px;'>%1</td></tr>"
+        "</table>";
+
+    QString html;
+
+    html += "<h2 style='color:#0b3d63;'>Material de Apoio \u2014 Fundamentos Teóricos</h2>";
+    html += "<p style='color:#3c4f61;'>Resumo das fórmulas e dos conceitos usados pelo simulador, "
+            "como referência rápida para a disciplina "
+            "<b>LEP01550 \u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo</b>.</p>";
+
+    // ---------- 1. Formulas do modelo ----------
+    html += QString(estiloCartaoClaro).arg(
+        "<b style='color:#0b3d63; font-size:14px;'>1. Fórmulas do modelo</b><br><br>"
+        "<b>Fator de acidez:</b> FatorAcidez = máx(0; 7 \u2212 pH)<br><br>"
+        "<b>Taxa base de corrosão:</b><br>"
+        "Taxa_base = CO2 \u00d7 e<sup>0,02 \u00d7 T</sup> \u00d7 FatorAcidez<br>"
+        "<span style='font-size:11px; color:#5c7387;'>"
+        "(CO2 em ppm; T = temperatura em oC. Se pH \u2265 7, FatorAcidez = 0 e a taxa base "
+        "também é zero \u2014 o modelo assume corrosão relevante apenas em meio ácido.)</span><br><br>"
+        "<b>Fator de severidade (Fs)</b> \u2014 conforme a taxa base:<br>"
+        "&nbsp;&nbsp;\u2022 Taxa &lt; 10 \u2192 Severidade Baixa \u2192 Fs = 1,0<br>"
+        "&nbsp;&nbsp;\u2022 10 \u2264 Taxa &lt; 50 \u2192 Severidade Média \u2192 Fs = 1,5<br>"
+        "&nbsp;&nbsp;\u2022 Taxa \u2265 50 \u2192 Severidade Alta \u2192 Fs = 2,5<br><br>"
+        "<b>Fator térmico (Ft)</b> \u2014 conforme a temperatura:<br>"
+        "&nbsp;&nbsp;\u2022 T &lt; 40 oC \u2192 Ft = 1,0<br>"
+        "&nbsp;&nbsp;\u2022 40 oC \u2264 T \u2264 80 oC \u2192 Ft = 1,3<br>"
+        "&nbsp;&nbsp;\u2022 T &gt; 80 oC \u2192 Ft = 1,8<br><br>"
+        "<b>Fator corrosivo (Fc):</b><br>"
+        "&nbsp;&nbsp;\u2022 H2S &gt; 10 ppm (sour) \u2192 Fc = 2,0<br>"
+        "&nbsp;&nbsp;\u2022 CO2 &gt; 20 ppm, sem H2S relevante (sweet) \u2192 Fc = 1,5<br>"
+        "&nbsp;&nbsp;\u2022 Caso contrário \u2192 Fc = 1,0<br><br>"
+        "<b>Taxa final de corrosão:</b><br>"
+        "Taxa_final = Taxa_base \u00d7 Fs \u00d7 Ft \u00d7 Fc &nbsp;(mm/ano)<br><br>"
+        "<b>Fator de vazão (Fq):</b><br>"
+        "Fq = 1 + (Vazão / 1000) &nbsp;<span style='color:#5c7387;'>(Vazão em m3/dia)</span><br><br>"
+        "<b>Dose recomendada de inibidor:</b><br>"
+        "Dose = (K \u00d7 Taxa_base \u00d7 Fs \u00d7 Ft \u00d7 Fc \u00d7 Fq) / Eficiência<br>"
+        "<span style='font-size:11px; color:#5c7387;'>"
+        "(K = 0,1 é a constante empírica do modelo; Eficiência é a eficiência do inibidor, entre 0 e 1.)"
+        "</span>");
+
+    // ---------- 2. Tipos de corrosao ----------
+    html += QString(estiloCartaoClaro).arg(
+        "<b style='color:#0b3d63; font-size:14px;'>2. Tipos de corrosão considerados</b><br><br>"
+        "<b>Corrosão Ácida (Sour)</b> \u2014 H2S acima de 10 ppm.<br>"
+        "O H2S dissolvido forma ácido sulfídrico e pode gerar sulfeto de ferro (FeS) na superfície "
+        "do aço, além de favorecer a fragilização por hidrogênio (HIC/SSC) em aços mais duros. "
+        "Ambientes sour costumam seguir critérios de normas como a NACE MR0175 / ISO 15156.<br><br>"
+        "<b>Corrosão Doce (Sweet)</b> \u2014 CO2 acima de 20 ppm, sem H2S relevante.<br>"
+        "O CO2 dissolvido forma ácido carbônico (H2CO3), que ataca o aço-carbono e pode causar "
+        "corrosão localizada severa (como a chamada \"mesa corrosion\"). É o mecanismo descrito "
+        "pelos modelos clássicos de De Waard &amp; Milliams e pela norma NORSOK M-506.<br><br>"
+        "<b>Leve</b> \u2014 CO2 e H2S abaixo dos limiares acima.<br>"
+        "A corrosão tende a ser mais branda, dominada por fatores gerais (salinidade, temperatura, "
+        "oxigênio dissolvido) em vez de um mecanismo ácido específico.");
+
+    // ---------- 3. Tipos de inibidor ----------
+    html += QString(estiloCartaoClaro).arg(
+        "<b style='color:#0b3d63; font-size:14px;'>3. Tipos de inibidor e critério de seleção</b><br><br>"
+        "<b>Inibidor para H2S</b> (eficiência 93%) \u2014 selecionado quando H2S &gt; 10 ppm.<br>"
+        "Combina ação filmogênica com sequestro de H2S, reduzindo a disponibilidade de H2S livre "
+        "em solução e o risco de fragilização por hidrogênio.<br><br>"
+        "<b>Inibidor Orgânico</b> (eficiência 85%) \u2014 selecionado quando CO2 &gt; 20 ppm e pH &lt; 6.<br>"
+        "Filmogênico (\"film-forming\"): se adsorve na superfície metálica formando uma película "
+        "protetora que separa o metal do fluido corrosivo.<br><br>"
+        "<b>Inibidor Catódico</b> (eficiência 80%) \u2014 selecionado quando salinidade &gt; 15.000 ppm.<br>"
+        "Atua sobre a reação catódica, formando precipitados/filmes que bloqueiam os sítios "
+        "catódicos da superfície \u2014 útil quando a alta condutividade do eletrólito favorece a corrosão.<br><br>"
+        "<b>Inibidor Geral</b> (eficiência 70%) \u2014 usado quando nenhum critério acima se aplica.<br>"
+        "Proteção básica de amplo espectro, com eficiência menor que os inibidores especializados.");
+
+    // ---------- 4. Referencias ----------
+    html += QString(estiloCartaoClaro).arg(
+        "<b style='color:#0b3d63; font-size:14px;'>4. Referências de apoio</b><br><br>"
+        "\u2022 NACE MR0175 / ISO 15156 \u2014 materiais resistentes a trincamento em ambientes "
+        "sour (H2S).<br>"
+        "\u2022 NORSOK M-506 \u2014 modelo de predição de taxa de corrosão por CO2.<br>"
+        "\u2022 Modelo de De Waard &amp; Milliams \u2014 modelo semi-empírico clássico de corrosão "
+        "por CO2.<br><br>"
+        "<span style='font-size:11px; color:#5c7387;'>As fórmulas deste software são uma "
+        "simplificação didática para fins de ensino, inspirada nesses conceitos \u2014 não "
+        "substituem os modelos completos das normas para uso em projeto real. Consulte o "
+        "material da disciplina para o equacionamento completo.</span>");
+
+    QLabel* label = new QLabel();
+    label->setTextFormat(Qt::RichText);
+    label->setWordWrap(true);
+    label->setContentsMargins(20, 18, 20, 18);
+    label->setText(html);
+
+    QScrollArea* areaRolagem = new QScrollArea();
+    areaRolagem->setWidgetResizable(true);
+    areaRolagem->setFrameShape(QFrame::NoFrame);
+    areaRolagem->setWidget(label);
+
+    return areaRolagem;
+}
+
+void MainWindow::OnEnviarRespostaChat()
+{
+    const QString textoDigitado = campoRespostaChat->text().trimmed();
+
+    if (textoDigitado.isEmpty())
+        return;
+
+    // Aceita tanto "6.5" quanto "6,5" como separador decimal.
+    QString textoNormalizado = textoDigitado;
+    textoNormalizado.replace(',', '.');
+
+    bool conversaoOk = false;
+    const double valor = textoNormalizado.toDouble(&conversaoOk);
+
+    if (!conversaoOk)
+    {
+        ExibirMensagemSoftware("Isso não parece um número válido. Tente novamente (ex: 6.5).");
+        campoRespostaChat->clear();
+        return;
+    }
+
+    ExibirMensagemUsuario(textoDigitado);
+    campoRespostaChat->clear();
+
+    respostasChat.append(valor);
+    indicePerguntaAtual++;
+
+    if (indicePerguntaAtual < perguntasChat.size())
+    {
+        ExibirMensagemSoftware(perguntasChat[indicePerguntaAtual]);
+        return;
+    }
+
+    // Todas as 7 respostas foram coletadas: pH, CO2, H2S, salinidade, temperatura, pressao, vazao.
+    try
+    {
+        const Fluido fluido = MontarFluido(
+            respostasChat[0], respostasChat[1], respostasChat[2],
+            respostasChat[3], respostasChat[4], respostasChat[5], respostasChat[6]);
+
+        ExibirMensagemSoftware(GerarRelatorioHtml(fluido));
+        AtualizarPainelGraficos(fluido);
+        ExibirMensagemSoftware("Simulação concluída! Clique em 'Nova simulação' para testar outro fluido.");
+
+        campoRespostaChat->setEnabled(false);
+        botaoEnviarChat->setEnabled(false);
+    }
+    catch (const std::invalid_argument& erro)
+    {
+        ExibirMensagemSoftware(
+            QString("Dados inválidos: %1<br>Vamos recomeçar do zero.").arg(QString::fromStdString(erro.what())));
+        IniciarOuReiniciarChat();
+    }
+}
+
+void MainWindow::ExibirMensagemSoftware(const QString& texto)
+{
+    areaChat->append(QString(
+        "<table width='100%' cellspacing='0' style='margin:6px 0;'><tr>"
+        "<td align='left' width='80%'>"
+        "<table cellpadding='8' style='background-color:#e6f1fb; border-radius:10px;'>"
+        "<tr><td style='color:#0b3d63;'>%1</td></tr></table>"
+        "</td>"
+        "<td width='20%'></td>"
+        "</tr></table>").arg(texto));
+}
+
+void MainWindow::ExibirMensagemUsuario(const QString& texto)
+{
+    areaChat->append(QString(
+        "<table width='100%' cellspacing='0' style='margin:6px 0;'><tr>"
+        "<td width='20%'></td>"
+        "<td align='right' width='80%'>"
+        "<table cellpadding='8' align='right' style='background-color:#14639e; border-radius:10px;'>"
+        "<tr><td style='color:#ffffff;'>%1</td></tr></table>"
+        "</td>"
+        "</tr></table>").arg(texto));
+}
+
+// ============================================================================
+// Logica compartilhada (formulario, amostras padrao e chat levam ao mesmo lugar)
+// ============================================================================
+
+Fluido MainWindow::MontarFluido(double pH,
+                                 double co2,
+                                 double h2s,
+                                 double salinidade,
+                                 double temperatura,
+                                 double pressao,
+                                 double vazao)
+{
+    // O construtor de Fluido ja valida os dados e lanca
+    // std::invalid_argument se algo estiver fora do esperado.
+    return Fluido(pH, co2, h2s, salinidade, temperatura, pressao, vazao);
+}
+
+QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
+{
+    const AnaliseCorrosao analise(fluido);
+    const std::unique_ptr<Inibidor> inibidor = SeletorInibidor::Selecionar(fluido);
+    const double fatorVazao = CalculadoraDosagem::FatorDeVazao(fluido);
+    const double dose = CalculadoraDosagem::CalcularDose(fluido, analise, *inibidor);
+
+    const QString severidade = QString::fromStdString(analise.Severidade());
+    QString corSeveridade = "#1e88e5";
+    if (severidade == "Baixa")
+        corSeveridade = "#2e7d32";
+    else if (severidade == "Média")
+        corSeveridade = "#f9a825";
+    else if (severidade == "Alta")
+        corSeveridade = "#c62828";
+
+    // Monta um "cartao" usando uma <table>, nao uma <div>: o QTextEdit (motor de
+    // texto rico do Qt) so aplica cor de fundo e cor de texto de forma confiavel
+    // quando ambas estao no MESMO elemento (uma <td>). Com <div>, o texto que vem
+    // depois do titulo acaba "escapando" do bloco e a cor de fundo/texto se perde
+    // (foi o que deixava a secao de dosagem em branco).
+    auto cartao = [](const QString& corFundo, const QString& corTexto, const QString& conteudoHtml) {
+        return QString(
+                   "<table width='100%' cellpadding='12' cellspacing='0' "
+                   "style='margin:12px 0;'>"
+                   "<tr><td style='background-color:%1; color:%2; border-radius:10px;'>"
+                   "%3"
+                   "</td></tr></table>")
+            .arg(corFundo, corTexto, conteudoHtml);
+    };
+
+    QString html;
+
+    html += cartao("#f4f8fc", "#1c2b39",
+                QString(
+                    "<b style='color:#0b3d63; font-size:13px;'>1. Propriedades do fluido</b><br><br>"
+                    "pH: <b>%1</b><br>"
+                    "CO2: <b>%2</b> ppm<br>"
+                    "H2S: <b>%3</b> ppm<br>"
+                    "Salinidade: <b>%4</b> ppm<br>"
+                    "Temperatura: <b>%5</b> oC<br>"
+                    "Pressão: <b>%6</b> psi<br>"
+                    "Vazão: <b>%7</b> m3/dia")
+                    .arg(fluido.PH(), 0, 'f', 2)
+                    .arg(fluido.CO2(), 0, 'f', 2)
+                    .arg(fluido.H2S(), 0, 'f', 2)
+                    .arg(fluido.Salinidade(), 0, 'f', 2)
+                    .arg(fluido.Temperatura(), 0, 'f', 2)
+                    .arg(fluido.Pressao(), 0, 'f', 2)
+                    .arg(fluido.Vazao(), 0, 'f', 2));
+
+    html += cartao("#f4f8fc", "#1c2b39",
+                QString(
+                    "<b style='color:#0b3d63; font-size:13px;'>2. Análise de corrosão</b><br><br>"
+                    "Tipo de corrosão: <b>%1</b><br>"
+                    "Severidade: <span style='color:%2; font-weight:700;'>%3</span><br>"
+                    "Taxa base de corrosão: %4<br>"
+                    "Fator de severidade (Fs): %5<br>"
+                    "Fator térmico (Ft): %6<br>"
+                    "Fator corrosivo (Fc): %7<br>"
+                    "<b>Taxa final de corrosão: %8 mm/ano</b>")
+                    .arg(QString::fromStdString(analise.TipoCorrosao()))
+                    .arg(corSeveridade)
+                    .arg(severidade)
+                    .arg(analise.TaxaCorrosao(), 0, 'f', 2)
+                    .arg(analise.FatorSeveridade(), 0, 'f', 2)
+                    .arg(analise.FatorCorrecaoTemperatura(), 0, 'f', 2)
+                    .arg(analise.FatorCorrosivo(), 0, 'f', 2)
+                    .arg(analise.TaxaCorrosaoFinal(), 0, 'f', 2));
+
+    html += cartao("#f4f8fc", "#1c2b39",
+                QString(
+                    "<b style='color:#0b3d63; font-size:13px;'>3. Inibidor selecionado</b><br><br>"
+                    "Nome: <b>%1</b><br>"
+                    "Tipo: %2<br>"
+                    "Eficiência: <b>%3 %</b><br>"
+                    "Descrição: %4")
+                    .arg(QString::fromStdString(inibidor->Nome()))
+                    .arg(QString::fromStdString(inibidor->Tipo()))
+                    .arg(inibidor->Eficiencia() * 100.0, 0, 'f', 2)
+                    .arg(QString::fromStdString(inibidor->Descricao())));
+
+    html += cartao("#0b3d63", "#ffffff",
+                QString(
+                    "<b style='font-size:13px;'>4. Dosagem recomendada</b><br><br>"
+                    "Fator de vazão (Fq): %1<br>"
+                    "<span style='font-size:18px; font-weight:700;'>Dose recomendada: %2 ppm</span>")
+                    .arg(fatorVazao, 0, 'f', 2)
+                    .arg(dose, 0, 'f', 2));
+
+    return html;
+}
+
+QString MainWindow::GerarRelatorioAmostrasHtml(const std::vector<Fluido>& amostras)
+{
+    QString html;
+
+    for (std::size_t i = 0; i < amostras.size(); ++i)
+    {
+        html += QString(
+                    "<table width='100%' cellpadding='10' cellspacing='0' style='margin:12px 0 4px 0;'>"
+                    "<tr><td style='background-color:#14639e; color:#ffffff; border-radius:8px; "
+                    "font-size:14px; font-weight:700;'>Amostra %1</td></tr></table>")
+                    .arg(static_cast<int>(i + 1));
+        html += GerarRelatorioHtml(amostras[i]);
+        html += "<hr style='border:none; border-top:1px dashed #cddceb; margin:18px 0;'>";
+    }
+
+    return html;
+}
+
+namespace
+{
+
+// Pequenas explicacoes didaticas, usadas na aba "Graficos" para contextualizar
+// o tipo de corrosao identificado e o inibidor selecionado na ultima simulacao.
+
+QString DescricaoTipoCorrosao(const QString& tipo)
+{
+    if (tipo == "Corrosão Ácida (Sour)")
+        return "Ocorre quando o H2S dissolvido é significativo (acima de 10 ppm, neste modelo). "
+               "O H2S forma ácido sulfídrico em solução e pode gerar sulfeto de ferro (FeS) na "
+               "superfície do aço, além de favorecer a fragilização por hidrogênio (HIC/SSC) em "
+               "aços mais duros \u2014 por isso ambientes sour costumam seguir critérios da norma "
+               "NACE MR0175 / ISO 15156.";
+
+    if (tipo == "Corrosão Doce (Sweet)")
+        return "Ocorre quando há CO2 dissolvido em quantidade relevante (acima de 20 ppm, neste "
+               "modelo) sem H2S significativo. O CO2 forma ácido carbônico (H2CO3), que ataca o "
+               "aço-carbono e pode gerar corrosão localizada severa (como a \"mesa corrosion\"). "
+               "É o mecanismo descrito pelos modelos clássicos de De Waard &amp; Milliams e pela "
+               "norma NORSOK M-506.";
+
+    return "As concentrações de CO2 e H2S estão abaixo dos limiares considerados críticos neste "
+           "modelo. A corrosão tende a ser mais branda, dominada por fatores gerais (salinidade, "
+           "temperatura, oxigênio dissolvido) em vez de um mecanismo ácido específico.";
+}
+
+QString DescricaoTipoInibidor(const QString& tipo)
+{
+    if (tipo == "H2S")
+        return "Inibidores para ambientes sour costumam combinar ação filmogênica com sequestro "
+               "de H2S, reduzindo a disponibilidade de H2S livre em solução e o risco de "
+               "fragilização por hidrogênio.";
+
+    if (tipo == "Orgânico")
+        return "Inibidores orgânicos filmogênicos (\"film-forming\") se adsorvem na superfície "
+               "metálica formando uma película protetora que separa o metal do fluido corrosivo.";
+
+    if (tipo == "Catódico")
+        return "Atuam principalmente sobre a reação catódica, formando precipitados/filmes que "
+               "bloqueiam os sítios catódicos da superfície \u2014 abordagem comum em ambientes de "
+               "alta salinidade, onde a condutividade do eletrólito favorece a corrosão.";
+
+    return "Inibidor de uso geral, indicado quando nenhum mecanismo corrosivo específico "
+           "predomina; oferece proteção básica de amplo espectro, com eficiência tipicamente "
+           "menor que a de inibidores especializados.";
+}
+
+} // namespace
+
+void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
+{
+    const AnaliseCorrosao analise(fluido);
+    const std::unique_ptr<Inibidor> inibidor = SeletorInibidor::Selecionar(fluido);
+    const double fatorVazao = CalculadoraDosagem::FatorDeVazao(fluido);
+    const double dose = CalculadoraDosagem::CalcularDose(fluido, analise, *inibidor);
+
+    graficoResultados->AtualizarDados(fluido, analise, *inibidor, fatorVazao, dose);
+
+    const QString tipoCorrosao = QString::fromStdString(analise.TipoCorrosao());
+    const QString tipoInibidor = QString::fromStdString(inibidor->Tipo());
+
+    explicacaoGraficos->setText(
+        QString(
+            "<b>Tipo de corrosão identificado: %1</b><br>%2<br><br>"
+            "<b>Inibidor selecionado: %3 (tipo %4)</b><br>%5")
+            .arg(tipoCorrosao)
+            .arg(DescricaoTipoCorrosao(tipoCorrosao))
+            .arg(QString::fromStdString(inibidor->Nome()))
+            .arg(tipoInibidor)
+            .arg(DescricaoTipoInibidor(tipoInibidor)));
+}
+namespace {
+
+struct AmostrasPadrao
+{
+    QString nome;
+    double pH, co2, h2s, salinidade, temperatura, pressao, vazao;
+    QString comentario;
+};
+
+const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
+{
+    static const QVector<AmostrasPadrao> cenarios = {
+        { "1 - Sour acentuado", 5.50, 60.0, 25.0, 80000.0, 65.0, 4000.0, 5000.0,
+          "Testa o ramo do Inibidor para H2S (H2S > 10 ppm). Ambiente acido e sour, "
+          "severidade Alta, dose de inibidor significativa." },
+
+        { "2 - Sweet severa", 5.20, 40.0, 5.0, 120000.0, 75.0, 3800.0, 8000.0,
+          "Testa o Inibidor Organico (CO2 > 20 ppm e pH < 6). Mesmo com salinidade alta, "
+          "a condicao de CO2/pH e avaliada primeiro na arvore de decisao." },
+
+        { "3 - Sweet intensa, T alta", 5.80, 120.0, 3.0, 20000.0, 95.0, 5000.0, 4000.0,
+          "Testa o limite superior de temperatura (T > 80C, Ft = 1.8) combinado com CO2 "
+          "no topo da faixa tipica. Gera a maior dose entre os cenarios nao extremos." },
+
+        { "4 - Leve, baixo risco", 6.80, 5.0, 2.0, 5000.0, 35.0, 2000.0, 1000.0,
+          "Caso trivial: todos os parametros brandos. Deve cair no Inibidor Geral com a "
+          "menor dose calculada, comprovando que o software nao superdimensiona." },
+
+        { "5 - Leve, catodico (baixa)", 6.90, 8.0, 1.0, 180000.0, 55.0, 3000.0, 3000.0,
+          "Isola a condicao de salinidade alta (>15000 ppm) como unico gatilho do "
+          "Inibidor Catodico, com severidade Baixa." },
+
+        { "6 - Leve, catodico (media)", 6.50, 10.0, 2.0, 50000.0, 45.0, 2500.0, 2500.0,
+          "Mesmo ramo do cenario 5 (Inibidor Catodico), mas com severidade Media, para "
+          "comparar o efeito do fator de severidade (Fs) na dose final." },
+
+        { "7 - Extremo combinado", 4.80, 90.0, 40.0, 150000.0, 110.0, 8000.0, 9000.0,
+          "Teste de estresse: satisfaz as tres condicoes de selecao de inibidor ao mesmo "
+          "tempo e usa os limites superiores de T, P e vazao. Deve prevalecer o Inibidor "
+          "para H2S (primeira condicao da arvore de decisao)." },
+    };
+    return cenarios;
+}
+
+} // namespace
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.17 -- gui/GraficoResultados.h (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/GraficoResultados.h (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#ifndef GRAFICORESULTADOS_H
+#define GRAFICORESULTADOS_H
+
+#include <QColor>
+#include <QSize>
+#include <QString>
+#include <QVector>
+#include <QWidget>
+
+#include "../AnaliseCorrosao.h"
+#include "../Fluido.h"
+#include "../Inibidor.h"
+
+class QPainter;
+class QPaintEvent;
+
+// Widget que desenha, via QPainter (sem depender do modulo Qt Charts),
+// um painel com graficos visuais dos resultados da simulacao de corrosao:
+//  - Perfil do fluido simulado (parametros de entrada fornecidos pelo usuario);
+//  - Barras com os fatores de correcao da taxa de corrosao (Fs, Ft, Fc, Fq);
+//  - Comparativo entre a taxa de corrosao base e a taxa final;
+//  - Um "gauge" (medidor circular) com a eficiencia do inibidor selecionado;
+//  - Um cartao de destaque com a dose recomendada.
+class GraficoResultados : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit GraficoResultados(QWidget* parent = nullptr);
+
+    // Atualiza os dados exibidos com o resultado de uma simulacao e
+    // solicita o redesenho do widget.
+    void AtualizarDados(const Fluido& fluido,
+                         const AnaliseCorrosao& analise,
+                         const Inibidor& inibidor,
+                         double fatorVazao,
+                         double dose);
+
+    // Volta ao estado inicial (antes de qualquer simulacao ser executada).
+    void Limpar();
+
+    QSize minimumSizeHint() const override;
+    QSize sizeHint() const override;
+
+protected:
+    void paintEvent(QPaintEvent* evento) override;
+
+private:
+    struct Barra
+    {
+        QString rotulo;
+        double valor;
+        QString valorTexto;
+        QColor cor;
+    };
+
+    bool temDados;
+
+    // ---------- Perfil do fluido (parametros de entrada) ----------
+    double valorPH;
+    double valorCO2;
+    double valorH2S;
+    double valorSalinidade;
+    double valorTemperatura;
+    double valorPressao;
+    double valorVazao;
+
+    // ---------- Dados calculados da ultima simulacao ----------
+    QString tipoCorrosao;
+    QString severidade;
+    double taxaCorrosaoBase;
+    double taxaCorrosaoFinal;
+
+    QVector<Barra> fatoresCorrecao;
+
+    QString nomeInibidor;
+    double eficienciaInibidor;
+
+    double doseRecomendada;
+
+    // ---------- Metodos auxiliares de desenho ----------
+    QColor CorPorSeveridade(const QString& severidade) const;
+
+    void DesenharTituloSecao(QPainter& pintor, const QRect& area, const QString& texto) const;
+
+    void DesenharResumoFluido(QPainter& pintor, const QRect& area) const;
+
+    void DesenharGraficoBarrasVerticais(QPainter& pintor,
+                                         const QRect& area,
+                                         const QVector<Barra>& barras) const;
+
+    void DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area) const;
+
+    void DesenharComparativoTaxas(QPainter& pintor,
+                                   const QRect& area,
+                                   double taxaBase,
+                                   double taxaFinal,
+                                   const QColor& cor) const;
+
+    void DesenharGaugeEficiencia(QPainter& pintor,
+                                  const QRect& area,
+                                  double percentual,
+                                  const QString& rotulo) const;
+
+    void DesenharCartaoDose(QPainter& pintor,
+                             const QRect& area,
+                             double dose) const;
+
+    void DesenharMensagemVazia(QPainter& pintor) const;
+};
+
+#endif
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+
+
+\section{Listagem A.18 -- gui/GraficoResultados.cpp (Interface gráfica (Qt))}
+
+\begin{lstlisting}[caption={gui/GraficoResultados.cpp (Interface gráfica (Qt))},language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4]
+#include "GraficoResultados.h"
+
+#include <algorithm>
+#include <cmath>
+
+#include <QFont>
+#include <QLinearGradient>
+#include <QPainter>
+#include <QPaintEvent>
+#include <QPalette>
+#include <QPen>
+#include <QRect>
+
+GraficoResultados::GraficoResultados(QWidget* parent)
+    : QWidget(parent),
+      temDados(false),
+      valorPH(0.0),
+      valorCO2(0.0),
+      valorH2S(0.0),
+      valorSalinidade(0.0),
+      valorTemperatura(0.0),
+      valorPressao(0.0),
+      valorVazao(0.0),
+      taxaCorrosaoBase(0.0),
+      taxaCorrosaoFinal(0.0),
+      eficienciaInibidor(0.0),
+      doseRecomendada(0.0)
+{
+    setMinimumHeight(900);
+    setAutoFillBackground(true);
+
+    QPalette paleta = palette();
+    paleta.setColor(QPalette::Window, QColor("#ffffff"));
+    setPalette(paleta);
+}
+
+QSize GraficoResultados::minimumSizeHint() const
+{
+    return QSize(640, 900);
+}
+
+QSize GraficoResultados::sizeHint() const
+{
+    return QSize(760, 980);
+}
+
+void GraficoResultados::Limpar()
+{
+    temDados = false;
+    fatoresCorrecao.clear();
+    update();
+}
+
+void GraficoResultados::AtualizarDados(const Fluido& fluido,
+                                        const AnaliseCorrosao& analise,
+                                        const Inibidor& inibidor,
+                                        double fatorVazao,
+                                        double dose)
+{
+    valorPH = fluido.PH();
+    valorCO2 = fluido.CO2();
+    valorH2S = fluido.H2S();
+    valorSalinidade = fluido.Salinidade();
+    valorTemperatura = fluido.Temperatura();
+    valorPressao = fluido.Pressao();
+    valorVazao = fluido.Vazao();
+
+    tipoCorrosao = QString::fromStdString(analise.TipoCorrosao());
+    severidade = QString::fromStdString(analise.Severidade());
+    taxaCorrosaoBase = analise.TaxaCorrosao();
+    taxaCorrosaoFinal = analise.TaxaCorrosaoFinal();
+
+    fatoresCorrecao.clear();
+    fatoresCorrecao.append({"Severidade\n(Fs)",
+                             analise.FatorSeveridade(),
+                             QString::number(analise.FatorSeveridade(), 'f', 2),
+                             QColor("#1e88e5")});
+    fatoresCorrecao.append({"Temperatura\n(Ft)",
+                             analise.FatorCorrecaoTemperatura(),
+                             QString::number(analise.FatorCorrecaoTemperatura(), 'f', 2),
+                             QColor("#8e24aa")});
+    fatoresCorrecao.append({"Corrosivo\n(Fc)",
+                             analise.FatorCorrosivo(),
+                             QString::number(analise.FatorCorrosivo(), 'f', 2),
+                             QColor("#fb8c00")});
+    fatoresCorrecao.append({"Vazao\n(Fq)",
+                             fatorVazao,
+                             QString::number(fatorVazao, 'f', 2),
+                             QColor("#00897b")});
+
+    nomeInibidor = QString::fromStdString(inibidor.Nome());
+    eficienciaInibidor = inibidor.Eficiencia() * 100.0;
+
+    doseRecomendada = dose;
+
+    temDados = true;
+    update();
+}
+
+QColor GraficoResultados::CorPorSeveridade(const QString& severidade) const
+{
+    if (severidade == "Baixa")
+        return QColor("#2e7d32");
+
+    if (severidade == "Média")
+        return QColor("#f9a825");
+
+    return QColor("#c62828");
+}
+
+void GraficoResultados::paintEvent(QPaintEvent* evento)
+{
+    Q_UNUSED(evento);
+
+    QPainter pintor(this);
+    pintor.setRenderHint(QPainter::Antialiasing, true);
+    pintor.setRenderHint(QPainter::TextAntialiasing, true);
+
+    const int margem = 20;
+    const QRect area = rect().adjusted(margem, margem, -margem, -margem);
+
+    QFont fonteTitulo("Segoe UI", 13, QFont::Bold);
+    pintor.setFont(fonteTitulo);
+    pintor.setPen(QColor("#0b3d63"));
+
+    const QRect areaTituloGeral(area.left(), area.top(), area.width(), 30);
+    pintor.drawText(areaTituloGeral, Qt::AlignLeft | Qt::AlignVCenter,
+                     "Análise Gráfica dos Resultados");
+
+    if (!temDados)
+    {
+        DesenharMensagemVazia(pintor);
+        return;
+    }
+
+    int y = areaTituloGeral.bottom() + 12;
+
+    // ---------- Secao 0: perfil do fluido simulado (parametros de entrada) ----------
+    const int alturaResumo = 100;
+    const QRect areaResumo(area.left(), y, area.width(), alturaResumo);
+    DesenharResumoFluido(pintor, areaResumo);
+    y = areaResumo.bottom() + 18;
+
+    // ---------- Secao 1: fatores de correcao da taxa de corrosao ----------
+    const int alturaBarras = 210;
+    const QRect areaBarras(area.left(), y, area.width(), alturaBarras);
+    DesenharGraficoBarrasVerticais(pintor, areaBarras, fatoresCorrecao);
+    y = areaBarras.bottom() + 18;
+
+    // ---------- Secao 1.5: evolucao da taxa por etapa (novo grafico) ----------
+    const int alturaEvolucao = 220;
+    const QRect areaEvolucao(area.left(), y, area.width(), alturaEvolucao);
+    DesenharEvolucaoTaxa(pintor, areaEvolucao);
+    y = areaEvolucao.bottom() + 18;
+
+    // ---------- Secao 2: comparativo de taxas + gauge de eficiencia ----------
+    const int alturaSecao2 = 190;
+    const int espacoEntreColunas = 20;
+    const int larguraColuna = (area.width() - espacoEntreColunas) / 2;
+
+    const QRect areaTaxas(area.left(), y, larguraColuna, alturaSecao2);
+    const QRect areaGauge(areaTaxas.right() + espacoEntreColunas, y, larguraColuna, alturaSecao2);
+
+    DesenharComparativoTaxas(pintor, areaTaxas, taxaCorrosaoBase, taxaCorrosaoFinal,
+                              CorPorSeveridade(severidade));
+    DesenharGaugeEficiencia(pintor, areaGauge, eficienciaInibidor, nomeInibidor);
+
+    y = areaTaxas.bottom() + 18;
+
+    // ---------- Secao 3: dose recomendada ----------
+    const int alturaDose = 90;
+    const QRect areaDose(area.left(), y, area.width(), alturaDose);
+    DesenharCartaoDose(pintor, areaDose, doseRecomendada);
+}
+
+void GraficoResultados::DesenharMensagemVazia(QPainter& pintor) const
+{
+    pintor.setPen(QColor("#7f97ab"));
+    pintor.setFont(QFont("Segoe UI", 11));
+    pintor.drawText(rect().adjusted(20, 60, -20, -20), Qt::AlignHCenter | Qt::AlignTop,
+                     "Rode uma simulação na aba \"Formulário\", \"Amostras Padrão\" ou \"Modo Perguntas\"\n"
+                     "para visualizar aqui os gráficos dos resultados.");
+}
+
+void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area, const QString& texto) const
+{
+    pintor.setFont(QFont("Segoe UI", 10, QFont::DemiBold));
+    pintor.setPen(QColor("#0b3d63"));
+    pintor.drawText(area, Qt::AlignLeft | Qt::AlignVCenter, texto);
+}
+
+void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area) const
+{
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(QColor("#f4f8fc"));
+    pintor.drawRoundedRect(area, 10, 10);
+
+    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+                         "Perfil do Fluido Simulado (parâmetros fornecidos)");
+
+    struct Item
+    {
+        QString rotulo;
+        QString valor;
+    };
+
+    const QVector<Item> itens = {
+        {"pH", QString::number(valorPH, 'f', 2)},
+        {"CO2", QString("%1 ppm").arg(QString::number(valorCO2, 'f', 1))},
+        {"H2S", QString("%1 ppm").arg(QString::number(valorH2S, 'f', 1))},
+        {"Salinidade", QString("%1 ppm").arg(QString::number(valorSalinidade, 'f', 0))},
+        {"Temperatura", QString("%1 oC").arg(QString::number(valorTemperatura, 'f', 1))},
+        {"Pressão", QString("%1 psi").arg(QString::number(valorPressao, 'f', 0))},
+        {"Vazão", QString("%1 m3/dia").arg(QString::number(valorVazao, 'f', 0))}
+    };
+
+    const int margemInterna = 14;
+    const int espacamento = 8;
+    const int numItens = itens.size();
+    const int larguraCartao =
+        (area.width() - margemInterna * 2 - espacamento * (numItens - 1)) / numItens;
+
+    const QRect areaCartoes(area.left() + margemInterna, area.top() + 34,
+                             area.width() - margemInterna * 2, area.height() - 44);
+
+    int x = areaCartoes.left();
+    for (const Item& item : itens)
+    {
+        const QRect cartao(x, areaCartoes.top(), larguraCartao, areaCartoes.height());
+
+        pintor.setPen(Qt::NoPen);
+        pintor.setBrush(QColor("#ffffff"));
+        pintor.drawRoundedRect(cartao, 8, 8);
+
+        pintor.setPen(QColor("#5c7387"));
+        pintor.setFont(QFont("Segoe UI", 8, QFont::DemiBold));
+        pintor.drawText(QRect(cartao.left(), cartao.top() + 6, cartao.width(), 16),
+                         Qt::AlignHCenter | Qt::AlignVCenter, item.rotulo);
+
+        pintor.setPen(QColor("#14639e"));
+        pintor.setFont(QFont("Segoe UI", 10, QFont::Bold));
+        pintor.drawText(cartao.adjusted(2, 22, -2, -6), Qt::AlignHCenter | Qt::AlignVCenter, item.valor);
+
+        x += larguraCartao + espacamento;
+    }
+}
+
+void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
+                                                         const QRect& area,
+                                                         const QVector<Barra>& barras) const
+{
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(QColor("#f4f8fc"));
+    pintor.drawRoundedRect(area, 10, 10);
+
+    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+                         "Fatores de Correção da Taxa de Corrosão");
+
+    if (barras.isEmpty())
+        return;
+
+    const QRect areaGrafico(area.left() + 24, area.top() + 40,
+                             area.width() - 48, area.height() - 78);
+
+    double valorMax = 1.0;
+    for (const Barra& barra : barras)
+        valorMax = std::max(valorMax, barra.valor);
+    valorMax *= 1.25;
+
+    // ---------- Linhas de grade horizontais de referencia ----------
+    const int numLinhas = 4;
+    for (int i = 0; i <= numLinhas; ++i)
+    {
+        const double fracao = static_cast<double>(i) / numLinhas;
+        const int yLinha = areaGrafico.bottom() - static_cast<int>(fracao * areaGrafico.height());
+
+        pintor.setPen(QPen(QColor("#dbe6f0"), 1));
+        pintor.drawLine(areaGrafico.left(), yLinha, areaGrafico.right(), yLinha);
+
+        pintor.setPen(QColor("#8296a8"));
+        pintor.setFont(QFont("Segoe UI", 8));
+        pintor.drawText(QRect(area.left(), yLinha - 8, areaGrafico.left() - area.left() - 6, 16),
+                         Qt::AlignRight | Qt::AlignVCenter,
+                         QString::number(fracao * valorMax, 'f', 1));
+    }
+
+    // ---------- Barras ----------
+    const int numBarras = barras.size();
+    const int espacamento = 18;
+    const int larguraBarra = std::min(60, (areaGrafico.width() - espacamento * (numBarras - 1)) / numBarras);
+    const int larguraTotal = larguraBarra * numBarras + espacamento * (numBarras - 1);
+    int x = areaGrafico.left() + (areaGrafico.width() - larguraTotal) / 2;
+
+    for (const Barra& barra : barras)
+    {
+        const double fracao = barra.valor / valorMax;
+        const int alturaBarra = static_cast<int>(fracao * areaGrafico.height());
+
+        const QRect retanguloBarra(x, areaGrafico.bottom() - alturaBarra, larguraBarra, alturaBarra);
+
+        QLinearGradient gradiente(retanguloBarra.topLeft(), retanguloBarra.bottomLeft());
+        gradiente.setColorAt(0.0, barra.cor.lighter(115));
+        gradiente.setColorAt(1.0, barra.cor);
+
+        pintor.setPen(Qt::NoPen);
+        pintor.setBrush(gradiente);
+        pintor.drawRoundedRect(retanguloBarra, 6, 6);
+
+        pintor.setPen(QColor("#1c2b3a"));
+        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.drawText(QRect(x - 10, retanguloBarra.top() - 20, larguraBarra + 20, 18),
+                         Qt::AlignHCenter | Qt::AlignBottom, barra.valorTexto);
+
+        pintor.setPen(QColor("#3c4f61"));
+        pintor.setFont(QFont("Segoe UI", 8));
+        pintor.drawText(QRect(x - 20, areaGrafico.bottom() + 4, larguraBarra + 40, 32),
+                         Qt::AlignHCenter | Qt::AlignTop, barra.rotulo);
+
+        x += larguraBarra + espacamento;
+    }
+
+    pintor.setPen(QPen(QColor("#9db3c6"), 1.2));
+    pintor.drawLine(areaGrafico.bottomLeft(), areaGrafico.bottomRight());
+}
+
+void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area) const
+{
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(QColor("#f4f8fc"));
+    pintor.drawRoundedRect(area, 10, 10);
+
+    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+                         "Evolução da Taxa de Corrosão por Etapa");
+
+    if (fatoresCorrecao.size() < 3)
+        return;
+
+    // Mostra, passo a passo, como a taxa base vai sendo multiplicada por cada
+    // fator de correcao ate chegar na taxa final (efeito cumulativo/"waterfall").
+    const double fs = fatoresCorrecao[0].valor;
+    const double ft = fatoresCorrecao[1].valor;
+    const double fc = fatoresCorrecao[2].valor;
+
+    const double v0 = taxaCorrosaoBase;
+    const double v1 = v0 * fs;
+    const double v2 = v1 * ft;
+    const double v3 = v2 * fc;
+
+    struct Etapa
+    {
+        QString rotulo;
+        double valor;
+    };
+
+    const QVector<Etapa> etapas = {
+        {"Taxa base", v0},
+        {"\u00d7 Fs (severidade)", v1},
+        {"\u00d7 Ft (temperatura)", v2},
+        {"\u00d7 Fc (corrosivo) = Final", v3}
+    };
+
+    const int alturaBarra = 24;
+    const int espacoEntreBarras = 12;
+    const int larguraRotulo = 150;
+    const int larguraMaxima = std::max(60, area.width() - larguraRotulo - 90);
+    const double valorMax = std::max(v3, 1.0) * 1.1;
+
+    int y = area.top() + 40;
+
+    const QColor corInicial("#607d8b");
+    const QColor corFinal = CorPorSeveridade(severidade);
+
+    for (int i = 0; i < etapas.size(); ++i)
+    {
+        const Etapa& etapa = etapas[i];
+
+        pintor.setFont(QFont("Segoe UI", 9));
+        pintor.setPen(QColor("#1c2b3a"));
+        pintor.drawText(QRect(area.left() + 14, y, larguraRotulo, alturaBarra),
+                         Qt::AlignLeft | Qt::AlignVCenter, etapa.rotulo);
+
+        const int largura = std::max(4, static_cast<int>((etapa.valor / valorMax) * larguraMaxima));
+        const QRect retangulo(area.left() + 14 + larguraRotulo, y, largura, alturaBarra);
+
+        const double fracaoEtapa = static_cast<double>(i) / static_cast<double>(etapas.size() - 1);
+        const QColor corBarra(
+            static_cast<int>(corInicial.red() + (corFinal.red() - corInicial.red()) * fracaoEtapa),
+            static_cast<int>(corInicial.green() + (corFinal.green() - corInicial.green()) * fracaoEtapa),
+            static_cast<int>(corInicial.blue() + (corFinal.blue() - corInicial.blue()) * fracaoEtapa));
+
+        QLinearGradient gradiente(retangulo.topLeft(), retangulo.topRight());
+        gradiente.setColorAt(0.0, corBarra);
+        gradiente.setColorAt(1.0, corBarra.lighter(125));
+
+        pintor.setPen(Qt::NoPen);
+        pintor.setBrush(gradiente);
+        pintor.drawRoundedRect(retangulo, 6, 6);
+
+        pintor.setPen(QColor("#1c2b3a"));
+        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.drawText(QRect(retangulo.right() + 8, y, 80, alturaBarra),
+                         Qt::AlignLeft | Qt::AlignVCenter, QString::number(etapa.valor, 'f', 2));
+
+        y += alturaBarra + espacoEntreBarras;
+    }
+}
+
+void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
+                                                   const QRect& area,
+                                                   double taxaBase,
+                                                   double taxaFinal,
+                                                   const QColor& cor) const
+{
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(QColor("#f4f8fc"));
+    pintor.drawRoundedRect(area, 10, 10);
+
+    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+                         "Taxa de Corrosão: Base vs Final (mm/ano)");
+
+    pintor.setFont(QFont("Segoe UI", 8));
+    pintor.setPen(QColor("#3c4f61"));
+    pintor.drawText(QRect(area.left() + 14, area.top() + 26, area.width() - 28, 16),
+                     Qt::AlignLeft | Qt::AlignVCenter,
+                     QString("Tipo: %1   |   Severidade: %2").arg(tipoCorrosao, severidade));
+
+    const int alturaBarra = 26;
+    const int espacoEntreBarras = 14;
+    const int larguraMaxima = std::max(40, area.width() - 150);
+    const double valorMax = std::max({taxaBase, taxaFinal, 1.0}) * 1.15;
+
+    int y = area.top() + 56;
+
+    auto desenharLinha = [&](const QString& rotulo, double valor, const QColor& corBarra)
+    {
+        pintor.setFont(QFont("Segoe UI", 9));
+        pintor.setPen(QColor("#1c2b3a"));
+        pintor.drawText(QRect(area.left() + 14, y, 100, alturaBarra),
+                         Qt::AlignLeft | Qt::AlignVCenter, rotulo);
+
+        const int largura = std::max(4, static_cast<int>((valor / valorMax) * larguraMaxima));
+        const QRect retangulo(area.left() + 120, y, largura, alturaBarra);
+
+        QLinearGradient gradiente(retangulo.topLeft(), retangulo.topRight());
+        gradiente.setColorAt(0.0, corBarra);
+        gradiente.setColorAt(1.0, corBarra.lighter(130));
+
+        pintor.setPen(Qt::NoPen);
+        pintor.setBrush(gradiente);
+        pintor.drawRoundedRect(retangulo, 6, 6);
+
+        pintor.setPen(QColor("#1c2b3a"));
+        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.drawText(QRect(retangulo.right() + 8, y, 90, alturaBarra),
+                         Qt::AlignLeft | Qt::AlignVCenter, QString::number(valor, 'f', 2));
+
+        y += alturaBarra + espacoEntreBarras;
+    };
+
+    desenharLinha("Taxa base", taxaBase, QColor("#607d8b"));
+    desenharLinha("Taxa final", taxaFinal, cor);
+}
+
+void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
+                                                 const QRect& area,
+                                                 double percentual,
+                                                 const QString& rotulo) const
+{
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(QColor("#f4f8fc"));
+    pintor.drawRoundedRect(area, 10, 10);
+
+    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+                         "Eficiência do Inibidor Selecionado");
+
+    const int diametro = std::min(area.width() - 40, area.height() - 70);
+    const QRect areaCirculo(area.center().x() - diametro / 2, area.top() + 38, diametro, diametro);
+
+    const int espessura = std::max(10, diametro / 12);
+    const QRect areaArco = areaCirculo.adjusted(espessura / 2, espessura / 2, -espessura / 2, -espessura / 2);
+
+    pintor.setPen(QPen(QColor("#dbe6f0"), espessura, Qt::SolidLine, Qt::RoundCap));
+    pintor.setBrush(Qt::NoBrush);
+    pintor.drawArc(areaArco, 0, 360 * 16);
+
+    QColor corGauge("#1e88e5");
+    if (percentual >= 85.0)
+        corGauge = QColor("#2e7d32");
+    else if (percentual < 75.0)
+        corGauge = QColor("#f9a825");
+
+    const double fracao = std::clamp(percentual / 100.0, 0.0, 1.0);
+    const int anguloSpan = static_cast<int>(-fracao * 360 * 16);
+
+    pintor.setPen(QPen(corGauge, espessura, Qt::SolidLine, Qt::RoundCap));
+    pintor.drawArc(areaArco, 90 * 16, anguloSpan);
+
+    pintor.setPen(QColor("#0b3d63"));
+    pintor.setFont(QFont("Segoe UI", 16, QFont::Bold));
+    pintor.drawText(areaCirculo, Qt::AlignCenter,
+                     QString("%1%").arg(QString::number(percentual, 'f', 1)));
+
+    pintor.setFont(QFont("Segoe UI", 8));
+    pintor.setPen(QColor("#3c4f61"));
+    pintor.drawText(QRect(area.left(), areaCirculo.bottom() + 2, area.width(), 18),
+                     Qt::AlignHCenter | Qt::AlignTop, rotulo);
+}
+
+void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
+                                            const QRect& area,
+                                            double dose) const
+{
+    QLinearGradient gradiente(area.topLeft(), area.topRight());
+    gradiente.setColorAt(0.0, QColor("#0b3d63"));
+    gradiente.setColorAt(1.0, QColor("#14639e"));
+
+    pintor.setPen(Qt::NoPen);
+    pintor.setBrush(gradiente);
+    pintor.drawRoundedRect(area, 10, 10);
+
+    pintor.setPen(QColor("#ffffff"));
+    pintor.setFont(QFont("Segoe UI", 10, QFont::DemiBold));
+    pintor.drawText(QRect(area.left() + 20, area.top() + 12, area.width() - 40, 20),
+                     Qt::AlignLeft | Qt::AlignVCenter, "Dosagem Recomendada de Inibidor");
+
+    pintor.setFont(QFont("Segoe UI", 22, QFont::Bold));
+    pintor.drawText(QRect(area.left() + 20, area.top() + 30, area.width() - 40, area.height() - 40),
+                     Qt::AlignLeft | Qt::AlignVCenter,
+                     QString("%1 ppm").arg(QString::number(dose, 'f', 2)));
+}
+Fonte: Autoria própria (2026).
+\end{lstlisting}
+

@@ -1,0 +1,946 @@
+
+\chapter{Manual do Usuário e Documentação para o Desenvolvedor\label{chap:Documentacao-Desenvolvedor}}
+
+\lhead{\thechapter\space - Documentação}  
+
+Este capítulo reúne a documentação de uso do software. A primeira
+parte (Seções 9.1 a 9.12) é um manual do usuário, para dar suporte
+ao discente ou docente na utilização do programa pela primeira vez.
+A segunda parte (Seções 9.13 e 9.14) é destinada a quem deseja entender
+o software, modificar o código e compilar.
+
+\section{Visão geral\label{sec:ManualDoUsuario-Vis=0000E3o-geral}}
+
+O Software Educacional para Análise e Seleção de Inibidores de Corrosão
+é um simulador simples e aplicado, que simula os conhecimentos teóricos
+de corrosão por meio da análise do fluido de produção, da caracterização
+do ambiente, da identificação do tipo de corrosão predominante, da
+seleção do inibidor mais adequado e de sua dosagem.
+
+O software foi desenvolvido como material de apoio para a disciplina
+\textbf{Fundamentos de Corrosão Aplicada à Indústria do Petróleo},
+do curso, de Engenharia de Exploração e Produção de Petróleo da UENF.
+
+O Usuário informa sete propriedades do fluido ($pH$, $CO{{}_2}$,
+$H{{}_2}S$, salinidade, temperatura, pressão e vazão) e o programa
+retorna quatro respostas: o tipo de corrosão, a severidade, o inibidor
+recomendado e a dosagem em $ppm$. A vantagem para o ensino é que
+o usuário pode alterar um parâmetro por vez e observar e analisar
+imediatamente o efeito sobre cada resposta.
+
+É necessário lembrar, ao usar o programa, que as equações são uma
+simplificação didática, sem calibração experimental. Os resultados
+servem para compreender tendências e relações entre as variáveis,
+e não para dimensionar um tratamento real em campo, o que exige modelos,
+normas completas e dados laboratoriais.
+
+\section{Requisitos para execução do programa}
+
+A versão para Windows acompanha uma pasta pronta para o uso, que contém
+os dois executáveis e as bibliotecas do Qt necessárias para funcionamento
+do programa e o manual do usuário. Não se faz necessário instalar
+nada.
+
+Para executar a interface gráfica:
+\begin{enumerate}
+\item Copie a pasta completa do programa para o computador, sem separar
+o executável dos demais arquivos. As bibliotecas (arquivos com extensão
+.dll) e a pasta \emph{assets}, que guarda o logotipo da UENF, precisam
+ficar ao lado do executável.
+\item Dê um clique duplo no arquivo \emph{SoftwareCorrosaoGUI.exe}.
+\item Aguarde a abertura da janela \textquotedblleft Software Educacional
+- Análise e Seleção de Inibidores de Corrosão\textquotedblright .
+A janela abre com 1180 x 780 pixels e pode ser redimensionada, com
+tamanho mínimo de 980 x 640 pixels.
+\end{enumerate}
+Existe também uma versão em console, o arquivo \emph{SoftwareDeCorrosao.exe},
+que apresente um menu em texto com as opções de rodar as amostras
+padrão, informar os dados de um fluido ou sair. Ela usa exatamente
+as mesmas classes de cálculo da interface gráfica. Para usuário de
+outros sistemas operacionais, a Seção \ref{subsec:como-compilar}
+explica como compilar o programa.
+
+\section{Conhecendo a interface}
+
+A janela principal é dividida em duas regiões, como mostra a Figura
+\ref{fig:Manual-JanelaPrincipal}. Na parte superior fica o cabeçalho,
+com a logotipo da UENF, o título do software e a identificação do
+curso e da disciplina. Logo abaixo ficam as cinco abas, que são os
+modos de uso do programa. A aba aberta aparece em azul escuro, e
+o restante da janela exibe o conteúdo dessa aba. Cada aba tem uma
+função e finalidade, e a escolha delas depende do que o usuário quer
+fazer (Tabela \ref{tab:AbasSoftware}). Para quem está começando,
+o caminho ideal é primeiro experimentar a aba das Amostras Padrão
+para entender o funcionamento, e posteriormente, usar o Formulário
+com valores fornecidos pelo usuário.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Janela principal do software, com a aba Formulário aberta\label{fig:Manual-JanelaPrincipal}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-36}
+\par\end{centering}
+\centering{}Fonte: Software Educacional- Análise e Seleção de Inibidores
+de Corrosão (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{As cinco abas do software\label{tab:AbasSoftware}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{2.9cm}||>{\raggedright}p{6.2cm}||>{\raggedright}p{6.9cm}|}
+\hline 
+\textbf{Aba} & \textbf{Para que serve} & \textbf{Quando usar}\tabularnewline
+\hline 
+\hline 
+Formulário & Informar manualmente as sete propriedades do fluido e simular. & Para testar um cenário próprio ou fazer exercícios variando um parâmetro.\tabularnewline
+\hline 
+\hline 
+Amostras Padrão & Simular fluidos já cadastrados, sem digitar nada. & Para o primeiro contato e para comparar cenários típicos.\tabularnewline
+\hline 
+\hline 
+Modo Perguntas & Informar os dados respondendo a uma pergunta por vez. & Para quem prefere ser guiado passo a passo.\tabularnewline
+\hline 
+\hline 
+Gráficos & Ver o resultado da última simulação em forma de gráficos. & Depois de qualquer simulação, para interpretar os números.\tabularnewline
+\hline 
+\hline 
+Material de Apoio & Consultar fórmulas, tipos de corrosão e de inibidor. & Sempre que surgir uma dúvida sobre como o resultado foi obtido.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\section{Parâmetros de entrada}
+
+Antes de começarmos a simular, devemos saber o que significa cada
+parâmetro. Na tabela \ref{tab:ParametrosEntrada} podemos ver quais
+são as unidades e as faixas normais (estão descritas na interface).
+Essas faixas são uma ajuda: O programa permite qualquer valor que
+exista fisicamente, mesmo que não esteja na faixa normal, o que nos
+permite ver o que acontece em situações ruins. O que o programa não
+permite são valores que não existem fisicamente, por exemplo, $pH$
+menor que 0 ou maior que $14$ ou quantidades negativas de $H{{}_2}S$
+e $CO{{}_2}$.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Parâmetros de entrada, unidades e faixas indicadas na interface\label{tab:ParametrosEntrada}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{2.3cm}||>{\raggedright}p{1.8cm}||>{\raggedright}p{3.7cm}||>{\raggedright}p{8.3cm}|}
+\hline 
+\textbf{Parâmetro} & \textbf{Unidade} & \textbf{Faixa típica} & \textbf{O que significa}\tabularnewline
+\hline 
+\hline 
+$pH$ & -- & $4$ a $8$ (válido de $0$ a $14$) & Mede a acidez da água. Quanto menor o $pH$, mais ácido e mais agressivo
+é o meio.\tabularnewline
+\hline 
+\hline 
+$CO{{}_2}$ & $ppm$ & $0$ a $1.000$ & Dióxido de carbono dissolvido. Acima de $20ppm$ o modelo considera
+corrosão doce (\emph{sweet}).\tabularnewline
+\hline 
+\hline 
+$H{{}_2}S$ & $ppm$ & $0$ a $200$ & Sulfeto de hidrogênio dissolvido. Acima de $10ppm$ o modelo considera
+corrosão ácida (\emph{sour}).\tabularnewline
+\hline 
+\hline 
+Salinidade & $ppm$ & $1.000$ a $250.000$ & Quantidade de sais dissolvidos. A água do mar tem cerca de $35.000ppm.$\tabularnewline
+\hline 
+\hline 
+Temperatura & ${^\circ}C$ & $20$ a $150$ & Quanto mais quente, mais rápidas são as reações de corrosão.\tabularnewline
+\hline 
+\hline 
+Pressão & $psi$ & $500$ a $5.000$ & Pressão do sistema de produção.\tabularnewline
+\hline 
+\hline 
+Vazão & $m{{}^3}/dia$ & $100$ a $10.000$ & Volume de fluido produzido por dia. Vazões altas aumentam a dose necessária.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026), com base nas faixas indicadas
+na interface do software.
+\end{table}
+
+
+\section{Aba Formulário}
+
+O Formulário consiste na forma mais simples de utilizar o programa.
+À esquerda, se encontram sete campos para entrada de dados, e à direita,
+a área onde é apresentado o resultado. Em cada campo de dados, estão
+presentes: o nome do parâmetro, uma caixa numérica com a unidade,
+e um botão \textquotedbl + Ver faixa de referência\textquotedbl .
+Quando o usuário clica neste botão, aparece um quadro de cor azul
+que mostra a unidade, a faixa normal de valores e uma sugestão (por
+exemplo, em qual valor o $CO{{}_2}$ começa a valer o regime doce).
+Se o usuário clicar novamente, o quadro desaparece. A imagem \ref{fig:b794}
+ilustra a aba formulário, onde os parâmetros são inseridos, e a imagem
+\ref{fig:b797} mostra os sete campos e suas respectivas faixas de
+referência abertas.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Formulário\label{fig:b794}}
+\par\end{centering}
+\begin{centering}
+\includegraphics{../imagens/fig-36}
+\par\end{centering}
+\centering{}Fonte: Software Educacional- Análise e Seleção de Inibidores
+de Corrosão (2026)..
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Campos do formulário com as faixas de referência abertas\label{fig:b797}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-37}
+\par\end{centering}
+\centering{}Fonte: Software Educacional- Análise e Seleção de Inibidores
+de Corrosão (2026).
+\end{figure}
+
+Os campos são preenchidos por valores iniciais ($pH7,00$; temperatura
+$25\lyxmathsym{º}C$; pressão $101,33psi$; os demais em zero). Os
+valores de $pH$, temperatura, pressão e demais campos formam um fluido
+neutro sem gases, o qual não é passível de corrosão quando calculado.
+Por essa razão, antes de efetuar a primeira simulação, deve-se alterar
+os valores.
+
+Para simular:
+\begin{enumerate}
+\item Clique no campo desejado e digite o valor, ou use as setas da caixa
+numérica para aumentar e diminuir. É possível usar a vírgula como
+separador decimal.
+\item Preencha os sete campos. Se a janela for pequena, use a barra de rolagem,
+à esquerda para alcançar os campos finais.
+\item Clique em Simular, que fica no rodapé do painel de entrada e sempre
+permanece visível.
+\item Leia o resultado no painel da direita e, se desejar, abra a aba Gráficos
+para ver a análise visual.
+\end{enumerate}
+
+\subsection{Exemplo guiado}
+
+Para reproduzir a Amostra 1 do software no formulário, digite $pH=5,5;$
+$CO{{}_2}=60ppm;$ $H{{}_2}S=25ppm;$ $salinidade=80000ppm;$ $temperatura=65\lyxmathsym{º}C;$
+$press\tilde{a}o=4000psi;$ $vaz\tilde{a}o=5000m{{}^3}/dia$, e clique
+em Simular. O relatório deve mostrar a corrosão ácida (\emph{sour}),
+severidade alta, inibidor para $H{{}_2}S$ com eficiência de $93$
+e dosagem recomendada de $1384,86ppm$. Se o resultado for esse, o
+formulário está funcionando como esperado.
+
+\section{Aba Amostras Padrão}
+
+Esta aba reúne sete fluidos típicos da indústria de óleo e gás, pré
+definidos e prontos para uso. É a melhor forma de conhecer o software,
+pois não exige digitar nenhum dado. No alto da aba há uma lista para
+escolher uma amostra e dois botões ao lado direito: Simular amostra
+selecionada e Simular todas as amostras padrão. Abaixo fica a área
+de resultados, que está vazia até que a primeira simulação seja realizada
+(Figura \ref{fig:b806})
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Amostras Padrão antes da primeira simulação\label{fig:b806}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-38}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+Ao abrir a lista, aparecem sete opções de amostras padrões para escolher,
+cada uma com seu número, nome e os valores de pH, CO\textsubscript{2},
+H\textsubscript{2}S, salinidade, pressão, temperatura e vazão. Cada
+amostra foi escolhida para exercitar uma situação diferente do modelo,
+como mostrado na Tabela \ref{tab:AmostraPadraoDetalhamento}.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Amostras padrão e o que cada uma ilustra\label{tab:AmostraPadraoDetalhamento}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{1.5cm}||>{\raggedright}p{3.5cm}||>{\raggedright}p{5.1cm}||>{\raggedright}p{5.9cm}|}
+\hline 
+\centering{}\textbf{Nº} & \centering{}\textbf{Amostra} & \centering{}\textbf{Resultado esperado} & \centering{}\textbf{O que ilustra}\tabularnewline
+\hline 
+\hline 
+\centering{}1 & \emph{Sour} acentuado & \emph{Sour}, Alta; inibidor $H{{}_2}S$;$1.384,86ppm$ & H\textsubscript{2}S acima de 10 ppm define o inibidor para $H{{}_2}S$.\tabularnewline
+\hline 
+\hline 
+\centering{}2 & \emph{Sweet} severa & \emph{Sweet}, Alta; inibidor orgânico; 1.665,61 ppm & Mesmo com salinidade alta, $CO{{}_2}$ e $pH$ são avaliados antes.\tabularnewline
+\hline 
+\hline 
+\centering{}3 & \emph{Sweet} intensa / T alta & \emph{Sweet}, Alta; inibidor orgânico; $3.822,76ppm$ & Temperatura acima de $80{^\circ}C$ ($F_{T}=1,8$) e $CO{{}_2}$ elevado.\tabularnewline
+\hline 
+\hline 
+\centering{}4 & Leve / baixo risco & Leve, Baixa; inibidor geral; $0,58ppm$ & Fluido brando: a dose é a menor de todas.\tabularnewline
+\hline 
+\hline 
+\centering{}5 & Leve / catódico (baixa) & Leve, Baixa; inibidor catódico; $1,56ppm$ & Salinidade alta como único gatilho do inibidor catódico.\tabularnewline
+\hline 
+\hline 
+\centering{}6 & Leve / catódico (média) & Leve, Média; inibidor catódico; $10,49ppm$ & Compara o efeito da severidade ($F_{s}$) com a Amostra $5$.\tabularnewline
+\hline 
+\hline 
+\centering{}7 & Extremo combinado & Sour, Alta; inibidor $H{{}_2}S$; $17.293,09ppm$ & Teste de estresse: todos os critérios ao mesmo tempo.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Lista das sete amostras padrão\label{fig:SeteAmostras}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-39}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+Para simular uma única amostra, selecione-a na lista de opções e clique
+em Simular amostra selecionada. O relatório aparece na área abaixo,
+como na Figura \ref{fig:SimulacaoAmostra7}. Para comparar todos os
+cenários de uma vez, clique no botão Simular todas as amostras padrão,
+que os relatórios das sete amostras serão exibidos um após o outro,
+cada um iniciando com uma faixa azul com o número da amostra, como
+na Figura \ref{fig:SimulacaoTodasAmostras}.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Resultado da simulação de uma amostra (Amostra 7, extremo combinado)\label{fig:SimulacaoAmostra7}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-40}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Resultado ao simular todas as amostras padrão (início da Amostra 1)\label{fig:SimulacaoTodasAmostras}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-41}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+
+\section{Aba Modo Perguntas}
+
+Esta aba Modo Perguntas funciona como uma conversa. O software faz
+uma pergunta por vez, e o usuário responde digitando um número. É
+uma forma útil da utilização do software para quem ainda não está
+familiarizado com os parâmetros, pois cada pergunta já informa a unidade
+e faixa típica. A Figura \ref{fig:ModoPergunta} mostra a tela inicial,
+com a saudação e a primeira pergunta.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Modo Perguntas com a primeira pergunta\label{fig:ModoPergunta}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-42}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{enumerate}
+\item Leia a pergunta exibida na área de conversa, por exemplo: \textquotedblleft Qual
+o pH do fluido? (0 a 14; típico 4 a 8)\textquotedblright .
+\item Digite o valor no campo inferior e pressione Enter ou clique em Enviar.
+A resposta aparece na conversa e a pergunta seguinte é exibida. Podem
+ser usados o ponto ou a vírgula como separador decimal.
+\item Responda às sete perguntas, que seguem a ordem: $pH$, $CO{{}_2}$,
+$H{{}_2}S$, salinidade, temperatura, pressão e vazão.
+\item Após a última resposta, o software apresenta o relatório completo
+na própria conversa e a mensagem \textquotedblleft Simulação concluída!\textquotedblright .
+\item A aba Gráficos é atualizada com o resultado.
+\item Para fazer outra simulação, clique em Nova simulação, que reinicia
+a conversa.
+\end{enumerate}
+Se alguma resposta não for um número, o software avisa (\textquotedblleft Isso
+não parece um número válido. Tente novamente\textquotedblright ) e
+repete a pergunta. Se o conjunto das respostas for fisicamente inválido
+(por exemplo, um $pH$ de $15$), o software explica o motivo e recomeça
+a conversa do início.
+
+\section{Aba Gráfico}
+
+A aba Gráficos transforma o resultado da última simulação, feito em
+qualquer de uma das abas anteriores, em uma análise visual extra.
+Se nenhuma simulação ainda houver sido realizada, o painel solicitará
+que o usuário simule um cenário. No topo, uma caixa azul explica em
+linguagem simples o tipo de corrosão identificado e o inibidor selecionado,
+com a justificativa técnica, como apresentado na Figura \ref{fig:GraficosParte1}
+e \ref{fig:GraficosParte2}. Abaixo dela, aparecem os gráficos, que
+podem ser vistos rolando a aba.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Gráficos: explicação didática, perfil do fluido e fatores de correção
+(Amostra 7)\label{fig:GraficosParte1}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-43}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Gráficos: evolução da taxa, comparativo base e final, eficiência
+do inibidor e dose\label{fig:GraficosParte2}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-44}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{table}[H]
+\begin{centering}
+\caption{Guia de leitura dos gráficos\label{tab:GuiaGraficos}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{4.4cm}||>{\raggedright}p{11.6cm}|}
+\hline 
+\textbf{Bloco} & \textbf{Como interpretar}\tabularnewline
+\hline 
+\hline 
+Perfil do fluido simulado & Resumo dos sete parâmetros usados. Serve para conferir se a simulação
+corresponde ao cenário pretendido.\tabularnewline
+\hline 
+\hline 
+Fatores de correção da taxa de corrosão & Barras com $F_{s}$ (severidade), $F_{T}$ (temperatura), $F_{c}$
+(corrosivo) e$F_{q}$ (vazão). Barras mais altas indicam fatores que
+mais ampliam a taxa e a dose. É o gráfico que mostra \textquotedblleft o
+que pesa mais\textquotedblright{} no cenário.\tabularnewline
+\hline 
+\hline 
+Evolução da taxa de corrosão por etapa & Mostra como a taxa base vai crescendo ao ser multiplicada por $F_{s}$,
+$F_{T}$ e $F_{c}$ até chegar à taxa final.\tabularnewline
+\hline 
+\hline 
+Taxa de corrosão: base versus final & Compara os dois valores. A barra da taxa final muda de cor conforme
+a severidade.\tabularnewline
+\hline 
+\hline 
+Eficiência do inibidor selecionado & Medidor circular com a eficiência do inibidor (por exemplo, $93\%$
+para o inibidor de $H{{}_2}S$).\tabularnewline
+\hline 
+\hline 
+Dosagem recomendada & Cartão em destaque, na parte inferior, com a dose final em ppm.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\section{Aba Material de Apoio}
+
+Esta aba funciona como uma consulta rápida, para esclarecer dúvidas
+teóricas sem sair do software. Ela traz quatro seções:
+\begin{enumerate}
+\item As fórmulas do modelo, com a taxa base, os fatores $F_{s}$, $F_{T}$,
+$F_{c}$ e $F_{q}$, e a equação da dose.
+\item Os tipos de corrosão considerados (ácida, doce e leve).
+\item Os tipos de inibidores de corrosão, com a eficiência e o critério
+de seleção de cada um.
+\item As principais referências de apoio.
+\end{enumerate}
+\begin{itemize}
+\item Esta aba reforça que as fórmulas do software são uma simplificação
+didática.
+\end{itemize}
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Material de Apoio: fórmulas do modelo parte 1\label{fig:AbaMaterialApoioParte1}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-45}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Material de Apoio: fórmulas do modelo parte 2\label{fig:AbaMaterialApoioParte2}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-46}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Aba Material de Apoio: fórmulas do modelo parte 3\label{fig:AbaMaterialApoio3}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=1\columnwidth]{../imagens/fig-47}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+
+\section{Interpretação dos resultados}
+
+O relatório gerado pelas abas Formulários, Amostras Padrão e o Modo
+Perguntas seguem a mesma estrutura, em quatro blocos numerados, como
+na Figura \ref{fig:RelatorioSimulacaoAmostra1} , que corresponde
+a Amostra 1.
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Relatório da simulação da Amostra 1, blocos 1 a 4: propriedades do
+fluido e análise de corrosão\label{fig:RelatorioSimulacaoAmostra1}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[scale=0.8]{../imagens/fig-48}\includegraphics{../imagens/fig-49}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{figure}
+\begin{table}[H]
+\begin{centering}
+\caption{Itens do relatório e seu significado\label{tab:SignificadosRelatorio}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{4.2cm}||>{\raggedright}p{11.8cm}|}
+\hline 
+\textbf{Item} & \textbf{O que significa}\tabularnewline
+\hline 
+\hline 
+Propriedades do fluido & Repete os sete dados informados, com as unidades.\tabularnewline
+\hline 
+\hline 
+Tipo de corrosão & Mecanismo predominante: Corrosão Ácida (\emph{Sour}) se $H{{}_2}S>10ppm$;
+Corrosão Doce (\emph{Sweet}) se $CO{{}_2}>20ppm$; Leve nos demais
+casos.\tabularnewline
+\hline 
+\hline 
+Severidade & Baixa, Média ou Alta, conforme a taxa base. A palavra é colorida para
+chamar a atenção (Alta aparece em vermelho).\tabularnewline
+\hline 
+\hline 
+Taxa base de corrosão & Índice calculado só com $CO{{}_2}$, temperatura e $pH$. É o ponto
+de partida do modelo.\tabularnewline
+\hline 
+\hline 
+Fatores Fs, Ft e Fc & Multiplicadores que corrigem a taxa pela severidade, pela temperatura
+e pelo tipo de corrosão.\tabularnewline
+\hline 
+\hline 
+Taxa final de corrosão & Taxa base multiplicada pelos três fatores. Mostra a agressividade
+total estimada.\tabularnewline
+\hline 
+\hline 
+Inibidor selecionado & Nome, classe, eficiência e descrição do inibidor indicado para o fluido.\tabularnewline
+\hline 
+\hline 
+Fator de vazão Fq & Correção da dose pela vazão ($Fq=1+vaz\tilde{a}o/1000$).\tabularnewline
+\hline 
+\hline 
+Dose recomendada & Quantidade estimada de inibidor, em $ppm$.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Duas observações auxiliam o usuário a evitar interpretações equivocadas.
+A primeira é que a interface escreve a unidade $\lyxmathsym{\textquotedblleft}mm/ano\lyxmathsym{\textquotedblright}$
+junto à taxa de corrosão, mas a taxa do modelo é um índice relativo
+e serve para comparar cenários entre si e a influência de cada parâmetro,
+ela não mede a perda real de espessura do aço. A segunda é que, em
+fluidos com $pH$ igual ou superior a $7$, o fator de acidez será
+zero, de modo que a taxa base e a dose resultam em zero, representando
+uma limitação no modelo, que considera corrosão relevante apenas em
+meio ácido.
+
+\section{Problemas comuns e mensagens de erro}
+
+A Tabela \ref{tab:Duvidas} reúne as situações mais frequentes de
+erros possíveis na simulação e como solucioná-los.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Dúvidas frequentes e soluções\label{tab:Duvidas}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{5.5cm}||>{\raggedright}p{4.7cm}||>{\raggedright}p{5.8cm}|}
+\hline 
+\textbf{Situação} & \textbf{Causa provável} & \textbf{O que fazer}\tabularnewline
+\hline 
+\hline 
+Mensagem \textquotedblleft $pH$ deve estar entre $0$ e $14$.\textquotedblright{} & O valor informado de pH está fora do intervalo físico possível. & Corrija o valor. No Modo Perguntas, a conversa recomeça do início.\tabularnewline
+\hline 
+\hline 
+Mensagens de que $CO{{}_2}$, $H{{}_2}S$, salinidade, pressão ou
+vazão \textquotedblleft não pode ser negativo(a)\textquotedblright{} & Foi informado um valor negativo. & Informe um valor igual ou maior que zero.\tabularnewline
+\hline 
+\hline 
+Mensagem \textquotedblleft Temperatura não pode ser menor que o zero
+absoluto.\textquotedblright{} & Foi informada uma temperatura abaixo de $-273,15{^\circ}C$. & Informe uma temperatura fisicamente possível.\tabularnewline
+\hline 
+\hline 
+Mensagem \textquotedblleft Isso não parece um número válido.\textquotedblright{} & No Modo Perguntas, foi digitado texto em vez de número. & Digite apenas o número, usando ponto ou vírgula decimal.\tabularnewline
+\hline 
+\hline 
+Taxa de corrosão e dose iguais a zero & O $pH$ informado é $7$ ou maior, ou o $CO{{}_2}$ é zero. & Reduza o $pH$ ou aumente o $CO{{}_2}$. O modelo prevê corrosão apenas
+em meio ácido.\tabularnewline
+\hline 
+\hline 
+Resultado do formulário idêntico ao de uma simulação anterior & Os valores iniciais do formulário não foram alterados. & Altere os campos e clique novamente em Simular.\tabularnewline
+\hline 
+\hline 
+A aba Gráficos mostra o pedido para simular & Nenhuma simulação foi executada ainda. & Simule um cenário em qualquer aba de entrada e volte à aba Gráficos.\tabularnewline
+\hline 
+\hline 
+No lugar do logotipo aparece um retângulo com o texto \textquotedblleft UENF\textquotedblright{} & O arquivo assets/uenf.png não foi encontrado. & Mantenha a pasta assets ao lado do executável. O funcionamento do
+programa não é afetado.\tabularnewline
+\hline 
+\hline 
+O programa não abre ou reclama de arquivos .dll & O executável foi movido sem as bibliotecas do Qt. & Use a pasta completa do programa, sem separar os arquivos.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\section{Uso em sala de aula}
+
+Como o software foi estruturado como material complementar da disciplina,
+propõe-se um roteiro de exercícios em que o discente altera um parâmetro
+por vez e interpreta o efeito sobre a taxa, a severidade, o inibidor
+sugerido e sua respectiva dosagem. Todos os exercícios abaixo partem
+de um mesmo cenário base na aba Formulário: $pH=5,5$; $H{{}_2}S=0$;
+$salinidade=5000ppm$; $press\tilde{a}o=2000psi$; $vaz\tilde{a}o1000m{{}^3}/dia$,
+e os demais valores indicados em cada exercício. Os valores das tabelas
+foram obtidos executando o próprio código do programa e servem de
+gabarito. A sugestão é pedir ao estudante que simule antes de olhar
+a tabela e depois compare.
+
+\subsection{\label{subsec:Exerc=0000EDcio-1--Efeito}Exercício 1 - Efeito da
+concentração de $CO{{}_2}$}
+
+Mantenha $temperatura=30{^\circ}C$ e varie o $CO{{}_2}$. Pergunta:
+o que acontece quando o $CO{{}_2}$ ultrapassa $20ppm$?
+
+\begin{table}[H]
+\begin{centering}
+\caption{Gabarito do Exercício 1 (variação do CO\textsubscript{2})\label{tab:Exercicio1}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{2.6cm}||>{\raggedright}p{2.6cm}||>{\raggedright}p{2.8cm}||>{\raggedright}p{3.7cm}||>{\raggedright}p{4.2cm}|}
+\hline 
+$CO{{}_2}(ppm)$ & \textbf{Taxa base} & \textbf{Severidade} & \textbf{Tipo de corrosão} & \textbf{Inibidor e dose}\tabularnewline
+\hline 
+\hline 
+$10$ & $27,33$ & Média & Leve & Geral; $11,71ppm$\tabularnewline
+\hline 
+\hline 
+$50$ & $136,66$ & Alta & Doce (\emph{Sweet}) & Orgânico; $120,58ppm$\tabularnewline
+\hline 
+\hline 
+$100$ & $273,32$ & Alta & Doce (\emph{Sweet}) & Orgânico; $241,16ppm$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Discussão: ao passar de $20ppm$ de $CO{{}_2}$, a corrosão passa
+a ser classificada como doce, o fator $F_{c}$ sobe de $1,0$ para
+$1,5$ e o inibidor muda de geral para orgânico. Observe também que
+a taxa base é proporcional ao $CO{{}_2}$: dobrar o $CO{{}_2}$ de
+$50$ para $100$ ppm dobra a taxa e a dose.
+
+\subsection{Exercício 2 - Efeito da pH}
+
+Mantenha $CO{{}_2}=50ppm$ e $temperatura=30{^\circ}C$ e varie o
+$pH$ de $4$ a $7$. Pergunta: por que a dose cai quando o $pH$
+aumenta?
+
+\begin{table}[H]
+\begin{centering}
+\caption{Gabarito do Exercício 2 (variação do pH)\label{tab:Exercicio2}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{1.8cm}||>{\raggedright}p{3.5cm}||>{\raggedright}p{3.7cm}||>{\raggedright}p{3.3cm}||>{\raggedright}p{3.7cm}|}
+\hline 
+\textbf{$pH$} & \textbf{Taxa base} & \textbf{Severidade} & \textbf{Inibidor} & \textbf{Dose ($ppm$)}\tabularnewline
+\hline 
+\hline 
+$4,0$ & $273,32$ & Alta & Orgânico & $241,16$\tabularnewline
+\hline 
+\hline 
+$5,0$ & $182,21$ & Alta & Orgânico & $160,78$\tabularnewline
+\hline 
+\hline 
+$6,0$ & $91,11$ & Alta & Geral & $97,61$\tabularnewline
+\hline 
+\hline 
+$6,5$ & $45,55$ & Média & Geral & $29,28$\tabularnewline
+\hline 
+\hline 
+$7,0$ & $0,00$ & Baixa & Geral & $0,00$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Discussão: quanto menor o $pH$, maior o fator de acidez $(7-pH)$
+e maior a taxa. Note que, a partir de $pH6$, o critério do inibidor
+orgânico ($pH<6$) deixa de ser atendido e o software passa a indicar
+o inibidor geral, de menor eficiência. Em $pH7$, o fator de acidez
+se anula e a taxa e a dose são zero, o que permite discutir os limites
+do modelo.
+
+\subsection{Exercício 3 - Efeito da temperatura}
+
+Use $CO{{}_2}=50ppm$ e varie a temperatura em torno dos limites de
+$40{^\circ}C$ e $80{^\circ}C$. Pergunta: por que um pequeno aumento
+de temperatura pode causar um salto na dose?
+
+\begin{table}[H]
+\begin{centering}
+\caption{Gabarito do Exercício 3 (variação da temperatura)\label{tab:Exercicio3}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{2.7cm}||>{\raggedright}p{3.1cm}||>{\raggedright}p{3.4cm}||>{\raggedright}p{6.8cm}|}
+\hline 
+\textbf{$T({^\circ}C)$} & \textbf{Fator $F_{T}$} & \textbf{Taxa base} & \textbf{Dose ($ppm$), inibidor orgânico}\tabularnewline
+\hline 
+\hline 
+$39,9$ & $1,0$ & $166,58$ & $146,98$\tabularnewline
+\hline 
+\hline 
+$40,0$ & $1,3$ & $166,92$ & $191,46$\tabularnewline
+\hline 
+\hline 
+$80,0$ & $1,3$ & $371,48$ & $426,11$\tabularnewline
+\hline 
+\hline 
+$80,1$ & $1,8$ & $372,22$ & $591,17$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Discussão: a taxa base cresce de forma contínua com a temperatura
+(exponencial), mas o fator $F_{T}$ é um degrau: ele muda de $1,0$
+para $1,3$ em $40{^\circ}C$ e de $1,3$ para $1,8$ acima de $80{^\circ}C$.
+Entre $39,9{^\circ}C$ e $40{^\circ}C$ a taxa praticamente não muda,
+mas a dose sobe cerca de $30\%$, por causa do degrau. É uma boa oportunidade
+para discutir que fatores em degraus são simplificações de uma variação
+real que é contínua.
+
+\subsection{Exercício 4 - Introdução do $H{{}_2}S$}
+
+Use $pH=5,5$; $CO{{}_2}=50ppm$ e $temperatura=60{^\circ}C$. Simule
+com $H{{}_2}S=0$ e depois com $H{{}_2}S=15ppm$.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Gabarito do Exercício 4 (introdução do H\textsubscript{2}S)\label{tab:Exercicio4}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{3.1cm}||>{\raggedright}p{3.1cm}||>{\raggedright}p{3.7cm}||>{\raggedright}p{2.9cm}||>{\raggedright}p{3.3cm}|}
+\hline 
+\textbf{$H{{}_2}S(ppm)$} & \textbf{Taxa base} & \textbf{Tipo} & \textbf{Inibidor} & \textbf{Dose (ppm)}\tabularnewline
+\hline 
+\hline 
+$0$ & $249,01$ & Doce (Sweet) & Orgânico & $285,63$\tabularnewline
+\hline 
+\hline 
+$15$ & $249,01$ & Ácida (Sour) & $H{{}_2}S$ & $348,08$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Discussão: o $H{{}_2}S$ não altera a taxa base, que depende apenas
+de $CO{{}_2}$, temperatura e $pH$. O efeito aparece no tipo de corrosão,
+no fator $F_{c}$ (de $1,5$ para $2,0$) e na troca do inibidor para
+o de $H{{}_2}S$, mais eficiente ($\eta$ de $0,85$ para $0,93$).
+Vale perguntar à turma se essa simplificação do modelo é realista.
+
+\subsection{Exercício 5 - Efeito da vazão}
+
+Use $pH=5,5$; $CO{{}_2}=50ppm$ e $temperatura=60{^\circ}C$, e varie
+a vazão.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Gabarito do Exercício 5 (variação da vazão)\label{tab:Exercicio5}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{4.9cm}||>{\raggedright}p{3.5cm}||>{\raggedright}p{7.6cm}|}
+\hline 
+\textbf{$Vaz\tilde{a}o(m{{}^3}/dia)$} & \textbf{Fator $F_{q}$} & \textbf{Dose (ppm), inibidor orgânico}\tabularnewline
+\hline 
+\hline 
+$100$ & $1,1$ & $157,10$\tabularnewline
+\hline 
+\hline 
+$1.000$ & $2,0$ & $285,63$\tabularnewline
+\hline 
+\hline 
+$10.000$ & $11,0$ & $1.570,95$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Discussão: a dose é diretamente proporcional ao fator de vazão, o
+que reflete a ideia de que vazões altas removem o filme protetor e
+exigem mais produto. Peça ao estudante que verifique que $F_{q}=1+vaz\tilde{a}o/1000$
+e que a taxa de corrosão não muda com a vazão, pois ela só afeta a
+dose.
+
+Como atividade final, sugere-se que o discente monte um cenário próprio,
+antecipe qual inibidor será indicado e a ordem de grandeza da dose,
+e confira o resultado no software, justificando cada diferença com
+a ajuda da aba Material de Apoio.
+
+\section{Documentação para o desenvolvedor}
+
+Apresenta-se aqui a documentação para quem pretende atualizar ou modificar
+este software.
+
+\subsection{Como compilar e executar\label{subsec:como-compilar}}
+
+Para compilar o projeto são necessários um compilador C++ compatível
+com o padrão C++20 (no desenvolvimento foi usado o MinGW-w64), o\emph{
+CMake} versão $3.27$ ou superior e, para a interface gráfica, o \texttt{Qt
+$6$} com o módulo\emph{ Qt Widgets}(o \emph{CMake} também aceita
+o \texttt{Qt }$5$). Em sistemas Ubuntu e Debian, o Qt pode ser instalado
+com o pacote qt6-base-dev. Os passos, a partir da pasta do projeto,
+são
+
+\begin{lstlisting}[caption={Compilação},label={lis:Compila=0000E7=0000E3o},style={C++},caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}]
+cmake -B build
+cmake --build build
+ 
+# Se o CMake não encontrar o Qt automaticamente (comum no Windows):
+cmake -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/mingw_64" -B build
+\end{lstlisting}
+
+O comando gera dois executáveis dentro da pasta \emph{build}: \emph{SpftwareDeCorrosao}\texttt{
+}(console) e \emph{SoftwareCorrosaoGUI} interface gráfica).
+
+Se o Qt não for encontrado, apenas o executável de console é gerado
+e o \emph{CMake} registra um aviso. A pasta \emph{assets} é copiada
+automaticamente para junto do executável da interface gráfica.
+
+No Windows, para distribuir o programa a quem não tem o Qt instalado,
+é preciso copiar também as bibliotecas do Qt para a pasta do executável,
+o que pode ser feito com a ferramenta \emph{windeployqt}, fornecida
+com o Qt. No Visual Studio Code, é possível usar a extensão \emph{CMake
+Tools: Configure}, depois \emph{Build}, escolhendo o alvo desejado.
+
+\subsection{Estrutura do projeto}
+
+A organização das pastas e a relação entre os arquivos e as classes
+estão na Tabela \ref{tab:b565} e \ref{lis:Compila=0000E7=0000E3o}.
+Em resumo, as classes do núcleo de cálculo \emph{(Fluido, AnaliseCorrosao,
+Inibidor, SeletorInibidor, CalculadoraDosagem e SimuladorCorrosao)}
+ficam na raiz do projeto e não dependem do Qt, o que permite reutilizá-las
+em outros programas. O código da interface fica na pasta gui, e a
+pasta assets guarda o logotipo. O arquivo \emph{LICENSE} traz a licença
+do código e o \emph{README\_GUI.md} traz instruções de compilação
+da interface.
+
+\subsection{\label{subsec:Como-estender-o}Como estender o sistema}
+
+Para adicionar um novo inibidor, siga quatro passos:
+\begin{enumerate}
+\item criar em \emph{Inibidor.h} e \emph{Inibidor.cpp }uma classe derivada
+de Inibidor, definindo nome, eficiência e descrição no construtor;
+\item implementar os métodos \emph{Tipo( ) }e \emph{EhAplicavel( );}
+\item incluir o critério de seleção no método \emph{SeletorInibidor::Selecionar(
+)}, na posição de prioridade desejada; e
+\item acrescentar os casos de teste correspondentes.
+\item Como a interface gráfica usa apenas a interface comum da classe \emph{Inibidor},
+o novo inibidor já aparece nos relatórios e gráficos. Há uma exceção:
+o texto explicativo da aba Gráficos escolhe a descrição pelo tipo
+do inibidor, e por isso é preciso acrescentar a descrição do novo
+tipo na função \emph{DescricaoTipoInibidor}, em \emph{gui/MainWindow.cpp}.
+\end{enumerate}
+Para adicionar ou alterar amostras padrão, edite o método \emph{SimuladorCorrosao::AmostrasPadrao(
+)}, que alimenta o console e a lista da interface. Os nomes exibidos
+na lista e os comentários explicativos de cada cenário estão em \emph{gui/MainWindow.cpp
+}e devem ser atualizados em conjunto, para que fiquem coerentes com
+os dados.
+
+Para alterar os parâmetros do modelo, use a Tabela \ref{tab:ParametrosAjustaveis},
+que indica onde cada valor está programado. Depois de qualquer alteração,
+é necessário atualizar a \ref{sec:formulacao-teorica}, o texto da
+aba Material de Apoio e os casos de teste do Capítulo \ref{chap:Ciclos-Construcao-Implementacao}.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Onde estão os parâmetros ajustáveis do modelo\label{tab:ParametrosAjustaveis}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{4.9cm}||>{\raggedright}p{4.3cm}||>{\raggedright}p{6.7cm}|}
+\hline 
+\textbf{Parâmetro} & \textbf{Valor atual} & \textbf{Local no código}\tabularnewline
+\hline 
+\hline 
+Constante b da exponencial de temperatura & $0,02$ & \emph{Fluido::FatorTemperatura }e\emph{ AnaliseCorrosao::CalcularTaxaBaseCorrosao}\tabularnewline
+\hline 
+\hline 
+Limites de severidade & $10$ e $50$ & \emph{AnaliseCorrosao::DeterminarSeveridade}\tabularnewline
+\hline 
+\hline 
+Fatores de severidade $F_{s}$ & 1,0; 1,5; 2,5 & \emph{AnaliseCorrosao::CalcularFatorSeveridade}\tabularnewline
+\hline 
+\hline 
+Limites e fatores de temperatura $F_{T}$ & $40$ e $80{^\circ}C$; $1,0$; $1,3$; $1,8$ & \emph{AnaliseCorrosao::CalcularFatorTemperatura}\tabularnewline
+\hline 
+\hline 
+Limiares e fatores $F_{c}$ & $H{{}_2}S$ > $10$; $CO{{}_2}$ > $20$; $2,0$; $1,5$; $1,0$ & \emph{AnaliseCorrosao::CalcularFatorCorrosivo }e\emph{ DeterminarTipoCorrosao}\tabularnewline
+\hline 
+\hline 
+Critérios e eficiências dos inibidores & \ref{tab:7.4} & \emph{Inibidor.cpp (construtores, EhAplicavel }e\emph{ Selecionar)}\tabularnewline
+\hline 
+\hline 
+Constante empírica $K$ & $0,1$ & \emph{CalculadoraDosagem.h (constanteEmpirica)}\tabularnewline
+\hline 
+\hline 
+Fator de vazão & $1+vaz\tilde{a}o/1000$ & \emph{CalculadoraDosagem::FatorDeVazao}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Ao alterar um limiar de seleção, lembre-se de que ele aparece em dois
+lugares, no método \emph{EhAplicavel( ) }da classe do inibidor e no
+método \emph{Selecionar( )}\texttt{ }(\ref{sec:ciclo-3-inibidores-e-selecao}),
+e que ambos devem ser atualizados.
+
+\section{Licença}
+
+O código do projeto é distribuído como software livre, de acordo com
+as normas da disciplina, sob a licença \emph{MIT}, cujo texto integral
+está no arquivo\emph{ LICENSE} na pasta do projeto. Essa licença permite
+usar, copiar, modificar e distribuir o código, inclusive para fins
+didáticos, desde que o aviso de direitos autorais e o texto da licença
+sejam mantidos nas cópias.

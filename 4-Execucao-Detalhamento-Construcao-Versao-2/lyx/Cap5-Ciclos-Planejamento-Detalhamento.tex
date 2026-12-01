@@ -1,0 +1,151 @@
+
+\chapter{Ciclos de Planejamento/Detalhamento\index{Ciclos de Planejamento/Detalhamento}
+\label{chap:Ciclos-Planejamento-Detalhamento}}
+
+Neste capítulo apresentam-se o planejamento e o detalhamento dos ciclos
+de desenvolvimento, ou seja, as características (\emph{features})
+a serem implementadas em cada ciclo, os critérios de aceite e as etapas
+de execução do projeto.
+
+\section{Planejamento dos ciclos de desenvolvimento\label{sec:planejamento-dos-ciclos-de-desenvolvimento}}
+
+A elaboração do software decorreu em cinco ciclos, cujas fases foram
+estruturadas em função das relações de interdependência entre os módulos
+e o progresso alcançado nos recursos. Em cada ciclo, foram desenvolvidos
+trabalhos de codificação e testes, de modo que pudesse ser implementado
+o racional do sistema, partindo da especificação do líquido, passando
+pela integração e geração do ambiente gráfico, até a exibição dos
+resultados.
+
+A Tabela \ref{tab:6.1} apresenta a lista de características (\emph{features}) implementadas
+em cada ciclo, com as classes e os requisitos associados.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Planejamento dos ciclos de desenvolvimento\label{tab:6.1}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{1.5cm}||p{7.8cm}||p{3.2cm}||>{\centering}p{1.5cm}|}
+\hline 
+\textbf{Ciclo} & \textbf{Escopo} & \textbf{Classes} & \textbf{Requisitos}\tabularnewline
+\hline 
+\hline 
+1 & Implementação e validação dos parâmetros do fluido & \emph{Fluido} & RF01, RF02\tabularnewline
+\hline 
+\hline 
+2 & Implementação da análise de corrosão, incluindo taxa, tipo, severidade
+e fatores de correção & \emph{AnaliseCorrosao} & RF03 a RF05\tabularnewline
+\hline 
+\hline 
+3 & Implementação da hierarquia de inibidores e das regras de seleção & \emph{Inibidor, subclasses }e\emph{ SeletorInibidor} & RF06\tabularnewline
+\hline 
+\hline 
+4 & Implementação do cálculo da dosagem e dos fatores associados & \emph{CalculadoraDosagem} & RF07\tabularnewline
+\hline 
+\hline 
+5 & Integração dos componentes, desenvolvimento da interface gráfica,
+apresentação dos resultados, testes e documentação & \emph{SimuladorCorrosao, MainWindow, GraficoResultados e demais classes} & RF08 a RF11\tabularnewline
+\hline 
+\hline 
+6 & Desenvolvimento da interface gráfica com o Qt 6 e do painel de gráficos,
+testes finais e documentação & \emph{MainWindow e GraficoResultados} & RF08, RF09\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+
+\section{Detalhamento dos ciclos\label{sec:detalhamento-dos-ciclos}}
+
+Cada ciclo tem critérios de aceitação para verificar se as funções
+realizadas estão de acordo com o que foi esperado. A avaliação é feita
+pelos resultados dos cálculos, as respostas dadas para as entradas
+inválidas, a escolha dos inibidores e a comunicação entre as partes.
+Na Tabela \ref{tab:6.2} estão os critérios de verificação para cada
+fase.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Critérios de aceite por ciclo\label{tab:6.2}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|>{\centering}p{1.7cm}||p{7.2cm}||p{6.6cm}|}
+\hline 
+\textbf{Ciclo} & \textbf{Critério de aceite} & \textbf{Verificação}\tabularnewline
+\hline 
+\hline 
+1 & Os parâmetros válidos são aceitos e os inválidos são identificados
+pelo mecanismo de validação. & Testes de validação dos parâmetros do fluido.\tabularnewline
+\hline 
+\hline 
+2 & A taxa, o tipo e a severidade da corrosão são determinados conforme
+as regras implementadas. & Comparação dos resultados com cálculos de referência para os cenários
+definidos.\tabularnewline
+\hline 
+\hline 
+3 & O inibidor selecionado corresponde à ordem e aos critérios estabelecidos
+no código. & Testes dos critérios de seleção para diferentes condições do fluido.\tabularnewline
+\hline 
+\hline 
+4 & A dosagem é calculada conforme a expressão implementada, e uma eficiência
+menor ou igual a zero provoca uma exceção. & Comparação com cálculos de referência e teste de eficiência inválida.\tabularnewline
+\hline 
+\hline 
+5 & O fluxo integrado permite executar simulações, apresentar os resultados
+e visualizar os gráficos pela interface gráfica. & Testes de integração e inspeção do funcionamento da aplicação.\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026).
+\end{table}
+
+Com base nestes critérios, a verificação das funcionalidades pode
+ser feita à medida que o sistema vai se desenvolvendo. Os testes de
+integração servem para verificar se as classes estão se comunicando
+corretamente e se o fluxo todo está sendo executado, e os cálculos
+de referência servem para comparar os resultados obtidos e verificar
+se a aritmética está consistente. No entanto, é importante lembrar
+que a validação dos resultados numéricos não serve para substituir
+a avaliação da adequação física do modelo de corrosão e da expressão
+de dosagem.
+
+\section{Etapas de execução do projeto\label{sec:etapas-de-execucao-do-projeto}}
+
+A Tabela \ref{tab:6.3} apresenta as etapas de execução do projeto,
+com as atividades previstas e os resultados esperados.
+
+\begin{table}[H]
+\begin{centering}
+\caption{Cronograma de entregas do TCC\label{tab:6.3}}
+\par\end{centering}
+\begin{centering}
+\begin{tabular}{|p{3cm}||p{7.7cm}||p{4.8cm}||p{4.8cm}|}
+\hline 
+\textbf{Etapa} & \textbf{Atividades previstas} & \textbf{Resultado esperado} & \textbf{Período (mês/ano)}\tabularnewline
+\hline 
+\hline 
+1. Planejamento e detalhamento & Definição dos requisitos, arquitetura, diagramas UML e critérios de
+aceite. & Estrutura do projeto documentada. & \textcolor{red}{03/2026 a 05/2026}\tabularnewline
+\hline 
+\hline 
+2. Implementação do modelo & Desenvolvimento das classes Fluido e AnaliseCorrosao, incluindo validação
+e cálculos. & Modelo de dados e análise de corrosão implementados. & \textcolor{red}{05/2026 a 08/2026}\tabularnewline
+\hline 
+\hline 
+3. Seleção e dosagem & Implementação das classes de inibidores, das regras de seleção e do
+cálculo da dosagem. & Funcionalidades de seleção e cálculo implementadas. & \textcolor{red}{08/2026}\tabularnewline
+\hline 
+\hline 
+4. Integração e interface gráfica & Integração das classes, desenvolvimento da interface com Qt 6 e apresentação
+gráfica dos resultados. & Aplicação integrada e utilizável. & \textcolor{red}{09/2026}\tabularnewline
+\hline 
+\hline 
+5. Testes e documentação & Verificação dos requisitos, correção de falhas e finalização da documentação
+técnica. & Versão final do software e documentação do projeto. & \textcolor{red}{09/2026 a 12/2026}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\centering{}Fonte: Formulário 1 do TCC 2 (2026).
+\end{table}
+

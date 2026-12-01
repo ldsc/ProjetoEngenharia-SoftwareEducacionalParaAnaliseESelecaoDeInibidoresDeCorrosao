@@ -1,0 +1,386 @@
+
+\chapter{Conclusões\label{chap:Conclusoes}}
+
+\lhead{\thechapter \space - Conclusões}  
+
+\section{Conclusões\label{sec:conclusoes}}
+
+\subsection*{Sobre os objetivos}
+
+Nosso objetivo geral era ``criar um programa educacional para análise
+e escolha de inibidores de corrosão, que pudesse incorporar propriedades
+físico-químicas dos fluidos e condições operacionais de sistemas de
+extração de petróleo para avaliar a velocidade de corrosão do ambiente,
+definir sua gravidade, sugerir uma categoria de inibidor apropriada
+ao contexto e prever uma dose caso necessário, exibindo os resultados
+de maneira numérica e visual ao usuário''. Este objetivo foi atendido,
+tem-se agora uma ferramenta computacional leve e rápida para uso em
+sala de aula ou em casa por alunos da disciplina de Fundamentos de
+Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+
+Os objetivos específicos são discutidos a seguir.\begin{itemize}
+\item Reexaminar os princípios da corrosão, os ambientes corrosivos da extração
+de petróleo e os modos de atuação dos inibidores que servem de base
+para o modelo computacional;
+
+O primeiro objetivo foi atingido nos Capítulos \ref{cha:Introdu=0000E7=0000E3o}
+e \ref{chap:Elaboracao}. Na análise de domínio, foram reunidos os
+mecanismos de corrosão, os ambientes comuns de produção de petróleo,
+os métodos de mitigação e as classes de inibidores. Na formulação
+teórica, esses conceitos foram traduzidos em equações para a taxa
+de corrosão, os fatores de correção, a eficiência do inibidor e a
+dosagem. As premissas e os limites do modelo foram explicitados na
+Seção \ref{subsec:premissas-e-limitacoes-do-modelo}, de forma que
+o estudante sabe o que a ferramenta representa e o que ela não representa.
+\item Identificar os requisitos do sistema e mapeá-lo em UML (diagramas
+de casos de uso, pacotes, classes, sequência, estados e atividades);
+
+O segundo objetivo foi cumprido com a especificação de dez requisitos
+funcionais, sete requisitos não funcionais e quatro casos de uso (Capítulo
+\ref{chap:Concep=0000E7=0000E3o}), e com a modelagem em UML apresentada
+nos Capítulos \ref{chap:Elaboracao} a \ref{chap:Projeto-do-Sistema}:
+diagramas de pacotes, de classes, de sequência, de comunicação, de
+máquina de estados e de atividades. A estruturação em cinco pacotes
+(Aplicação, Visualização, Dosagem, Inibidores e Modelo) separou a
+coordenação da execução, a apresentação, o cálculo e as regras de
+seleção, e serviu de orientação para a implementação.
+\item Codificar em C++ os componentes de salvamento e verificação dos dados
+do fluido, avaliação de corrosão, escolha do inibidor, cálculo da
+dose e produção de gráficos e resultados;
+\item Organizar o código por herança e polimorfismo, de forma que novas
+classes de inibidores possam ser adicionadas futuramente sem reescrever
+o programa;
+
+Os terceiro e quarto objetivos foram atingidos nos Capítulos \ref{chap:Ciclos-Planejamento-Detalhamento}
+e \ref{chap:Ciclos-Construcao-Implementacao}. O desenvolvimento ocorreu
+em cinco ciclos, ordenados pela dependência entre as classes, e cada
+ciclo foi verificado quanto aos critérios de aceite (Tabela \ref{tab:7.6}).
+O núcleo de cálculo, composto pelas classes \emph{Fluido, AnaliseCorrosao,
+SeletorInibidor }e\emph{ CalculadoraDosagem}, não depende da biblioteca
+gráfica e é utilizado tanto pela versão de console quanto pela interface
+em Qt, que contém cinco abas e um painel de gráficos. A hierarquia
+de inibidores, com a classe abstrata Inibidor e quatro classes derivadas,
+torna o uso de polimorfismo concreto: a interface gráfica interage
+com qualquer inibidor através da interface comum. É importante registrar
+que a inclusão de um novo tipo requer, além da nova classe, a inserção
+do seu critério no SeletorInibidor, como descrito na Seção \ref{subsec:extensibilidade}.
+\item Validar o programa através de cenários de teste, comparando as saídas
+com cálculos independentes e com as tendências relatadas na literatura;
+
+O quinto objetivo, a validação, foi atingido através de três tipos
+de verificação (Capítulo \ref{chap:Teste}). Os 16 testes unitários
+de valores de fronteira foram aprovados, o que confirma o tratamento
+correto dos limiares de severidade, temperatura, salinidade e acidez.
+Nos sete cenários de validação, a saída do programa foi idêntica ao
+cálculo manual independente, com diferença de 0,00 \% em todas as
+doses, e o tipo de corrosão, a severidade e o inibidor selecionado
+foram os esperados, com cobertura de todos os ramos da árvore de seleção.
+O programa também rejeitou entradas fora das faixas, com mensagem
+de erro, sem interromper a execução. Além disso, o comportamento do
+modelo foi consistente com as tendências da literatura: a taxa de
+corrosão cresce com o CO\textsubscript{2} e com a temperatura e diminui
+com o aumento do pH, o H\textsubscript{2}S determina a classe específica
+de inibidor, e a dose aumenta com a severidade e com a vazão. É importante
+diferenciar o alcance dessa validação: a concordância com o cálculo
+manual comprova que o código implementa corretamente as equações propostas,
+mas não comprova que as equações representem a corrosão real, o que
+exigiria dados experimentais. Por isso, o trabalho se situa no nível
+de maturidade TRL 3 a 4, como previsto na Seção \ref{sec:maturidade-tecnologica-e-comercial-pretendida}.
+\item Associar o uso do programa ao conteúdo da disciplina Fundamentos de
+Corrosão Aplicada à Indústria do Petróleo (LEP01550), sugerindo cenários
+para aulas e exercícios.
+
+O sexto objetivo foi atingido pela documentação do Capítulo \ref{chap:Documentacao-Desenvolvedor},
+que reúne o manual do usuário, cinco exercícios propostos para sala
+de aula (efeito do CO\textsubscript{2}, do pH, da temperatura, da
+presença de H\textsubscript{2}S e da vazão), a aba de material de
+apoio com o resumo das fórmulas e as instruções de compilação e extensão
+do código, que é distribuído como software livre sob a licença MIT.
+É importante notar, porém, que a utilidade pedagógica do programa
+não foi avaliada com estudantes e docentes, de modo que o ganho de
+aprendizagem permanece uma hipótese a ser testada.
+\end{itemize}
+As limitações do estudo derivam, essencialmente, da essência do modelo
+e devem ser tidas em conta na análise dos resultados (Seções \ref{subsec:premissas-e-limitacoes-do-modelo}
+e \ref{sec:analise-dos-resultados-e-limitacoes}):
+\begin{itemize}
+\item A taxa de corrosão é relativa (adimensional) e a constante $K$, os
+parâmetros e as eficiências dos inibidores não foram calibrados empiricamente;
+por isso, as concentrações nos cenários mais severos atingem milhares
+de ppm, acima das concentrações comumente usadas no campo, devendo
+ser interpretadas como indicadores relativos entre os cenários, não
+como uma sugestão de concentração;
+\item O $H{{}_2}S$ não tem uma variável específica na equação da taxa de
+corrosão, atuando somente pelo parâmetro corrosivo e pela escolha
+do inibidor, e, para $pH$ superior ou igual a 7, a taxa e a concentração
+são nulas;
+\item A pressão é verificada e mostrada, mas não afeta os cálculos, e os
+parâmetros estabelecidos por faixas fazem a concentração mudar de
+maneira repentina nos limites;
+\item A corrosão local, a corrosão por tensão, a microbiológica e a erosão-corrosão
+não são modeladas, e o aplicativo escolhe uma categoria de inibidor,
+não um produto comercial;
+\item Os gráficos mostram um cenário de cada vez, e o perfil em relação
+à profundidade do poço e a exportação de relatórios não foram realizados
+(Seção \ref{subsec:escopo-implementado-e-limitacoes-do-cicl}).
+\end{itemize}
+Em síntese, o software atinge o objetivo proposto: reunir em uma única
+área os conhecimentos sobre corrosão, as propriedades do fluido e
+a escolha e concentração de inibidores, permitindo que o aluno mude
+um parâmetro de cada vez e veja o impacto em cada resposta do modelo.
+O principal valor reside na integração desses assuntos em uma ferramenta
+de código aberto, modular e documentada, e não na exatidão preditiva,
+que não é um dos objetivos do projeto. A estrutura escolhida deixa
+o sistema pronto, como nas sugestões feitas na Seção \ref{sec:sugestoes-trabalhos-futuros}.
+
+\subsection{Sobre o processo de desenvolvimento}
+\begin{itemize}
+\item Visão de Engenharia e Integração de Disciplinas
+\end{itemize}
+Diferentemente das disciplinas teóricas do curso, em que os problemas
+costumam ser fechados e ter uma resposta única, este trabalho partiu
+de um problema aberto: oferecer aos alunos da disciplina LEP01550
+uma ferramenta que relacione as condições do fluido com a seleção
+e a dosagem de inibidores. Para isso, foi necessário definir premissas,
+escolher modelos simplificados, lidar com incertezas e, ao final,
+entregar um produto funcional, testado e documentado. Essa é também
+a principal diferença entre um projeto de engenharia e uma monografia:
+enquanto a monografia busca responder a uma pergunta científica, o
+projeto de engenharia percorre um ciclo completo, com início, meio
+e fim (concepção, elaboração, análise, projeto, implementação, testes
+e documentação), e o seu resultado é um produto que pode ser usado,
+avaliado e mantido por outras pessoas.
+
+O projeto também exigiu a integração de duas áreas distintas. Os fenômenos
+físico-químicos estudados na disciplina de corrosão (o efeito do $CO{{}_2}$,
+do $H{{}_2}S$, do $pH$, da salinidade e da temperatura) e os critérios
+de seleção de inibidores precisaram ser traduzidos em equações, faixas
+de decisão e regras implementadas em classes C++. Nesse processo,
+a definição clara do escopo e das limitações do modelo (taxa de corrosão
+relativa, constantes não calibradas e nível de maturidade TRL 3 a
+4) foi essencial para viabilizar a entrega dentro do prazo, sem perder
+o valor didático da solução. O desenvolvimento foi desafiador, principalmente
+por exigir o domínio simultâneo do conteúdo de corrosão, da modelagem
+orientada a objetos, da linguagem C++ e da construção da interface
+gráfica, que foi a etapa mais longa do projeto.\begin{itemize}
+\item 
+\item Modelagem, Arquitetura e Desenvolvimento
+\end{itemize}
+A especificação dos requisitos e a modelagem em UML, realizadas antes
+da codificação, permitiram pensar e projetar a solução antes de programar.
+Os diagramas de casos de uso, de pacotes e de classes definiram as
+responsabilidades de cada classe, e os diagramas de sequência, de
+estados e de atividades anteciparam o fluxo de execução e os casos
+de erro, o que reduziu o retrabalho durante a implementação. Além
+do efeito sobre o software, a modelagem desenvolveu a capacidade de
+representar um sistema em diferentes níveis de abstração e de comunicar
+decisões de projeto de forma padronizada.
+
+Os princípios da programação orientada a objetos trouxeram benefícios
+práticos ao sistema. O encapsulamento concentrou a validação dos dados
+na classe \texttt{Fluido}; a herança e o polimorfismo, na hierarquia
+de inibidores, permitem tratar qualquer inibidor pela interface comum;
+e a separação entre o núcleo de cálculo e a interface gráfica fez
+com que as versões em modo terminal e em Qt utilizassem exatamente
+as mesmas classes. Essa organização facilita a manutenção do código
+e a inclusão de novas funcionalidades, como as sugeridas na Seção
+\ref{sec:sugestoes-trabalhos-futuros}.
+
+A verificação e a validação deram confiabilidade ao software dentro
+do seu propósito. Os testes de valores de fronteira, a comparação
+com cálculos manuais independentes e a análise das tendências da literatura
+mostraram que o programa implementa corretamente o modelo proposto,
+ainda que, sem dados experimentais, não seja possível afirmar que
+o modelo represente a corrosão real.
+
+Na interface gráfica, buscou-se adequar a apresentação ao público-alvo:
+as três formas de entrada de dados (formulário, amostras padrão e
+modo perguntas), a indicação das faixas típicas de cada parâmetro,
+o painel de gráficos e a aba de material de apoio foram pensados para
+que o estudante explore os cenários e relacione os resultados ao conteúdo
+da disciplina. A avaliação dessa usabilidade com estudantes e docentes,
+entretanto, ainda precisa ser realizada.
+\begin{itemize}
+\item Ferramentas, Documentação e Processo de Trabalho
+\end{itemize}
+A documentação técnica (manual do desenvolvedor, manual do usuário,
+exercícios propostos e diagramas mantidos como código no PlantUML)
+é o que transforma o programa em um produto reutilizável. Ela registra
+as decisões tomadas e permite que outros alunos compreendam, modifiquem
+e estendam o software, distribuído como código aberto. Assim, engenhar
+não se limita a fazer o programa funcionar: inclui deixar rastreabilidade
+e condições para que o trabalho tenha continuidade.
+
+Entre as maiores dificuldades enfrentadas estiveram a configuração
+do ambiente de desenvolvimento (compilador MinGW-w64, CMake e Visual
+Studio Code no Windows), a integração da biblioteca Qt ao projeto,
+o tratamento da codificação de caracteres no terminal e o uso do LyX
+para a redação de um documento técnico extenso. O uso dessas ferramentas,
+inicialmente um desafio, contribuiu para a autonomia técnica e para
+a adaptação a um fluxo de trabalho próximo ao profissional.
+\begin{itemize}
+\item Produto final
+\end{itemize}
+O produto final reúne o software, nas versões em modo terminal e com
+interface gráfica, e este documento, que funciona como manual técnico-científico
+e inclui o manual do usuário. O programa recebe sete parâmetros do
+fluido (pH, CO\textsubscript{2}, H\textsubscript{2}S, salinidade,
+temperatura, pressão e vazão), valida os dados, estima a taxa de corrosão,
+classifica o tipo e a severidade, escolhe a classe de inibidor, estima
+a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
+O manual do usuário apresenta as instruções de instalação e de uso,
+de modo que pessoas sem experiência em programação consigam executar
+o software. O resultado é considerado satisfatório e pode ser apresentado
+como exemplo de um projeto completo de engenharia, inclusive em processos
+seletivos.
+\begin{itemize}
+\item Competências, Habilidades e Formação Profissional
+\end{itemize}
+Ao conduzir um projeto completo do início ao fim, foram desenvolvidas
+competências técnicas, como a modelagem de sistemas em UML, a programação
+orientada a objetos em C++, a construção de interfaces gráficas e
+a tradução de fenômenos físico-químicos em modelos computacionais,
+e competências comportamentais, como planejamento, autogestão do tempo,
+resolução de problemas e pensamento sistêmico. A experiência mostrou,
+na prática, o que significa engenhar uma solução: definir um problema,
+tomar decisões sob restrições de tempo e de conhecimento, verificar
+o resultado e documentá-lo para outras pessoas. Por isso, o trabalho
+representa uma etapa importante na formação da autora como futura
+engenheira.
+
+
+\section{Sugestões para trabalhos futuros\label{sec:sugestoes-trabalhos-futuros}}
+
+Alguns objetivos específicos não foram plenamente atingidos e, ao
+longo do processo, várias ideias surgiram mas não foram implementadas
+em função do tempo. Apresenta-se a seguir uma séria de sugestões para
+trabalhos a serem desenvolvidos por outros colegas, alunos do curso.
+\selectlanguage{portuges}%
+
+\subsection{Aprimoramento dos Modelos Físico-Químicos e de Corrosão}
+\begin{itemize}
+\item \textbf{Adoção do modelo completo de De Waard e Milliams:} substituir
+a expressão didática simplificada da taxa de corrosão base pela equação
+clássica de De Waard e Milliams, relacionando o logaritmo da taxa
+de corrosão ao inverso da temperatura absoluta e à pressão parcial
+de $\text{CO}_{2}$ \cite{corrosao-DeWaardMilliams1975,corrosao-Nesic2007}.
+\item \textbf{Cálculo físico da pressão parcial e solubilidade de gases:}
+substituir a entrada direta de $\text{CO}_{2}$ em ppm (e a multiplicação
+direta $\text{CO}_{2}\times\text{pressão}$) pelo cálculo rigoroso
+da pressão parcial a partir da fração molar na fase gasosa ($P_{\text{CO}_{2}}=y_{\text{CO}_{2}}\cdot P$)
+e da concentração dissolvida via Lei de Henry, fazendo com que a pressão
+total passe a influenciar efetivamente os cálculos.
+\item \textbf{Inclusão de efeito quantitativo do $\text{H}_{2}\text{S}$
+e formação de filmes protetores:} incorporar um termo cinético específico
+para a atuação do $\text{H}_{2}\text{S}$ na taxa de corrosão, além
+de modelar a formação e a estabilidade de camadas protetoras de carbonato
+de ferro ($\text{FeCO}_{3}$) e sulfeto de ferro ($\text{FeS}$) em
+temperaturas elevadas.
+\item \textbf{Modelagem do regime de escoamento:} substituir o fator de
+vazão linear ($F_{q}=1+Q/1000$) por modelos hidrodinâmicos que considerem
+o diâmetro da tubulação, o número de Reynolds, a tensão de cisalhamento
+na parede (regimes laminar e turbulento) e a velocidade erosional
+(API RP 14E).
+\item \textbf{Inclusão de mecanismos de corrosão localizada:} expandir o
+núcleo de cálculo (atualmente restrito à corrosão uniforme) para prever
+riscos de corrosão por pites (considerando o efeito da concentração
+de íons cloreto e salinidade na quebra do filme passivo), corrosão
+sob tensão (SSC/HIC), erosão-corrosão e corrosão microbiológica.
+\item \textbf{Diferenciação de materiais e equipamentos:} permitir que o
+usuário selecione diferentes ligas metálicas (além do aço carbono
+padrão, como aços inoxidáveis martensíticos, ligas de níquel e titânio)
+e geometrias ou equipamentos específicos (colunas de produção, dutos,
+válvulas, flanges e equipamentos submarinos)Evolução da Seleção, Eficiência
+e Dosagem de Inibidores
+\item \textbf{Modelagem da eficiência via isotermas de adsorção:} substituir
+o valor fixo de eficiência ($\eta$) atribuído a cada classe pela
+variação dinâmica da eficiência em função da concentração do inibidor,
+utilizando a isoterma de adsorção de Langmuir ($\theta=\frac{KC}{1+KC}$)
+ou as isotermas de Temkin e Frumkin.
+\item \textbf{Calibração empírica e ajuste de fatores:} calibrar a constante
+empírica $K$, os limiares de transição e os fatores de correção ($F_{s}$,
+$F_{T}$, $F_{c}$) com dados laboratoriais ou de campo, suavizando
+as descontinuidades entre faixas e tornando os valores de dosagem
+(em ppm) quantitativamente aplicáveis à prática industrial.
+\item \textbf{Novas classes de inibidores e sinergia (combinações):} adicionar
+suporte a inibidores verdes, renováveis e biodegradáveis (aminoácidos,
+biopolímeros e extratos vegetais), além de permitir a recomendação
+combinada de inibidores quando coexistirem múltiplos mecanismos agressivos
+(como $\text{CO}_{2}$, $\text{H}_{2}\text{S}$ e alta salinidade
+simultaneamente).
+\item \textbf{Banco de dados de produtos comerciais:} implementar um repositório
+consultável (CSV, JSON ou SQLite) contendo formulações comerciais
+reais, suas faixas de temperatura e pressão suportadas, compatibilidade
+química e curvas de eficiência.
+\item \textbf{Outros métodos de controle e mitigação:} expandir o escopo
+do software para incluir módulos introdutórios de seleção de materiais,
+revestimentos e dimensionamento básico de proteção catódica, permitindo
+comparar estratégias complementares de mitigação.
+\end{itemize}
+
+\subsection{Melhorias na Arquitetura de Software e Qualidade de Código}
+\begin{itemize}
+\item \textbf{Substituição de }\textbf{\textit{strings}}\textbf{ por tipos
+enumerados (}\texttt{\textbf{enum class}}\textbf{):} refatorar a classificação
+de severidade e tipo de corrosão na classe \texttt{AnaliseCorrosao},
+trocando comparações textuais sensíveis a acentuação e grafia (como
+\texttt{"Baixa"} ou \texttt{"Média"}) por tipos enumerados, aumentando
+a segurança de tipos e evitando erros em futuras manutenções.
+\item \textbf{Correção da ordem de validação nos métodos modificadores (}\textbf{\textit{setters}}\textbf{):}
+ajustar os métodos \texttt{DefinirPH()}, \texttt{DefinirCO2()} e correlatos
+da classe \texttt{Fluido} para que validem o novo valor antes de alterar
+o estado interno do objeto, garantindo invariância e segurança forte
+contra exceções.
+\item \textbf{Revisão do fluxo de tratamento de erros:} aprimorar a estratégia
+de exceções para diferenciar erros de entrada do usuário de falhas
+internas de processamento, oferecendo recuperação guiada na interface
+sem depender exclusivamente do encerramento ou descarte do objeto.
+\item \textbf{Parametrização externa das regras de negócio:} centralizar
+os limiares de decisão (como os limites de severidade 10 e 50, os
+cortes de $\text{H}_{2}\text{S}$ e $\text{CO}_{2}$ e as constantes
+empíricas) em um arquivo de configuração ou aba administrativa, permitindo
+que o docente ajuste o nível de dificuldade dos exercícios sem recompilar
+o código.
+\item \textbf{Automação da suíte de testes unitários:} integrar um \textit{framework}
+de testes automatizados (como GoogleTest ou Catch2) ao \texttt{CMakeLists.txt}
+para executar continuamente os testes de valores de fronteira a cada
+alteração no código.
+\item \textbf{Automação e padronização dos diagramas UML:} manter os arquivos-fonte
+\texttt{.pml} (PlantUML) versionados no repositório com diretivas
+de alta resolução (\texttt{skinparam dpi 300}) integradas ao fluxo
+de geração da documentação.
+\end{itemize}
+
+\subsection{Interface Gráfica, Usabilidade e Aplicação Pedagógica}
+\begin{itemize}
+\item \textbf{Comparação simultânea de múltiplos cenários e análise de sensibilidade:}
+permitir sobrepor curvas de diferentes cenários no mesmo gráfico e
+gerar curvas paramétricas automáticas, mostrando a variação da taxa
+de corrosão e da dosagem em função da temperatura ou do $\text{pH}$.
+\item \textbf{Simulação de perfil ao longo da profundidade do poço:} implementar
+a variação acoplada de pressão e temperatura em função da profundidade
+(já prevista na concepção do UC-01), exibindo o perfil de corrosividade
+e a necessidade de inibição desde o fundo até a cabeça do poço.
+\item \textbf{Exportação de relatórios e histórico de simulações:} adicionar
+funcionalidade para exportar os dados de entrada, resultados numéricos
+e gráficos em formatos padronizados (PDF, CSV ou planilhas) para entrega
+de listas de exercícios e relatórios de aula.
+\selectlanguage{brazil}%
+\item \textbf{Integração com inteligência artificial:} vincular o software
+a um assistente de IA abastecido com a apostila da disciplina e com
+livros da área, permitindo que o aluno envie perguntas pela própria
+interface; a aba Modo Perguntas poderia se comunicar com esse assistente
+em um modo de aprendizado guiado.
+\item \textbf{Material de apoio externo e acesso à apostila:} transformar
+a aba Material de Apoio em um arquivo HTML importado pelo programa
+(que pode ser escrito em Org-mode e exportado para HTML), de modo
+que o conteúdo seja atualizado sem recompilar o software, e incluir
+na interface um botão para abrir a apostila da disciplina.
+\selectlanguage{portuges}%
+\item \textbf{Avaliação pedagógica em sala de aula:} aplicar o software
+em turmas reais da disciplina \textit{Fundamentos de Corrosão Aplicada
+à Indústria do Petróleo (LEP01550)}, realizando avaliações diagnósticas
+antes e depois do uso para mensurar quantitativamente o ganho de aprendizagem
+e coletar retorno de usabilidade de alunos e docentes.\selectlanguage{brazil}%
+\end{itemize}
+

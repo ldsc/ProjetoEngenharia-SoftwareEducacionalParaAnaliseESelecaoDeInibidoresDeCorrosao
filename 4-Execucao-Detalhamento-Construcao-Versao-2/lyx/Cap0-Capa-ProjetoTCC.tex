@@ -1,0 +1,387 @@
+\definecolor{brown}{rgb}{0.59, 0.29, 0.0}
+\definecolor{lightgray}{rgb}{0.8,0.8,0.8} 
+\definecolor{myred1}{rgb}{0.75,0.0,0} 
+\definecolor{myred2}{rgb}{0.9,0.0,0} 
+\definecolor{mygreen1}{rgb}{0,0.7,0} 
+\definecolor{mygreen2}{rgb}{0,0.9,0} 
+\definecolor{myblue1}{rgb}{0,0,0.7} 
+\definecolor{myblue2}{rgb}{0,0,0.9}
+\definecolor{mygray1}{rgb}{0.5,0.5,0.5} 
+\definecolor{mygray2}{rgb}{0.7,0.7,0.7} 
+\definecolor{mymauve}{rgb}{0.58,0,0.82}\lstdefinestyle{C++}{
+% tipo de bordas
+frame=lines,
+% tamanho da fonte e tipo de fonte
+basicstyle=\small\ttfamily,
+% linguagem
+language=[ISO]C++,
+% numeração
+numbers=left, 
+numberstyle=\tiny, 
+stepnumber=1, 
+numbersep=1pt, 
+firstnumber=1, 
+% formatação
+breakatwhitespace=false,
+breaklines=true,
+extendedchars=true,
+% cores
+backgroundcolor=\color{white},
+commentstyle=\color{lightgray}, 
+keywordstyle=\color{blue},
+morekeywords={*,...}, 
+stringstyle=\color{mygreen1},
+%
+% Palavras chave BLUE
+emph={ bool, char, char8_t, char16_t, char32_t, wchar_t,short, int, long, long long, float, double, long double, void, const, extern, mutable, register, signed, static, typedef, unsigned, volatile, using, typename, auto, constexpr, decltype, class, enum, struct, union, const_cast, dynamic_cast, reinterpret_cast, static_cast, try, throw, catch, noexcept, delete, new, nullptr, static, const, friend, virtual, operator, namespace, sizeof, template, typename, concept, class,  delete, friend, explicit, this, typeid, private, protected, public, alignas, alignof, asm, concept, consteval, constexpr, constinit export, extern, inline, static_assert, requires, template, typename, mutable,  volatile, co_await, co_return, co_yield, atomic_cancel, atomic_commit, atomic_noexcept, import, module, synchronized,co_await, co_return, co_yield, reflexpr }, 
+emphstyle={\color{blue}},
+%
+% Estruturas de controle e de repeticao RED
+emph={[2] and, and_eq, bitand, bitor, compl, false, not, not_eq, or, or_eq, true, xor, xor_eq, break, case, continue, default, do, else, for, goto, if, return, switch, while  } ,
+emphstyle={[2]\color{red}},
+%
+% Arquivos de inclusao mymauve (note que alguns poderao aparecer com outra cor, ocorre quando nome arquivo igual ao nome da classe)
+emph={[3] algorithm , atomic ,backward ,bits ,bitset ,cassert ,ccomplex ,cctype ,cerrno ,cfenv ,cfloat ,chrono ,cinttypes ,ciso646 ,climits ,clocale ,cmath ,complex ,csetjmp ,csignal ,cstdalign ,cstdarg ,cstdbool ,cstddef ,cstdint ,cstdio ,cstdlib ,cstring ,ctgmath ,ctime ,cwchar ,cwctype ,debug ,decimal ,exception ,ext ,filesystem, fstream ,functional  ,initializer_list ,iomanip ,ios ,iosfwd ,iostream ,istream ,iterator ,limits ,locale ,numeric ,ostream ,profile ,random ,ratio ,regex ,scoped_allocator ,sstream ,stack ,stdexcept  ,streambuf ,system_error ,tr1 ,tr2 ,typeindex ,typeinfo ,type_traits ,utility ,x86_64-redhat-linux ,complex } , 
+emphstyle={[3]\color{green}},
+%
+% Strings VERDE2
+emph={[4] string, string_view, wstring, u16string,u32string } ,
+emphstyle={[4]\color{mygreen2}\bfseries},
+%
+% Containers purple
+emph={[5]  array, vector, deque, forward_list, list, set, multiset, map, multimap, unordered_set, unordered_multiset, unordered_map, unordered_multimap , pair, tuple, basic_string },
+emphstyle={[5]\color{brown}\bfseries},
+%
+%Algoritmos genericos VERMELHO2
+emph={[6]  accumulate, find, max, adjacent_find, find_if, max_element, binary_search, min, count, find_first_of, for_each, min_element, count_if, includes, mismatch, equal, lexicographical_compare, nth_element, equal_range, lower_bound, mismatch, search, search_n, find_end, upper_bound, copy, remove_if, copy_backward, replace, fill, replace_copy, fill_n, replace_copy_if, generate, replace_if, generate_n, reverse, inplace_merge, reverse_copy, iter_swap, rotate,  make_heap, rotate_copy, merge, set_difference, nth_element, next_permutation, set_intersection, set_symmetric_difference, partial_sort, set_union, partial_sort_copy, sort, partition, sort_heap, prev_permutation, stable_partition, push_heap, stable_sort, pop_heap, swap, random_shuffle, swap_ranges, remove, transform, unique, unique_copy, remove_copy, remove_copy_if, all_of, any_of, none_of, find_if_not, copy_if, copy_n, move, move_backward, suffle, is_partitioned, partition_copy, partition_point, is_sorted, is_sorted_until, is_heap, is_heap_until, minmax, minmax_element, is_permutation, iota, uninitialized_copy_n, for_each_n, sample, clamp, reduce, exclusive_scan, inclusive_scan, transform_reduce, transform_exclusive_scan, transform_inclusive_scan, uninitialized_move, uninitialized_move_n, uninitialized_default_construct, uninitialized_default_construct_n, uninitialized_value_construct, uninitialized_value_construct_n, destroy, destroy_at, destroy_n, shift_left, shift_right, compare_3way, lexicographical_compare_3way } ,
+emphstyle={[6]\color{olive}},
+%
+% Processamento Paralelo Orange/laranja
+emph={[7] thread, yield, get_id, sleep_for, sleep_until, thread_local, memory, mutex, parallel, mutex, timed_mutex, recursive_mutex, shared_mutex, shared_timed_mutex, lock_guard, scoped_lock, unique_lock, shared_lock, defer_lock_t, try_to_lock_t, adopt_lock_t, try_lock, lock, once_flag, call_once, condition_variable, condition_variable_any, notify_all_at_thread_exit, cv_status, promise, packaged_task, future, shared_future, async, launch, future_status, future_error, future_category, future_errc, hardware_destructive_interference_size, hardware_constructive_interference_size  } ,
+emphstyle={[7]\color{mymauve}},
+}
+
+\lstdefinestyle{iC++}{ style=C++,
+numbers=none, 
+backgroundcolor=\color{white},
+}\lstdefinestyle{out} {frame=lines,numbers=none, caption=, language=, breaklines=true, backgroundcolor=\color{azulclaro}, extendedchars=true, basicstyle=\footnotesize\ttfamily}
+
+\lstdefinestyle{italico} {frame=lines,numbers=none, caption=, language=, breaklines=true, backgroundcolor=\color[rgb]{1,.87,0}, extendedchars=true, basicstyle=\footnotesize\ttfamily}
+
+\lstdefinestyle{Gnuplot} {caption=,language=Gnuplot,breaklines=true,backgroundcolor=\color{azulclaro},extendedchars=true,basicstyle=\footnotesize\ttfamily}
+
+\lstdefinestyle{Bash} {caption=,language=bash,numbers=none,breaklines=true,backgroundcolor=\color[rgb]{1,.87,0},extendedchars=true,basicstyle=\footnotesize\ttfamily}\lstdefinestyle{bash} {caption=,language=bash,numbers=none,breaklines=true,backgroundcolor=\color[rgb]{1,.87,0},extendedchars=true,basicstyle=\footnotesize\ttfamily}
+
+\lstdefinestyle{make} {caption=,language=make,breaklines=true,backgroundcolor=\color{azulclaro},extendedchars=true,basicstyle=\footnotesize\ttfamily}
+
+\begin{center}
+{\large\thispagestyle{empty}}{\large\par}
+\par\end{center}
+
+\begin{center}
+{\large UNIVERSIDADE ESTADUAL DO NORTE FLUMINENSE DARCY RIBEIRO}\\
+{\large LABORATÓRIO DE ENGENHARIA E EXPLORAÇÃO DE PETRÓLEO}{\large\par}
+\par\end{center}
+
+\begin{center}
+{\large}{\large\par}
+\par\end{center}
+
+\vspace{5cm}
+
+\begin{center}
+{\large PROJETO ENGENHARIA}\\
+{\large DESENVOLVIMENTO DO SOFTWARE }\\
+{\large SOFTWARE EDUCACIONAL PARA ANÁLISE E SELEÇÃO DE INIBIDORES DE
+CORROSÃO}\\
+{\large TRABALHO DE CONCLUSÃO DE CURSO}{\large\par}
+\par\end{center}
+
+\vspace{5cm}
+
+\begin{center}
+{\large Laysla Nicoli Pereira da Rocha}\\
+{\large\par}
+\par\end{center}
+
+\vspace{5cm}
+
+\begin{center}
+{\large MACAÉ - RJ}\\
+{\large Dezembro - 2026}{\large\par}
+\par\end{center}
+
+\newpage{}
+
+\begin{center}
+\par\end{center}
+
+\begin{center}
+{\large\thispagestyle{empty} }{\large\par}
+\par\end{center}
+
+\begin{center}
+{\large SOFTWARE EDUCACIONAL PARA ANÁLISE E SELEÇÃO DE INIBIDORES DE
+CORROSÃO}{\large\par}
+\par\end{center}
+
+\vspace{3cm}
+
+\begin{center}
+LAYSLA NICOLI PEREIRA DA ROCHA
+\par\end{center}
+
+\vspace{3cm}
+
+\begin{flushright}
+\begin{minipage}[t]{0.5\textwidth}%
+Projeto de Engenharia de Petróleo apresentado ao Centro de Ciências
+e Tecnologia da Universidade Estadual do Norte Fluminense Darcy Ribeiro,
+como parte das exigências para obtenção do título de Bacharel em Engenharia
+de Exploração e Produção de Petróleo.%
+\end{minipage}
+\par\end{flushright}
+
+\vspace{3cm}
+
+\begin{center}
+Orientador: Prof. André Duarte Bueno, D.Sc.
+\par\end{center}
+
+\begin{center}
+Coorientadora: Prof. Georgiana Feitosa da Cruz, D.Sc.
+\par\end{center}
+
+\vspace{3cm}
+
+\begin{center}
+{\large MACAÉ - RJ}\\
+{\large Dezembro - 2026}\\
+{\large ~}\\
+{\large ~}\\
+{\large ~}\\
+\par\end{center}
+
+\begin{flushright}
+\newpage{}
+\par\end{flushright}
+
+\begin{center}
+\par\end{center}
+
+\begin{center}
+{\large\thispagestyle{empty}\pagenumbering{roman}}{\large\par}
+\par\end{center}
+
+\begin{center}
+{\large SOFTWARE EDUCACIONAL PARA ANÁLISE E SELEÇÃO DE INIBIDORES DE
+CORROSÃO}{\large\par}
+\par\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+LAYSLA NICOLI PEREIRA DA ROCHA\vspace{2.5cm}
+\par\end{center}
+
+\begin{flushright}
+\begin{minipage}[t]{0.5\textwidth}%
+Projeto de Engenharia de Petróleo apresentado ao Centro de Ciências
+e Tecnologia da Universidade Estadual do Norte Fluminense Darcy Ribeiro,
+como parte das exigências para obtenção do título de Bacharel em Engenharia
+de Exploração e Produção de Petróleo.%
+\end{minipage}
+\par\end{flushright}
+
+\vspace{1cm}
+
+\noindent\begin{flushleft}
+Aprovada em 03 de Dezembro de 2026.\\
+~\\
+Comissão Examinadora:\\
+~\\
+\rule[0.5ex]{1\linewidth}{1pt}\vspace{-1.25\baselineskip}
+\par\end{flushleft}
+
+\begin{singlespace}
+\noindent\begin{flushleft}
+Prof. André Duarte Bueno (D.Sc.) - LENEP/UENF (Orientador)~\\
+~\\
+\rule[0.5ex]{1\linewidth}{1pt}\vspace{-1.25\baselineskip}
+\par\end{flushleft}
+
+\noindent\begin{flushleft}
+Prof. Georgiana Feitosa da Cruz (D.Sc.) - LENEP/UENF (Coorientadora)~\\
+~\\
+\rule[0.5ex]{1\linewidth}{1pt}\vspace{-1.25\baselineskip}
+\par\end{flushleft}
+
+\noindent\begin{flushleft}
+Prof. Eliane Soares de Souza (D.Sc.) - LENEP/UENF~\\
+~\\
+\rule[0.5ex]{1\linewidth}{1pt}\vspace{-1.25\baselineskip}
+\par\end{flushleft}
+
+\noindent\begin{flushleft}
+Prof. Irineu de Azevedo Lima Neto (D.Sc.) - LENEP/UENF~\\
+~\\
+\par\end{flushleft}
+\end{singlespace}
+
+\newpage{}
+
+\newpage{}
+
+{\large\lhead{Dedicatória}}{\large\par}
+
+~
+
+\vspace{21.5cm}
+
+\begin{flushright}
+Dedico este trabalho à minha família, que, sob o sol intenso,
+\par\end{flushright}
+
+\begin{flushright}
+abriu caminhos para que eu pudesse caminhar até aqui pela sombra.
+\par\end{flushright}
+
+\begin{flushright}
+\newpage{}
+\par\end{flushright}
+
+{\large\lhead{Agradecimentos}}{\large\par}
+
+Àquele que me conhece desde o ventre de minha mãe, dedico este trabalho.
+Sem Deus, nada seria possível; sem Sua força e Seu amor incondicional,
+eu teria desistido diante dos desafios, Seu cuidado que me guia e
+Sua presença que ilumina cada passo desta jornada. Pois Tu formaste
+o meu interior, Tu me teceste no ventre de minha mãe, o Teu fôlego
+de vida estás em mim, imergida sou em Tua graça, ofuscada sou pela
+Tua glória, sou ser errante moldada em Tua mais bela perfeição e cada
+célula do meu corpo reconhece e se rende perante a Tua soberania e
+amor que nunca me abandonou. A Ti, Deus, toda a minha gratidão, pelo
+dom da vida, pelo conhecimento e pela inspiração que tornam cada conquista
+possível.
+
+À minha mãe, Patricia Pereira, que com muita coragem e renúncia me
+deu asas para que eu pudesse voar em direção aos meus sonhos. Sempre
+foi minha torre de controle, guiando meus passos com amor, disciplina
+e fé na educação. Sua paixão pela aviação me ensinou a nunca temer
+o horizonte, mas a enxergá-lo como ponto de partida. A educação de
+qualidade que você me proporcionou mudou minha vida, e este voo, mãe,
+é nosso.
+
+Ao meu pai, Anderson Rocha, que mesmo diante das limitações que a
+vida lhe impôs, me ensinou o verdadeiro significado de força e resistência.
+Desde a minha infância, seu amor e seus ensinamentos foram farol para
+os meus dias. Muitas vezes, foi o desejo de lhe proporcionar mais
+conforto que me deu ânimo para não desistir da graduação. Carrego
+comigo cada lição sua, e espero que, através da minha trajetória profissional,
+eu possa retribuir, oferecendo-lhe serenidade e dignidade, como reflexo
+da grandeza da sua luta.
+
+Ao Samuel, meu irmão, razão da minha vida e amor que nunca havia conhecido
+antes dos meus 22 anos. A sua chegada, em meio à minha graduação,
+ressignificou tudo dentro do meu coração e me deu um novo fôlego para
+seguir. Que eu possa ser para você mais do que tive, abrindo caminhos
+e segurando sua mão sempre que precisar. Desejo que cresça íntegro,
+dedicado e que alcance voos ainda mais altos que os meus, sabendo
+que estarei sempre ao seu lado, orgulhosa de cada passo seu.
+
+Aos meus avós, Neusa e Jorge Pereira, que foram para mim raízes e
+asas ao mesmo tempo. No aconchego do amor de vocês, cresci com a segurança
+de um lar construído sob muito suor e trabalho. Me ensinaram que a
+vida se constrói na dedicação e que os sonhos florescem quando regados
+com amor. Levo comigo a certeza de que cada passo meu é iluminado
+pelo cuidado e pela presença de vocês, que sempre me apoiaram quando
+decidi voar e construir meus sonhos.
+
+À empresa e ao Órgão público que, durante a minha graduação, acreditaram
+no meu potencial profissional, agradeço. À SLB, que entre 2022 e 2024
+foi meu lar e onde aprendi para além dos livros, vivenciando as operações
+na prática e descobrindo algo novo todos os dias e fazendo com que
+trabalhar se parecesse, tantas vezes, como estar em um parque de diversões.
+À equipe de Reservoir Performance Stimulation, meu carinho e gratidão
+por contribuírem para a profissional que me tornei e por me ajudarem
+a descobrir o quanto amo as operações. Chego ao fim desta graduação
+ansiosa para voltar a vestir um macacão, ainda que em outras companhias,
+mas sem jamais esquecer a oportunidade e a confiança que depositaram
+em mim. À ANP- Agência Nacional do Petróleo, Gás Natural e Biocombustíveis,
+que me acolheu no último um ano e meio de graduação na Superintendência
+de Conteúdo Local e me apresentou uma nova perspectiva da indústria
+de óleo e gás, agradeço pelo aprendizado em legislação, fiscalização
+e regulação, mas, sobretudo, pela equipe que me recebeu com tanto
+carinho e me incentivou a buscar ser uma profissional cada vez melhor.
+Levo comigo a certeza de que crescemos não apenas com o conhecimento
+que adquirimos, mas também com as pessoas que encontramos pelo caminho.
+
+Aos meus amigos, que tornaram mais leve a distância de casa e mais
+bonita essa caminhada. Vocês foram colo nos dias difíceis, ombros
+que me acolheram quando precisei e sorrisos que se juntaram aos meus
+nos momentos felizes. À Ana Luiza, foi uma honra ter encontrado uma
+irmã para a vida no meu ciclo básico em Campos dos Goytacazes; dividir
+um apartamento e, depois, seguir presente por meio das nossas ligações
+foi essencial para mim. À Deborah, Maria Fernanda, Gyovana e Clara,
+minha gratidão eterna por nunca terem me abandonado desde a minha
+chegada a Macaé. À Ana Alice, que, mesmo a quilômetros de distância,
+entre o Ceará e Macaé, se fez presente e se tornou a surpresa mais
+bonita que o estágio na ANP me trouxe. Cada um de vocês, meus amigos,
+ocupam um lugar especial na minha história, e esta conquista também
+é nossa.
+
+À Society of Petroleum Engineers (SPE), por ter sido um dos espaços
+mais importantes da minha formação profissional e pessoal. Obrigada
+pelas oportunidades de desenvolver minha liderança, aprimorar meus
+conhecimentos técnicos, ampliar meu networking e fazer parte dos bastidores
+de tantos eventos que marcaram minha trajetória. Mais do que as experiências
+e conquistas, levo comigo as pessoas que conheci, os desafios que
+me fizeram crescer e o orgulho de ter contribuído para uma história
+que também ajudou a construir a minha. Espero que como profissional
+eu possa seguir contribuindo com a SPE.
+
+À Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF) e
+ao Laboratório de Engenharia e Exploração de Petróleo (LENEP), agradeço
+a oportunidade de viver esses anos de aprendizado e transformação.
+Acredito na educação pública e de qualidade como uma das ferramentas
+mais poderosas para mudar vidas, ampliar horizontes e tornar possíveis
+caminhos que antes pareciam distantes. Sou grata por ter encontrado
+aqui a oportunidade de construir o meu próprio caminho e por tudo
+o que essa instituição representa na minha história.
+
+Por fim, mas ainda mais importante, ao meu orientador, Dr. André Duarte
+Bueno, agradeço por todo o apoio, dedicação e incentivo nesta reta
+final, agradeço o suporte ao longo do semestre no desenvolvimento
+do software que deu origem a este trabalho.
+
+Como em Walking in the Wind, do One Direction, aprendo que seguir
+em frente não significa deixar de carregar aquilo que nos trouxe até
+aqui, hoje entendo que cada passo, cada desvio e cada recomeço me
+trouxeram a esse momento, \textquotedblleft It\textquoteright s all
+waiting there for you\textquotedblright . E assim, com o coração repleto
+de gratidão por tudo o que foi e esperança por tudo o que ainda será,
+encerro este capítulo da minha história. ``É justo que muito custe
+o que muito vale''.
+
+\newpage{}
+
+{\large\lhead{Epígrafe}}{\large\par}
+
+~
+
+\vspace{22cm}
+
+\begin{flushright}
+\emph{\textquotedblleft Para que todos vejam, e saibam, e considerem,
+e juntamente entendam}
+\par\end{flushright}
+
+\begin{flushright}
+\emph{que a mão do SENHOR fez isso, e o Santo de Israel o criou.\textquotedblright{}}
+\par\end{flushright}
+
+\begin{flushright}
+Isaías 41:20
+\par\end{flushright}
+
+\newpage
