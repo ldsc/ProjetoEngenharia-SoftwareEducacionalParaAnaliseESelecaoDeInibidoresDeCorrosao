@@ -10,7 +10,7 @@ Fluido::Fluido()
       h2s(0.0),
       salinidade(0.0),
       temperatura(25.0),
-      pressao(101.325),
+      pressao(14.7),
       vazao(0.0)
 {
 }

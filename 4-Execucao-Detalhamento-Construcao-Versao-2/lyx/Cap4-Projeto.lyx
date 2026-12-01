@@ -174,7 +174,7 @@ name "sec:Projeto-do-sistema-1"
 \end_layout
 
 \begin_layout Standard
-Apresenta-se aqui as decisões que foram tomadas para dar sequência ao desenvolvimento do software,
+Apresentam-se aqui as decisões que foram tomadas para dar sequência ao desenvolvimento do software,
  as decisões necessárias para a implementação dos códigos.
 \end_layout
 
@@ -191,13 +191,13 @@ name "subsec:plataforma-linguagem-e-bibliotecas"
 \end_layout
 
 \begin_layout Standard
-A plataforma escolhida esta associada as disciplinas do setor de modelagem matemática computacional.
+A plataforma escolhida está associada às disciplinas do setor de modelagem matemática computacional.
  A mesma usa o paradigma de programação orientada a objetos (POO),
  a linguagem de programação C++ e as interfaces gráficas são implementadas usando a biblioteca Qt.
  Estas escolhas se justificam pelo alto desempenho e por serem sistemas multiplataforma,
  funcionando em Windows,
  GNU/Linux,
- Mac OS.
+ macOS.
 \end_layout
 
 \begin_layout Subsection
@@ -224,7 +224,7 @@ nolink "false"
 \end_inset
 
 ,
- a arquitetura do sistema está organizado em pacotes que agrupam as classes segundo responsabilidades bem definidas o que facilita a manutenção do código e permite alterar um comportamento em um único ponto,
+ a arquitetura do sistema está organizada em pacotes que agrupam as classes segundo responsabilidades bem definidas o que facilita a manutenção do código e permite alterar um comportamento em um único ponto,
  sem modificar o restante do programa,
  e as dependências entre eles foram representadas no diagrama de pacotes (Figura 
 \begin_inset CommandInset ref
@@ -264,7 +264,7 @@ visualização dos resultados.
 \begin_layout Standard
 O controle do fluxo de execução é feito na classe 
 \emph on
-SimuladorCorossao
+SimuladorCorrosao
 \emph default
 ,
  que chama,
@@ -351,7 +351,7 @@ std::invalid_argument
 
 \begin_layout Standard
 Dessa forma,
- o tratamento de erros e exceções realizadas pelo software permite comunicar o erro ao usuário sem que seja interrompido de maneira brusca o programa.
+ o tratamento de erros e exceções realizados pelo software permite comunicar o erro ao usuário sem que seja interrompido de maneira brusca o programa.
 \end_layout
 
 \begin_layout Subsection
@@ -450,7 +450,7 @@ name "sec:Projeto-orientado-a-objeto"
 Depois de definidas as decisões de projeto,
  como a escolha da linguagem e bibliotecas,
  precisamos rever os diagramas,
- incorporar classes associadas as bibliotecas escolhidas e montar os diagramas de componentes e distribuição.
+ incorporar classes associadas às bibliotecas escolhidas e montar os diagramas de componentes e implantação.
 \end_layout
 
 \begin_layout Subsection
@@ -690,7 +690,7 @@ main.cpp
 ,
  e o gráfico (
 \emph on
-SoftwareDeCorrosaoGUI)
+SoftwareCorrosaoGUI)
 \emph default
 ,
  em que a 
@@ -708,7 +708,7 @@ O arquivo
 \emph on
 CMakeLists.txt
 \emph default
- efine os dois alvos de compilação e,
+ define os dois alvos de compilação e,
  na ausência do Qt,
  gera apenas o executável de console.
 \end_layout
@@ -894,27 +894,6 @@ name "fig:implantacao"
 \end_inset
 
 
-\end_layout
-
-\begin_layout Description
-Nota:
- 
-\begin_inset space ~
-\end_inset
-
-
-\begin_inset Newline newline
-\end_inset
-
-Não perca de vista a visão do todo;
- do projeto de engenharia como um todo.
- Cada capítulo,
- cada seção,
- cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos,
- de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
 \end_layout
 
 \end_body

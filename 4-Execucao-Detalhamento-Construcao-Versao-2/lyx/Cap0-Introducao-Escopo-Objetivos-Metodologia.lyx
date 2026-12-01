@@ -315,8 +315,8 @@ o ataque destrutivo de um material por reação com o seu meio
  Além de diminuir a vida útil dos equipamentos,
  a corrosão pode levar a falhas catastróficas,
  prejuízos financeiros,
- danos ao meio ambiente e riscos à segurança das operações (UHLIG;
- REVIE,
+ danos ao meio ambiente e riscos à segurança das operações (REVIE;
+ UHLIG,
  2008).
 \end_layout
 
@@ -348,7 +348,7 @@ e
 \end_inset
 
 ,
- auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores,
+ contribuem para o aumento da corrosão e fazem com que seja exigida a combinação de inibidores,
  revestimentos e seleção de materiais (AHMED;
  LIU;
  LIU,
@@ -367,7 +367,7 @@ e
 \begin_inset Formula $(Cl^{-})$
 \end_inset
 
- (POPOOLA et al,
+ (POPOOLA et al.,
  2013),
  em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
  2014).
@@ -445,7 +445,7 @@ Com os dados fornecidos pelo usuário,
  o programa deve verificar as informações,
  calcular a taxa de corrosão,
  identificar o tipo e a intensidade da corrosão,
- escolher uma categoria de inibidor baseado nos critérios estabelecidos e,
+ escolher uma categoria de inibidor com base nos critérios estabelecidos e,
  em seguida,
  estimar a quantidade necessária,
  mostrando os resultados de forma numérica e gráfica para o usuário.
@@ -498,7 +498,7 @@ Criar um programa educacional para análise e escolha de inibidores de corrosão
  definir sua gravidade,
  sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário,
  exibindo os resultados de maneira numérica e visual ao usuário.
- O software irá utilizar o paradigma de programação orientado a objetos,
+ O software irá utilizar o paradigma de programação orientada a objetos,
  e a linguagem de programação C++ adotados no curso,
  isto irá viabilizar o desenvolvimento de uma segunda versão com interface gráfica escrita usando a biblioteca gráfica Qt,
  seguindo o padrão de outros softwares educacionais já desenvolvidos e disponibilizados no site 
@@ -757,7 +757,7 @@ nolink "false"
 .
  A especificação definiu requisitos,
  entradas,
- saídas e casos de uso (este capítulo),
+ saídas e casos de uso (Capítulo 2),
  e a modelagem produziu os diagramas UML dos Capítulos 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -808,7 +808,7 @@ nolink "false"
 
 \begin_layout Standard
 Para a criação dos diagramas de linguagem de modelagem unificada (UML),
- foi-se utilizado a ferramenta PlantUML.
+ foi utilizada a ferramenta PlantUML.
  Por adotar o paradigma 
 \emph on
 Diagrams as Code 
@@ -947,7 +947,7 @@ name "fig:trl"
 \begin_layout Plain Layout
 \align center
 Fonte:
- Petrobras (2024).
+ Petrobras ([s.d.]).
 \end_layout
 
 \end_inset
@@ -968,7 +968,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Explicação Níveis de Maturidade Tecnológica (
+Explicação dos Níveis de Maturidade Tecnológica (
 \emph on
 Technology Readiness Levels – TRL
 \emph default
@@ -1134,7 +1134,7 @@ TRL 6
 \begin_inset Text
 
 \begin_layout Plain Layout
-Criação e exibição de um modelo funcionando em condições importantes de Uso.
+Criação e exibição de um modelo funcionando em condições importantes de uso.
 \end_layout
 
 \end_inset
@@ -1256,7 +1256,7 @@ name "fig:crl"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/crl.png
+	filename ../imagens/crl.png
 	lyxscale 50
 	width 100text%
 
@@ -1289,7 +1289,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Explicação Níveis de Prontidão Comercial (
+Explicação dos Níveis de Prontidão Comercial (
 \emph on
 Commercial Readiness Level – CRL
 \emph default
@@ -1556,7 +1556,7 @@ O nível de maturidade tecnológica (TRL) é alcançado entre o TRL 3 e o TRL 4.
  No TRL 4,
  a tecnologia é validada em um ambiente controlado,
  através de simulações que representam cenários fictícios da indústria de petróleo.
- O produto será validadado em sala de aula no ano de 2027 e pretende-se produzir futuramente uma versão com interface gráfica.
+ O produto será validado em sala de aula no ano de 2027 e pretende-se produzir futuramente uma versão com interface gráfica.
 \end_layout
 
 \begin_layout Standard
@@ -1583,7 +1583,7 @@ name "sec:organizacao"
 \end_layout
 
 \begin_layout Standard
-Este manual do desenvolvedor está estruturado em oito capítulos e um apêndice,
+Este manual do desenvolvedor está estruturado em dez capítulos e um apêndice,
  que seguem as etapas da metodologia apresentada na Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -1700,6 +1700,7 @@ nolink "false"
  reúne a documentação para o desenvolvedor (dependências,
  compilação,
  estrutura do projeto e como estender o sistema).
+ O Capítulo 10 apresenta as conclusões e as sugestões para trabalhos futuros.
  O Apêndice A traz o código-fonte.
  O manual do usuário é apresentado em documento separado.
 \end_layout

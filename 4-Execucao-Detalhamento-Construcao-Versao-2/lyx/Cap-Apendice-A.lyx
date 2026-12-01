@@ -186,12 +186,12 @@ A biblioteca CGnuplot (CGnuplot.h e CGnuplot.cpp),
 \end_layout
 
 \begin_layout Section
-Listagem A.1 – main.cpp (Ponto de entrada (modo console))
+main.cpp (Ponto de entrada (modo console))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -532,12 +532,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.2 – SimuladorCorrosao.h (Pacote Simulação e Interface)
+SimuladorCorrosao.h (Pacote Simulação e Interface)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -738,12 +738,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.3 – SimuladorCorrosao.cpp (Pacote Simulação e Interface)
+SimuladorCorrosao.cpp (Pacote Simulação e Interface)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -1788,12 +1788,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.4 – Fluido.h (Pacote Dados do Fluido)
+Fluido.h (Pacote Dados do Fluido)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -2028,12 +2028,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.5 – Fluido.cpp (Pacote Dados do Fluido)
+Fluido.cpp (Pacote Dados do Fluido)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -2095,7 +2095,7 @@ Fluido::Fluido()
 \end_layout
 
 \begin_layout Plain Layout
-      pressao(101.325),
+      pressao(14.7),
 \end_layout
 
 \begin_layout Plain Layout
@@ -2770,12 +2770,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.6 – AnaliseCorrosao.h (Pacote Análise de Corrosão)
+AnaliseCorrosao.h (Pacote Análise de Corrosão)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -2994,12 +2994,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.7 – AnaliseCorrosao.cpp (Pacote Análise de Corrosão)
+AnaliseCorrosao.cpp (Pacote Análise de Corrosão)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -3594,12 +3594,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.8 – Inibidor.h (Pacote Seleção de Inibidores)
+Inibidor.h (Pacote Seleção de Inibidores)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -3918,12 +3918,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.9 – Inibidor.cpp (Pacote Seleção de Inibidores)
+Inibidor.cpp (Pacote Seleção de Inibidores)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -4381,12 +4381,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.10 – CalculadoraDosagem.h (Pacote Cálculo de Dosagem)
+CalculadoraDosagem.h (Pacote Cálculo de Dosagem)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -4493,12 +4493,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.11 – CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)
+CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -4621,12 +4621,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.12 – CMakeLists.txt (Configuração de compilação)
+CMakeLists.txt (Configuração de compilação)
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -4930,12 +4930,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.13 – gui/main_gui.cpp (Interface gráfica (Qt))
+gui/main_gui.cpp (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -5020,12 +5020,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.14 – gui/Estilo.h (Interface gráfica (Qt))
+gui/Estilo.h (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -5762,12 +5762,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.15 – gui/MainWindow.h (Interface gráfica (Qt))
+gui/MainWindow.h (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -6252,12 +6252,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.16 – gui/MainWindow.cpp (Interface gráfica (Qt))
+gui/MainWindow.cpp (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -7386,7 +7386,7 @@ u2248 35.000 ppm)");
  " psi",
  0.0,
  1000000.0,
- 101.325,
+ 14.7,
 \end_layout
 
 \begin_layout Plain Layout
@@ -10760,12 +10760,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.17 – gui/GraficoResultados.h (Interface gráfica (Qt))
+gui/GraficoResultados.h (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 
@@ -11245,12 +11245,12 @@ Fonte:
 \end_layout
 
 \begin_layout Section
-Listagem A.18 – gui/GraficoResultados.cpp (Interface gráfica (Qt))
+gui/GraficoResultados.cpp (Interface gráfica (Qt))
 \end_layout
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{3}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
+lstparams "language={C++},basicstyle={\footnotesize\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4"
 inline false
 status open
 

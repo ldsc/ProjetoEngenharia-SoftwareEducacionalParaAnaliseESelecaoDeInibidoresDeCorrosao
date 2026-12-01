@@ -123,16 +123,6 @@
 \begin_body
 
 \begin_layout Standard
-\begin_inset CommandInset bibtex
-LatexCommand bibtex
-btprint "btPrintCited"
-bibfiles "bibliografia"
-options "abntex2-alf"
-encoding "default"
-
-\end_inset
-
-
 \begin_inset Note Note
 status open
 

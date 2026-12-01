@@ -137,7 +137,7 @@ lhead{
 \backslash
 thechapter
 \backslash
-space - Especificação}  
+space - Concepção}  
 \end_layout
 
 \end_inset
@@ -371,7 +371,7 @@ Entrada de dados
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 ,
@@ -380,22 +380,22 @@ Entrada de dados
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 ,
  temperatura (
-\begin_inset Formula $°C$
+\begin_inset Formula $\,^{\circ}\mathrm{C}$
 \end_inset
 
 ),
  pressão 
-\begin_inset Formula $(psi)$
+\begin_inset Formula $(\mathrm{psi})$
 \end_inset
 
 ,
  salinidade 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
  e vazão 
@@ -427,7 +427,7 @@ Taxa de corrosão,
  severidade,
  classe de inibidor recomendada,
  dosagem estimada 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
  e gráficos.
@@ -450,7 +450,7 @@ Licença
 \begin_inset Text
 
 \begin_layout Plain Layout
-GPL 2.0 - Software livre.
+MIT - Software livre.
 \end_layout
 
 \end_inset
@@ -517,7 +517,7 @@ Os dados de
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 ,
@@ -526,22 +526,22 @@ Os dados de
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 ,
  temperatura 
-\begin_inset Formula $(°C)$
+\begin_inset Formula $(\,^{\circ}\mathrm{C})$
 \end_inset
 
 ,
  pressão 
-\begin_inset Formula $(psi)$
+\begin_inset Formula $(\mathrm{psi})$
 \end_inset
 
 ,
  salinidade 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
  e vazão 
@@ -549,8 +549,7 @@ Os dados de
 \end_inset
 
  são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluido e ao poço.
- Os dados são validados fisicamente pelo software que executa,
- são rejeitados valores de pH fora do intervalo de 0 a 14,
+ Os dados são validados fisicamente pelo software, que rejeita valores de pH fora do intervalo de 0 a 14,
  concentrações,
  pressão e vazão negativas e temperaturas abaixo do zero absoluto (−273,15 °C).
  Quando um valor é inválido,
@@ -567,7 +566,7 @@ informe o tipo de validação
 
 \end_inset
 
-Com os dados validados,
+ Com os dados validados,
  o software executa a análise das condições de corrosão,
  a seleção da classe de inibidor,
  o cálculo da dosagem em ppm e a apresentação dos resultados.
@@ -1534,11 +1533,9 @@ name "subsec:delimitacao"
 \end_layout
 
 \begin_layout Standard
-Não fazem parte do âmbito deste projeto,
- a previsão de corrosão localizada (por exemplo,
- fendas e fendas devido a tensão) e a pesquisa em arquivos de dados comerciais de inibidores.
- O modelo mostra a corrosão de maneira simples e experimental,
- ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
+Não fazem parte do âmbito deste projeto a previsão de corrosão localizada (por exemplo,
+ corrosão em frestas e corrosão sob tensão) e a pesquisa em arquivos de dados comerciais de inibidores.
+ O modelo mostra a corrosão de maneira simples e empírica, ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
 \end_layout
 
 \begin_layout Standard
@@ -1661,7 +1658,7 @@ name "fig:uc-geral"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_a.png
+	filename ../imagens/uc_geral_a.png
 	width 100text%
 
 \end_inset
@@ -1672,7 +1669,7 @@ name "fig:uc-geral"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc_geral_b.png
+	filename ../imagens/uc_geral_b.png
 	width 100text%
 
 \end_inset
@@ -2042,7 +2039,7 @@ name "fig:uc01"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc01_definicao_cenario.png
+	filename ../imagens/uc01_definicao_cenario.png
 	width 100text%
 
 \end_inset
@@ -2413,7 +2410,7 @@ name "fig:uc02"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc02_analise_selecao.png
+	filename ../imagens/uc02_analise_selecao.png
 	special height=0.8\textheight
 
 \end_inset
@@ -2785,7 +2782,7 @@ name "fig:uc03"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc03_dosagem.png
+	filename ../imagens/uc03_dosagem.png
 	width 90text%
 
 \end_inset
@@ -3126,7 +3123,7 @@ Os resultados são apresentados ao usuário:
  tipo,
  severidade,
  classe de inibidor recomendada e dosagem estimada.
- O sistema também gera os de comparativos dos fatores (severidade (
+ O sistema também gera os gráficos comparativos dos fatores (severidade (
 \begin_inset Formula $F_{s}$
 \end_inset
 
@@ -3207,7 +3204,7 @@ name "fig:uc04"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/uc04_resultados.png
+	filename ../imagens/uc04_resultados.png
 	width 90text%
 
 \end_inset

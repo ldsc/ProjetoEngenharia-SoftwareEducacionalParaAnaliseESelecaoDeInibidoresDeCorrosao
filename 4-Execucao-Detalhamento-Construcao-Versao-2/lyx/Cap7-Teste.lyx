@@ -538,7 +538,7 @@ Fluido
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=-300°C$
+\begin_inset Formula $T=-300\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -957,11 +957,11 @@ AnaliseCorrosao
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=40°C$
+\begin_inset Formula $T=40\,^{\circ}\mathrm{C}$
 \end_inset
 
  e 
-\begin_inset Formula $T=80°C$
+\begin_inset Formula $T=80\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -1007,11 +1007,11 @@ AnaliseCorrosao
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=39°C$
+\begin_inset Formula $T=39\,^{\circ}\mathrm{C}$
 \end_inset
 
  e 
-\begin_inset Formula $T=81°C$
+\begin_inset Formula $T=81\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -1534,6 +1534,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -1545,6 +1546,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -1616,31 +1618,31 @@ Divisão em classes de equivalência:
 Análise de valores-limite:
  vários parâmetros foram colocados próximos aos limites do software (por exemplo,
  
-\begin_inset Formula $pH=6,90$
+\begin_inset Formula $pH=6{,}90$
 \end_inset
 
 ,
  logo abaixo da neutralidade,
  e 
-\begin_inset Formula $T=95°C$
+\begin_inset Formula $T=95\,^{\circ}\mathrm{C}$
 \end_inset
 
  e 
-\begin_inset Formula $110°C$
+\begin_inset Formula $110\,^{\circ}\mathrm{C}$
 \end_inset
 
 ,
  acima do limite de 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
  do fator térmico) e dos extremos da faixa de referência (salinidade de 
-\begin_inset Formula $180.000ppm$
+\begin_inset Formula $180.000\,\mathrm{ppm}$
 \end_inset
 
 ,
  próxima do limite de 
-\begin_inset Formula $200.000ppm$
+\begin_inset Formula $200.000\,\mathrm{ppm}$
 \end_inset
 
 ).
@@ -1675,7 +1677,7 @@ Durante a validação,
 \end_inset
 
  alto e 
-\begin_inset Formula $pH=7,20$
+\begin_inset Formula $pH=7{,}20$
 \end_inset
 
 ,
@@ -1736,7 +1738,7 @@ nolink "false"
  o fator de acidez é determinado como 
 \family typewriter
 
-\begin_inset Formula $máx(7−pH;0);$
+\begin_inset Formula $\text{máx}(7−pH;0);$
 \end_inset
 
  
@@ -1744,7 +1746,7 @@ nolink "false"
 a taxa base é dada por 
 \family typewriter
 
-\begin_inset Formula $CR_{base}=CO₂·e^{(0,02·T)}$
+\begin_inset Formula $CR_{base}=CO₂·e^{(0{,}02·T)}$
 \end_inset
 
 
@@ -1846,7 +1848,7 @@ nolink "false"
 
 );
  e a dose é dada por 
-\begin_inset Formula $Dose=K·CR_{base}·Fs·Ft·Fc·Fq/η$
+\begin_inset Formula $\text{Dose}=K·CR_{base}·Fs·Ft·Fc·Fq/η$
 \end_inset
 
 ,
@@ -1913,7 +1915,7 @@ No código-fonte (classe CalculadoraDosagem),
  
 \family typewriter
 
-\begin_inset Formula $η=0,93$
+\begin_inset Formula $η=0{,}93$
 \end_inset
 
 ;
@@ -1921,19 +1923,19 @@ No código-fonte (classe CalculadoraDosagem),
 \family default
  Orgânico,
  
-\begin_inset Formula $0,85$
+\begin_inset Formula $0{,}85$
 \end_inset
 
 ;
  Catódico,
  
-\begin_inset Formula $0,80$
+\begin_inset Formula $0{,}80$
 \end_inset
 
 ;
  e Geral,
  
-\begin_inset Formula $0,70$
+\begin_inset Formula $0{,}70$
 \end_inset
 
 .
@@ -2001,14 +2003,14 @@ name "tab:8.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="8">
 <features tabularvalignment="middle">
+<column alignment="left" valignment="top" width="1.03cm">
+<column alignment="left" valignment="top" width="2.21cm">
+<column alignment="left" valignment="top" width="1.03cm">
 <column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="3cm">
-<column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="1.9cm">
-<column alignment="left" valignment="top" width="2.1cm">
-<column alignment="left" valignment="top" width="2.1cm">
-<column alignment="left" valignment="top" width="1.8cm">
-<column alignment="left" valignment="top" width="2.4cm">
+<column alignment="left" valignment="top" width="1.55cm">
+<column alignment="left" valignment="top" width="1.55cm">
+<column alignment="left" valignment="top" width="1.32cm">
+<column alignment="left" valignment="top" width="1.77cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -2064,7 +2066,7 @@ Descrição
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -2084,7 +2086,7 @@ Descrição
 \end_inset
 
  
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -2106,7 +2108,7 @@ Salin.
 (ppm
 \change_inserted 1771135964 1796055625
 
-\begin_inset Formula $(ppm$
+\begin_inset Formula $(\mathrm{ppm}$
 \end_inset
 
 
@@ -2124,7 +2126,7 @@ Salin.
 
 \series bold
 \size footnotesize
-\begin_inset Formula $T(°C)$
+\begin_inset Formula $T(\,^{\circ}\mathrm{C})$
 \end_inset
 
 
@@ -2140,7 +2142,7 @@ Salin.
 
 \series bold
 \size footnotesize
-\begin_inset Formula $P(psi)/Q(m³/dia)$
+\begin_inset Formula $P(\mathrm{psi})/Q(m³/dia)$
 \end_inset
 
 
@@ -2193,7 +2195,7 @@ Sour acentuado
 5,50
 \change_inserted 1771135964 1796055527
 
-\begin_inset Formula $5,50$
+\begin_inset Formula $5{,}50$
 \end_inset
 
 
@@ -2353,7 +2355,7 @@ Sweet severa
 5,20
 \change_inserted 1771135964 1796055530
 
-\begin_inset Formula $5,20$
+\begin_inset Formula $5{,}20$
 \end_inset
 
 
@@ -2514,7 +2516,7 @@ Sweet intensa,
 5,80
 \change_inserted 1771135964 1796055533
 
-\begin_inset Formula $5,80$
+\begin_inset Formula $5{,}80$
 \end_inset
 
 
@@ -2675,7 +2677,7 @@ Leve,
 6,80
 \change_inserted 1771135964 1796055544
 
-\begin_inset Formula $6,80$
+\begin_inset Formula $6{,}80$
 \end_inset
 
 
@@ -2836,7 +2838,7 @@ Leve,
 6,90
 \change_inserted 1771135964 1796055548
 
-\begin_inset Formula $6,90$
+\begin_inset Formula $6{,}90$
 \end_inset
 
 
@@ -2997,7 +2999,7 @@ Leve,
 6,50
 \change_inserted 1771135964 1796055551
 
-\begin_inset Formula $6,50$
+\begin_inset Formula $6{,}50$
 \end_inset
 
 
@@ -3157,7 +3159,7 @@ Extremo combinado
 4,80
 \change_inserted 1771135964 1796055554
 
-\begin_inset Formula $4,80$
+\begin_inset Formula $4{,}80$
 \end_inset
 
 
@@ -3329,7 +3331,7 @@ Efeito de cada uma das variáveis neste cenário:
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=25ppm$
+\begin_inset Formula $H₂S=25\,\mathrm{ppm}$
 \end_inset
 
 (maior que 
@@ -3337,7 +3339,7 @@ Efeito de cada uma das variáveis neste cenário:
 10 ppm
 \change_inserted 1771135964 1796055017
 
-\begin_inset Formula $10ppm$
+\begin_inset Formula $10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3374,7 +3376,7 @@ H2S
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=5,50$
+\begin_inset Formula $pH=5{,}50$
 \end_inset
 
 :
@@ -3383,7 +3385,7 @@ H2S
 1,50
 \change_inserted 1771135964 1796055045
 
-\begin_inset Formula $1,50$
+\begin_inset Formula $1{,}50$
 \end_inset
 
 
@@ -3394,11 +3396,11 @@ H2S
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=60ppm$
+\begin_inset Formula $CO₂=60\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $Temperatura=65°C$
+\begin_inset Formula $\text{Temperatura}=65\,^{\circ}\mathrm{C}$
 \end_inset
 
 :
@@ -3424,7 +3426,7 @@ pH
 
 \change_unchanged
  de 
-\begin_inset Formula $330,24$
+\begin_inset Formula $330{,}24$
 \end_inset
 
 
@@ -3441,7 +3443,7 @@ Ft = 1,3
 )
 \change_inserted 1771135964 1796055084
 
-\begin_inset Formula $(Ft=1,3)$
+\begin_inset Formula $(Ft=1{,}3)$
 \end_inset
 
 
@@ -3450,7 +3452,7 @@ Ft = 1,3
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=80.000ppm$
+\begin_inset Formula $\text{Salinidade}=80.000\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -3493,12 +3495,12 @@ pH
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Vazão=5.000m³/dia$
+\begin_inset Formula $\text{Vazão}=5.000\,\mathrm{m³/dia}$
 \end_inset
 
 :
  
-\begin_inset Formula $Fq=6,0$
+\begin_inset Formula $Fq=6{,}0$
 \end_inset
 
 ,
@@ -3597,7 +3599,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−5,50;0)$
+\begin_inset Formula $\text{máx}(7−5{,}50;0)$
 \end_inset
 
 
@@ -3609,7 +3611,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,50$
+\begin_inset Formula $1{,}50$
 \end_inset
 
 
@@ -3632,7 +3634,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0,02·65)}=e^{1,3000}$
+\begin_inset Formula $e^{(0{,}02·65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -3644,7 +3646,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3,669297$
+\begin_inset Formula $3{,}669297$
 \end_inset
 
 
@@ -3671,7 +3673,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $60·3,669297·1,50$
+\begin_inset Formula $60·3{,}669297·1{,}50$
 \end_inset
 
 
@@ -3683,7 +3685,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $330,2367$
+\begin_inset Formula $330{,}2367$
 \end_inset
 
 
@@ -3742,7 +3744,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=330,2367$
+\begin_inset Formula $CR_{base}=330{,}2367$
 \end_inset
 
 
@@ -3756,7 +3758,7 @@ Severidade e
 \begin_layout Plain Layout
 Alta;
  
-\begin_inset Formula $Fs=2,50$
+\begin_inset Formula $Fs=2{,}50$
 \end_inset
 
 
@@ -3783,7 +3785,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=65°C$
+\begin_inset Formula $T=65\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -3795,7 +3797,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,30$
+\begin_inset Formula $1{,}30$
 \end_inset
 
 
@@ -3834,7 +3836,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,00$
+\begin_inset Formula $2{,}00$
 \end_inset
 
 
@@ -3861,7 +3863,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $330,2367·2,50·1,30·2,00$
+\begin_inset Formula $330{,}2367·2{,}50·1{,}30·2{,}00$
 \end_inset
 
 
@@ -3873,7 +3875,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2.146,5386$
+\begin_inset Formula $2.146{,}5386$
 \end_inset
 
 
@@ -3913,7 +3915,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor para 
-\begin_inset Formula $H₂S;η=0,93$
+\begin_inset Formula $H₂S;η=0{,}93$
 \end_inset
 
 
@@ -3952,7 +3954,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $6,00$
+\begin_inset Formula $6{,}00$
 \end_inset
 
 
@@ -3967,7 +3969,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -3979,7 +3981,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·330,2367·2,50·1,30·2,00·6,00/0,93$
+\begin_inset Formula $0{,}1·330{,}2367·2{,}50·1{,}30·2{,}00·6{,}00/0{,}93$
 \end_inset
 
 
@@ -3991,7 +3993,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.384,86ppm$
+\begin_inset Formula $1.384{,}86\,\mathrm{ppm}$
 \end_inset
 
 
@@ -4023,7 +4025,7 @@ Fonte:
 \begin_layout Standard
 O caso atual testa o ramo sour da árvore de decisão com um resultado fisicamente coerente (dose não nula).
  Ele substituiu um cenário anterior que foi descartado por ter 
-\begin_inset Formula $pH=7,20$
+\begin_inset Formula $pH=7{,}20$
 \end_inset
 
 :
@@ -4108,6 +4110,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -4119,6 +4122,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -4203,36 +4207,36 @@ Influência dos parâmetros (efeito de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=40ppm$
+\begin_inset Formula $CO₂=40\,\mathrm{ppm}$
 \end_inset
 
  (
-\begin_inset Formula $>20ppm$
+\begin_inset Formula $>20\,\mathrm{ppm}$
 \end_inset
 
 ) e 
-\begin_inset Formula $H₂S=5ppm$
+\begin_inset Formula $H₂S=5\,\mathrm{ppm}$
 \end_inset
 
  (
-\begin_inset Formula $≤10ppm$
+\begin_inset Formula $≤10\,\mathrm{ppm}$
 \end_inset
 
 ):
  define o tipo Corrosão Doce (Sweet) e 
-\begin_inset Formula $Fc=1,5$
+\begin_inset Formula $Fc=1{,}5$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=5,20$
+\begin_inset Formula $pH=5{,}20$
 \end_inset
 
 :
  fator de acidez de 
-\begin_inset Formula $1,80$
+\begin_inset Formula $1{,}80$
 \end_inset
 
 ;
@@ -4241,23 +4245,23 @@ Influência dos parâmetros (efeito de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=75°C$
+\begin_inset Formula $T=75\,^{\circ}\mathrm{C}$
 \end_inset
 
 :
  o termo exponencial vale 
-\begin_inset Formula $4,48$
+\begin_inset Formula $4{,}48$
 \end_inset
 
  e a temperatura está na faixa intermediária (
-\begin_inset Formula $Ft=1,3$
+\begin_inset Formula $Ft=1{,}3$
 \end_inset
 
 ).
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=120.000ppm$
+\begin_inset Formula $\text{Salinidade}=120.000\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -4286,12 +4290,12 @@ nolink "false"
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Vazão=8.000m³/dia$
+\begin_inset Formula $\text{Vazão}=8.000\,\mathrm{m³/dia}$
 \end_inset
 
 :
  
-\begin_inset Formula $Fq=9,0$
+\begin_inset Formula $Fq=9{,}0$
 \end_inset
 
 ;
@@ -4386,7 +4390,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−5,20;0)$
+\begin_inset Formula $\text{máx}(7−5{,}20;0)$
 \end_inset
 
 
@@ -4398,7 +4402,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,80$
+\begin_inset Formula $1{,}80$
 \end_inset
 
 
@@ -4421,7 +4425,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0,02·75)}=e^{1,5000}$
+\begin_inset Formula $e^{(0{,}02·75)}=e^{1{,}5000}$
 \end_inset
 
 
@@ -4433,7 +4437,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $4,481689$
+\begin_inset Formula $4{,}481689$
 \end_inset
 
 
@@ -4460,7 +4464,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $40·4,481689·1,80$
+\begin_inset Formula $40·4{,}481689·1{,}80$
 \end_inset
 
 
@@ -4472,7 +4476,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $322,6816$
+\begin_inset Formula $322{,}6816$
 \end_inset
 
 
@@ -4535,7 +4539,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=322,6816$
+\begin_inset Formula $CR_{base}=322{,}6816$
 \end_inset
 
 
@@ -4549,7 +4553,7 @@ Severidade e
 \begin_layout Plain Layout
 Alta;
  
-\begin_inset Formula $Fs=2,50$
+\begin_inset Formula $Fs=2{,}50$
 \end_inset
 
 
@@ -4576,7 +4580,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=75°C$
+\begin_inset Formula $T=75\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -4588,7 +4592,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,30$
+\begin_inset Formula $1{,}30$
 \end_inset
 
 
@@ -4631,7 +4635,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,50$
+\begin_inset Formula $1{,}50$
 \end_inset
 
 
@@ -4658,7 +4662,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $322,6816·2,50·1,30·1,50$
+\begin_inset Formula $322{,}6816·2{,}50·1{,}30·1{,}50$
 \end_inset
 
 
@@ -4670,7 +4674,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.573,0729$
+\begin_inset Formula $1.573{,}0729$
 \end_inset
 
 
@@ -4701,7 +4705,7 @@ Seleção do inibidor
 \end_inset
 
  e 
-\begin_inset Formula $pH=5,20<6$
+\begin_inset Formula $pH=5{,}20<6$
 \end_inset
 
 ?
@@ -4715,7 +4719,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Orgânico;
-\begin_inset Formula $η=0,85$
+\begin_inset Formula $η=0{,}85$
 \end_inset
 
 
@@ -4754,7 +4758,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $9,00$
+\begin_inset Formula $9{,}00$
 \end_inset
 
 
@@ -4769,7 +4773,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -4781,7 +4785,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0,02·65)}=e^{1,3000}$
+\begin_inset Formula $e^{(0{,}02·65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -4793,7 +4797,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.665,61ppm$
+\begin_inset Formula $1.665{,}61\,\mathrm{ppm}$
 \end_inset
 
 
@@ -4880,6 +4884,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -4891,6 +4896,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -4971,7 +4977,7 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=120ppm$
+\begin_inset Formula $CO₂=120\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -4984,11 +4990,11 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=95°C(>80°C):Ft=1,8$
+\begin_inset Formula $T=95\,^{\circ}\mathrm{C}(>80\,^{\circ}\mathrm{C}):Ft=1{,}8$
 \end_inset
 
  (máximo) e termo exponencial de 
-\begin_inset Formula $6,69$
+\begin_inset Formula $6{,}69$
 \end_inset
 
 ,
@@ -4996,12 +5002,12 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=5,80$
+\begin_inset Formula $pH=5{,}80$
 \end_inset
 
 :
  fator de acidez de 
-\begin_inset Formula $1,20$
+\begin_inset Formula $1{,}20$
 \end_inset
 
 ,
@@ -5019,7 +5025,7 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=20.000ppm(>15.000ppm)$
+\begin_inset Formula $\text{Salinidade}=20.000\,\mathrm{ppm}(>15.000\,\mathrm{ppm})$
 \end_inset
 
 :
@@ -5032,7 +5038,7 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=3ppm$
+\begin_inset Formula $H₂S=3\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -5042,7 +5048,7 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 Sweet
 \emph default
  e 
-\begin_inset Formula $Fc=1,5$
+\begin_inset Formula $Fc=1{,}5$
 \end_inset
 
 .
@@ -5136,7 +5142,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−5,80;0)$
+\begin_inset Formula $\text{máx}(7−5{,}80;0)$
 \end_inset
 
 
@@ -5148,7 +5154,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,20$
+\begin_inset Formula $1{,}20$
 \end_inset
 
 
@@ -5176,7 +5182,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0,02·95)}=e^{1,9000}$
+\begin_inset Formula $e^{(0{,}02·95)}=e^{1{,}9000}$
 \end_inset
 
 
@@ -5188,7 +5194,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $6,685894$
+\begin_inset Formula $6{,}685894$
 \end_inset
 
 
@@ -5215,7 +5221,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $120·6,685894·1,20$
+\begin_inset Formula $120·6{,}685894·1{,}20$
 \end_inset
 
 
@@ -5227,7 +5233,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $962,7688$
+\begin_inset Formula $962{,}7688$
 \end_inset
 
 
@@ -5290,7 +5296,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=962,7688$
+\begin_inset Formula $CR_{base}=962{,}7688$
 \end_inset
 
 
@@ -5304,7 +5310,7 @@ Severidade e
 \begin_layout Plain Layout
 Alta;
  
-\begin_inset Formula $Fs=2,50$
+\begin_inset Formula $Fs=2{,}50$
 \end_inset
 
 
@@ -5331,7 +5337,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=95°C$
+\begin_inset Formula $T=95\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -5343,7 +5349,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,80$
+\begin_inset Formula $1{,}80$
 \end_inset
 
 
@@ -5386,7 +5392,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,50$
+\begin_inset Formula $1{,}50$
 \end_inset
 
 
@@ -5413,7 +5419,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $962,7688·2,50·1,80·1,50$
+\begin_inset Formula $962{,}7688·2{,}50·1{,}80·1{,}50$
 \end_inset
 
 
@@ -5425,7 +5431,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $6.498,6894$
+\begin_inset Formula $6.498{,}6894$
 \end_inset
 
 
@@ -5456,7 +5462,7 @@ Seleção do inibidor
 \end_inset
 
  e 
-\begin_inset Formula $pH=5,80<6$
+\begin_inset Formula $pH=5{,}80<6$
 \end_inset
 
 ?
@@ -5471,7 +5477,7 @@ Seleção do inibidor
 \begin_layout Plain Layout
 Inibidor Orgânico;
  
-\begin_inset Formula $η=0,85$
+\begin_inset Formula $η=0{,}85$
 \end_inset
 
 
@@ -5510,7 +5516,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $5,00$
+\begin_inset Formula $5{,}00$
 \end_inset
 
 
@@ -5525,7 +5531,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -5537,7 +5543,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·962,7688·2,50·1,80·1,50·5,00/0,85$
+\begin_inset Formula $0{,}1·962{,}7688·2{,}50·1{,}80·1{,}50·5{,}00/0{,}85$
 \end_inset
 
 
@@ -5549,7 +5555,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3.822,76ppm$
+\begin_inset Formula $3.822{,}76\,\mathrm{ppm}$
 \end_inset
 
 
@@ -5581,11 +5587,11 @@ Fonte:
 \begin_layout Standard
 O cenário verifica o comportamento do modelo sob alta severidade térmica e química simultaneamente.
  Essa simulação dá origem à maior taxa base (
-\begin_inset Formula $962,77$
+\begin_inset Formula $962{,}77$
 \end_inset
 
 ) e à maior dose (
-\begin_inset Formula $3.822,76ppm$
+\begin_inset Formula $3.822{,}76\,\mathrm{ppm}$
 \end_inset
 
 ) dentre todas aquelas não extremas.
@@ -5638,6 +5644,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -5649,6 +5656,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -5726,29 +5734,29 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=5ppm$
+\begin_inset Formula $CO₂=5\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S=2ppm$
+\begin_inset Formula $H₂S=2\,\mathrm{ppm}$
 \end_inset
 
 :
  abaixo do valor limite;
  tipo Leve e 
-\begin_inset Formula $Fc=1,0$
+\begin_inset Formula $Fc=1{,}0$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=6,80$
+\begin_inset Formula $pH=6{,}80$
 \end_inset
 
 :
  fator de acidez de apenas 
-\begin_inset Formula $0,20$
+\begin_inset Formula $0{,}20$
 \end_inset
 
 ,
@@ -5756,12 +5764,12 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=35°C(<40°C$
+\begin_inset Formula $T=35\,^{\circ}\mathrm{C}(<40\,^{\circ}\mathrm{C}$
 \end_inset
 
 ):
  
-\begin_inset Formula $Ft=1,0$
+\begin_inset Formula $Ft=1{,}0$
 \end_inset
 
 ,
@@ -5769,7 +5777,7 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=5.000ppm(≤15.000ppm)$
+\begin_inset Formula $\text{Salinidade}=5.000\,\mathrm{ppm}(≤15.000\,\mathrm{ppm})$
 \end_inset
 
 :
@@ -5778,12 +5786,12 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Vazão=1.000m³/dia$
+\begin_inset Formula $\text{Vazão}=1.000\,\mathrm{m³/dia}$
 \end_inset
 
 :
  
-\begin_inset Formula $Fq=2,0$
+\begin_inset Formula $Fq=2{,}0$
 \end_inset
 
 ,
@@ -5878,7 +5886,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−6,80;0)$
+\begin_inset Formula $\text{máx}(7−6{,}80;0)$
 \end_inset
 
 
@@ -5890,7 +5898,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,20$
+\begin_inset Formula $0{,}20$
 \end_inset
 
 
@@ -5914,7 +5922,7 @@ Termo de temperatura
 
 \begin_layout Plain Layout
 0
-\begin_inset Formula $e^{(0,02·35)}=e^{0,7000}$
+\begin_inset Formula $e^{(0{,}02·35)}=e^{0{,}7000}$
 \end_inset
 
 
@@ -5936,7 +5944,7 @@ pode colocar como equação dai aparece com expoente elevado
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,013753$
+\begin_inset Formula $2{,}013753$
 \end_inset
 
 
@@ -5963,7 +5971,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $5·2,013753·0,20$
+\begin_inset Formula $5·2{,}013753·0{,}20$
 \end_inset
 
 
@@ -5975,7 +5983,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,0138$
+\begin_inset Formula $2{,}0138$
 \end_inset
 
 
@@ -6038,7 +6046,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=2,0138$
+\begin_inset Formula $CR_{base}=2{,}0138$
 \end_inset
 
 
@@ -6052,7 +6060,7 @@ Severidade e
 \begin_layout Plain Layout
 Baixa;
  
-\begin_inset Formula $Fs=1,00$
+\begin_inset Formula $Fs=1{,}00$
 \end_inset
 
 
@@ -6079,7 +6087,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=35°C$
+\begin_inset Formula $T=35\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -6091,7 +6099,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,00$
+\begin_inset Formula $1{,}00$
 \end_inset
 
 
@@ -6134,7 +6142,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,00$
+\begin_inset Formula $1{,}00$
 \end_inset
 
 
@@ -6161,7 +6169,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,0138·1,00·1,00·1,00$
+\begin_inset Formula $2{,}0138·1{,}00·1{,}00·1{,}00$
 \end_inset
 
 
@@ -6173,7 +6181,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,0138$
+\begin_inset Formula $2{,}0138$
 \end_inset
 
 
@@ -6222,7 +6230,7 @@ Não → Inibidor Geral (padrão)
 \begin_layout Plain Layout
 Inibidor Geral;
  
-\begin_inset Formula $η=0,70$
+\begin_inset Formula $η=0{,}70$
 \end_inset
 
 
@@ -6261,7 +6269,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,00$
+\begin_inset Formula $2{,}00$
 \end_inset
 
 
@@ -6276,7 +6284,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -6288,7 +6296,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·2,0138·1,00·1,00·1,00·2,00/0,70$
+\begin_inset Formula $0{,}1·2{,}0138·1{,}00·1{,}00·1{,}00·2{,}00/0{,}70$
 \end_inset
 
 
@@ -6300,7 +6308,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,58ppm$
+\begin_inset Formula $0{,}58\,\mathrm{ppm}$
 \end_inset
 
 
@@ -6330,14 +6338,14 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
-Este caso trata-se do oposto do Cenário 
+Este caso é o oposto do Cenário 
 \begin_inset Formula $3$
 \end_inset
 
  e do caso trivial da partição de equivalência.
  Mostra que o software não superdimensiona a dosagem se o ambiente não pedir proteção extra:
  escolhe o inibidor padrão (Geral) e chega na menor dose entre todos os cenários (
-\begin_inset Formula $0,58ppm$
+\begin_inset Formula $0{,}58\,\mathrm{ppm}$
 \end_inset
 
 ).
@@ -6387,6 +6395,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -6398,6 +6407,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -6476,12 +6486,12 @@ Impacto dos parâmetros (efeito de cada elemento nesse contexto):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=180.000ppm$
+\begin_inset Formula $\text{Salinidade}=180.000\,\mathrm{ppm}$
 \end_inset
 
 :
  perto do limite máximo da escala de referência (
-\begin_inset Formula $200.000ppm$
+\begin_inset Formula $200.000\,\mathrm{ppm}$
 \end_inset
 
 );
@@ -6489,59 +6499,59 @@ Impacto dos parâmetros (efeito de cada elemento nesse contexto):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=6,90$
+\begin_inset Formula $pH=6{,}90$
 \end_inset
 
 :
  um pouco abaixo da neutralidade (fator de acidez de 
-\begin_inset Formula $0,10$
+\begin_inset Formula $0{,}10$
 \end_inset
 
 ),
  fazendo com que a taxa base fique muito baixa (
-\begin_inset Formula $2,40$
+\begin_inset Formula $2{,}40$
 \end_inset
 
 ).
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=8ppm$
+\begin_inset Formula $CO₂=8\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S=1ppm$
+\begin_inset Formula $H₂S=1\,\mathrm{ppm}$
 \end_inset
 
 :
  abaixo dos valores limite;
  tipo Leve e
-\begin_inset Formula $Fc=1,0$
+\begin_inset Formula $Fc=1{,}0$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=55°C$
+\begin_inset Formula $T=55\,^{\circ}\mathrm{C}$
 \end_inset
 
 :
  faixa média,
  
-\begin_inset Formula $Ft=1,3$
+\begin_inset Formula $Ft=1{,}3$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Vazão=3.000m³/dia$
+\begin_inset Formula $\text{Vazão}=3.000\,\mathrm{m³/dia}$
 \end_inset
 
 :
  
-\begin_inset Formula $Fq=4,0$
+\begin_inset Formula $Fq=4{,}0$
 \end_inset
 
 .
@@ -6635,7 +6645,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−6,90;0)$
+\begin_inset Formula $\text{máx}(7−6{,}90;0)$
 \end_inset
 
 
@@ -6647,7 +6657,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,10$
+\begin_inset Formula $0{,}10$
 \end_inset
 
 
@@ -6675,7 +6685,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0,02·55)}=e^{1,1000}$
+\begin_inset Formula $e^{(0{,}02·55)}=e^{1{,}1000}$
 \end_inset
 
 
@@ -6687,7 +6697,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3,004166$
+\begin_inset Formula $3{,}004166$
 \end_inset
 
 
@@ -6714,7 +6724,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $8·3,004166·0,10$
+\begin_inset Formula $8·3{,}004166·0{,}10$
 \end_inset
 
 
@@ -6726,7 +6736,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,4033$
+\begin_inset Formula $2{,}4033$
 \end_inset
 
 
@@ -6789,7 +6799,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=2,4033$
+\begin_inset Formula $CR_{base}=2{,}4033$
 \end_inset
 
 
@@ -6803,7 +6813,7 @@ Severidade e
 \begin_layout Plain Layout
 Baixa;
  
-\begin_inset Formula $Fs=1,00$
+\begin_inset Formula $Fs=1{,}00$
 \end_inset
 
 
@@ -6830,7 +6840,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=55°C$
+\begin_inset Formula $T=55\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -6842,7 +6852,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,30$
+\begin_inset Formula $1{,}30$
 \end_inset
 
 
@@ -6885,7 +6895,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,00$
+\begin_inset Formula $1{,}00$
 \end_inset
 
 
@@ -6912,7 +6922,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,4033·1,00·1,30·1,00$
+\begin_inset Formula $2{,}4033·1{,}00·1{,}30·1{,}00$
 \end_inset
 
 
@@ -6924,7 +6934,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3,1243$
+\begin_inset Formula $3{,}1243$
 \end_inset
 
 
@@ -6947,7 +6957,7 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?Não$
+\begin_inset Formula $H₂S>10?\text{Não}$
 \end_inset
 
  → 
@@ -6973,7 +6983,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $η=0,80$
+\begin_inset Formula $η=0{,}80$
 \end_inset
 
 
@@ -7012,7 +7022,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $4,00$
+\begin_inset Formula $4{,}00$
 \end_inset
 
 
@@ -7027,7 +7037,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -7039,7 +7049,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·2,4033·1,00·1,30·1,00·4,00/0,80$
+\begin_inset Formula $0{,}1·2{,}4033·1{,}00·1{,}30·1{,}00·4{,}00/0{,}80$
 \end_inset
 
 
@@ -7051,7 +7061,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,56ppm$
+\begin_inset Formula $1{,}56\,\mathrm{ppm}$
 \end_inset
 
 
@@ -7090,7 +7100,7 @@ Ao isolar a condição de salinidade elevada como único fator de decisão,
 \end_inset
 
  de 
-\begin_inset Formula $6,90$
+\begin_inset Formula $6{,}90$
 \end_inset
 
  também é deliberadamente mantido distante do limiar de 
@@ -7144,6 +7154,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -7155,6 +7166,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -7238,7 +7250,7 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Salinidade=50.000ppm(>15.000ppm)$
+\begin_inset Formula $\text{Salinidade}=50.000\,\mathrm{ppm}(>15.000\,\mathrm{ppm})$
 \end_inset
 
 :
@@ -7251,16 +7263,16 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=6,50$
+\begin_inset Formula $pH=6{,}50$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=10ppm$
+\begin_inset Formula $CO₂=10\,\mathrm{ppm}$
 \end_inset
 
 :
  fator de acidez de 
-\begin_inset Formula $0,50$
+\begin_inset Formula $0{,}50$
 \end_inset
 
  e 
@@ -7268,52 +7280,52 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_inset
 
  de 
-\begin_inset Formula $12,30$
+\begin_inset Formula $12{,}30$
 \end_inset
 
 ,
  o que dá uma severidade Média 
-\begin_inset Formula $(Fs=1,5)$
+\begin_inset Formula $(Fs=1{,}5)$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=45°C$
+\begin_inset Formula $T=45\,^{\circ}\mathrm{C}$
 \end_inset
 
 :
  
-\begin_inset Formula $Ft=1,3$
+\begin_inset Formula $Ft=1{,}3$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂≤20ppm$
+\begin_inset Formula $CO₂≤20\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S≤10ppm$
+\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
 \end_inset
 
 :
  tipo Leve e 
-\begin_inset Formula $Fc=1,0$
+\begin_inset Formula $Fc=1{,}0$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Vazão=2.500m³/dia$
+\begin_inset Formula $\text{Vazão}=2.500\,\mathrm{m³/dia}$
 \end_inset
 
 :
  
-\begin_inset Formula $Fq=3,5$
+\begin_inset Formula $Fq=3{,}5$
 \end_inset
 
 .
@@ -7407,7 +7419,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−6,50;0)$
+\begin_inset Formula $\text{máx}(7−6{,}50;0)$
 \end_inset
 
 
@@ -7419,7 +7431,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,50$
+\begin_inset Formula $0{,}50$
 \end_inset
 
 
@@ -7442,7 +7454,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0,02·45)}=e^{0,9000}$
+\begin_inset Formula $e^{(0{,}02·45)}=e^{0{,}9000}$
 \end_inset
 
 
@@ -7454,7 +7466,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,459603$
+\begin_inset Formula $2{,}459603$
 \end_inset
 
 
@@ -7481,7 +7493,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10·2,459603·0,50$
+\begin_inset Formula $10·2{,}459603·0{,}50$
 \end_inset
 
 
@@ -7493,7 +7505,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $12,2980$
+\begin_inset Formula $12{,}2980$
 \end_inset
 
 
@@ -7552,7 +7564,7 @@ Severidade e Fs
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=12,2980$
+\begin_inset Formula $CR_{base}=12{,}2980$
 \end_inset
 
 
@@ -7566,7 +7578,7 @@ Severidade e Fs
 \begin_layout Plain Layout
 Média;
  
-\begin_inset Formula $Fs=1,50$
+\begin_inset Formula $Fs=1{,}50$
 \end_inset
 
 
@@ -7593,7 +7605,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=45°C$
+\begin_inset Formula $T=45\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -7605,7 +7617,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,30$
+\begin_inset Formula $1{,}30$
 \end_inset
 
 
@@ -7648,7 +7660,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,00$
+\begin_inset Formula $1{,}00$
 \end_inset
 
 
@@ -7675,7 +7687,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $12,2980·1,50·1,30·1,00$
+\begin_inset Formula $12{,}2980·1{,}50·1{,}30·1{,}00$
 \end_inset
 
 
@@ -7687,7 +7699,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $23,9811$
+\begin_inset Formula $23{,}9811$
 \end_inset
 
 
@@ -7735,7 +7747,7 @@ Sim → Inibidor Catódico
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $η=0,80$
+\begin_inset Formula $η=0{,}80$
 \end_inset
 
 
@@ -7774,7 +7786,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3,50$
+\begin_inset Formula $3{,}50$
 \end_inset
 
 
@@ -7789,7 +7801,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -7801,7 +7813,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·12,2980·1,50·1,30·1,00·3,50/0,80$
+\begin_inset Formula $0{,}1·12{,}2980·1{,}50·1{,}30·1{,}00·3{,}50/0{,}80$
 \end_inset
 
 
@@ -7813,7 +7825,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10,49ppm$
+\begin_inset Formula $10{,}49\,\mathrm{ppm}$
 \end_inset
 
 
@@ -7910,6 +7922,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -7921,6 +7934,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -8005,12 +8019,12 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=40ppm$
+\begin_inset Formula $H₂S=40\,\mathrm{ppm}$
 \end_inset
 
 ,
  
-\begin_inset Formula $CO₂=90ppm$
+\begin_inset Formula $CO₂=90\,\mathrm{ppm}$
 \end_inset
 
  com 
@@ -8018,7 +8032,7 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_inset
 
  e 
-\begin_inset Formula $salinidade=150.000ppm$
+\begin_inset Formula $\text{salinidade}=150.000\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -8035,12 +8049,12 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $pH=4,80$
+\begin_inset Formula $pH=4{,}80$
 \end_inset
 
 :
  coeficiente de acidez de 
-\begin_inset Formula $2,20$
+\begin_inset Formula $2{,}20$
 \end_inset
 
 ,
@@ -8048,46 +8062,46 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $T=110°C$
+\begin_inset Formula $T=110\,^{\circ}\mathrm{C}$
 \end_inset
 
 :
  exponencial de 
-\begin_inset Formula $9,03$
+\begin_inset Formula $9{,}03$
 \end_inset
 
  e 
-\begin_inset Formula $Ft=1,8$
+\begin_inset Formula $Ft=1{,}8$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $Pressão=8.000psi$
+\begin_inset Formula $\text{Pressão}=8.000\,\mathrm{psi}$
 \end_inset
 
  e 
-\begin_inset Formula $vazão=9.000m³/dia$
+\begin_inset Formula $\text{vazão}=9.000\,\mathrm{m³/dia}$
 \end_inset
 
 :
  limites máximos do intervalo de referência;
  a vazão resulta em 
-\begin_inset Formula $Fq=10,0$
+\begin_inset Formula $Fq=10{,}0$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CR_{b}ase=1.786,95$
+\begin_inset Formula $CR_{b}ase=1.786{,}95$
 \end_inset
 
 :
  a maior taxa entre os casos (agressividade Elevada,
  
-\begin_inset Formula $Fs=2,5$
+\begin_inset Formula $Fs=2{,}5$
 \end_inset
 
 ).
@@ -8181,7 +8195,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $máx(7−4,80;0)$
+\begin_inset Formula $\text{máx}(7−4{,}80;0)$
 \end_inset
 
 
@@ -8193,7 +8207,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,20$
+\begin_inset Formula $2{,}20$
 \end_inset
 
 
@@ -8216,7 +8230,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0,02·110)}=e^{2,2000}$
+\begin_inset Formula $e^{(0{,}02·110)}=e^{2{,}2000}$
 \end_inset
 
 
@@ -8228,7 +8242,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $9,025013$
+\begin_inset Formula $9{,}025013$
 \end_inset
 
 
@@ -8255,7 +8269,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $90·9,025013·2,20$
+\begin_inset Formula $90·9{,}025013·2{,}20$
 \end_inset
 
 
@@ -8267,7 +8281,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.786,9527$
+\begin_inset Formula $1.786{,}9527$
 \end_inset
 
 
@@ -8326,7 +8340,7 @@ Severidade e
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR_{base}=1.786,9527$
+\begin_inset Formula $CR_{base}=1.786{,}9527$
 \end_inset
 
 
@@ -8340,7 +8354,7 @@ Severidade e
 \begin_layout Plain Layout
 Alta;
  
-\begin_inset Formula $Fs=2,50$
+\begin_inset Formula $Fs=2{,}50$
 \end_inset
 
 
@@ -8367,7 +8381,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $T=110°C$
+\begin_inset Formula $T=110\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -8379,7 +8393,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1,80$
+\begin_inset Formula $1{,}80$
 \end_inset
 
 
@@ -8418,7 +8432,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2,00$
+\begin_inset Formula $2{,}00$
 \end_inset
 
 
@@ -8445,7 +8459,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.786,9527·2,50·1,80·2,00$
+\begin_inset Formula $1.786{,}9527·2{,}50·1{,}80·2{,}00$
 \end_inset
 
 
@@ -8457,7 +8471,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $16.082,5741$
+\begin_inset Formula $16.082{,}5741$
 \end_inset
 
 
@@ -8497,7 +8511,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor para H₂S;
-\begin_inset Formula $η=0,93$
+\begin_inset Formula $η=0{,}93$
 \end_inset
 
 
@@ -8536,7 +8550,7 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10,00$
+\begin_inset Formula $10{,}00$
 \end_inset
 
 
@@ -8551,7 +8565,7 @@ Fator de vazão
 
 \begin_layout Plain Layout
 Dose 
-\begin_inset Formula $(ppm)$
+\begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 
@@ -8563,7 +8577,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0,1·1.786,9527·2,50·1,80·2,00·10,00/0,93$
+\begin_inset Formula $0{,}1·1.786{,}9527·2{,}50·1{,}80·2{,}00·10{,}00/0{,}93$
 \end_inset
 
 
@@ -8575,7 +8589,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $17.293,09ppm$
+\begin_inset Formula $17.293{,}09\,\mathrm{ppm}$
 \end_inset
 
 
@@ -8615,7 +8629,7 @@ Constitui o teste de estresse da bateria.
  primeiro) é seguido,
  enquanto por outro verifica se em todas as condições operacionais o software é numericamente estável,
  resultando na maior dose (
-\begin_inset Formula $17.293,09ppm$
+\begin_inset Formula $17.293{,}09\,\mathrm{ppm}$
 \end_inset
 
 ) dentre os cenários considerados.
@@ -8665,6 +8679,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-a.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -8676,6 +8691,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-b.png
 	lyxscale 150
+	width 100text%
 
 \end_inset
 
@@ -8802,14 +8818,14 @@ name "tab:8.10"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="8">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="3cm">
-<column alignment="left" valignment="top" width="1.9cm">
-<column alignment="left" valignment="top" width="1.6cm">
-<column alignment="left" valignment="top" width="2.5cm">
-<column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="2.5cm">
-<column alignment="left" valignment="top" width="1.9cm">
+<column alignment="left" valignment="top" width="1.12cm">
+<column alignment="left" valignment="top" width="2.4cm">
+<column alignment="left" valignment="top" width="1.52cm">
+<column alignment="left" valignment="top" width="1.28cm">
+<column alignment="left" valignment="top" width="2cm">
+<column alignment="left" valignment="top" width="1.12cm">
+<column alignment="left" valignment="top" width="2cm">
+<column alignment="left" valignment="top" width="1.52cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -8956,7 +8972,7 @@ Alta
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $330,24$
+\begin_inset Formula $330{,}24$
 \end_inset
 
 
@@ -8985,7 +9001,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,93$
+\begin_inset Formula $0{,}93$
 \end_inset
 
 
@@ -8999,7 +9015,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $1.384,86/1.384,86$
+\begin_inset Formula $1.384{,}86/1.384{,}86$
 \end_inset
 
 
@@ -9013,7 +9029,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9062,7 +9078,7 @@ Alta
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $322,68$
+\begin_inset Formula $322{,}68$
 \end_inset
 
 
@@ -9087,7 +9103,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,85$
+\begin_inset Formula $0{,}85$
 \end_inset
 
 
@@ -9101,7 +9117,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $1.665,61/1.665,6$
+\begin_inset Formula $1.665{,}61/1.665{,}6$
 \end_inset
 
 1
@@ -9115,7 +9131,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9164,7 +9180,7 @@ Alta
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $962,77$
+\begin_inset Formula $962{,}77$
 \end_inset
 
 
@@ -9189,7 +9205,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,85$
+\begin_inset Formula $0{,}85$
 \end_inset
 
 
@@ -9203,7 +9219,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $3.822,76/3.822,76$
+\begin_inset Formula $3.822{,}76/3.822{,}76$
 \end_inset
 
 
@@ -9217,7 +9233,7 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9266,7 +9282,7 @@ Baixa
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $2,01$
+\begin_inset Formula $2{,}01$
 \end_inset
 
 
@@ -9291,7 +9307,7 @@ Inibidor Geral
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,70$
+\begin_inset Formula $0{,}70$
 \end_inset
 
 
@@ -9305,7 +9321,7 @@ Inibidor Geral
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,58/0,58$
+\begin_inset Formula $0{,}58/0{,}58$
 \end_inset
 
 
@@ -9319,7 +9335,7 @@ Inibidor Geral
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9368,7 +9384,7 @@ Baixa
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $2,40$
+\begin_inset Formula $2{,}40$
 \end_inset
 
 
@@ -9393,7 +9409,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,80$
+\begin_inset Formula $0{,}80$
 \end_inset
 
 
@@ -9407,7 +9423,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $1,56/1,56$
+\begin_inset Formula $1{,}56/1{,}56$
 \end_inset
 
 
@@ -9421,7 +9437,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9470,7 +9486,7 @@ Média
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $12,30$
+\begin_inset Formula $12{,}30$
 \end_inset
 
 
@@ -9495,7 +9511,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,80$
+\begin_inset Formula $0{,}80$
 \end_inset
 
 
@@ -9509,7 +9525,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $10,49/10,49$
+\begin_inset Formula $10{,}49/10{,}49$
 \end_inset
 
 
@@ -9523,7 +9539,7 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9572,7 +9588,7 @@ Alta
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $1.786,95$
+\begin_inset Formula $1.786{,}95$
 \end_inset
 
 
@@ -9601,7 +9617,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,93$
+\begin_inset Formula $0{,}93$
 \end_inset
 
 
@@ -9615,7 +9631,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $17.293,09/17.293,09$
+\begin_inset Formula $17.293{,}09/17.293{,}09$
 \end_inset
 
 
@@ -9629,7 +9645,7 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-\begin_inset Formula $0,00$
+\begin_inset Formula $0{,}00$
 \end_inset
 
 
@@ -9693,7 +9709,7 @@ Para verificar o requisito de robustez (RNF05),
 \end_inset
 
 .
- O comportamento esperado e obtido foi que o sistema não te permitisse colocar um valor acima ou abaixo do intervalo estipulado.
+ O comportamento esperado e obtido foi que o sistema não permitisse inserir um valor acima ou abaixo do intervalo estipulado.
 \end_layout
 
 \begin_layout Section
@@ -9740,39 +9756,39 @@ Influência do
 
  e da temperatura:
  do Cenário 2 (
-\begin_inset Formula $CO₂=40ppm$
+\begin_inset Formula $CO₂=40\,\mathrm{ppm}$
 \end_inset
 
 ;
  
-\begin_inset Formula $T=75°C$
+\begin_inset Formula $T=75\,^{\circ}\mathrm{C}$
 \end_inset
 
 ) para o Cenário 3 (
-\begin_inset Formula $CO₂=120ppm$
+\begin_inset Formula $CO₂=120\,\mathrm{ppm}$
 \end_inset
 
 ;
  
-\begin_inset Formula $T=95°C$
+\begin_inset Formula $T=95\,^{\circ}\mathrm{C}$
 \end_inset
 
 ),
  a taxa base muda de 
-\begin_inset Formula $322,68$
+\begin_inset Formula $322{,}68$
 \end_inset
 
  para 
-\begin_inset Formula $962,77$
+\begin_inset Formula $962{,}77$
 \end_inset
 
  e a dose,
  de 
-\begin_inset Formula $1.665,61$
+\begin_inset Formula $1.665{,}61$
 \end_inset
 
  para 
-\begin_inset Formula $3.822,76ppm$
+\begin_inset Formula $3.822{,}76\,\mathrm{ppm}$
 \end_inset
 
 ,
@@ -9799,11 +9815,11 @@ Influência do
 \end_inset
 
  reduz o fator de acidez a 
-\begin_inset Formula $0,20$
+\begin_inset Formula $0{,}20$
 \end_inset
 
  e 
-\begin_inset Formula $0,10$
+\begin_inset Formula $0{,}10$
 \end_inset
 
  e mantém a taxa base em cerca de 
@@ -9812,11 +9828,11 @@ Influência do
 
 ,
  apesar de temperaturas de 
-\begin_inset Formula $35°C$
+\begin_inset Formula $35\,^{\circ}\mathrm{C}$
 \end_inset
 
  e 
-\begin_inset Formula $55°C$
+\begin_inset Formula $55\,^{\circ}\mathrm{C}$
 \end_inset
 
 .
@@ -9826,18 +9842,18 @@ Influência do
 Influência da severidade:
  os Cenários 5 e 6 usam o mesmo inibidor (Catódico,
  
-\begin_inset Formula $η=0,80$
+\begin_inset Formula $η=0{,}80$
 \end_inset
 
 );
  a alteração da severidade de Baixa para Média,
  combinada ao aumento da taxa base,
  eleva a dose de 
-\begin_inset Formula $1,56$
+\begin_inset Formula $1{,}56$
 \end_inset
 
  para
-\begin_inset Formula $10,49ppm.$
+\begin_inset Formula $10{,}49\,\mathrm{ppm}.$
 \end_inset
 
 
@@ -9900,7 +9916,7 @@ Quanto à ordem de grandeza,
  em geral da ordem de dezenas a algumas centenas de ppm,
  conforme o produto.
  Isso decorre da constante empírica 
-\begin_inset Formula $K=0,1$
+\begin_inset Formula $K=0{,}1$
 \end_inset
 
  e da escala relativa (adimensional) da taxa de corrosão,
@@ -9977,7 +9993,7 @@ Os dados obtidos demonstram que,
 
  está elevado (como no caso do cenário descartado,
  com
-\begin_inset Formula $pH=7,20$
+\begin_inset Formula $pH=7{,}20$
 \end_inset
 
 ).
@@ -10009,21 +10025,21 @@ Saltos por faixas:
 
 ;
  
-\begin_inset Formula $T=40°C$
+\begin_inset Formula $T=40\,^{\circ}\mathrm{C}$
 \end_inset
 
  e 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
 ;
  
-\begin_inset Formula $CO₂=20ppm$
+\begin_inset Formula $CO₂=20\,\mathrm{ppm}$
 \end_inset
 
 ;
  
-\begin_inset Formula $H₂S=10ppm$
+\begin_inset Formula $H₂S=10\,\mathrm{ppm}$
 \end_inset
 
 ),

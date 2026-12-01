@@ -416,7 +416,7 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
     pintor.drawRoundedRect(area, 10, 10);
 
     DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
-                         "Taxa de Corrosão: Base vs Final (mm/ano)");
+                         "Taxa de Corrosão: Base vs Final (unidade relativa)");
 
     pintor.setFont(QFont("Segoe UI", 8));
     pintor.setPen(QColor("#3c4f61"));

@@ -244,7 +244,7 @@ Nunes (2007) afirma que os mecanismos podem ser classificados em eletroquímicos
 \begin_layout Itemize
 A corrosão eletroquímica é a forma mais comum de corrosão e depende da presença de um eletrólito,
  geralmente água líquida,
- que favorece a formação de células de corrosão.Uma célula de corrosão necessita de quatro componentes:
+ que favorece a formação de células de corrosão. Uma célula de corrosão necessita de quatro componentes:
 \end_layout
 
 \begin_deeper
@@ -343,11 +343,11 @@ Quanto à morfologia,
 \begin_layout Itemize
 Uniforme:
  O ataque ocorre de forma homogênea em toda a superfície exposta,
- com perda de espessura aproximadamente constante;,
+ com perda de espessura aproximadamente constante;
 \end_layout
 
 \begin_layout Itemize
-Localizada:O ataque se concentra em regiões determinadas da superfície,
+Localizada: O ataque se concentra em regiões determinadas da superfície,
  como ocorre nos pites
 \begin_inset Foot
 status open
@@ -511,7 +511,7 @@ O dióxido de carbono (
 ).
  Dependendo da densidade e da aderência desta camada,
  ela serve como uma barreira parcial,
- se essa barreira for pouco protegente ou for retirada por causa do fluxo,
+ se essa barreira for pouco protetora ou for retirada por causa do fluxo,
  a velocidade de ataque será alta.
  Esse problema é chamado de corrosão doce (sweet corrosion) (GROYSMAN,
  2017).
@@ -694,13 +694,13 @@ portanto
 Todos esses efeitos se manifestam de formas diferentes nos equipamentos.
  Nos dutos,
  nas linhas de fluxo e nas colunas de produção,
- a corrosão interna por espessamento e piteamento é a mais comum.
+ a corrosão interna por adelgaçamento e piteamento é a mais comum.
  Nas válvulas,
  nos flanges e nas conexões,
  a corrosão sob depósito e a corrosão galvânica são muito comuns.
  Nos equipamentos submarinos,
  além da corrosão interna,
- ocorre também a corrosão externa em ambiente marinho (GROYSMAN,2017).
+ ocorre também a corrosão externa em ambiente marinho (GROYSMAN, 2017).
 \begin_inset Note Note
 status collapsed
 
@@ -750,7 +750,7 @@ name "fig:corrosao-equipamentos"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/corrosao-equipamentos.png
+	filename ../imagens/corrosao-equipamentos.png
 	width 100text%
 
 \end_inset
@@ -1081,7 +1081,7 @@ name "fig:tipos-inibidores"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/tipos_inibidores.png
+	filename ../imagens/tipos_inibidores.png
 	width 100text%
 
 \end_inset
@@ -1165,7 +1165,7 @@ Dentre as principais restrições práticas avaliadas nestas condições,
 
 \begin_layout Standard
 Nesta primeira versão o software não avaliará produtos comerciais,
- trabalhará com as classes de inibidores que representam o mecanismo de atuação predominante.
+ e trabalhará com as classes de inibidores que representam o mecanismo de atuação predominante.
 \end_layout
 
 \begin_layout Section
@@ -1349,7 +1349,7 @@ Acidez do meio;
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
 
@@ -1396,7 +1396,7 @@ Formação de ácido carbônico (corrosão doce)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
 
@@ -1440,7 +1440,7 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $°C$
+\begin_inset Formula $\,^{\circ}\mathrm{C}$
 \end_inset
 
 
@@ -1484,7 +1484,7 @@ Pressão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $psi$
+\begin_inset Formula $\mathrm{psi}$
 \end_inset
 
 
@@ -1528,7 +1528,7 @@ Salinidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
 
@@ -1697,11 +1697,11 @@ nolink "false"
 offshore
 \emph default
  foram medidos valores de 
-\begin_inset Formula $4,2$
+\begin_inset Formula $4{,}2$
 \end_inset
 
  a 
-\begin_inset Formula $6,8$
+\begin_inset Formula $6{,}8$
 \end_inset
 
  (EMAM;
@@ -1713,7 +1713,7 @@ offshore
 \end_inset
 
  a 
-\begin_inset Formula $150°C$
+\begin_inset Formula $150\,^{\circ}\mathrm{C}$
 \end_inset
 
  inclui as condições dos ensaios de corrosão por 
@@ -1725,19 +1725,19 @@ offshore
 \end_inset
 
  e 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
  (NEŠIĆ,
  2007) e termina em 
-\begin_inset Formula $150°C$
+\begin_inset Formula $150\,^{\circ}\mathrm{C}$
 \end_inset
 
 ,
  acima do qual os inibidores orgânicos geralmente não são recomendados (SMITH,
  1999).
  A salinidade de até 
-\begin_inset Formula $200.000ppm$
+\begin_inset Formula $200.000\,\mathrm{ppm}$
 \end_inset
 
  cobre águas produzidas com 
@@ -1745,7 +1745,7 @@ offshore
 \end_inset
 
  a 
-\begin_inset Formula $264g/L$
+\begin_inset Formula $264\,\mathrm{g/L}$
 \end_inset
 
  de sólidos dissolvidos (EMAM;
@@ -1757,7 +1757,7 @@ offshore
 \end_inset
 
  estudos seja de 
-\begin_inset Formula $28g/L$
+\begin_inset Formula $28\,\mathrm{g/L}$
 \end_inset
 
  (CAMARILLO;
@@ -1768,7 +1768,7 @@ offshore
 \end_inset
 
  a 
-\begin_inset Formula $10.000psi$
+\begin_inset Formula $10.000\,\mathrm{psi}$
 \end_inset
 
  (cerca de 
@@ -1780,7 +1780,7 @@ offshore
 \end_inset
 
  MPa) é compatível com pressões na cabeça do poço que superam 
-\begin_inset Formula $10MPa$
+\begin_inset Formula $10\,\mathrm{MPa}$
 \end_inset
 
  (WANG;
@@ -1791,14 +1791,14 @@ offshore
 \end_inset
 
  a 
-\begin_inset Formula $17.500psi$
+\begin_inset Formula $17.500\,\mathrm{psi}$
 \end_inset
 
  (SMITH,
  1999),
  sem pretender cobrir os poços de alta pressão e alta temperatura,
  definidos acima de 
-\begin_inset Formula $500bar$
+\begin_inset Formula $500\,\mathrm{bar}$
 \end_inset
 
 .
@@ -1840,7 +1840,7 @@ O
  no campo de Lula (BRASIL,
  2020).
  O limiar de 
-\begin_inset Formula $10ppm$
+\begin_inset Formula $10\,\mathrm{ppm}$
 \end_inset
 
  de 
@@ -1853,23 +1853,23 @@ O
 \end_inset
 
  acima de 
-\begin_inset Formula $0,3kPa$
+\begin_inset Formula $0{,}3\,\mathrm{kPa}$
 \end_inset
 
 :
  pela lei de Henry (SANDER,
  2023),
  
-\begin_inset Formula $10mg/L$
+\begin_inset Formula $10\,\mathrm{mg/L}$
 \end_inset
 
  dissolvidos equivalem a cerca de 
-\begin_inset Formula $0,29kPa$
+\begin_inset Formula $0{,}29\,\mathrm{kPa}$
 \end_inset
 
 .
  O limiar de 
-\begin_inset Formula $20ppm$
+\begin_inset Formula $20\,\mathrm{ppm}$
 \end_inset
 
  de 
@@ -1877,7 +1877,7 @@ O
 \end_inset
 
  equivale a uma pressão parcial de aproximadamente 
-\begin_inset Formula $0,014atm$
+\begin_inset Formula $0{,}014\,\mathrm{atm}$
 \end_inset
 
  e,
@@ -1887,7 +1887,7 @@ O
 \end_inset
 
  próximo de 
-\begin_inset Formula $4,8$
+\begin_inset Formula $4{,}8$
 \end_inset
 
 ,
@@ -1896,7 +1896,7 @@ O
 \end_inset
 
  superior a 
-\begin_inset Formula $20ppm$
+\begin_inset Formula $20\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -2092,7 +2092,7 @@ Onde:
 
 \begin_layout Standard
 A 
-\begin_inset Formula $25°C$
+\begin_inset Formula $25\,^{\circ}\mathrm{C}$
 \end_inset
 
  (
@@ -2201,7 +2201,7 @@ name "fig:pourbaix"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/pourbaix_fe_h2o.png
+	filename ../imagens/pourbaix_fe_h2o.png
 	lyxscale 200
 	width 60text%
 
@@ -2243,8 +2243,7 @@ Feito,
 \begin_layout Plain Layout
 \align center
 Fonte:
- Gentil,
- pág 116 (1996).
+ Gentil (1996, p. 116).
 \end_layout
 
 \end_inset
@@ -2326,7 +2325,7 @@ Onde:
 
 \begin_layout Standard
 Enquanto a termodinâmica indica se o processo de corrosão é possível de acontecer ou não,
- não dá para saber a velocidade que ela acontece.
+ não indica a velocidade com que ela ocorre.
  A corrosão depende de fatores cinéticos como,
  por exemplo,
  o transporte de massa,
@@ -2392,7 +2391,7 @@ Onde:
  que depende da temperatura e do meio
 \change_inserted 1771135964 1795976378
  
-\begin_inset Formula $[molL^{-1}atm^{-1}]$
+\begin_inset Formula $[molL^{-1}\,\mathrm{atm}^{-1}]$
 \end_inset
 
 
@@ -2524,7 +2523,7 @@ Onde:
 
  é uma constante empírica,
  adotada como 0,02 
-\begin_inset Formula $[°C^{-1}]$
+\begin_inset Formula $[\,^{\circ}\mathrm{C}^{-1}]$
 \end_inset
 
 ;;
@@ -2621,7 +2620,7 @@ Onde:
 \end_inset
 
  é a constante empírica (0,02) 
-\begin_inset Formula $[°C^{-1}]$
+\begin_inset Formula $[\,^{\circ}\mathrm{C}^{-1}]$
 \end_inset
 
 .
@@ -2819,7 +2818,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10ppm$
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -2846,11 +2845,11 @@ sour corrosion
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20ppm$
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
 \end_inset
 
  (e
-\begin_inset Formula $H₂S≤10ppm$
+\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
 \end_inset
 
 )
@@ -3385,7 +3384,7 @@ Temperatura (°C)
 \align center
 Fonte:
  Autoria própria (2026),
- com base na base teórica do projeto.
+ com base na formulação teórica do projeto.
 \end_layout
 
 \end_inset
@@ -3460,7 +3459,7 @@ Condição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10ppm$
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3483,7 +3482,7 @@ Condição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20ppm$
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -3501,7 +3500,7 @@ Condição
 \noun off
 \color none
 
-\begin_inset Formula $H₂S≤10ppm$
+\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3550,7 +3549,7 @@ Demais casos
 \align center
 Fonte:
  Autoria própria (2026),
- com base na base teórica do projeto.
+ com base na formulação teórica do projeto.
 \end_layout
 
 \end_inset
@@ -3562,35 +3561,35 @@ Fonte:
 O efeito da temperatura indica que o inibidor perde eficiência quando aquecido.
  Ding et al.
  (2020) demonstraram que a quantidade de inibidor necessária para conseguir uma eficiência equivalente a 
-\begin_inset Formula $50°C$
+\begin_inset Formula $50\,^{\circ}\mathrm{C}$
 \end_inset
 
  em relação a 
-\begin_inset Formula $25°C$
+\begin_inset Formula $25\,^{\circ}\mathrm{C}$
 \end_inset
 
  é aproximadamente oito vezes maior,
  e não conseguiram observar qualquer tipo de inibição a 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
 .
  Shamsa et al.
  (2022) mostraram que a hidrólise de um inibidor baseado em imidazolina aumenta com a temperatura,
  tendo uma meia-vida de 
-\begin_inset Formula $20,5h$
+\begin_inset Formula $20{,}5\,\mathrm{h}$
 \end_inset
 
  a 
-\begin_inset Formula $70°C$
+\begin_inset Formula $70\,^{\circ}\mathrm{C}$
 \end_inset
 
  e de 
-\begin_inset Formula $0,8h$
+\begin_inset Formula $0{,}8\,\mathrm{h}$
 \end_inset
 
  a 
-\begin_inset Formula $120°C$
+\begin_inset Formula $120\,^{\circ}\mathrm{C}$
 \end_inset
 
 .
@@ -3599,23 +3598,23 @@ O efeito da temperatura indica que o inibidor perde eficiência quando aquecido.
 \end_inset
 
  e 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
  dividem assim três formas de atuação:
  bom desempenho,
  quantidade crescente e perda de eficiência do inibidor.
  Os valores 
-\begin_inset Formula $1,0$
+\begin_inset Formula $1{,}0$
 \end_inset
 
 ;
  
-\begin_inset Formula $1,3$
+\begin_inset Formula $1{,}3$
 \end_inset
 
  e 
-\begin_inset Formula $1,8$
+\begin_inset Formula $1{,}8$
 \end_inset
 
  são educativos e muito mais suaves do que as diferenças medidas nestas pesquisas
@@ -3637,7 +3636,7 @@ reference "tab:3.5"
 
 .
  O aumento do fator acima de 
-\begin_inset Formula $80°C$
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
 \end_inset
 
  se relaciona com o inibidor e não com a velocidade de desgaste do aço,
@@ -3806,7 +3805,7 @@ Inibidor para H₂S
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10ppm$
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3847,7 +3846,7 @@ Inibidor orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20ppm$
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -3893,7 +3892,7 @@ Inibidor catódico
 
 \begin_layout Plain Layout
 Salinidade >
-\begin_inset Formula $15000ppm$
+\begin_inset Formula $15000\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3960,7 +3959,7 @@ Nenhuma condição crítica
 \align center
 Fonte:
  Autoria própria (2026),
- com base na base teórica do projeto.
+ com base na formulação teórica do projeto.
 \end_layout
 
 \end_inset
@@ -4156,7 +4155,7 @@ name "subsec:modelo-de-dosagem"
 \begin_layout Standard
 A dosagem estimada,
  em 
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
 ,
@@ -4185,7 +4184,7 @@ Onde:
 \end_inset
 
  é a dosagem estimada do inibidor 
-\begin_inset Formula $[ppm]$
+\begin_inset Formula $[\mathrm{ppm}]$
 \end_inset
 
 ;
@@ -4196,22 +4195,22 @@ Onde:
 \end_inset
 
  é a constante empírica de ajuste (adotada como 
-\begin_inset Formula $0,1$
+\begin_inset Formula $0{,}1$
 \end_inset
 
 ;
  faixa de referência de 
-\begin_inset Formula $0,05$
+\begin_inset Formula $0{,}05$
 \end_inset
 
  a 
-\begin_inset Formula $0,2$
+\begin_inset Formula $0{,}2$
 \end_inset
 
 )
 \change_inserted 1771135964 1795976229
  
-\begin_inset Formula $[ppm]$
+\begin_inset Formula $[\mathrm{ppm}]$
 \end_inset
 
 
@@ -4362,7 +4361,7 @@ Para estimar a vazão do fluido foi usado um índice de velocidade do fluido,
 \end_inset
 
  dobra a dose em 
-\begin_inset Formula $1.000m^{3}/dia$
+\begin_inset Formula $1.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 ,
@@ -4371,16 +4370,16 @@ Para estimar a vazão do fluido foi usado um índice de velocidade do fluido,
 \end_inset
 
  representa aproximadamente 
-\begin_inset Formula $4m/s$
+\begin_inset Formula $4\,\mathrm{m/s}$
 \end_inset
 
 ,
  próxima da velocidade erosional de 
-\begin_inset Formula $4,3m/s$
+\begin_inset Formula $4{,}3\,\mathrm{m/s}$
 \end_inset
 
  obtida pela API RP 14E para massa específica de 
-\begin_inset Formula $800kg/m^{3}$
+\begin_inset Formula $800\,\mathrm{kg/m^{3}}$
 \end_inset
 
  e 
@@ -4566,7 +4565,7 @@ MainWindow
 \change_unchanged
  e o simulador (
 \emph on
-SimuladorCorossao
+SimuladorCorrosao
 \emph default
 ).
 \end_layout
@@ -4598,7 +4597,7 @@ Dosagem
 CalculadoraDosagem
 \emph default
 ,
- responsável por estimar a dosagem do inibidor com base nos parâmetros fornecidos no momento de supor o cenário,
+ responsável por estimar a dosagem do inibidor com base nos parâmetros fornecidos no momento de definir o cenário,
  nas informações da análise de corrosão e nas características do inibidor selecionado.
 \end_layout
 
@@ -4724,7 +4723,7 @@ name "fig:pacotes"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_pacotes.png
+	filename ../imagens/diagrama_pacotes.png
 	width 100text%
 
 \end_inset
@@ -4762,7 +4761,7 @@ Dosagem
 Inibidores
 \emph default
 ,
- refletindo sua função de coordenador a execução do sistema.
+ refletindo sua função de coordenador da execução do sistema.
  O pacote 
 \emph on
 Visualização

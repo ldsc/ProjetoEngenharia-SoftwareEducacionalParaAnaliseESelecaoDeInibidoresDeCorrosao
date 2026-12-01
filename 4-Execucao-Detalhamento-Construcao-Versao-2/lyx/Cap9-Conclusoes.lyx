@@ -274,7 +274,7 @@ Identificar os requisitos do sistema e mapeá-lo em UML (diagramas de casos de u
 
 \begin_deeper
 \begin_layout Standard
-O segundo objetivo foi cumprido com a especificação de dez requisitos funcionais,
+O segundo objetivo foi cumprido com a especificação de nove requisitos funcionais,
  sete requisitos não funcionais e quatro casos de uso (Capítulo 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -339,7 +339,7 @@ Organizar o código por herança e polimorfismo,
 
 \begin_deeper
 \begin_layout Standard
-Os terceiro e quarto objetivos foram atingidos nos Capítulos 
+O terceiro e o quarto objetivos foram atingidos nos Capítulos 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Ciclos-Planejamento-Detalhamento"
@@ -362,7 +362,7 @@ nolink "false"
 \end_inset
 
 .
- O desenvolvimento ocorreu em cinco ciclos,
+ O desenvolvimento ocorreu em seis ciclos,
  ordenados pela dependência entre as classes,
  e cada ciclo foi verificado quanto aos critérios de aceite (Tabela 
 \begin_inset CommandInset ref
@@ -877,7 +877,7 @@ name "sec:sugestoes-trabalhos-futuros"
 Alguns objetivos específicos não foram plenamente atingidos e,
  ao longo do processo,
  várias ideias surgiram mas não foram implementadas em função do tempo.
- Apresenta-se a seguir uma séria de sugestões para trabalhos a serem desenvolvidos por outros colegas,
+ Apresenta-se a seguir uma série de sugestões para trabalhos a serem desenvolvidos por outros colegas,
  alunos do curso.
 \end_layout
 

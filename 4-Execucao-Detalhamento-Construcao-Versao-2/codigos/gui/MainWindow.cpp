@@ -240,7 +240,7 @@ QWidget* MainWindow::CriarAbaFormulario()
                          "Unidade: ppm  |  Típico: 1.000 – 250.000 (água do mar \u2248 35.000 ppm)");
     spinTemperatura = criarCampo("Temperatura", " °C", -273.15, 1000.0, 25.0,
                          "Unidade: °C  |  Típico em reservatórios de petróleo: 20 – 150 °C");
-    spinPressao = criarCampo("Pressão", " psi", 0.0, 1000000.0, 101.325,
+    spinPressao = criarCampo("Pressão", " psi", 0.0, 1000000.0, 14.7,
                          "Unidade: psi  |  Típico em sistemas de produção: 500 – 5.000 psi");
     spinVazao = criarCampo("Vazão", " m³/dia", 0.0, 1000000.0, 0.0,
                          "Unidade: m³/dia  |  Típico em poços de produção: 100 – 10.000 m³/dia");
@@ -564,7 +564,7 @@ QWidget* MainWindow::CriarAbaMaterialApoio()
         "&nbsp;&nbsp;\u2022 CO2 &gt; 20 ppm, sem H2S relevante (sweet) \u2192 Fc = 1,5<br>"
         "&nbsp;&nbsp;\u2022 Caso contrário \u2192 Fc = 1,0<br><br>"
         "<b>Taxa final de corrosão:</b><br>"
-        "Taxa_final = Taxa_base \u00d7 Fs \u00d7 Ft \u00d7 Fc &nbsp;(mm/ano)<br><br>"
+        "Taxa_final = Taxa_base \u00d7 Fs \u00d7 Ft \u00d7 Fc &nbsp;(unidade relativa)<br><br>"
         "<b>Fator de vazão (Fq):</b><br>"
         "Fq = 1 + (Vazão / 1000) &nbsp;<span style='color:#5c7387;'>(Vazão em m³/dia)</span><br><br>"
         "<b>Dose recomendada de inibidor:</b><br>"
@@ -786,7 +786,7 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
                     "Fator de severidade (Fs): %5<br>"
                     "Fator térmico (Ft): %6<br>"
                     "Fator corrosivo (Fc): %7<br>"
-                    "<b>Taxa final de corrosão: %8 mm/ano</b>")
+                    "<b>Taxa final de corrosão: %8 (unidade relativa)</b>")
                     .arg(QString::fromStdString(analise.TipoCorrosao()))
                     .arg(corSeveridade)
                     .arg(severidade)

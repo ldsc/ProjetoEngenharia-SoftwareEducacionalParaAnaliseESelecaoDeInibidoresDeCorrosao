@@ -19,7 +19,7 @@
 % reconfigurar o latex e o lyx (lyx->ferramentas->reconfigurar). E ativar linhas abaixo.
 % na aba de configuração do lyx, mude a classe de documento para abnt.
 %\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
-\usepackage[alf, abnt-etal-cite=2, abnt-year-extra-label=yes, abnt-etal-list=0]{abntex2cite}
+\usepackage[alf, abnt-etal-cite=2, abnt-etal-list=0, abnt-missing-year=sd]{abntex2cite}
 %\usepackage {helvet}
 %\renewcommand {\familydefault}{\sfdefault}
 
@@ -36,6 +36,11 @@
 \renewcommand{\lstlistingname}{Código}
 % Altera o rótulo a ser usando no elemento pré-textual "Lista de código"
 %\renewcommand{\lstlistlistingname}{Lista de códigos}
+
+% \lyxmathsym pode não ser definido pelo LyX em documento mestre com filhos
+% O estilo abntex2-alf.bst usa \htmladdnormallink nas URLs da bibliografia
+\providecommand{\htmladdnormallink}[2]{\href{#2}{#1}}
+\AtBeginDocument{\providecommand{\lyxmathsym}[1]{\ifmmode\mbox{#1}\else#1\fi}}
 \end_preamble
 \options normaltoc, sumarioincompleto
 \use_default_options false
@@ -79,7 +84,7 @@
 \pdf_breaklinks true
 \pdf_pdfborder true
 \pdf_colorlinks false
-\pdf_backref page
+\pdf_backref false
 \pdf_pdfusetitle true
 \papersize a4
 \use_geometry true
@@ -460,11 +465,24 @@ literal "true"
 \end_inset
 
 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+nocite{adb-prog-livroCpp,engpet-API-RP14E-1991,engpet-Brasil-MME-PreSal2020,engpet-CamarilloStringfellow2018,engpet-Emam2014,corrosao-Ahmed2025,corrosao-Bahadori2014,corrosao-DeWaardMilliams1975,corrosao-Ding2020,corrosao-FinsgarJackson2014,corrosao-Fontana1986,corrosao-Gentil1996,corrosao-Groysman2017,corrosao-ISO15156-1,corrosao-ISO15156-2,corrosao-Kumar2026,corrosao-Li2019,corrosao-Nesic2007,corrosao-Nunes2007,corrosao-Popoola2013,corrosao-RevieUhlig2008,corrosao-Sander2023,corrosao-Schmitt1984,corrosao-Shamsa2022,corrosao-Smith1999,corrosao-Svedeman1995,corrosao-Telles2003,corrosao-Wang2019,corrosao-OdeyemiAlaba2025,corrosao-Hakimian2024a,corrosao-Ji2023,corrosao-MujionoMubarok2024,corrosao-Sotoodeh2019,prog-UML-blaha,projetos-NASA-TRL2024,projetos-LaMonaco-CRL2024,projetos-Petrobras-EncomendasTecnologicas,projetos-LDSC-SoftwareInibidoresCorrosao}
+\end_layout
+
+\end_inset
+
+
 \begin_inset CommandInset bibtex
 LatexCommand bibtex
 btprint "btPrintCited"
 bibfiles "bibliografia"
-options "apalike"
+options "abntex2-alf"
 encoding "default"
 
 \end_inset

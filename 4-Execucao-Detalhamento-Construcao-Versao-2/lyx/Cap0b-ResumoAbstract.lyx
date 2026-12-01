@@ -266,7 +266,7 @@ design
  escolhe a classe de inibidor,
  de acordo com critérios sequenciais,
  estima a dosagem em 
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
  e apresenta os resultados de maneira numérica e gráfica.
@@ -292,7 +292,7 @@ Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550)
 
 \series bold
 \size large
-Palavras chave:
+Palavras-chave:
  
 \series default
 \size default
@@ -464,8 +464,8 @@ H2S
  which presents a significant challenge for students in training.
  
 \change_unchanged
-This work presents the design and implementation of educational software in C++,
- using object-oriented programming
+ This work presents the design and implementation of educational software in C++,
+ using the object-oriented programming
 \change_inserted 1771135964 1795964833
  paradigm
 \change_unchanged
@@ -487,7 +487,7 @@ its type
 ppm
 \change_inserted 1771135964 1795964947
 
-\begin_inset Formula $ppm$
+\begin_inset Formula $\mathrm{ppm}$
 \end_inset
 
 

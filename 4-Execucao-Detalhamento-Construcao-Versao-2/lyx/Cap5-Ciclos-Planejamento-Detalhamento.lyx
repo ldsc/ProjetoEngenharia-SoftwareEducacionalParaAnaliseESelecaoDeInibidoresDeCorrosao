@@ -149,6 +149,23 @@ name "chap:Ciclos-Planejamento-Detalhamento"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lhead{
+\backslash
+thechapter - Planejamento}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Neste capítulo apresentam-se o planejamento e o detalhamento dos ciclos de desenvolvimento,
  ou seja,
  as características (
@@ -171,12 +188,12 @@ name "sec:planejamento-dos-ciclos-de-desenvolvimento"
 \end_layout
 
 \begin_layout Standard
-A elaboração do software decorreu em cinco ciclos,
+A elaboração do software decorreu em seis ciclos,
  cujas fases foram estruturadas em função das relações de interdependência entre os módulos e o progresso alcançado nos recursos.
  Em cada ciclo,
  foram desenvolvidos trabalhos de codificação e testes,
  de modo que pudesse ser implementado o racional do sistema,
- partindo da especificação do líquido,
+ partindo da especificação do fluido,
  passando pela integração e geração do ambiente gráfico,
  até a exibição dos resultados.
 \end_layout
@@ -515,7 +532,7 @@ SimuladorCorrosao,
 \begin_inset Text
 
 \begin_layout Plain Layout
-RF08 a RF11
+RF08
 \end_layout
 
 \end_inset
@@ -937,10 +954,10 @@ name "tab:6.3"
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
 <features tabularvalignment="middle">
-<column alignment="block" valignment="top" width="3cm">
-<column alignment="block" valignment="top" width="7.7cm">
-<column alignment="block" valignment="top" width="4.8cm">
-<column alignment="block" valignment="top" width="4.8cm">
+<column alignment="block" valignment="top" width="2.16cm">
+<column alignment="block" valignment="top" width="5.54cm">
+<column alignment="block" valignment="top" width="3.46cm">
+<column alignment="block" valignment="top" width="3.46cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
