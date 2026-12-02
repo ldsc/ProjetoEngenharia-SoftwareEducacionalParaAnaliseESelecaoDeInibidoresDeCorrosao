@@ -38,7 +38,7 @@ e químicos.
 \begin{itemize}
 \item A corrosão eletroquímica é a forma mais comum de corrosão e depende
 da presença de um eletrólito, geralmente água líquida, que favorece
-a formação de células de corrosão.Uma célula de corrosão necessita
+a formação de células de corrosão. Uma célula de corrosão necessita
 de quatro componentes:
 \begin{itemize}
 \item região anódica (onde ocorre a oxidação e dissolução do metal),
@@ -72,8 +72,8 @@ de barreira de proteção e, quando porosos, podem incrementar o ataque.
 Quanto à morfologia, a corrosão pode ser classificada em:
 \begin{itemize}
 \item Uniforme: O ataque ocorre de forma homogênea em toda a superfície
-exposta, com perda de espessura aproximadamente constante;,
-\item Localizada:O ataque se concentra em regiões determinadas da superfície,
+exposta, com perda de espessura aproximadamente constante;
+\item Localizada: O ataque se concentra em regiões determinadas da superfície,
 como ocorre nos pites\footnote{pites: são cavidades pequenas e profundas que se formam em pontos
 isolados da superfície metálica, geralmente pela ruptura local do
 filme protetor, como na presença de íons cloreto. Por terem pequena
@@ -118,25 +118,25 @@ e fluxo, conforme Groysman (2017). Os principais fatores e variáveis
 levados em conta neste trabalho estão descritos a seguir.
 \begin{itemize}
 \item Dióxido de carbono ($CO{{}_2}$)
-\end{itemize}
-O dióxido de carbono ($CO{{}_2}$), ou gás carbônico, é um produto
+\begin{itemize}
+\item O dióxido de carbono ($CO{{}_2}$), ou gás carbônico, é um produto
 químico que surge da combinação de um átomo de carbono e dois de oxigênio.
 Quando o $CO{{}_2}$ é dissolvido na água, cria ácido carbônico, que
 se separa em bicarbonato e carbonato e torna o meio ácido. O ácido
 carbônico reage com o ferro e gera íons $Fe^{2+}$, que podem se transformar
 em carbonato de ferro ($FeCO{{}_3}$). Dependendo da densidade e da
 aderência desta camada, ela serve como uma barreira parcial, se essa
-barreira for pouco protegente ou for retirada por causa do fluxo,
-a velocidade de ataque será alta. Esse problema é chamado de corrosão
+barreira for pouco protetora ou for retirada por causa do fluxo, a
+velocidade de ataque será alta. Esse problema é chamado de corrosão
 doce (sweet corrosion) (GROYSMAN, 2017). A reação total é:
-
+\end{itemize}
+\end{itemize}
 \begin{equation}
 \mathrm{Fe}+\mathrm{CO}_{2}+\mathrm{H}_{2}\mathrm{O}\rightarrow\mathrm{FeCO}_{3}+\mathrm{H}_{2}
 \end{equation}
 
 \begin{itemize}
-\item Sulfeto de hidrogênio ($H{{}_2}S$)
-\begin{itemize}
+\item Sulfeto de hidrogênio ($H{{}_2}S$)\begin{itemize}
 \item O sulfeto de hidrogênio (H\textsubscript{2}S), que também é chamado
 de ácido sulfídrico, quando se encontra em meio aquoso, se ioniza
 em $HS^{-}$ e $S^{2-}$, que vão reagir com o ferro e formar sulfetos
@@ -179,10 +179,10 @@ os filmes de $FeCO{{}_3}$ e $FeS$ e produzir corrosão-erosão (GROYSMAN,
 \end{itemize}
 Todos esses efeitos se manifestam de formas diferentes nos equipamentos.
 Nos dutos, nas linhas de fluxo e nas colunas de produção, a corrosão
-interna por espessamento e piteamento é a mais comum. Nas válvulas,
+interna por adelgaçamento e piteamento é a mais comum. Nas válvulas,
 nos flanges e nas conexões, a corrosão sob depósito e a corrosão galvânica
 são muito comuns. Nos equipamentos submarinos, além da corrosão interna,
-ocorre também a corrosão externa em ambiente marinho (GROYSMAN,2017).
+ocorre também a corrosão externa em ambiente marinho (GROYSMAN, 2017).
 
 \begin{figure}[H]
 \begin{centering}
@@ -191,7 +191,7 @@ com furo causado por corrosão interna; (b) flange com a ranhura de
 vedação corroída; (c) arranjo típico de equipamentos submarinos\label{fig:corrosao-equipamentos}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/corrosao-equipamentos\string".png}
+\includegraphics[width=1\textwidth]{../imagens/corrosao-equipamentos}
 \par\end{centering}
 \centering{}Fonte: (a) Mujiono e Mubarok (2024); (b) Ji et al. (2023
 apud HAKIMIAN; BOUZID; HOF, 2024a); (c) Sotoodeh (2019 apud ODEYEMI;
@@ -279,7 +279,7 @@ quanto à reação afetada e à natureza química.
 \caption{Tipos de Inibidores\label{fig:tipos-inibidores}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/tipos_inibidores\string".png}
+\includegraphics[width=1\textwidth]{../imagens/tipos_inibidores}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
@@ -303,7 +303,7 @@ o que indica que os resultados obtidos por este software devem ser
 considerados como estimativas.
 
 Nesta primeira versão o software não avaliará produtos comerciais,
-trabalhará com as classes de inibidores que representam o mecanismo
+e trabalhará com as classes de inibidores que representam o mecanismo
 de atuação predominante.
 
 \section{Formulação teórica\label{sec:formulacao-teorica}}
@@ -327,19 +327,19 @@ dos dados (RF02).
 $pH$ & -- & $3\lyxmathsym{\textendash}7$ & Acidez do meio; quanto menor o $pH$, maior a agressividade\tabularnewline
 \hline 
 \hline 
-$CO{{}_2}$ & $ppm$ & $0\lyxmathsym{\textendash}100+$ & Formação de ácido carbônico (corrosão doce)\tabularnewline
+$CO{{}_2}$ & $\mathrm{ppm}$ & $0\lyxmathsym{\textendash}100+$ & Formação de ácido carbônico (corrosão doce)\tabularnewline
 \hline 
 \hline 
-$H{{}_2}S$ & $ppm$ & $0\lyxmathsym{\textendash}50+$ & Corrosão sulfídrica severa\tabularnewline
+$H{{}_2}S$ & $\mathrm{ppm}$ & $0\lyxmathsym{\textendash}50+$ & Corrosão sulfídrica severa\tabularnewline
 \hline 
 \hline 
-Temperatura & ${^\circ}C$ & $20\lyxmathsym{\textendash}150$ & Cinética das reações\tabularnewline
+Temperatura & $\,^{\circ}\mathrm{C}$ & $20\lyxmathsym{\textendash}150$ & Cinética das reações\tabularnewline
 \hline 
 \hline 
-Pressão & $psi$ & $1000\lyxmathsym{\textendash}10000$ & Solubilidade dos gases\tabularnewline
+Pressão & $\mathrm{psi}$ & $1000\lyxmathsym{\textendash}10000$ & Solubilidade dos gases\tabularnewline
 \hline 
 \hline 
-Salinidade & $ppm$ & $0\lyxmathsym{\textendash}200000$ & Condutividade do eletrólito\tabularnewline
+Salinidade & $\mathrm{ppm}$ & $0\lyxmathsym{\textendash}200000$ & Condutividade do eletrólito\tabularnewline
 \hline 
 \hline 
 Vazão & $m^{3}/dia$ & $100\lyxmathsym{\textendash}10000$ & Transporte de espécies e remoção de filmes\tabularnewline
@@ -357,30 +357,32 @@ foram determinados com base na literatura de corrosão em óleo e gás.
 O $pH$ de $3$ a $7$ compreende a água saturada de $CO{{}_2}$ com
 $pH$ em torno de $4$ e as salmouras tamponadas, entre $5$ e $7$
 (NE¦I\'{C}, 2007); em água produzida \emph{offshore} foram medidos
-valores de $4,2$ a $6,8$ (EMAM; MOAWAD; ABOUL-GHEIT, 2014). A temperatura
-de $20$ a $150{^\circ}C$ inclui as condições dos ensaios de corrosão
-por $CO{{}_2}$ com pico entre $60$ e $80{^\circ}C$ (NE¦I\'{C},
-2007) e termina em $150{^\circ}C$, acima do qual os inibidores orgânicos
-geralmente não são recomendados (SMITH, 1999). A salinidade de até
-$200.000ppm$ cobre águas produzidas com $196$ a $264g/L$ de sólidos
-dissolvidos (EMAM; MOAWAD; ABOUL-GHEIT, 2014), embora a mediana de
-$50$ estudos seja de $28g/L$ (CAMARILLO; STRINGFELLOW, 2018). A
-pressão de $1.000$ a $10.000psi$ (cerca de $7$ a $69$ MPa) é compatível
-com pressões na cabeça do poço que superam $10MPa$ (WANG; SONG; ZHANG,
-2019) e com pressões de fundo de $6.400$ a $17.500psi$ (SMITH, 1999),
+valores de $4{,}2$ a $6{,}8$ (EMAM; MOAWAD; ABOUL-GHEIT, 2014).
+A temperatura de $20$ a $150\,^{\circ}\mathrm{C}$ inclui as condições
+dos ensaios de corrosão por $CO{{}_2}$ com pico entre $60$ e $80\,^{\circ}\mathrm{C}$
+(NE¦I\'{C}, 2007) e termina em $150\,^{\circ}\mathrm{C}$, acima do
+qual os inibidores orgânicos geralmente não são recomendados (SMITH,
+1999). A salinidade de até $200.000\,\mathrm{ppm}$ cobre águas produzidas
+com $196$ a $264\,\mathrm{g/L}$ de sólidos dissolvidos (EMAM; MOAWAD;
+ABOUL-GHEIT, 2014), embora a mediana de $50$ estudos seja de $28\,\mathrm{g/L}$
+(CAMARILLO; STRINGFELLOW, 2018). A pressão de $1.000$ a $10.000\,\mathrm{psi}$
+(cerca de $7$ a $69$ MPa) é compatível com pressões na cabeça do
+poço que superam $10\,\mathrm{MPa}$ (WANG; SONG; ZHANG, 2019) e com
+pressões de fundo de $6.400$ a $17.500\,\mathrm{psi}$ (SMITH, 1999),
 sem pretender cobrir os poços de alta pressão e alta temperatura,
-definidos acima de $500bar$.
+definidos acima de $500\,\mathrm{bar}$.
 
 O $CO{{}_2}$ e o $H{{}_2}S$ são informados em ppm, em escala relativa
 ao cenário simulado, pois nos campos o $CO{{}_2}$ é reportado em
 porcentagem do gás, de $2$ a $15\%$ (SMITH, 1999) e de $8$ a $25\%$
-no campo de Lula (BRASIL, 2020). O limiar de $10ppm$ de $H{{}_2}S$
-corresponde ao critério de serviço ácido da ISO 15156-2, de pressão
-parcial de $H{{}_2}S$ acima de $0,3kPa$: pela lei de Henry (SANDER,
-2023), $10mg/L$ dissolvidos equivalem a cerca de $0,29kPa$. O limiar
-de $20ppm$ de $CO{{}_2}$ equivale a uma pressão parcial de aproximadamente
-$0,014atm$ e, em água sem tampão, a um $pH$ próximo de $4,8$, o
-que sustenta o critério conjunto de $CO{{}_2}$ superior a $20ppm$
+no campo de Lula (BRASIL, 2020). O limiar de $10\,\mathrm{ppm}$ de
+$H{{}_2}S$ corresponde ao critério de serviço ácido da ISO 15156-2,
+de pressão parcial de $H{{}_2}S$ acima de $0{,}3\,\mathrm{kPa}$:
+pela lei de Henry (SANDER, 2023), $10\,\mathrm{mg/L}$ dissolvidos
+equivalem a cerca de $0{,}29\,\mathrm{kPa}$. O limiar de $20\,\mathrm{ppm}$
+de $CO{{}_2}$ equivale a uma pressão parcial de aproximadamente $0{,}014\,\mathrm{atm}$
+e, em água sem tampão, a um $pH$ próximo de $4{,}8$, o que sustenta
+o critério conjunto de $CO{{}_2}$ superior a $20\,\mathrm{ppm}$
 e $pH$ inferior a $6$ para o inibidor orgânico. Trata-se de um limiar
 conservador, de caráter didático, pois a gravidade da corrosão é definida
 pela taxa e por seus limites (Tabela \ref{tab:3.3}).
@@ -419,7 +421,7 @@ Onde:
 \item $T$ é a temperatura absoluta$[(K]$;
 \item $a_{i}$ é a atividade da espécie i {[}adimensional{]}.
 \end{itemize}
-A $25{^\circ}C$ ($298K$), a equação assume a forma simplificada:
+A $25\,^{\circ}\mathrm{C}$ ($298K$), a equação assume a forma simplificada:
 
 \begin{equation}
 E=E^{\circ}-\frac{0{,}0591}{n}\log\left(\frac{{a_{R}}^{r}\cdot{a_{Q}}^{q}}{{a_{L}}^{l}\cdot{a_{M}}^{m}}\right)
@@ -441,7 +443,7 @@ potencial e $pH$ para o sistema $Fe\lyxmathsym{\textendash}H{{}_2}O$.
 \begin{centering}
 \includegraphics[width=0.6\textwidth]{../imagens/pourbaix_fe_h2o}
 \par\end{centering}
-\centering{}Fonte: Gentil, pág 116 (1996).
+\centering{}Fonte: Gentil (1996, p. 116).
 \end{figure}
 
 O $pH$ entra no software por esta razão, quanto mais ácido o meio,
@@ -460,8 +462,8 @@ Onde:
 \item $\mathrm{pH}$ é o potencial hidrogeniônico {[}adimensional{]}.
 \end{itemize}
 Enquanto a termodinâmica indica se o processo de corrosão é possível
-de acontecer ou não, não dá para saber a velocidade que ela acontece.
-A corrosão depende de fatores cinéticos como, por exemplo, o transporte
+de acontecer ou não, não indica a velocidade com que ela ocorre. A
+corrosão depende de fatores cinéticos como, por exemplo, o transporte
 de massa, a energia de ativação, e a interface do metal com o meio.
 
 \subsection{Solubilidade dos gases e pressão parcial de CO\textsubscript{2}\label{subsec:solubilidade-dos-gases-e-pressao-parcial-de-co2}}
@@ -477,7 +479,7 @@ Onde:
 \begin{itemize}
 \item $C_{CO_{2}}$ é a concentração de $CO{{}_2}$ dissolvido$[mol/L]$;
 \item $k_{H}$ é a constante de Henry, que depende da temperatura e do meio
-$[molL^{-1}atm^{-1}]$;
+$[molL^{-1}\,\mathrm{atm}^{-1}]$;
 \item $P_{CO_{2}}$ é a pressão parcial do $CO{{}_2}$ $[atm].$
 \end{itemize}
 A pressão parcial é obtida a partir da fração molar do gás na mistura
@@ -513,7 +515,7 @@ f_{T}=e^{bT}\label{eq:fator-temperatura}
 Onde:
 \begin{itemize}
 \item $f_{T}$ é o fator de temperatura {[}adimensional{]};
-\item $b$ é uma constante empírica, adotada como 0,02 $[{^\circ}C^{-1}]$;;
+\item $b$ é uma constante empírica, adotada como 0,02 $[\,^{\circ}\mathrm{C}^{-1}]$;;
 \item $T$ é a temperatura ({[}${^\circ}\text{C}${]}.
 \end{itemize}
 
@@ -537,7 +539,7 @@ Onde:
 \item $CO{{}_2}$ é a concentração de dióxido de carbono{[}ppm{]};
 \item $T$ é a temperatura {[}${^\circ}\text{C}${]};
 \item $pH$ é o potencial hidrogeniônico {[}adimensional{]};
-\item $b$ é a constante empírica (0,02) $[{^\circ}C^{-1}]$.
+\item $b$ é a constante empírica (0,02) $[\,^{\circ}\mathrm{C}^{-1}]$.
 \end{itemize}
 O termo $(7-pH)$ representa o quanto o meio se distancia da neutralidade.
 Portanto, o modelo só funciona para $pH$ menor que $7$; quando o
@@ -568,10 +570,10 @@ regras estão dispostas nas Tabelas \ref{tab:3.2} e \ref{tab:3.3}.
 \textbf{Condição} & \textbf{Tipo de corrosão}\tabularnewline
 \hline 
 \hline 
-$H{{}_2}S>10ppm$ & Sulfídrica (\textit{sour corrosion})\tabularnewline
+$H{{}_2}S>10\,\mathrm{ppm}$ & Sulfídrica (\textit{sour corrosion})\tabularnewline
 \hline 
 \hline 
-$CO{{}_2}>20ppm$ (e$H{{}_2}S\le10ppm$) & Doce (\textit{sweet corrosion})\tabularnewline
+$CO{{}_2}>20\,\mathrm{ppm}$ (e$H{{}_2}S\le10\,\mathrm{ppm}$) & Doce (\textit{sweet corrosion})\tabularnewline
 \hline 
 \hline 
 Demais casos & Branda (\textit{mild})\tabularnewline
@@ -646,8 +648,8 @@ $T>80$ & 1,8\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
-\centering{}Fonte: Autoria própria (2026), com base na base teórica
-do projeto.
+\centering{}Fonte: Autoria própria (2026), com base na formulação
+teórica do projeto.
 \end{table}
 
 \begin{table}[H]
@@ -660,35 +662,36 @@ do projeto.
 \textbf{Condição} & \textbf{$F_{c}$}\tabularnewline
 \hline 
 \hline 
-$H{{}_2}S>10ppm$ & 2,0\tabularnewline
+$H{{}_2}S>10\,\mathrm{ppm}$ & 2,0\tabularnewline
 \hline 
 \hline 
-$CO{{}_2}>20ppm$ e $H{{}_2}S\le10ppm$ & 1,5\tabularnewline
+$CO{{}_2}>20\,\mathrm{ppm}$ e $H{{}_2}S\le10\,\mathrm{ppm}$ & 1,5\tabularnewline
 \hline 
 \hline 
 Demais casos & 1,0\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
-\centering{}Fonte: Autoria própria (2026), com base na base teórica
-do projeto.
+\centering{}Fonte: Autoria própria (2026), com base na formulação
+teórica do projeto.
 \end{table}
 
 O efeito da temperatura indica que o inibidor perde eficiência quando
 aquecido. Ding et al. (2020) demonstraram que a quantidade de inibidor
-necessária para conseguir uma eficiência equivalente a $50{^\circ}C$
-em relação a $25{^\circ}C$ é aproximadamente oito vezes maior, e
-não conseguiram observar qualquer tipo de inibição a $80{^\circ}C$.
+necessária para conseguir uma eficiência equivalente a $50\,^{\circ}\mathrm{C}$
+em relação a $25\,^{\circ}\mathrm{C}$ é aproximadamente oito vezes
+maior, e não conseguiram observar qualquer tipo de inibição a $80\,^{\circ}\mathrm{C}$.
 Shamsa et al. (2022) mostraram que a hidrólise de um inibidor baseado
-em imidazolina aumenta com a temperatura, tendo uma meia-vida de $20,5h$
-a $70{^\circ}C$ e de $0,8h$ a $120{^\circ}C$. Os pontos de ruptura
-em $40$ e $80{^\circ}C$ dividem assim três formas de atuação: bom
-desempenho, quantidade crescente e perda de eficiência do inibidor.
-Os valores $1,0$; $1,3$ e $1,8$ são educativos e muito mais suaves
-do que as diferenças medidas nestas pesquisas. O aumento do fator
-acima de $80{^\circ}C$ se relaciona com o inibidor e não com a velocidade
-de desgaste do aço, que costuma diminuir nessa região pela formação
-de $FeCO{{}_3}$ (NE¦I\'{C}, 2007; LI et al., 2019).
+em imidazolina aumenta com a temperatura, tendo uma meia-vida de $20{,}5\,\mathrm{h}$
+a $70\,^{\circ}\mathrm{C}$ e de $0{,}8\,\mathrm{h}$ a $120\,^{\circ}\mathrm{C}$.
+Os pontos de ruptura em $40$ e $80\,^{\circ}\mathrm{C}$ dividem
+assim três formas de atuação: bom desempenho, quantidade crescente
+e perda de eficiência do inibidor. Os valores $1{,}0$; $1{,}3$ e
+$1{,}8$ são educativos e muito mais suaves do que as diferenças medidas
+nestas pesquisas. O aumento do fator acima de $80\,^{\circ}\mathrm{C}$
+se relaciona com o inibidor e não com a velocidade de desgaste do
+aço, que costuma diminuir nessa região pela formação de $FeCO{{}_3}$
+(NE¦I\'{C}, 2007; LI et al., 2019).
 
 \subsection{Critérios de seleção do inibidor\label{subsec:criterios-de-selecao-do-inibidor}}
 
@@ -713,21 +716,21 @@ como opção padrão.
 \textbf{Ordem} & \textbf{Classe} & \textbf{Critério} & \textbf{Eficiência típica (\textgreek{\texteta})}\tabularnewline
 \hline 
 \hline 
-1 & Inibidor para H\textsubscript{2}S & $H{{}_2}S>10ppm$ & 0,93\tabularnewline
+1 & Inibidor para H\textsubscript{2}S & $H{{}_2}S>10\,\mathrm{ppm}$ & 0,93\tabularnewline
 \hline 
 \hline 
-2 & Inibidor orgânico & $CO{{}_2}>20ppm$ e $pH<6$ & 0,85\tabularnewline
+2 & Inibidor orgânico & $CO{{}_2}>20\,\mathrm{ppm}$ e $pH<6$ & 0,85\tabularnewline
 \hline 
 \hline 
-3 & Inibidor catódico & Salinidade >$15000ppm$ & 0,80\tabularnewline
+3 & Inibidor catódico & Salinidade >$15000\,\mathrm{ppm}$ & 0,80\tabularnewline
 \hline 
 \hline 
 4 & Inibidor geral & Nenhuma condição crítica & 0,70\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
-\centering{}Fonte: Autoria própria (2026), com base na base teórica
-do projeto.
+\centering{}Fonte: Autoria própria (2026), com base na formulação
+teórica do projeto.
 \end{table}
 
 
@@ -772,7 +775,7 @@ de dose.
 
 \subsection{Modelo de dosagem\label{subsec:modelo-de-dosagem}}
 
-A dosagem estimada, em $ppm$, é obtida pela equação:
+A dosagem estimada, em $\mathrm{ppm}$, é obtida pela equação:
 
 \begin{equation}
 \mathrm{Dose}=\frac{K\cdot CR\cdot F_{s}\cdot F_{T}\cdot F_{c}\cdot F_{q}}{\eta}\label{eq:dose}
@@ -780,9 +783,9 @@ A dosagem estimada, em $ppm$, é obtida pela equação:
 
 Onde:
 \begin{itemize}
-\item $\mathrm{Dose}$ é a dosagem estimada do inibidor $[ppm]$;
-\item $K$ é a constante empírica de ajuste (adotada como $0,1$; faixa
-de referência de $0,05$ a $0,2$) $[ppm]$;
+\item $\mathrm{Dose}$ é a dosagem estimada do inibidor $[\mathrm{ppm}]$;
+\item $K$ é a constante empírica de ajuste (adotada como $0{,}1$; faixa
+de referência de $0{,}05$ a $0{,}2$) $[\mathrm{ppm}]$;
 \item CR é a taxa de corrosão estimada {[}adimensional{]};
 \item $F_{s}$ é o fator de severidade (Tabela \ref{tab:3.3}){[}adimensional{]};
 \item $F_{T}$ é o fator de temperatura (Tabela \ref{tab:3.4}) {[}adimensional{]};
@@ -811,12 +814,12 @@ de caráter didático, que não se baseiam em experimentos.
 Para estimar a vazão do fluido foi usado um índice de velocidade do
 fluido, de forma que o filme protetor é removido pela velocidade do
 fluido, aumentando a dose de inibidor necessária (NE¦I\'{C}, 2007;
-GROYSMAN, 2017). O fator $F_{q}=1+Q/1000$ dobra a dose em $1.000m^{3}/dia$,
-vazão que em coluna de $2\,7/8''$ representa aproximadamente $4m/s$,
-próxima da velocidade erosional de $4,3m/s$ obtida pela API RP 14E
-para massa específica de $800kg/m^{3}$ e $C=100$(API, 1991; SVEDEMAN,
-1995). A forma linear e o divisor $1000$ são adotados por motivos
-didáticos.
+GROYSMAN, 2017). O fator $F_{q}=1+Q/1000$ dobra a dose em $1.000\,\mathrm{m^{3}/dia}$,
+vazão que em coluna de $2\,7/8''$ representa aproximadamente $4\,\mathrm{m/s}$,
+próxima da velocidade erosional de $4{,}3\,\mathrm{m/s}$ obtida pela
+API RP 14E para massa específica de $800\,\mathrm{kg/m^{3}}$ e $C=100$(API,
+1991; SVEDEMAN, 1995). A forma linear e o divisor $1000$ são adotados
+por motivos didáticos.
 
 \subsection{Premissas e limitações do modelo\label{subsec:premissas-e-limitacoes-do-modelo}}
 \begin{itemize}
@@ -857,7 +860,7 @@ existentes entre eles:
 \item \textbf{Aplicação}: reúne os componentes que são responsáveis por
 inicializar e gerenciar o sistema, incluindo a função principal \emph{(main)},
 a interface gráfica (\emph{main\_gui} e \emph{MainWindow}) e o simulador
-(\emph{SimuladorCorossao}).
+(\emph{SimuladorCorrosao}).
 \begin{itemize}
 \item \textbf{Visualização}: contém a classe \emph{GraficoResultados}, que
 é responsável por exibir os resultados obtidos na simulação realizada
@@ -865,7 +868,7 @@ no software.
 \end{itemize}
 \item \textbf{Dosagem}: reúne a classe \emph{CalculadoraDosagem}, responsável
 por estimar a dosagem do inibidor com base nos parâmetros fornecidos
-no momento de supor o cenário, nas informações da análise de corrosão
+no momento de definir o cenário, nas informações da análise de corrosão
 e nas características do inibidor selecionado.
 \item \textbf{Inibidores}: reúne a classe abstrata Inibidor, suas implementações
 específicas \\
@@ -889,14 +892,14 @@ e as dependências entre eles.
 \caption{Diagrama de pacotes do sistema\label{fig:pacotes}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_pacotes\string".png}
+\includegraphics[width=1\textwidth]{../imagens/diagrama_pacotes}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
 
 O pacote \emph{Aplicação} tem dependências com os pacotes \emph{Visualização},
 \emph{Dosagem} e \emph{Inibidores}, refletindo sua função de coordenador
-a execução do sistema. O pacote \emph{Visualização} possui dependência
+da execução do sistema. O pacote \emph{Visualização} possui dependência
 com o pacote \emph{Inibidores }para acessar as informações necessárias
 para geração de resultado, em contrapartida o pacote \texttt{\emph{Dosagem}}\texttt{
 }utiliza recursos dos pacotes \emph{Inibidores} e \emph{Modelo} para

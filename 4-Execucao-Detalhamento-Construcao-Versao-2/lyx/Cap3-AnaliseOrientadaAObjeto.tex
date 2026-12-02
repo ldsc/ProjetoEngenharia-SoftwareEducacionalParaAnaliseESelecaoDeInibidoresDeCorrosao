@@ -43,7 +43,7 @@ do cenário analisado. Ela guarda parâmetros como o $pH$, as concentrações
 de $CO{{}_2}$ e $H{{}_2}S$, a salinidade, a temperatura, a pressão
 e a vazão. Estes dados são usados depois pela classe\emph{ AnaliseCorrosao}.
 Ela é responsável por calcular a taxa de corrosão, determinar o seu
-tipo, a sua gravidade de obter os fatores de correção que o modelo
+tipo, a sua gravidade e obter os fatores de correção que o modelo
 usa.
 
 A classe\emph{ SeletorInibidor} é responsável por escolher o inibidor
@@ -59,17 +59,65 @@ A classe CalculadoraDosagem, é responsável por estimar a dosagem com
 base nas propriedades do fluido, nos resultados da análise de corrosão
 e na eficiência do inibidor escolhido. Por fim, a classe \emph{GraficoResultados}
 é responsável por uma apresentação gráfica dos dados. Ela oferece
-para fazer gráficos comparativos. Assim, toda a estrutura que sugerimos
-ajuda a separar as responsabilidades de cada classe.
+métodos para gerar gráficos comparativos. Assim, toda a estrutura
+que sugerimos ajuda a separar as responsabilidades de cada classe.
 
 \begin{figure}[H]
 \begin{centering}
 \caption{Diagrama de classes do sistema\label{fig:classes}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth,totalheight=0.8\textheight,angle=360]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/diagrama_classes\string".png}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,angle=360]{../imagens/diagrama_classes}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Diagrama de classes do sistema, ampliado (parte 1 de 4: MainWindow
+e GraficoResultados)\label{fig:classes-p1}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=14cm]{../imagens/diagrama_classes_parte1}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026), recorte ampliado da Figura
+\ref{fig:classes}.
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Diagrama de classes do sistema, ampliado (parte 2 de 4: SimuladorCorrosao,
+CalculadoraDosagem e SeletorInibidor)\label{fig:classes-p2}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=14cm]{../imagens/diagrama_classes_parte2}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026), recorte ampliado da Figura
+\ref{fig:classes}.
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Diagrama de classes do sistema, ampliado (parte 3 de 4: AnaliseCorrosao
+e Fluido)\label{fig:classes-p3}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=16cm]{../imagens/diagrama_classes_parte3}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026), recorte ampliado da Figura
+\ref{fig:classes}.
+\end{figure}
+
+\begin{figure}[H]
+\begin{centering}
+\caption{Diagrama de classes do sistema, ampliado (parte 4 de 4: hierarquia
+de inibidores)\label{fig:classes-p4}}
+\par\end{centering}
+\begin{centering}
+\includegraphics[width=16cm]{../imagens/diagrama_classes_parte4}
+\par\end{centering}
+\centering{}Fonte: Autoria própria (2026), recorte ampliado da Figura
+\ref{fig:classes}.
 \end{figure}
 
 A Tabela\footnote{É importante destacar que nomes de variáveis, funções e identificadores
@@ -102,7 +150,7 @@ fases de análise, escolha e cálculo.\tabularnewline
 \hline 
 Fluido & Guardar e validar os dados físico-químicos e operacionais do fluido
 ($pH$, $CO{{}_2}$, $H{{}_2}S$, salinidade, temperatura, pressão
-e fluxo).\tabularnewline
+e vazão).\tabularnewline
 \hline 
 \hline 
 AnaliseCorrosao & Calcular a taxa, o tipo e a gravidade da corrosão e achar os fatores
@@ -138,7 +186,7 @@ na análise.\tabularnewline
 \caption{Análise Classe \emph{MainWindow}\label{tab:4.2}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|p{3.1cm}||p{12.6cm}|}
+\begin{tabular}{|p{3.1cm}||p{12.4cm}|}
 \hline 
 \textbf{Campo} & \textbf{Descrição}\tabularnewline
 \hline 
@@ -292,8 +340,8 @@ Métodos públicos & \emph{CalcularDose(fluido, analise, inibidor): double e Fator
 double.}\tabularnewline
 \hline 
 \hline 
-Métodos internos complementares & \emph{FatorDeVazao( )} determina o fator associado à vazão;\emph{CalcularDose
-( )}combina a taxa de corrosão e os fatores considerados no modelo
+Métodos internos complementares & \emph{FatorDeVazao( )} determina o fator associado à vazão; \emph{CalcularDose
+( )} combina a taxa de corrosão e os fatores considerados no modelo
 para estimar a dosagem.\tabularnewline
 \hline 
 \hline 
@@ -335,7 +383,7 @@ subclasses especializadas.\tabularnewline
 
 \begin{table}[H]
 \begin{centering}
-\caption{Análise \emph{Inibidor}\label{tab:4.8}}
+\caption{Análise Classe \emph{Inibidor}\label{tab:4.8}}
 \par\end{centering}
 \begin{centering}
 \begin{tabular}{|p{3.1cm}||p{12.4cm}|}
@@ -435,7 +483,7 @@ das condições do cenário.\tabularnewline
 
 \begin{table}[H]
 \begin{centering}
-\caption{Análise \emph{InibidorGeral}\label{tab:4.11}}
+\caption{Análise Classe \emph{InibidorGeral}\label{tab:4.11}}
 \par\end{centering}
 \begin{centering}
 \begin{tabular}{|p{3.2cm}||p{12.3cm}|}
@@ -488,8 +536,8 @@ Fluido): bool.}\tabularnewline
 \hline 
 \hline 
 Critérios de aplicabilidade & O método \emph{EhAplicavel( )}\texttt{ }retorna verdadeiro quando
-a concentração de $CO{{}_2}$ é superior a $20ppm$ e o $pH$ é inferior
-a $6,0$.\tabularnewline
+a concentração de $CO{{}_2}$ é superior a $20\,\mathrm{ppm}$ e o
+$pH$ é inferior a $6{,}0$.\tabularnewline
 \hline 
 \hline 
 Colaboradores & \emph{Inibidor,} como classe-base, e \emph{Fluido}, utilizado na avaliação
@@ -539,7 +587,7 @@ na representação dos resultados.\tabularnewline
 \end{table}
 
 
-\section{Diagrama de seqüência -- eventos\index{Eventos} e mensagens\index{Mensagens}\index{Diagrama de sequência}\label{subsec:diagrama de sequ=0000EAncia}}
+\section{Diagrama de sequência -- eventos\index{Eventos} e mensagens\index{Mensagens}\index{Diagrama de sequência}\label{subsec:diagrama de sequ=0000EAncia}}
 
 O diagrama de sequência é um diagrama comportamental da \emph{Linguagem
 de Modelagem Unificada (UML) }usado para mostrar as interações entre
@@ -581,19 +629,20 @@ encaixe nos critérios que foram implementados.
 Depois que a análise e o inibidor estiverem definidos, o simulador
 vai usar a classe \emph{CalculadoraDosagem} através do método \emph{CalcularDose(
 )}. A calculadora vai retornar a dosagem que foi estimada em partes
-por milhão $(ppm)$, e com isso o simulador vai poder juntar todas
-as informações que obteve e mostrar para o usuário o tipo e a severidade
-da corrosão, o inibidor que foi escolhido para ser usado e a dose
-que foi calculada. Com tudo isso, esse diagrama serve para mostrar
-tanto o caminho principal de execução do software, quanto os mecanismos
-que são usados para validar e tratar as entradas que não são válidas.
+por milhão $(\mathrm{ppm})$, e com isso o simulador vai poder juntar
+todas as informações que obteve e mostrar para o usuário o tipo e
+a severidade da corrosão, o inibidor que foi escolhido para ser usado
+e a dose que foi calculada. Com tudo isso, esse diagrama serve para
+mostrar tanto o caminho principal de execução do software, quanto
+os mecanismos que são usados para validar e tratar as entradas que
+não são válidas.
 
 \begin{figure}[H]
 \begin{centering}
 \caption{Diagrama de sequência geral\label{fig:seq-geral}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[angle=360]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/seq_geral\string".png}
+\includegraphics[angle=360,width=1\textwidth,totalheight=0.88\textheight,keepaspectratio]{../imagens/seq_geral}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
@@ -627,20 +676,21 @@ a equação de dosagem.
 \end{equation}
 
 No modelo implementado e mostrado no gráfico, a constante empírica
-é definida como $K=0,1$. Depois disso, o cálculo da dose estimada,
-em partes por milhão $(ppm)$, é devolvido ao simulador para ser mostrado
-ao usuário mais tarde.
+é definida como $K=0{,}1$. Depois disso, o cálculo da dose estimada,
+em partes por milhão $(\mathrm{ppm})$, é devolvido ao simulador para
+ser mostrado ao usuário mais tarde.
 
 \begin{figure}[H]
 \begin{centering}
 \caption{Diagrama de sequência do cálculo da dosagem\label{fig:seq-dosagem}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/seq_dosagem\string".png}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/seq_dosagem}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
 
+\newpage{}
 
 \section{Diagrama de comunicação\index{comunicação} -- colaboração\index{colaboração}\label{subsec:Diagrama-de-Comunica=0000E7=0000E3o}\index{Diagrama de colaboração}\label{par:Diagrama-de-colabora=0000E7=0000E3o:} }
 
@@ -657,7 +707,7 @@ Para diferenciar os dois considere um diagrama de sequência que mostra
 a ordem temporal em que o professor prepara e ministra uma aula; irão
 aparecer vários objetos se relacionando, entre eles a apostila, o
 aluno, etc. Um segundo diagrama de sequência pode mostrar a ordem
-temporal de atendimento a um aluno. No diagrama de componentes construímos
+temporal de atendimento a um aluno. No diagrama de comunicação construímos
 e analisamos o relacionamento de pares de objetos, por exemplo professor-aluno,
 todas as possíveis relações entre os dois.
 
@@ -671,7 +721,7 @@ inibidor e pelo cálculo da dosagem.
 
 A princípio, o usuário seleciona a aba de execução que quer seguir,
 que aciona o método \emph{Executar( )}\texttt{ }ou \emph{ExecutarInterativo(
-)}\texttt{ }da classe \emph{SimuladorCorrosao}. De acordo, com a opção
+)}\texttt{ }da classe \emph{SimuladorCorrosao}. De acordo com a opção
 decidida, o sistema utiliza as amostras padrão ou solicita os parâmetros
 do cenário estipulado pelo usuário. Na entrada manual, a simulação
 cria o objeto \texttt{Fluido} e solicita a validação de suas propriedades
@@ -698,7 +748,7 @@ e os disponibiliza para apresentação.
 \caption{Diagrama de comunicação\label{fig:com-simulacao}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[angle=360,width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/com_simulacao\string".png}
+\includegraphics[angle=360,width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/com_simulacao}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
@@ -708,7 +758,7 @@ e os disponibiliza para apresentação.
 
 A Figura \ref{fig:com-dosagem} mostra o diagrama de comunicação que
 faz o cálculo da dosagem. Esse diagrama explica as informações que
-vão e vêm entre a classe \emph{CalculdoraDosagem} e os objetos\emph{
+vão e vêm entre a classe \emph{CalculadoraDosagem} e os objetos\emph{
 Inibidor, Fluido }e \emph{AnaliseCorrosao}. O processo começa quando
 o simulador chama \emph{CalcularDose (fluido, analise, inibidor)}.
 Depois, a calculadora diz quanto o inibidor funciona usando \emph{Eficiencia(
@@ -720,7 +770,7 @@ e vê quanto é a vazão usando \texttt{\emph{Vazao( )}}. Assim, ela
 encontra o número $F_{q}$. Depois disso, ela pede para a classe \emph{AnaliseCorrosao}\texttt{
 }a taxa que o material corrói, o número de severidade, o número de
 temperatura que corrige e o número de corrosividade. Ela usa esses
-números na Equação \ref{eq:dose} junto com o número empírico $K=0,1$
+números na Equação \ref{eq:dose} junto com o número empírico $K=0{,}1$
 e o número do inibidor.
 
 Quando a calculadora termina o cálculo, ela mostra para o simulador
@@ -734,7 +784,7 @@ sem nenhum objeto criado.
 \caption{Diagrama de comunicação cálculo da dosagem\label{fig:com-dosagem}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/com_dosagem\string".png}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/com_dosagem}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
@@ -788,7 +838,7 @@ cálculo da dosagem.
 \caption{Diagrama de máquina de estados do cenário de simulação: classe \emph{SimuladorCorrosao}\label{fig:estados}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/estados_simulacao\string".png}
+\includegraphics[width=1\textwidth,totalheight=0.88\textheight,keepaspectratio]{../imagens/estados_simulacao}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}
@@ -813,17 +863,18 @@ sistema e o cálculo é interrompido. Se não for menor ou igual a zero
 $\eta\leq0$, a calculadora calcula o fator de vazão ${(F}_{q}),$
 pela expressão $F_{q}=1+\frac{Q}{1000}$, e obtém os parâmetros para
 aplicar a equação de dosagem. O fator de severidade ${(F}_{s})$ é
-dado pela classificação da corrosão: $2,5$ para alta, $1,5$ para
-média e $1,0$ para baixa. O fator de temperatura $(F_{T})$ leva
-em conta a temperatura de operação, que vale $1,8$ para temperaturas
-acima de $80{^\circ}C$, $1,3$ para temperaturas entre $40{^\circ}C$
-e $80{^\circ}C$ e $1,0$ para temperaturas abaixo de $40{^\circ}C$.
-O fator corrosivo ${(F}_{c})$ leva em conta a composição do fluido,
-que vale $2,0$ para concentrações de $H{{}_2}S$ maiores que $10ppm$,
-$1,5$ para concentrações de $CO{{}_2}$ maiores que $20ppm$ e $1,0$
-para os outros casos. Depois de obter os fatores, a calculadora usa
-a equação de dosagem apresentada na Equação \ref{eq:dose}, e usa
-a taxa de corrosão ($CR$), a constante empírica ($K$) e a eficiência
+dado pela classificação da corrosão: $2{,}5$ para alta, $1{,}5$
+para média e $1{,}0$ para baixa. O fator de temperatura $(F_{T})$
+leva em conta a temperatura de operação, que vale $1{,}8$ para temperaturas
+acima de $80\,^{\circ}\mathrm{C}$, $1{,}3$ para temperaturas entre
+$40\,^{\circ}\mathrm{C}$ e $80\,^{\circ}\mathrm{C}$ e $1{,}0$ para
+temperaturas abaixo de $40\,^{\circ}\mathrm{C}$. O fator corrosivo
+${(F}_{c})$ leva em conta a composição do fluido, que vale $2{,}0$
+para concentrações de $H{{}_2}S$ maiores que $10\,\mathrm{ppm}$,
+$1{,}5$ para concentrações de $CO{{}_2}$ maiores que $20\,\mathrm{ppm}$
+e $1{,}0$ para os outros casos. Depois de obter os fatores, a calculadora
+usa a equação de dosagem apresentada na Equação \ref{eq:dose}, e
+usa a taxa de corrosão ($CR$), a constante empírica ($K$) e a eficiência
 do inibidor $(\eta$). Finalmente, a dose estimada é retornada ao
 simulador e mostrada ao usuário.
 
@@ -832,7 +883,7 @@ simulador e mostrada ao usuário.
 \caption{Diagrama de atividades do cálculo da dosagem\label{fig:atividades}}
 \par\end{centering}
 \begin{centering}
-\includegraphics[angle=360,width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/atividades_dosagem\string".png}
+\includegraphics[angle=360,width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/atividades_dosagem}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{figure}

@@ -34,9 +34,6 @@
   \fontencoding{LGR}\selectfont\def\encodingdefault{LGR}}
 \DeclareRobustCommand{\textgreek}[1]{\leavevmode{\greektext #1}}
 
-\newcommand{\lyxmathsym}[1]{\ifmmode\begingroup\def\b@ld{bold}
-  \text{\ifx\math@version\b@ld\bfseries\fi#1}\endgroup\else#1\fi}
-
 %% Because html converters don't know tabularnewline
 \providecommand{\tabularnewline}{\\}
 
@@ -76,6 +73,7 @@
 % O estilo abntex2-alf.bst usa \htmladdnormallink nas URLs da bibliografia
 \providecommand{\htmladdnormallink}[2]{\href{#2}{#1}}
 \AtBeginDocument{\providecommand{\lyxmathsym}[1]{\ifmmode\mbox{#1}\else#1\fi}}
+\raggedbottom
 
 \makeatother
 

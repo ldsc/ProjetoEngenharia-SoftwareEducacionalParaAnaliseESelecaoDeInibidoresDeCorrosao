@@ -48,7 +48,7 @@ e os resultados obtidos foram idênticos aos esperados.
 \caption{Casos de teste unitários (valores de fronteira)\label{tab:8.1}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{4cm}||>{\raggedright}p{4.3cm}||>{\raggedright}p{5.7cm}||>{\raggedright}p{2.2cm}|}
+\begin{tabular}{|>{\raggedright}p{4.2cm}||>{\raggedright}p{3.6cm}||>{\raggedright}p{4.7cm}||>{\raggedright}p{2cm}|}
 \hline 
 \centering{}\textbf{Classe} & \centering{}\textbf{Entrada} & \centering{}\textbf{Resultado esperado e obtido} & \centering{}\textbf{Situação}\tabularnewline
 \hline 
@@ -59,7 +59,7 @@ e os resultados obtidos foram idênticos aos esperados.
 \emph{Fluido} & $CO_{2}=-1\,\text{ppm}$ & Exceção: \textquotedblleft $CO_{2}$ não pode ser negativo.\textquotedblright{} & Aprovado\tabularnewline
 \hline 
 \hline 
-\emph{Fluido} & $T=-300{^\circ}C$ & Exceção: temperatura abaixo do zero absoluto & Aprovado\tabularnewline
+\emph{Fluido} & $T=-300\,^{\circ}\mathrm{C}$ & Exceção: temperatura abaixo do zero absoluto & Aprovado\tabularnewline
 \hline 
 \hline 
 \emph{Fluido} & $pH=7{,}5$ & Aceito; fator de acidez $=0$ e $CR_{base}=0$ & Aprovado\tabularnewline
@@ -71,18 +71,16 @@ e os resultados obtidos foram idênticos aos esperados.
 \emph{AnaliseCorrosao} & $CR_{base}=50$$(CO_{2}=25;T=0;pH=5)$ & Severidade Alta ($50$ não é $<50$) & Aprovado\tabularnewline
 \hline 
 \hline 
-\emph{AnaliseCorrosao} & $CR_{base}=9{,}8$$(CO_{2}=4{,}9;pH=5)$
-
-$(T=0)$ & Severidade Baixa & Aprovado\tabularnewline
+\emph{AnaliseCorrosao} & $CR_{base}=9{,}8$$(CO_{2}=4{,}9;pH=5;T=0)$ & Severidade Baixa & Aprovado\tabularnewline
 \hline 
 \hline 
 \emph{AnaliseCorrosao} & $H_{2}S=10\,\text{ppm}$ e $CO_{2}=30\,\text{ppm}$ & Tipo Doce e $F_{c}=1{,}5$ ($H_{2}S$ não é $>10$) & Aprovado\tabularnewline
 \hline 
 \hline 
-\emph{AnaliseCorrosao} & $T=40{^\circ}C$ e $T=80{^\circ}C$ & $F_{T}=1{,}3$ nos dois casos & Aprovado\tabularnewline
+\emph{AnaliseCorrosao} & $T=40\,^{\circ}\mathrm{C}$ e $T=80\,^{\circ}\mathrm{C}$ & $F_{T}=1{,}3$ nos dois casos & Aprovado\tabularnewline
 \hline 
 \hline 
-\emph{AnaliseCorrosao} & $T=39{^\circ}C$ e $T=81{^\circ}C$ & $F_{T}=1{,}0$ e $F_{T}=1{,}8$ & Aprovado\tabularnewline
+\emph{AnaliseCorrosao} & $T=39\,^{\circ}\mathrm{C}$ e $T=81\,^{\circ}\mathrm{C}$ & $F_{T}=1{,}0$ e $F_{T}=1{,}8$ & Aprovado\tabularnewline
 \hline 
 \hline 
 \emph{SeletorInibidor} & $H_{2}S=25\,\text{ppm}$ e $\text{salinidade}=50.000\,\text{ppm}$ & Inibidor para $H_{2}S$ (prioridade) & Aprovado\tabularnewline
@@ -137,10 +135,10 @@ normais são apresentados na Figura \ref{fig:8.1}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra1-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra1-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra1-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra1-b}
 \par\end{centering}
 \caption{Menu inicial do executável e execução das amostras padrão (opção 1)\label{fig:8.1}}
 
@@ -159,17 +157,18 @@ Orgânico, Catódico e Geral) é testado por pelo menos um cenário em
 que é a principal condição ativada, o que impede que duas condições
 se sobreponham e ocultem qual delas levou ao resultado.
 \item Análise de valores-limite: vários parâmetros foram colocados próximos
-aos limites do software (por exemplo, $pH=6,90$, logo abaixo da neutralidade,
-e $T=95{^\circ}C$ e $110{^\circ}C$, acima do limite de $80{^\circ}C$
-do fator térmico) e dos extremos da faixa de referência (salinidade
-de $180.000ppm$, próxima do limite de $200.000ppm$).
+aos limites do software (por exemplo, $pH=6{,}90$, logo abaixo da
+neutralidade, e $T=95\,^{\circ}\mathrm{C}$ e $110\,^{\circ}\mathrm{C}$,
+acima do limite de $80\,^{\circ}\mathrm{C}$ do fator térmico) e dos
+extremos da faixa de referência (salinidade de $180.000\,\mathrm{ppm}$,
+próxima do limite de $200.000\,\mathrm{ppm}$).
 \item Tabela de decisão: o Cenário 7 cumpre ao mesmo tempo todas as condições
 da árvore de decisão, para garantir que a ordem de prioridade do código
 ($H{{}_2}S$, depois $CO{{}_2}$ com $pH$, depois salinidade, depois
 padrão) seja seguida na sobreposição total.
 \end{itemize}
 Durante a validação, um cenário proposto inicialmente, com $H{{}_2}S$
-alto e $pH=7,20$, foi rejeitado por mostrar uma limitação do modelo
+alto e $pH=7{,}20$, foi rejeitado por mostrar uma limitação do modelo
 (falta de termo direto para o $H{{}_2}S$ na taxa de corrosão) e
 substituído pelo Cenário $1$ atual. A bateria inicial também teve
 cenários redundantes eliminados, chegando ao conjunto final de sete
@@ -183,7 +182,7 @@ Os valores esperados foram obtidos mediante um procedimento de cálculo
 manual passo a passo, utilizando-se as equações apresentadas no Capítulo
 \ref{chap:Elaboracao}, para realizar uma verificação independente
 do programa. De forma breve, o fator de acidez é determinado como
-\texttt{$m\acute{a}x(7-pH;0);$ }a taxa base é dada por \texttt{$CR_{base}=CO{{}_2}\cdot e^{(0,02\cdot T)}$}
+\texttt{$\text{máx}(7-pH;0);$ }a taxa base é dada por \texttt{$CR_{base}=CO{{}_2}\cdot e^{(0{,}02\cdot T)}$}
 (em C++, utiliza-se $co2*std::exp(0.02*T)$com o cabeçalho $<cmath>$,
 evitando tanto o operador \textasciicircum{} (que realiza operação
 bitwise XOR) quanto a escrita pow(e, ...) sem uma constante de Euler
@@ -192,7 +191,7 @@ o tipo, a severidade $(Fs)$ e os fatores $Ft$ e $Fc$ são aqueles
 indicados nas Tabelas \ref{tab:3.2} a \ref{tab:3.5}; a classe de
 inibidor é a indicada na Tabela \ref{tab:3.6}; o fator de vazão é
 dado por \texttt{$Fq=1+Q/1000$ }(Equação \ref{eq:fq}); e a dose
-é dada por $Dose=K\cdot CR_{base}\cdot Fs\cdot Ft\cdot Fc\cdot Fq/\eta$,
+é dada por $\text{Dose}=K\cdot CR_{base}\cdot Fs\cdot Ft\cdot Fc\cdot Fq/\eta$,
 sendo\texttt{$K=0$,1} (Equação \ref{eq:dose}).
 
 No código-fonte (classe CalculadoraDosagem), a dosagem é calculada
@@ -202,8 +201,8 @@ uma única vez. A taxa de corrosão final \texttt{$CR_{final}=CR_{base}\cdot Fs\cd
 }é calculada e fornecida como um indicador de agressividade do ambiente,
 porém não é utilizada na equação da dose. As eficiências consideradas
 por classe são aquelas atribuídas no código: Inibidor para $H{{}_2}S$,
-\texttt{$\eta=0,93$;} Orgânico, $0,85$; Catódico, $0,80$; e Geral,
-$0,70$.
+\texttt{$\eta=0{,}93$;} Orgânico, $0{,}85$; Catódico, $0{,}80$;
+e Geral, $0{,}70$.
 
 A Tabela \ref{tab:8.2} mostra os parâmetros de entrada dos sete cenários
 e a Figura \ref{fig:8.2} mostra, em cada subseção seguinte, a saída
@@ -214,30 +213,30 @@ do software correspondente.
 \caption{Cenários de validação: dados de entrada (amostras padrão)\label{tab:8.2}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{1.4cm}||>{\raggedright}p{3cm}||>{\raggedright}p{1.4cm}||>{\raggedright}p{1.9cm}||>{\raggedright}p{2.1cm}||>{\raggedright}p{2.1cm}||>{\raggedright}p{1.8cm}||>{\raggedright}p{2.4cm}|}
+\begin{tabular}{|>{\raggedright}p{0.9cm}||>{\raggedright}p{1.9cm}||>{\raggedright}p{0.9cm}||>{\raggedright}p{1.4cm}||>{\raggedright}p{1.4cm}||>{\raggedright}p{1.6cm}||>{\raggedright}p{1.2cm}||>{\raggedright}p{3cm}|}
 \hline 
-\centering{}{\footnotesize\textbf{Cen.}} & \centering{}{\footnotesize\textbf{Descrição}} & \centering{}{\footnotesize\textbf{$pH$}} & \centering{}{\footnotesize\textbf{$CO{{}_2}$ $(ppm)$}} & \centering{}{\footnotesize\textbf{$H{{}_2}S$ $(ppm)$}} & \centering{}{\footnotesize\textbf{Salin. $(ppm$)}} & \centering{}{\footnotesize\textbf{$T({^\circ}C)$}} & \centering{}{\footnotesize\textbf{$P(psi)/Q(m{{}^3}/dia)$}}\tabularnewline
-\hline 
-\hline 
-{\footnotesize$1$} & {\footnotesize Sour acentuado} & {\footnotesize$5,50$} & {\footnotesize$60$} & {\footnotesize$25$} & {\footnotesize$80.000$} & {\footnotesize$65$} & {\footnotesize$4.000/5.000$}\tabularnewline
+\centering{}{\footnotesize\textbf{Cen.}} & \centering{}{\footnotesize\textbf{Descrição}} & \centering{}{\footnotesize\textbf{$pH$}} & \centering{}{\footnotesize\textbf{$CO{{}_2}$ $(\mathrm{ppm})$}} & \centering{}{\footnotesize\textbf{$H{{}_2}S$ $(\mathrm{ppm})$}} & \centering{}{\footnotesize\textbf{Salin. $(\mathrm{ppm}$)}} & \centering{}{\footnotesize\textbf{$T(\,^{\circ}\mathrm{C})$}} & \centering{}{\footnotesize\textbf{$P(\mathrm{psi})/Q(m{{}^3}/dia)$}}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$2$} & {\footnotesize Sweet severa} & {\footnotesize$5,20$} & {\footnotesize$40$} & {\footnotesize$5$} & {\footnotesize$120.000$} & {\footnotesize$75$} & {\footnotesize$3.800/8.000$}\tabularnewline
+{\footnotesize$1$} & {\footnotesize Sour acentuado} & {\footnotesize$5{,}50$} & {\footnotesize$60$} & {\footnotesize$25$} & {\footnotesize$80.000$} & {\footnotesize$65$} & {\footnotesize$4.000/5.000$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$3$} & {\footnotesize Sweet intensa, T alta} & {\footnotesize$5,80$} & {\footnotesize$120$} & {\footnotesize$3$} & {\footnotesize$20.000$} & {\footnotesize$95$} & {\footnotesize$5.000/4.000$}\tabularnewline
+{\footnotesize$2$} & {\footnotesize Sweet severa} & {\footnotesize$5{,}20$} & {\footnotesize$40$} & {\footnotesize$5$} & {\footnotesize$120.000$} & {\footnotesize$75$} & {\footnotesize$3.800/8.000$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$4$} & {\footnotesize Leve, baixo risco} & {\footnotesize$6,80$} & {\footnotesize$5$} & {\footnotesize$2$} & {\footnotesize$5.000$} & {\footnotesize$35$} & {\footnotesize$2.000/1.000$}\tabularnewline
+{\footnotesize$3$} & {\footnotesize Sweet intensa, T alta} & {\footnotesize$5{,}80$} & {\footnotesize$120$} & {\footnotesize$3$} & {\footnotesize$20.000$} & {\footnotesize$95$} & {\footnotesize$5.000/4.000$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$5$} & {\footnotesize Leve, catódico (baixa)} & {\footnotesize$6,90$} & {\footnotesize$8$} & {\footnotesize$1$} & {\footnotesize$180.000$} & {\footnotesize$55$} & {\footnotesize$3.000/3.000$}\tabularnewline
+{\footnotesize$4$} & {\footnotesize Leve, baixo risco} & {\footnotesize$6{,}80$} & {\footnotesize$5$} & {\footnotesize$2$} & {\footnotesize$5.000$} & {\footnotesize$35$} & {\footnotesize$2.000/1.000$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$6$} & {\footnotesize Leve, catódico (média)} & {\footnotesize$6,50$} & {\footnotesize$10$} & {\footnotesize$2$} & {\footnotesize$50.000$} & {\footnotesize$45$} & {\footnotesize$2.500/2.500$}\tabularnewline
+{\footnotesize$5$} & {\footnotesize Leve, catódico (baixa)} & {\footnotesize$6{,}90$} & {\footnotesize$8$} & {\footnotesize$1$} & {\footnotesize$180.000$} & {\footnotesize$55$} & {\footnotesize$3.000/3.000$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize$7$} & {\footnotesize Extremo combinado} & {\footnotesize$4,80$} & {\footnotesize$90$} & {\footnotesize$40$} & {\footnotesize$150.000$} & {\footnotesize$110$} & {\footnotesize$8.000/9.000$}\tabularnewline
+{\footnotesize$6$} & {\footnotesize Leve, catódico (média)} & {\footnotesize$6{,}50$} & {\footnotesize$10$} & {\footnotesize$2$} & {\footnotesize$50.000$} & {\footnotesize$45$} & {\footnotesize$2.500/2.500$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize$7$} & {\footnotesize Extremo combinado} & {\footnotesize$4{,}80$} & {\footnotesize$90$} & {\footnotesize$40$} & {\footnotesize$150.000$} & {\footnotesize$110$} & {\footnotesize$8.000/9.000$}\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -254,64 +253,65 @@ a severidade do meio corrosivo e o risco de operação. Este cenário
 
 Efeito de cada uma das variáveis neste cenário:
 \begin{itemize}
-\item $H{{}_2}S=25ppm$(maior que $10ppm$): estabelece que é corrosão ácida
-(sour), multiplica por $2$ o fator de corrosão $(Fc)$ e, como tem
-prioridade absoluta na árvore de decisão, seleciona o Inibidor de
-$H_{2}S$.
-\item $pH=5,50$: fator de acidez de $1,50$, meio ácido, aumento da taxa
-base.
-\item $CO{{}_2}=60ppm$ e $Temperatura=65{^\circ}C$: juntamente com o $pH$,
-resultam em uma taxa de corrosão base$(CR_{base})$ de $330,24$\texttt{
-}(severidade Alta). A temperatura entra na faixa intermediária $(Ft=1,3)$.
-\item $Salinidade=80.000ppm$ e $CO{{}_2}$ maior que \texttt{$20$} com
-\texttt{$pH$} menor que $6$: também satisfazem os critérios do inibidor
-catódico e do orgânico, porém não são testados já que o $H{{}_2}S$
-tem prioridade.
-\item $Vaz\tilde{a}o=5.000m{{}^3}/dia$: $Fq=6,0$, multiplica por $6$
-a dose em relação a uma vazão negligenciável.
+\item $H{{}_2}S=25\,\mathrm{ppm}$(maior que $10\,\mathrm{ppm}$): estabelece
+que é corrosão ácida (sour), multiplica por $2$ o fator de corrosão
+$(Fc)$ e, como tem prioridade absoluta na árvore de decisão, seleciona
+o Inibidor de $H_{2}S$.
+\item $pH=5{,}50$: fator de acidez de $1{,}50$, meio ácido, aumento da
+taxa base.
+\item $CO{{}_2}=60\,\mathrm{ppm}$ e $\text{Temperatura}=65\,^{\circ}\mathrm{C}$:
+juntamente com o $pH$, resultam em uma taxa de corrosão base$(CR_{base})$
+de $330{,}24$\texttt{ }(severidade Alta). A temperatura entra na
+faixa intermediária $(Ft=1{,}3)$.
+\item $\text{Salinidade}=80.000\,\mathrm{ppm}$ e $CO{{}_2}$ maior que
+\texttt{$20$} com \texttt{$pH$} menor que $6$: também satisfazem
+os critérios do inibidor catódico e do orgânico, porém não são testados
+já que o $H{{}_2}S$ tem prioridade.
+\item $\text{Vazão}=5.000\,\mathrm{m{{}^3}/dia}$: $Fq=6{,}0$, multiplica
+por $6$ a dose em relação a uma vazão negligenciável.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 1\label{tab:8.3}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-5,50;0)$ & $1,50$\tabularnewline
+Fator de acidez & $\text{máx}(7-5{,}50;0)$ & $1{,}50$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot65)}=e^{1,3000}$ & $3,669297$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot65)}=e^{1{,}3000}$ & $3{,}669297$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $60\cdot3,669297\cdot1,50$ & $330,2367$\tabularnewline
+Taxa base $CR_{base}$ & $60\cdot3{,}669297\cdot1{,}50$ & $330{,}2367$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=25>10$ & Corrosão Ácida (Sour)\tabularnewline
 \hline 
 \hline 
-Severidade e $Fs$ & $CR_{base}=330,2367$ & Alta; $Fs=2,50$\tabularnewline
+Severidade e $Fs$ & $CR_{base}=330{,}2367$ & Alta; $Fs=2{,}50$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=65{^\circ}C$ & $1,30$\tabularnewline
+Fator $Ft$ & $T=65\,^{\circ}\mathrm{C}$ & $1{,}30$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=25>10$ & $2,00$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=25>10$ & $2{,}00$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{fimal}$ & $330,2367\cdot2,50\cdot1,30\cdot2,00$ & $2.146,5386$\tabularnewline
+Taxa final $CR_{fimal}$ & $330{,}2367\cdot2{,}50\cdot1{,}30\cdot2{,}00$ & $2.146{,}5386$\tabularnewline
 \hline 
 \hline 
 Seleção do inibidor & $H{{}_2}S=25>10?$ Sim \textrightarrow{} Inibidor para $H{{}_2}S$(demais
-condições não avaliadas) & Inibidor para $H{{}_2}S;\eta=0,93$\tabularnewline
+condições não avaliadas) & Inibidor para $H{{}_2}S;\eta=0{,}93$\tabularnewline
 \hline 
 \hline 
-Fator de vazão $Fq$ & $1+(5.000/1000)$ & $6,00$\tabularnewline
+Fator de vazão $Fq$ & $1+(5.000/1000)$ & $6{,}00$\tabularnewline
 \hline 
 \hline 
-Dose$(ppm)$ & $0,1\cdot330,2367\cdot2,50\cdot1,30\cdot2,00\cdot6,00/0,93$ & $1.384,86ppm$\tabularnewline
+Dose$(\mathrm{ppm})$ & $0{,}1\cdot330{,}2367\cdot2{,}50\cdot1{,}30\cdot2{,}00\cdot6{,}00/0{,}93$ & $1.384{,}86\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -320,7 +320,7 @@ Dose$(ppm)$ & $0,1\cdot330,2367\cdot2,50\cdot1,30\cdot2,00\cdot6,00/0,93$ & $1.3
 
 O caso atual testa o ramo sour da árvore de decisão com um resultado
 fisicamente coerente (dose não nula). Ele substituiu um cenário anterior
-que foi descartado por ter $pH=7,20$: este valor zera o fator de
+que foi descartado por ter $pH=7{,}20$: este valor zera o fator de
 acidez $(7-pH)$ e, consequentemente, a taxa de corrosão, mesmo com
 uma concentração elevada de $H{{}_2}S$. Este episódio demonstra uma
 limitação do modelo, que é discutida na Seção \ref{sec:analise-dos-resultados-e-limitacoes}:
@@ -334,10 +334,10 @@ $1$, que deve ser idêntica aos valores da Tabela \ref{tab:8.3}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra1-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra1-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra1-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra1-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 1 (AMOSTRA 1): Sour acentuado\label{fig:8.2}}
 
@@ -354,61 +354,62 @@ e vazão alta. Este cenário é refletido na AMOSTRA $2$ do software.
 
 Influência dos parâmetros (efeito de cada variável neste cenário):
 \begin{itemize}
-\item $CO{{}_2}=40ppm$ ($>20ppm$) e $H{{}_2}S=5ppm$ ($\le10ppm$): define
-o tipo Corrosão Doce (Sweet) e $Fc=1,5$.
-\item $pH=5,20$: fator de acidez de $1,80$; quanto mais ácido o meio,
+\item $CO{{}_2}=40\,\mathrm{ppm}$ ($>20\,\mathrm{ppm}$) e $H{{}_2}S=5\,\mathrm{ppm}$
+($\le10\,\mathrm{ppm}$): define o tipo Corrosão Doce (Sweet) e $Fc=1{,}5$.
+\item $pH=5{,}20$: fator de acidez de $1{,}80$; quanto mais ácido o meio,
 maior a agressividade.
-\item $T=75{^\circ}C$: o termo exponencial vale $4,48$ e a temperatura
-está na faixa intermediária ($Ft=1,3$).
-\item $Salinidade=120.000ppm$: aumenta a condutividade do eletrólito e
-favorece a corrosão localizada (Seção \ref{subsec:ambientes-corrosivos-na-producao-de-petroleo}),
+\item $T=75\,^{\circ}\mathrm{C}$: o termo exponencial vale $4{,}48$ e
+a temperatura está na faixa intermediária ($Ft=1{,}3$).
+\item $\text{Salinidade}=120.000\,\mathrm{ppm}$: aumenta a condutividade
+do eletrólito e favorece a corrosão localizada (Seção \ref{subsec:ambientes-corrosivos-na-producao-de-petroleo}),
 mas no software só entra na seleção do inibidor, onde perde a prioridade
 para o critério de $CO{{}_2}$ com $pH$ baixo.
-\item $Vaz\tilde{a}o=8.000m{{}^3}/dia$: $Fq=9,0$; vazões altas favorecem
-a remoção do filme protetor (erosão-corrosão) e exigem mais produto.
+\item $\text{Vazão}=8.000\,\mathrm{m{{}^3}/dia}$: $Fq=9{,}0$; vazões altas
+favorecem a remoção do filme protetor (erosão-corrosão) e exigem mais
+produto.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 2\label{tab:8.4}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-5,20;0)$ & $1,80$\tabularnewline
+Fator de acidez & $\text{máx}(7-5{,}20;0)$ & $1{,}80$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot75)}=e^{1,5000}$ & $4,481689$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot75)}=e^{1{,}5000}$ & $4{,}481689$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $40\cdot4,481689\cdot1,80$ & $322,6816$\tabularnewline
+Taxa base $CR_{base}$ & $40\cdot4{,}481689\cdot1{,}80$ & $322{,}6816$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=5\le10$ e $CO{{}_2}=40>20$ & Corrosão Doce (Sweet)\tabularnewline
 \hline 
 \hline 
-Severidade e$Fs$ & $CR_{base}=322,6816$ & Alta; $Fs=2,50$\tabularnewline
+Severidade e$Fs$ & $CR_{base}=322{,}6816$ & Alta; $Fs=2{,}50$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=75{^\circ}C$ & $1,30$\tabularnewline
+Fator $Ft$ & $T=75\,^{\circ}\mathrm{C}$ & $1{,}30$\tabularnewline
 \hline 
 \hline 
-Fator$Fc$ & $H{{}_2}S=5\le10$ e $CO{{}_2}=40>20$ & $1,50$\tabularnewline
+Fator$Fc$ & $H{{}_2}S=5\le10$ e $CO{{}_2}=40>20$ & $1{,}50$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $322,6816\cdot2,50\cdot1,30\cdot1,50$ & $1.573,0729$\tabularnewline
+Taxa final $CR_{final}$ & $322{,}6816\cdot2{,}50\cdot1{,}30\cdot1{,}50$ & $1.573{,}0729$\tabularnewline
 \hline 
 \hline 
-Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}=40>20$ e $pH=5,20<6$?
-Sim \textrightarrow{} Inibidor Orgânico & Inibidor Orgânico;$\eta=0,85$\tabularnewline
+Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}=40>20$ e $pH=5{,}20<6$?
+Sim \textrightarrow{} Inibidor Orgânico & Inibidor Orgânico;$\eta=0{,}85$\tabularnewline
 \hline 
 \hline 
-Fator de vazão $Fq$ & $1+(8.000/1000)$ & $9,00$\tabularnewline
+Fator de vazão $Fq$ & $1+(8.000/1000)$ & $9{,}00$\tabularnewline
 \hline 
 \hline 
-Dose $(ppm)$ & $e^{(0,02\cdot65)}=e^{1,3000}$ & $1.665,61ppm$\tabularnewline
+Dose $(\mathrm{ppm})$ & $e^{(0{,}02\cdot65)}=e^{1{,}3000}$ & $1.665{,}61\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -426,10 +427,10 @@ $2$, que deve corresponder aos valores da Tabela \ref{tab:8.4}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra2-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra2-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra2-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra2-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 2 (AMOSTRA 2): \emph{Sweet} severa\label{fig:8.3}}
 
@@ -446,59 +447,62 @@ Este cenário corresponde à AMOSTRA $3$ do software.
 
 Papel dos parâmetros (impacto de cada variável neste cenário):
 \begin{itemize}
-\item $CO{{}_2}=120ppm$: no limite superior da faixa de referência típica;
-é o maior valor de $CO{{}_2}$ entre os cenários que não são extremos.
-\item $T=95{^\circ}C(>80{^\circ}C):Ft=1,8$ (máximo) e termo exponencial
-de $6,69$, que aceleram a cinética das reações.
-\item $pH=5,80$: fator de acidez de $1,20$, menor que o do Cenário $2$;
-mesmo assim a taxa é maior, devido à influência do $CO{{}_2}$ e da
-temperatura.
-\item $Salinidade=20.000ppm(>15.000ppm)$: atenderia ao critério catódico,
-mas o critério orgânico ($CO{{}_2}>20epH<6$) é dominante.
-\item $H{{}_2}S=3ppm$: baixo, mantém o tipo como \emph{Sweet} e $Fc=1,5$.
+\item $CO{{}_2}=120\,\mathrm{ppm}$: no limite superior da faixa de referência
+típica; é o maior valor de $CO{{}_2}$ entre os cenários que não são
+extremos.
+\item $T=95\,^{\circ}\mathrm{C}(>80\,^{\circ}\mathrm{C}):Ft=1{,}8$ (máximo)
+e termo exponencial de $6{,}69$, que aceleram a cinética das reações.
+\item $pH=5{,}80$: fator de acidez de $1{,}20$, menor que o do Cenário
+$2$; mesmo assim a taxa é maior, devido à influência do $CO{{}_2}$
+e da temperatura.
+\item $\text{Salinidade}=20.000\,\mathrm{ppm}(>15.000\,\mathrm{ppm})$:
+atenderia ao critério catódico, mas o critério orgânico ($CO{{}_2}>20epH<6$)
+é dominante.
+\item $H{{}_2}S=3\,\mathrm{ppm}$: baixo, mantém o tipo como \emph{Sweet}
+e $Fc=1{,}5$.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 3\label{tab:8.5}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-5,80;0)$ & $1,20$\tabularnewline
+Fator de acidez & $\text{máx}(7-5{,}80;0)$ & $1{,}20$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot95)}=e^{1,9000}$ & $6,685894$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot95)}=e^{1{,}9000}$ & $6{,}685894$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $120\cdot6,685894\cdot1,20$ & $962,7688$\tabularnewline
+Taxa base $CR_{base}$ & $120\cdot6{,}685894\cdot1{,}20$ & $962{,}7688$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=3\le10$ e $CO{{}_2}=120>20$ & Corrosão Doce (Sweet)\tabularnewline
 \hline 
 \hline 
-Severidade e $Fs$ & $CR_{base}=962,7688$ & Alta; $Fs=2,50$\tabularnewline
+Severidade e $Fs$ & $CR_{base}=962{,}7688$ & Alta; $Fs=2{,}50$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=95{^\circ}C$ & $1,80$\tabularnewline
+Fator $Ft$ & $T=95\,^{\circ}\mathrm{C}$ & $1{,}80$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=3\le10$ e $CO{{}_2}=120>20$ & $1,50$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=3\le10$ e $CO{{}_2}=120>20$ & $1{,}50$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $962,7688\cdot2,50\cdot1,80\cdot1,50$ & $6.498,6894$\tabularnewline
+Taxa final $CR_{final}$ & $962{,}7688\cdot2{,}50\cdot1{,}80\cdot1{,}50$ & $6.498{,}6894$\tabularnewline
 \hline 
 \hline 
-Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}=120>20$ e $pH=5,80<6$?
-Sim \textrightarrow{} Inibidor Orgânico & Inibidor Orgânico; $\eta=0,85$\tabularnewline
+Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}=120>20$ e $pH=5{,}80<6$?
+Sim \textrightarrow{} Inibidor Orgânico & Inibidor Orgânico; $\eta=0{,}85$\tabularnewline
 \hline 
 \hline 
-Fator de vazão$Fq$ & $1+(4.000/1000)$ & $5,00$\tabularnewline
+Fator de vazão$Fq$ & $1+(4.000/1000)$ & $5{,}00$\tabularnewline
 \hline 
 \hline 
-Dose $(ppm)$ & $0,1\cdot962,7688\cdot2,50\cdot1,80\cdot1,50\cdot5,00/0,85$ & $3.822,76ppm$\tabularnewline
+Dose $(\mathrm{ppm})$ & $0{,}1\cdot962{,}7688\cdot2{,}50\cdot1{,}80\cdot1{,}50\cdot5{,}00/0{,}85$ & $3.822{,}76\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -507,20 +511,20 @@ Dose $(ppm)$ & $0,1\cdot962,7688\cdot2,50\cdot1,80\cdot1,50\cdot5,00/0,85$ & $3.
 
 O cenário verifica o comportamento do modelo sob alta severidade térmica
 e química simultaneamente. Essa simulação dá origem à maior taxa base
-($962,77$) e à maior dose ($3.822,76ppm$) dentre todas aquelas não
-extremas. Essa resposta é condizente com o que se espera, pois em
-ambientes com temperatura mais elevada e concentração de $CO{{}_2}$
-maior, são necessárias doses maiores de forma proporcional.
+($962{,}77$) e à maior dose ($3.822{,}76\,\mathrm{ppm}$) dentre
+todas aquelas não extremas. Essa resposta é condizente com o que se
+espera, pois em ambientes com temperatura mais elevada e concentração
+de $CO{{}_2}$ maior, são necessárias doses maiores de forma proporcional.
 
 A Figura \ref{fig:8.4} apresenta a saída do software para a AMOSTRA
 3, que deve coincidir com os valores da Tabela \ref{tab:8.5}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra3-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra3-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra3-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra3-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 3 (AMOSTRA 3): Sweet intensa, T alta\label{fig:8.4}}
 
@@ -537,79 +541,81 @@ baixa salinidade e temperatura baixa. Uma exemplificação é a AMOSTRA
 
 Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \begin{itemize}
-\item $CO{{}_2}=5ppm$ e $H{{}_2}S=2ppm$: abaixo do valor limite; tipo
-Leve e $Fc=1,0$.
-\item $pH=6,80$: fator de acidez de apenas $0,20$, o que reduz bastante
+\item $CO{{}_2}=5\,\mathrm{ppm}$ e $H{{}_2}S=2\,\mathrm{ppm}$: abaixo
+do valor limite; tipo Leve e $Fc=1{,}0$.
+\item $pH=6{,}80$: fator de acidez de apenas $0{,}20$, o que reduz bastante
 a taxa base.
-\item $T=35{^\circ}C(<40{^\circ}C$): $Ft=1,0$, sem aumento térmico.
-\item $Salinidade=5.000ppm(\le15.000ppm)$: não ativa o inibidor catódico;
-nenhuma condição crítica é atendida e o resultado é o Inibidor Geral.
-\item $Vaz\tilde{a}o=1.000m{{}^3}/dia$: $Fq=2,0$, único fator que aumenta
-a dose nesta situação.
+\item $T=35\,^{\circ}\mathrm{C}(<40\,^{\circ}\mathrm{C}$): $Ft=1{,}0$,
+sem aumento térmico.
+\item $\text{Salinidade}=5.000\,\mathrm{ppm}(\le15.000\,\mathrm{ppm})$:
+não ativa o inibidor catódico; nenhuma condição crítica é atendida
+e o resultado é o Inibidor Geral.
+\item $\text{Vazão}=1.000\,\mathrm{m{{}^3}/dia}$: $Fq=2{,}0$, único fator
+que aumenta a dose nesta situação.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 4\label{tab:8.6}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-6,80;0)$ & $0,20$\tabularnewline
+Fator de acidez & $\text{máx}(7-6{,}80;0)$ & $0{,}20$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & 0$e^{(0,02\cdot35)}=e^{0,7000}$ & $2,013753$\tabularnewline
+Termo de temperatura & 0$e^{(0{,}02\cdot35)}=e^{0{,}7000}$ & $2{,}013753$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $5\cdot2,013753\cdot0,20$ & $2,0138$\tabularnewline
+Taxa base $CR_{base}$ & $5\cdot2{,}013753\cdot0{,}20$ & $2{,}0138$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=2\le10$ e$CO{{}_2}=5\le20$ & Leve\tabularnewline
 \hline 
 \hline 
-Severidade e$Fs$ & $CR_{base}=2,0138$ & Baixa; $Fs=1,00$\tabularnewline
+Severidade e$Fs$ & $CR_{base}=2{,}0138$ & Baixa; $Fs=1{,}00$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=35{^\circ}C$ & $1,00$\tabularnewline
+Fator $Ft$ & $T=35\,^{\circ}\mathrm{C}$ & $1{,}00$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=2\le10$ e $CO{{}_2}=5\le20$ & $1,00$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=2\le10$ e $CO{{}_2}=5\le20$ & $1{,}00$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $2,0138\cdot1,00\cdot1,00\cdot1,00$ & $2,0138$\tabularnewline
+Taxa final $CR_{final}$ & $2{,}0138\cdot1{,}00\cdot1{,}00\cdot1{,}00$ & $2{,}0138$\tabularnewline
 \hline 
 \hline 
 Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}>20$ e $pH<6?$ Não
 \textrightarrow{} salinidade $=5.000>15.000?$Não \textrightarrow{}
-Inibidor Geral (padrão) & Inibidor Geral; $\eta=0,70$\tabularnewline
+Inibidor Geral (padrão) & Inibidor Geral; $\eta=0{,}70$\tabularnewline
 \hline 
 \hline 
-Fator de vazão$Fq$ & $1+(1.000/1000)$ & $2,00$\tabularnewline
+Fator de vazão$Fq$ & $1+(1.000/1000)$ & $2{,}00$\tabularnewline
 \hline 
 \hline 
-Dose$(ppm)$ & $0,1\cdot2,0138\cdot1,00\cdot1,00\cdot1,00\cdot2,00/0,70$ & $0,58ppm$\tabularnewline
+Dose$(\mathrm{ppm})$ & $0{,}1\cdot2{,}0138\cdot1{,}00\cdot1{,}00\cdot1{,}00\cdot2{,}00/0{,}70$ & $0{,}58\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
 \centering{}{\small Fonte: Autoria própria (2026).}{\small\par}
 \end{table}
 
-Este caso trata-se do oposto do Cenário $3$ e do caso trivial da
-partição de equivalência. Mostra que o software não superdimensiona
-a dosagem se o ambiente não pedir proteção extra: escolhe o inibidor
-padrão (Geral) e chega na menor dose entre todos os cenários ($0,58ppm$).
+Este caso é o oposto do Cenário $3$ e do caso trivial da partição
+de equivalência. Mostra que o software não superdimensiona a dosagem
+se o ambiente não pedir proteção extra: escolhe o inibidor padrão
+(Geral) e chega na menor dose entre todos os cenários ($0{,}58\,\mathrm{ppm}$).
 
 A Figura \ref{fig:8.5} mostra a saída do software para a AMOSTRA
 $4$, que deve coincidir com os valores da Tabela \ref{tab:8.6}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra4-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra4-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra4-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra4-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 4 (AMOSTRA 4): Leve, baixo risco\label{fig:8.5}}
 
@@ -626,59 +632,59 @@ temperatura é moderada. Isso equivale à AMOSTRA $5$ do programa.
 
 Impacto dos parâmetros (efeito de cada elemento nesse contexto):
 \begin{itemize}
-\item $Salinidade=180.000ppm$: perto do limite máximo da escala de referência
-($200.000ppm$); é o único risco e faz com que o Inibidor Catódico
-seja ativado.
-\item $pH=6,90$: um pouco abaixo da neutralidade (fator de acidez de $0,10$),
-fazendo com que a taxa base fique muito baixa ($2,40$).
-\item $CO{{}_2}=8ppm$ e $H{{}_2}S=1ppm$: abaixo dos valores limite; tipo
-Leve e$Fc=1,0$.
-\item $T=55{^\circ}C$: faixa média, $Ft=1,3$.
-\item $Vaz\tilde{a}o=3.000m{{}^3}/dia$: $Fq=4,0$.
+\item $\text{Salinidade}=180.000\,\mathrm{ppm}$: perto do limite máximo
+da escala de referência ($200.000\,\mathrm{ppm}$); é o único risco
+e faz com que o Inibidor Catódico seja ativado.
+\item $pH=6{,}90$: um pouco abaixo da neutralidade (fator de acidez de
+$0{,}10$), fazendo com que a taxa base fique muito baixa ($2{,}40$).
+\item $CO{{}_2}=8\,\mathrm{ppm}$ e $H{{}_2}S=1\,\mathrm{ppm}$: abaixo
+dos valores limite; tipo Leve e$Fc=1{,}0$.
+\item $T=55\,^{\circ}\mathrm{C}$: faixa média, $Ft=1{,}3$.
+\item $\text{Vazão}=3.000\,\mathrm{m{{}^3}/dia}$: $Fq=4{,}0$.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 5\label{tab:8.7}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-6,90;0)$ & $0,10$\tabularnewline
+Fator de acidez & $\text{máx}(7-6{,}90;0)$ & $0{,}10$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot55)}=e^{1,1000}$ & $3,004166$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot55)}=e^{1{,}1000}$ & $3{,}004166$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $8\cdot3,004166\cdot0,10$ & $2,4033$\tabularnewline
+Taxa base $CR_{base}$ & $8\cdot3{,}004166\cdot0{,}10$ & $2{,}4033$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=1\le10$ e $CO{{}_2}=8\le20$ & Leve\tabularnewline
 \hline 
 \hline 
-Severidade e $Fs$ & $CR_{base}=2,4033$ & Baixa; $Fs=1,00$\tabularnewline
+Severidade e $Fs$ & $CR_{base}=2{,}4033$ & Baixa; $Fs=1{,}00$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=55{^\circ}C$ & $1,30$\tabularnewline
+Fator $Ft$ & $T=55\,^{\circ}\mathrm{C}$ & $1{,}30$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=1\le10$ e $CO{{}_2}=8\le20$ & $1,00$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=1\le10$ e $CO{{}_2}=8\le20$ & $1{,}00$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $2,4033\cdot1,00\cdot1,30\cdot1,00$ & $3,1243$\tabularnewline
+Taxa final $CR_{final}$ & $2{,}4033\cdot1{,}00\cdot1{,}30\cdot1{,}00$ & $3{,}1243$\tabularnewline
 \hline 
 \hline 
-Seleção do inibidor & $H{{}_2}S>10?N\tilde{a}o$ \textrightarrow{} $CO{{}_2}>20$ e $pH<6$?
+Seleção do inibidor & $H{{}_2}S>10?\text{Não}$ \textrightarrow{} $CO{{}_2}>20$ e $pH<6$?
 Não \textrightarrow{} salinidade $=180.000>15.000?$ Sim \textrightarrow{}
-Inibidor Catódico & Inibidor Catódico;$\eta=0,80$\tabularnewline
+Inibidor Catódico & Inibidor Catódico;$\eta=0{,}80$\tabularnewline
 \hline 
 \hline 
-Fator de vazão $Fq$ & $1+(3.000/1000)$ & $4,00$\tabularnewline
+Fator de vazão $Fq$ & $1+(3.000/1000)$ & $4{,}00$\tabularnewline
 \hline 
 \hline 
-Dose $(ppm)$ & $0,1\cdot2,4033\cdot1,00\cdot1,30\cdot1,00\cdot4,00/0,80$ & $1,56ppm$\tabularnewline
+Dose $(\mathrm{ppm})$ & $0{,}1\cdot2{,}4033\cdot1{,}00\cdot1{,}30\cdot1{,}00\cdot4{,}00/0{,}80$ & $1{,}56\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -689,7 +695,7 @@ Ao isolar a condição de salinidade elevada como único fator de decisão,
 as demais variáveis são mantidas brandas. É demonstrado de forma inequívoca
 que o ramo do Inibidor Catódico é ativado exclusivamente pela salinidade,
 uma técnica de particionamento de equivalência na qual apenas uma
-variável de decisão é alterada por vez. O $pH$ de $6,90$ também
+variável de decisão é alterada por vez. O $pH$ de $6{,}90$ também
 é deliberadamente mantido distante do limiar de $6$ do critério orgânico.
 
 A Figura \ref{fig:8.6} mostra a saída do software para a AMOSTRA
@@ -697,10 +703,10 @@ $5$, que deve coincidir com os valores da Tabela \ref{tab:8.7}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra5-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra5-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra5-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra5-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 5 (AMOSTRA 5): Leve, catódico (baixa)\label{fig:8.6}}
 
@@ -717,57 +723,58 @@ AMOSTRA $6$ do software.
 
 Influência dos parâmetros (efeito de cada variável neste ambiente):
 \begin{itemize}
-\item $Salinidade=50.000ppm(>15.000ppm)$: ativa o Inibidor Catódico, como
-no Cenário $5$.
-\item $pH=6,50$ e $CO{{}_2}=10ppm$: fator de acidez de $0,50$ e $CR_{base}$
-de $12,30$, o que dá uma severidade Média $(Fs=1,5)$.
-\item $T=45{^\circ}C$: $Ft=1,3$.
-\item $CO{{}_2}\le20ppm$ e $H{{}_2}S\le10ppm$: tipo Leve e $Fc=1,0$.
-\item $Vaz\tilde{a}o=2.500m{{}^3}/dia$: $Fq=3,5$.
+\item $\text{Salinidade}=50.000\,\mathrm{ppm}(>15.000\,\mathrm{ppm})$:
+ativa o Inibidor Catódico, como no Cenário $5$.
+\item $pH=6{,}50$ e $CO{{}_2}=10\,\mathrm{ppm}$: fator de acidez de $0{,}50$
+e $CR_{base}$ de $12{,}30$, o que dá uma severidade Média $(Fs=1{,}5)$.
+\item $T=45\,^{\circ}\mathrm{C}$: $Ft=1{,}3$.
+\item $CO{{}_2}\le20\,\mathrm{ppm}$ e $H{{}_2}S\le10\,\mathrm{ppm}$: tipo
+Leve e $Fc=1{,}0$.
+\item $\text{Vazão}=2.500\,\mathrm{m{{}^3}/dia}$: $Fq=3{,}5$.
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 6\label{tab:8.8}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-6,50;0)$ & $0,50$\tabularnewline
+Fator de acidez & $\text{máx}(7-6{,}50;0)$ & $0{,}50$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot45)}=e^{0,9000}$ & $2,459603$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot45)}=e^{0{,}9000}$ & $2{,}459603$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $10\cdot2,459603\cdot0,50$ & $12,2980$\tabularnewline
+Taxa base $CR_{base}$ & $10\cdot2{,}459603\cdot0{,}50$ & $12{,}2980$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=2\le10eCO{{}_2}=10\le20$ & Leve\tabularnewline
 \hline 
 \hline 
-Severidade e Fs$Fs$ & $CR_{base}=12,2980$ & Média; $Fs=1,50$\tabularnewline
+Severidade e Fs$Fs$ & $CR_{base}=12{,}2980$ & Média; $Fs=1{,}50$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=45{^\circ}C$ & $1,30$\tabularnewline
+Fator $Ft$ & $T=45\,^{\circ}\mathrm{C}$ & $1{,}30$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=2\le10$ e $CO{{}_2}=10\le20$ & $1,00$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=2\le10$ e $CO{{}_2}=10\le20$ & $1{,}00$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $12,2980\cdot1,50\cdot1,30\cdot1,00$ & $23,9811$\tabularnewline
+Taxa final $CR_{final}$ & $12{,}2980\cdot1{,}50\cdot1{,}30\cdot1{,}00$ & $23{,}9811$\tabularnewline
 \hline 
 \hline 
 Seleção do inibidor & $H{{}_2}S>10?$ Não \textrightarrow{} $CO{{}_2}>20$ e $pH<6?$Não
 \textrightarrow{} salinidade $=50.000>15.000?$Sim \textrightarrow{}
-Inibidor Catódico & Inibidor Catódico;$\eta=0,80$\tabularnewline
+Inibidor Catódico & Inibidor Catódico;$\eta=0{,}80$\tabularnewline
 \hline 
 \hline 
-Fator de vazão $Fq$ & $1+(2.500/1000)$ & $3,50$\tabularnewline
+Fator de vazão $Fq$ & $1+(2.500/1000)$ & $3{,}50$\tabularnewline
 \hline 
 \hline 
-Dose $(ppm)$ & $0,1\cdot12,2980\cdot1,50\cdot1,30\cdot1,00\cdot3,50/0,80$ & $10,49ppm$\tabularnewline
+Dose $(\mathrm{ppm})$ & $0{,}1\cdot12{,}2980\cdot1{,}50\cdot1{,}30\cdot1{,}00\cdot3{,}50/0{,}80$ & $10{,}49\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -785,10 +792,10 @@ $6$, que deve ser igual aos valores da Tabela \ref{tab:8.8}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra6-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra6-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra6-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra6-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 6 (AMOSTRA 6): Leve, catódico (média)\label{fig:8.7}}
 
@@ -807,58 +814,60 @@ do programa.
 
 Impacto dos parâmetros (efeito de cada variável neste caso):
 \begin{itemize}
-\item $H{{}_2}S=40ppm$, $CO{{}_2}=90ppm$ com $pH<6$ e $salinidade=150.000ppm$:
-as três condições de escolha são válidas simultaneamente; o $H{{}_2}S$
-é dominante e determina o Inibidor para $H{{}_2}S$.
-\item $pH=4,80$: coeficiente de acidez de $2,20$, o maior entre os casos.
-\item $T=110{^\circ}C$: exponencial de $9,03$ e $Ft=1,8$.
-\item $Press\tilde{a}o=8.000psi$ e $vaz\tilde{a}o=9.000m{{}^3}/dia$: limites
-máximos do intervalo de referência; a vazão resulta em $Fq=10,0$.
-\item $CR_{b}ase=1.786,95$: a maior taxa entre os casos (agressividade
-Elevada, $Fs=2,5$).
+\item $H{{}_2}S=40\,\mathrm{ppm}$, $CO{{}_2}=90\,\mathrm{ppm}$ com $pH<6$
+e $\text{salinidade}=150.000\,\mathrm{ppm}$: as três condições de
+escolha são válidas simultaneamente; o $H{{}_2}S$ é dominante e determina
+o Inibidor para $H{{}_2}S$.
+\item $pH=4{,}80$: coeficiente de acidez de $2{,}20$, o maior entre os
+casos.
+\item $T=110\,^{\circ}\mathrm{C}$: exponencial de $9{,}03$ e $Ft=1{,}8$.
+\item $\text{Pressão}=8.000\,\mathrm{psi}$ e $\text{vazão}=9.000\,\mathrm{m{{}^3}/dia}$:
+limites máximos do intervalo de referência; a vazão resulta em $Fq=10{,}0$.
+\item $CR_{b}ase=1.786{,}95$: a maior taxa entre os casos (agressividade
+Elevada, $Fs=2{,}5$).
 \end{itemize}
 \begin{table}[H]
 \begin{centering}
 \caption{Memória de cálculo do Cenário 7\label{tab:8.9}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{3.7cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{3.7cm}|}
 \hline 
 \centering{}\textbf{Etapa} & \centering{}\textbf{Expressão} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Fator de acidez & $m\acute{a}x(7-4,80;0)$ & $2,20$\tabularnewline
+Fator de acidez & $\text{máx}(7-4{,}80;0)$ & $2{,}20$\tabularnewline
 \hline 
 \hline 
-Termo de temperatura & $e^{(0,02\cdot110)}=e^{2,2000}$ & $9,025013$\tabularnewline
+Termo de temperatura & $e^{(0{,}02\cdot110)}=e^{2{,}2000}$ & $9{,}025013$\tabularnewline
 \hline 
 \hline 
-Taxa base $CR_{base}$ & $90\cdot9,025013\cdot2,20$ & $1.786,9527$\tabularnewline
+Taxa base $CR_{base}$ & $90\cdot9{,}025013\cdot2{,}20$ & $1.786{,}9527$\tabularnewline
 \hline 
 \hline 
 Tipo de corrosão & $H{{}_2}S=40>10$ & Corrosão Ácida (Sour)\tabularnewline
 \hline 
 \hline 
-Severidade e $Fs$ & $CR_{base}=1.786,9527$ & Alta; $Fs=2,50$\tabularnewline
+Severidade e $Fs$ & $CR_{base}=1.786{,}9527$ & Alta; $Fs=2{,}50$\tabularnewline
 \hline 
 \hline 
-Fator $Ft$ & $T=110{^\circ}C$ & $1,80$\tabularnewline
+Fator $Ft$ & $T=110\,^{\circ}\mathrm{C}$ & $1{,}80$\tabularnewline
 \hline 
 \hline 
-Fator $Fc$ & $H{{}_2}S=40>10$ & $2,00$\tabularnewline
+Fator $Fc$ & $H{{}_2}S=40>10$ & $2{,}00$\tabularnewline
 \hline 
 \hline 
-Taxa final $CR_{final}$ & $1.786,9527\cdot2,50\cdot1,80\cdot2,00$ & $16.082,5741$\tabularnewline
+Taxa final $CR_{final}$ & $1.786{,}9527\cdot2{,}50\cdot1{,}80\cdot2{,}00$ & $16.082{,}5741$\tabularnewline
 \hline 
 \hline 
 Seleção do inibidor & $H{{}_2}S=40>10?$ Sim \textrightarrow{} Inibidor para $H{{}_2}S$
-(demais condições não avaliadas) & Inibidor para H\textsubscript{2}S;$\eta=0,93$\tabularnewline
+(demais condições não avaliadas) & Inibidor para H\textsubscript{2}S;$\eta=0{,}93$\tabularnewline
 \hline 
 \hline 
-Fator de vazão $Fq$ & $1+(9.000/1000)$ & $10,00$\tabularnewline
+Fator de vazão $Fq$ & $1+(9.000/1000)$ & $10{,}00$\tabularnewline
 \hline 
 \hline 
-Dose $(ppm)$ & $0,1\cdot1.786,9527\cdot2,50\cdot1,80\cdot2,00\cdot10,00/0,93$ & $17.293,09ppm$\tabularnewline
+Dose $(\mathrm{ppm})$ & $0{,}1\cdot1.786{,}9527\cdot2{,}50\cdot1{,}80\cdot2{,}00\cdot10{,}00/0{,}93$ & $17.293{,}09\,\mathrm{ppm}$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -869,17 +878,17 @@ Constitui o teste de estresse da bateria. Por um lado, mostra que
 mesmo com todos os dados verdadeiros, o esquema de prioridade ($H{{}_2}S$
 primeiro) é seguido, enquanto por outro verifica se em todas as condições
 operacionais o software é numericamente estável, resultando na maior
-dose ($17.293,09ppm$) dentre os cenários considerados.
+dose ($17.293{,}09\,\mathrm{ppm}$) dentre os cenários considerados.
 
 O resultado do software para a AMOSTRA $7$ é mostrado na Figura \ref{fig:8.8},
 que deve ser igual aos valores da Tabela \ref{tab:8.9}.
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics{../imagens/teste-amostra7-a}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra7-a}
 \par\end{centering}
 \begin{centering}
-\includegraphics{../imagens/teste-amostra7-b}
+\includegraphics[width=1\textwidth,totalheight=0.8\textheight,keepaspectratio]{../imagens/teste-amostra7-b}
 \par\end{centering}
 \caption{Saída do software para o Cenário 7 (AMOSTRA 7): Extremo combinado\label{fig:8.8}}
 
@@ -904,30 +913,60 @@ a \ref{fig:8.8}.
 \caption{Resultados dos cenários: cálculo manual e saída do software\label{tab:8.10}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{1.4cm}||>{\raggedright}p{3cm}||>{\raggedright}p{1.9cm}||>{\raggedright}p{1.6cm}||>{\raggedright}p{2.5cm}||>{\raggedright}p{1.4cm}||>{\raggedright}p{2.5cm}||>{\raggedright}p{1.9cm}|}
+\begin{tabular}{|>{\raggedright}p{1.8cm}||>{\raggedright}p{5cm}||>{\raggedright}p{3cm}||>{\raggedright}p{3cm}|}
 \hline 
-\centering{}{\footnotesize\textbf{Cen.}} & \centering{}{\footnotesize\textbf{Tipo de corrosão}} & \centering{}{\footnotesize\textbf{Severidade}} & \centering{}{\footnotesize\textbf{CR\_base}} & \centering{}{\footnotesize\textbf{Inibidor}} & \centering{}{\footnotesize\textbf{\textgreek{\texteta}}} & \centering{}{\footnotesize\textbf{Dose esperada / obtida (ppm)}} & \centering{}{\footnotesize\textbf{Diferença (\%)}}\tabularnewline
-\hline 
-\hline 
-{\footnotesize 1} & {\footnotesize Corrosão Ácida (Sour)} & {\footnotesize Alta} & {\footnotesize$330,24$} & {\footnotesize Inibidor para $H{{}_2}S$} & {\footnotesize$0,93$} & {\footnotesize$1.384,86/1.384,86$} & {\footnotesize$0,00$}\tabularnewline
+\centering{}{\footnotesize\textbf{Cen.}} & \centering{}{\footnotesize\textbf{Tipo de corrosão}} & \centering{}{\footnotesize\textbf{Severidade}} & \centering{}{\footnotesize\textbf{CR\_base}}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 2} & {\footnotesize Corrosão Doce (Sweet)} & {\footnotesize Alta} & {\footnotesize$322,68$} & {\footnotesize Inibidor Orgânico} & {\footnotesize$0,85$} & {\footnotesize$1.665,61/1.665,6$1} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 1} & {\footnotesize Corrosão Ácida (Sour)} & {\footnotesize Alta} & {\footnotesize$330{,}24$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 3} & {\footnotesize Corrosão Doce (Sweet)} & {\footnotesize Alta} & {\footnotesize$962,77$} & {\footnotesize Inibidor Orgânico} & {\footnotesize$0,85$} & {\footnotesize$3.822,76/3.822,76$} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 2} & {\footnotesize Corrosão Doce (Sweet)} & {\footnotesize Alta} & {\footnotesize$322{,}68$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 4} & {\footnotesize Leve} & {\footnotesize Baixa} & {\footnotesize$2,01$} & {\footnotesize Inibidor Geral} & {\footnotesize$0,70$} & {\footnotesize$0,58/0,58$} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 3} & {\footnotesize Corrosão Doce (Sweet)} & {\footnotesize Alta} & {\footnotesize$962{,}77$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 5} & {\footnotesize Leve} & {\footnotesize Baixa} & {\footnotesize$2,40$} & {\footnotesize Inibidor Catódico} & {\footnotesize$0,80$} & {\footnotesize$1,56/1,56$} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 4} & {\footnotesize Leve} & {\footnotesize Baixa} & {\footnotesize$2{,}01$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 6} & {\footnotesize Leve} & {\footnotesize Média} & {\footnotesize$12,30$} & {\footnotesize Inibidor Catódico} & {\footnotesize$0,80$} & {\footnotesize$10,49/10,49$} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 5} & {\footnotesize Leve} & {\footnotesize Baixa} & {\footnotesize$2{,}40$}\tabularnewline
 \hline 
 \hline 
-{\footnotesize 7} & {\footnotesize Corrosão Ácida (Sour)} & {\footnotesize Alta} & {\footnotesize$1.786,95$} & {\footnotesize Inibidor para$H{{}_2}S$} & {\footnotesize$0,93$} & {\footnotesize$17.293,09/17.293,09$} & {\footnotesize$0,00$}\tabularnewline
+{\footnotesize 6} & {\footnotesize Leve} & {\footnotesize Média} & {\footnotesize$12{,}30$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 7} & {\footnotesize Corrosão Ácida (Sour)} & {\footnotesize Alta} & {\footnotesize$1.786{,}95$}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\smallskip{}
+
+\begin{centering}
+\begin{tabular}{|>{\raggedright}p{1.6cm}||>{\raggedright}p{3.4cm}||>{\raggedright}p{1.3cm}||>{\raggedright}p{3.9cm}||>{\raggedright}p{2.1cm}|}
+\hline 
+\centering{}{\footnotesize\textbf{Cen.}} & \centering{}{\footnotesize\textbf{Inibidor}} & \centering{}{\footnotesize\textbf{\textgreek{\texteta}}} & \centering{}{\footnotesize\textbf{Dose esperada / obtida (ppm)}} & \centering{}{\footnotesize\textbf{Diferença (\%)}}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 1} & {\footnotesize Inibidor para $H{{}_2}S$} & {\footnotesize$0{,}93$} & {\footnotesize$1.384{,}86/1.384{,}86$} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 2} & {\footnotesize Inibidor Orgânico} & {\footnotesize$0{,}85$} & {\footnotesize$1.665{,}61/1.665{,}6$1} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 3} & {\footnotesize Inibidor Orgânico} & {\footnotesize$0{,}85$} & {\footnotesize$3.822{,}76/3.822{,}76$} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 4} & {\footnotesize Inibidor Geral} & {\footnotesize$0{,}70$} & {\footnotesize$0{,}58/0{,}58$} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 5} & {\footnotesize Inibidor Catódico} & {\footnotesize$0{,}80$} & {\footnotesize$1{,}56/1{,}56$} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 6} & {\footnotesize Inibidor Catódico} & {\footnotesize$0{,}80$} & {\footnotesize$10{,}49/10{,}49$} & {\footnotesize$0{,}00$}\tabularnewline
+\hline 
+\hline 
+{\footnotesize 7} & {\footnotesize Inibidor para$H{{}_2}S$} & {\footnotesize$0{,}93$} & {\footnotesize$17.293{,}09/17.293{,}09$} & {\footnotesize$0{,}00$}\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -945,7 +984,7 @@ da área de atuação (Cenário $7$).
 Para verificar o requisito de robustez (RNF05), deve-se testar a entrada
 manual (opção $2$ do menu) com um valor fora da faixa, por exemplo
 $pH=15$. O comportamento esperado e obtido foi que o sistema não
-te permitisse colocar um valor acima ou abaixo do intervalo estipulado.
+permitisse inserir um valor acima ou abaixo do intervalo estipulado.
 
 \section{Comparação com a literatura\label{sec:comparacao-com-a-literatura}}
 
@@ -958,18 +997,19 @@ ambientes com $H{{}_2}S$ necessitam de classe específica de inibidor
 vazão e diminui com a eficiência do inibidor. A comparação entre os
 próprios cenários ratifica essas tendências:
 \begin{itemize}
-\item Influência do $CO{{}_2}$ e da temperatura: do Cenário 2 ($CO{{}_2}=40ppm$;
-$T=75{^\circ}C$) para o Cenário 3 ($CO{{}_2}=120ppm$; $T=95{^\circ}C$),
-a taxa base muda de $322,68$ para $962,77$ e a dose, de $1.665,61$
-para $3.822,76ppm$, mesmo com $pH$ menos ácido no Cenário 3.
+\item Influência do $CO{{}_2}$ e da temperatura: do Cenário 2 ($CO{{}_2}=40\,\mathrm{ppm}$;
+$T=75\,^{\circ}\mathrm{C}$) para o Cenário 3 ($CO{{}_2}=120\,\mathrm{ppm}$;
+$T=95\,^{\circ}\mathrm{C}$), a taxa base muda de $322{,}68$ para
+$962{,}77$ e a dose, de $1.665{,}61$ para $3.822{,}76\,\mathrm{ppm}$,
+mesmo com $pH$ menos ácido no Cenário 3.
 \item Influência do $pH$: nos cenários de baixo risco (4 e 5), o $pH$
-próximo de $7$ reduz o fator de acidez a $0,20$ e $0,10$ e mantém
-a taxa base em cerca de $2$, apesar de temperaturas de $35{^\circ}C$
-e $55{^\circ}C$.
+próximo de $7$ reduz o fator de acidez a $0{,}20$ e $0{,}10$ e
+mantém a taxa base em cerca de $2$, apesar de temperaturas de $35\,^{\circ}\mathrm{C}$
+e $55\,^{\circ}\mathrm{C}$.
 \item Influência da severidade: os Cenários 5 e 6 usam o mesmo inibidor
-(Catódico, $\eta=0,80$); a alteração da severidade de Baixa para
-Média, combinada ao aumento da taxa base, eleva a dose de $1,56$
-para$10,49ppm.$
+(Catódico, $\eta=0{,}80$); a alteração da severidade de Baixa para
+Média, combinada ao aumento da taxa base, eleva a dose de $1{,}56$
+para$10{,}49\,\mathrm{ppm}.$
 \item Prioridade do $H{{}_2}S$: nos Cenários $1$ e $7$, o $H{{}_2}S$
 define a classe do inibidor mesmo quando os critérios orgânico e catódico
 também são satisfeitos, em acordo com a exigência de proteção específica
@@ -982,7 +1022,7 @@ Quanto à ordem de grandeza, as doses obtidas nos cenários severos
 (Cenários $1$ a $3$ e $7$) são de milhares de ppm, bem acima das
 concentrações usualmente praticadas em campo, em geral da ordem de
 dezenas a algumas centenas de ppm, conforme o produto. Isso decorre
-da constante empírica $K=0,1$ e da escala relativa (adimensional)
+da constante empírica $K=0{,}1$ e da escala relativa (adimensional)
 da taxa de corrosão, que não foram calibradas experimentalmente (Seção
 \ref{subsec:premissas-e-limitacoes-do-modelo}). Os valores devem,
 portanto, ser lidos como indicadores relativos entre cenários, e não
@@ -1004,11 +1044,11 @@ limitações observadas nos testes foram:
 afeta o resultado através do $Fc$ e da seleção do inibidor. Quando
 o pH é maior que ou igual a 7, a taxa de corrosão base é nula e a
 dose também, mesmo quando o $H{{}_2}S$ está elevado (como no caso
-do cenário descartado, com$pH=7,20$).
+do cenário descartado, com$pH=7{,}20$).
 \item Saltos por faixas: devido à definição de $Fs$, $Ft$ e $Fc$ por
 faixas, a dose varia de forma abrupta nos limiares ($CR=10$ e $50$;
-$T=40{^\circ}C$ e $80{^\circ}C$; $CO{{}_2}=20ppm$; $H{{}_2}S=10ppm$),
-e não de forma contínua.
+$T=40\,^{\circ}\mathrm{C}$ e $80\,^{\circ}\mathrm{C}$; $CO{{}_2}=20\,\mathrm{ppm}$;
+$H{{}_2}S=10\,\mathrm{ppm}$), e não de forma contínua.
 \item Pressão sem efeito nos resultados: na versão atual, a pressão é validada,
 armazenada e exibida, mas não aparece em nenhuma equação ou lógica
 de seleção do inibidor.

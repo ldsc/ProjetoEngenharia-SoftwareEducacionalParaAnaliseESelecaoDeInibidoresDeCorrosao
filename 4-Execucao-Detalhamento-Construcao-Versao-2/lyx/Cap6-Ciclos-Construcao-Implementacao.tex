@@ -59,7 +59,7 @@ relação à sua classe, ao seu pacote e ao ciclo em que foi desenvolvido.
 \caption{Organização dos arquivos do projeto\label{tab:7.1}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{4.4cm}||>{\raggedright}p{4.9cm}||>{\raggedright}p{2.5cm}||>{\raggedright}p{3.5cm}|}
+\begin{tabular}{|>{\raggedright}p{4.2cm}||>{\raggedright}p{4.6cm}||>{\raggedright}p{2.4cm}||>{\raggedright}p{3.3cm}|}
 \hline 
 \centering{}\textbf{Arquivos} & \centering{}\textbf{Classe ou componente} & \centering{}\textbf{Pacote} & \centering{}\textbf{Ciclo}\tabularnewline
 \hline 
@@ -108,11 +108,12 @@ $H{{}_2}S$, salinidade, temperatura, pressão e vazão) e fornece um
 construtor padrão, um construtor completo, métodos de leitura e de
 modificação e o método privado \emph{Validar( )}, que valida os valores.
 O construtor padrão cria um fluido neutro com $pH$ 7, temperatura
-de $25{^\circ}C$ e pressão de $101,325$, sem $CO{{}_2}$, $H{{}_2}S$,
-salinidade ou vazão. O construtor completo chama\emph{ Validar( )}
-antes de terminar, de modo que não é possível criar um objeto Fluido
-com dados inválidos. Esse é o ponto de atendimento do requisito RF02
-e a base para o tratamento de erros descrito na Seção \ref{subsec:tratamento-de-erros}.
+de $25\,^{\circ}\mathrm{C}$ e pressão de $14{,}7\,\mathrm{psi}$,
+sem $CO{{}_2}$, $H{{}_2}S$, salinidade ou vazão. O construtor completo
+chama\emph{ Validar( )} antes de terminar, de modo que não é possível
+criar um objeto Fluido com dados inválidos. Esse é o ponto de atendimento
+do requisito RF02 e a base para o tratamento de erros descrito na
+Seção \ref{subsec:tratamento-de-erros}.
 
 As regras de validação programadas estão na Tabela \ref{tab:7.2}.
 Elas só verificam a consistência física dos valores (por exemplo,
@@ -128,27 +129,18 @@ não como bloqueio (ver Manual do Usuário).
 \caption{Regras de validação implementadas na classe Fluido\label{tab:7.2}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\centering}p{2.9cm}||>{\centering}p{3.2cm}||>{\centering}p{4.6cm}||>{\centering}p{4.7cm}|}
+\begin{tabular}{|>{\centering}p{2.7cm}||>{\centering}p{3cm}||>{\centering}p{4.4cm}||>{\centering}p{4.5cm}|}
 \hline 
 \centering{}\textbf{Parâmetro} & \centering{}\textbf{Unidade} & \centering{}\textbf{Valor rejeitado} & \centering{}\textbf{Mensagem da exceção}\tabularnewline
 \hline 
 \hline 
-\[
-pH
-\]
- & -- & menor que 0 ou maior que 14 & pH deve estar entre 0 e 14.\tabularnewline
+$pH$ & -- & menor que 0 ou maior que 14 & pH deve estar entre 0 e 14.\tabularnewline
 \hline 
 \hline 
-\[
-CO{{}_2}
-\]
- & ppm & menor que 0 & CO2 não pode ser negativo.\tabularnewline
+$CO_{2}$ & ppm & menor que 0 & CO2 não pode ser negativo.\tabularnewline
 \hline 
 \hline 
-\[
-H{{}_2}S
-\]
- & ppm & menor que 0 & H2S não pode ser negativo.\tabularnewline
+$H_{2}S$ & ppm & menor que 0 & H2S não pode ser negativo.\tabularnewline
 \hline 
 \hline 
 Salinidade & ppm & menor que 0 & Salinidade não pode ser negativa.\tabularnewline
@@ -168,7 +160,7 @@ Vazão & m\textthreesuperior /dia & menor que 0 & Vazão não pode ser negativa.\ta
 \end{table}
 
 \begin{lstlisting}[caption={Construtor completo e método de validação da classe Fluido (trecho
-de Fluido.cpp)},style={C++},caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}]
+de Fluido.cpp)},style={C++},breaklines=true,caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}]
 Fluido::Fluido(double pH, double co2, double h2s, double salinidade,
 double temperatura, double pressao, double vazao)
 : pH(pH), co2(co2), h2s(h2s), salinidade(salinidade),
@@ -207,18 +199,19 @@ com a criação de tipos próprios de exceção e com a validação dos dados
 antes da construção do objeto, como indicado na Seção \ref{sec:sugestoes-trabalhos-futuros}
 
 Importante ressaltar o comportamento frente aos valores limites. O$pH$
-de $7.5$ é aceitável, pois está no intervalo entre $0$ e $14$,
+de $7{,}5$ é aceitável, pois está no intervalo entre $0$ e $14$,
 porém o fator de acidez equivalente é considerado nulo e, consequentemente,
 a taxa de corrosão base também é nula. Uma temperatura negativa, como
-$-10{^\circ}C$, também é aceitável, e apenas é rejeitada se estiver
-abaixo do zero absoluto. Por outro lado, um $pH$ de $15$ ou uma
-concentração de $CO{{}_2}$ negativa geram uma exceção do tipo \emph{std::invalid\_argument},
-que é tratada pela camada de apresentação e convertida em uma mensagem
-para o usuário, não causando o encerramento do programa. Esses cenários
-foram confirmados nos testes da Seção \ref{sec:testes-unitarios}.
+$-10\,^{\circ}\mathrm{C}$, também é aceitável, e apenas é rejeitada
+se estiver abaixo do zero absoluto. Por outro lado, um $pH$ de $15$
+ou uma concentração de $CO{{}_2}$ negativa geram uma exceção do tipo
+\emph{std::invalid\_argument}, que é tratada pela camada de apresentação
+e convertida em uma mensagem para o usuário, não causando o encerramento
+do programa. Esses cenários foram confirmados nos testes da Seção
+\ref{sec:testes-unitarios}.
 
 Adicionalmente, além de guardar e validar, a classe fornece três valores
-resultantes. O fator de temperatura, obtido como $e^{(0,02\cdot T)}$,
+resultantes. O fator de temperatura, obtido como $e^{(0{,}02\cdot T)}$,
 é igual à Equação \ref{eq:fator-temperatura}. O fator de acidez é
 obtido como o valor máximo entre zero e $(7-pH)$, que é igual ao
 termo de acidez da Equação \ref{eq:cr-base} e evita que um $pH$
@@ -248,11 +241,11 @@ que no momento em que ele seja criado, ele já possua todos os dados
 calculados e não haja problemas em consultar um resultado ainda não
 calculado. O método \emph{Analisar( )} chama, em sequência, o cálculo
 da taxa base, a definição do tipo, a classificação da severidade,
-o cálculo dos três fatores e, por último, a taxa final. A \ref{lst:7.2} e \ref{lis:N=0000FAcleo-da-classe}
-mostra a essência dessa classe.
+o cálculo dos três fatores e, por último, a taxa final. A Listagem
+\ref{lst:7.2} mostra a essência dessa classe.
 
 \begin{lstlisting}[caption={Núcleo da classe AnaliseCorrosao
-(trechos de AnaliseCorrosao.cpp)},label={lis:N=0000FAcleo-da-classe},style={C++},caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}]
+(trechos de AnaliseCorrosao.cpp)},label={lis:N=0000FAcleo-da-classe},style={C++},breaklines=true,caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}]
 void AnaliseCorrosao::Analisar()
 {
 taxaCorrosao = CalcularTaxaBaseCorrosao();
@@ -301,7 +294,7 @@ devem ser tratados.
 \caption{Regras de classificação e fatores implementados em AnaliseCorrosao\label{tab:7.3}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.9cm}||>{\raggedright}p{5.6cm}||>{\raggedright}p{5.9cm}|}
+\begin{tabular}{|>{\raggedright}p{3.8cm}||>{\raggedright}p{5.4cm}||>{\raggedright}p{5.7cm}|}
 \hline 
 \centering{}\textbf{Grandeza} & \centering{}\textbf{Condição (como no código)} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
@@ -356,11 +349,12 @@ demais casos & 2,0
 
 Para que se possa entender melhor o encadeamento, veja a Amostra 1
 do software (pH 5,50; CO2 60 ppm; H2S 25 ppm; temperatura 65 °C).
-A taxa base é $60\times e^{(0,02\times65)}\times(7-5,5)=60\times3,6693\times1,5\approx330,24$.
+A taxa base é $60\times e^{(0{,}02\times65)}\times(7-5{,}5)=60\times3{,}6693\times1{,}5\approx330{,}24$.
 Uma vez que o resultado é superior a $50$, a severidade é Alta e
-$F_{s}=2,5$. Uma vez que a temperatura se encontra na faixa de $40{^\circ}C$
-a $80{^\circ}C$, então $F_{T}=1,3$e uma vez que o H2S excede 10
-ppm, então o tipo é Sour e Fc = 2,0. A taxa final será de $330,24\times2,5\times1,3\times2,0\approx2.146,54$.
+$F_{s}=2{,}5$. Uma vez que a temperatura se encontra na faixa de
+$40\,^{\circ}\mathrm{C}$ a $80\,^{\circ}\mathrm{C}$, então $F_{T}=1{,}3$e
+uma vez que o H2S excede 10 ppm, então o tipo é Sour e Fc = 2,0. A
+taxa final será de $330{,}24\times2{,}5\times1{,}3\times2{,}0\approx2.146{,}54$.
 
 Uma decisão importante deste ciclo é aquela referente à taxa final.
 A classe calcula e fornece dois valores, a taxa base e a taxa final
@@ -379,11 +373,11 @@ o que funciona, mas depende de uma grafia exata, inclusive do acento.
 
 \section{Ciclo 3: inibidores e seleção\label{sec:ciclo-3-inibidores-e-selecao}}
 
-No terceiro ciclo foi implementado a hierarquia de inibidores, que
-é onde a orientação a objetos aparece mais claramente no projeto.A
-classe \emph{Inibidor} é abstrata: possui o nome, a eficiência e a
-descrição, tem destrutor virtual e declara dois métodos virtuais puros
-\emph{Tipo( )} e \emph{EhAplicavel( )}, que devem ser implementados
+No terceiro ciclo foi implementada a hierarquia de inibidores, que
+é onde a orientação a objetos aparece mais claramente no projeto.
+A classe \emph{Inibidor} é abstrata: possui o nome, a eficiência e
+a descrição, tem destrutor virtual e declara dois métodos virtuais
+puros \emph{Tipo( )} e \emph{EhAplicavel( )}, que devem ser implementados
 por cada classe derivada. As quatro classes concretas (\emph{InibidorOrganico},
 \emph{InibidorH2S}, \emph{InibidorCatodico }e \emph{InibidorGeral})
 fixam, em seus construtores, o nome, a eficiência e a descrição, e
@@ -398,7 +392,7 @@ valores programados, que coincidem com os da Tabela \ref{tab:3.6}.
 \caption{Inibidores implementados, eficiências e critérios de aplicabilidade\label{tab:7.4}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{1.4cm}||>{\raggedright}p{3.6cm}||>{\raggedright}p{1.7cm}||>{\raggedright}p{4.2cm}||>{\raggedright}p{4.7cm}|}
+\begin{tabular}{|>{\raggedright}p{1.4cm}||>{\raggedright}p{2.9cm}||>{\raggedright}p{1cm}||>{\raggedright}p{4.1cm}||>{\raggedright}p{4.6cm}|}
 \hline 
 \centering{}\textbf{Ordem} & \centering{}\textbf{Classe} & \centering{}\textbf{$\eta$} & \centering{}\textbf{Critério de aplicabilidade} & \centering{}\textbf{Descrição no código}\tabularnewline
 \hline 
@@ -422,7 +416,7 @@ metal-fluido.\tabularnewline
 \end{table}
 
 \begin{lstlisting}[caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h
-e Inibidor.cpp)},style={C++},caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}]
+e Inibidor.cpp)},style={C++},breaklines=true,caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}]
 class Inibidor
 {
 protected:
@@ -448,18 +442,18 @@ return fluido.CO2() > 20.0 && fluido.PH() < 6.0;
 
 A seleção do inibidor é feita pelo método estático \emph{SeletorInibidor::Selecionar(
 )}, que testa os critérios pela ordem de importância deles e retorna
-o primeiro que for verdadeiro (Código \ref{lst:7.4} e \ref{lis:M=0000E9todo-de-sele=0000E7=0000E3o}).
-O retorno é um \emph{std::unique\_ptr<Inibidor>}, isto é, um ponteiro
-inteligente que transfere a posse do objeto para quem chama a função.
-Esta escolha resolve dois problemas ao mesmo tempo: o objeto que retorna
-pode ser de qualquer classe derivada (polimorfismo) e a memória é
-liberada automaticamente quando o ponteiro sai de escopo, sem delete
-manual e sem risco de vazamento. No Capítulo \ref{chap:Teste} será
-verificado o efeito dessa ordem de importância, em amostras nas quais
-mais de um critério é satisfeito ao mesmo tempo.
+o primeiro que for verdadeiro (Listagem \ref{lst:7.4}). O retorno
+é um \emph{std::unique\_ptr<Inibidor>}, isto é, um ponteiro inteligente
+que transfere a posse do objeto para quem chama a função. Esta escolha
+resolve dois problemas ao mesmo tempo: o objeto que retorna pode ser
+de qualquer classe derivada (polimorfismo) e a memória é liberada
+automaticamente quando o ponteiro sai de escopo, sem delete manual
+e sem risco de vazamento. No Capítulo \ref{chap:Teste} será verificado
+o efeito dessa ordem de importância, em amostras nas quais mais de
+um critério é satisfeito ao mesmo tempo.
 
 \begin{lstlisting}[caption={Método de seleção
-do inibidor (trecho de Inibidor.cpp)},label={lis:M=0000E9todo-de-sele=0000E7=0000E3o},style={C++},caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}]
+do inibidor (trecho de Inibidor.cpp)},label={lis:M=0000E9todo-de-sele=0000E7=0000E3o},style={C++},breaklines=true,caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}]
 std::unique_ptr<Inibidor> SeletorInibidor::Selecionar(const Fluido& fluido)
 {
 if (fluido.H2S() > 10.0)
@@ -477,10 +471,10 @@ return std::make_unique<InibidorGeral>();
 \par\end{center}
 
 Deve-se fazer uma consideração de \emph{design}: os limites de cada
-parâmetro de seleção ocorrem duas vezes no programa , nos métodos
-\emph{EhAplicavel( ) }e \emph{Selecionar( )}Desde que sejam sempre
-mantidos idênticos, não haverá problema, porém há o perigo de incompatibilidade
-quando algum deles for modificado posteriormente. Como melhoria, pode-se
+parâmetro de seleção ocorrem duas vezes no programa, nos métodos \emph{EhAplicavel(
+) }e \emph{Selecionar( )}Desde que sejam sempre mantidos idênticos,
+não haverá problema, porém há o perigo de incompatibilidade quando
+algum deles for modificado posteriormente. Como melhoria, pode-se
 implementar o selecionador para que este busque uma série de inibidores
 ordenados e escolha aquele cujo \emph{EhAplicavel( )}\texttt{ }retornar
 verdadeiro, desta forma, cada regra é definida num só lugar. No entanto,
@@ -494,7 +488,7 @@ Durante o quarto ciclo foi criada a classe \emph{CalculadoraDosagem,}
 que agrupa os dados dos três ciclos precedentes para determinar a
 dose a partir da equação \ref{eq:dose}. O cálculo não tem dependência
 de estados internos, por isso a classe possui apenas métodos estáticos
-e a constante empírica $K=0,1$ é declarada como\emph{ constexpr}
+e a constante empírica $K=0{,}1$ é declarada como\emph{ constexpr}
 em um único local. O método \emph{CalcularDose( )} recebe como parâmetros
 o fluido, a análise e o inibidor. Antes de fazer o cálculo, o método
 verifica a eficiência do inibidor, lançando uma exceção do tipo\emph{
@@ -504,7 +498,7 @@ negativa. O fator de vazão da equação \ref{eq:fq} é obtido pelo método\emph{
 FatorDeVazao( )}, público devido à sua utilização nos relatórios e
 nos gráficos.
 
-\begin{lstlisting}[caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},style={C++},caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}]
+\begin{lstlisting}[caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},style={C++},breaklines=true,caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}]
 double CalculadoraDosagem::CalcularDose(const Fluido& fluido,
 const AnaliseCorrosao& analise,
 const Inibidor& inibidor)
@@ -529,15 +523,15 @@ return 1.0 + (fluido.Vazao() / 1000.0);
 {\small Fonte: Autoria própria (2026).}{\small\par}
 \par\end{center}
 
-Considerando ainda o caso da Amostra $1$, a vazão de $5.000m{{}^3}/dia$
-resulta em$Fq=1+5000/1000=6,0$, e o inibidor escolhido é o de $H{{}_2}S$,
-sendo $\eta=0,93$. A dose será então$Dose=(0,1\times330,24\times2,5\times1,3\times2,0\times6,0)/0,93\approx1.384,86ppm$,
+Considerando ainda o caso da Amostra $1$, a vazão de $5.000\,\mathrm{m{{}^3}/dia}$
+resulta em$Fq=1+5000/1000=6{,}0$, e o inibidor escolhido é o de $H{{}_2}S$,
+sendo $\eta=0{,}93$. A dose será então$\text{Dose}=(0{,}1\times330{,}24\times2{,}5\times1{,}3\times2{,}0\times6{,}0)/0{,}93\approx1.384{,}86\,\mathrm{ppm}$,
 exatamente como se calcula manualmente na Seção \ref{subsec:cenario-1-sour-acentuado}.
 Essa coincidência também evidencia a abrangência do modelo: nas amostras
 padrão, a dose muda de 0,58 ppm (Amostra $4$, condição suave) para
-$17.293,09ppm$ (Amostra $7$, condição extrema), demonstrando que
-o programa responde em proporção à severidade do ambiente. Os ppm
-da condição extrema são muito maiores do que o que se usa normalmente
+$17.293{,}09\,\mathrm{ppm}$ (Amostra $7$, condição extrema), demonstrando
+que o programa responde em proporção à severidade do ambiente. Os
+ppm da condição extrema são muito maiores do que o que se usa normalmente
 no campo, o que confirma o caráter instrucional e não prognóstico
 do modelo, já abordado na Seção \ref{subsec:premissas-e-limitacoes-do-modelo}.
 
@@ -598,7 +592,7 @@ do núcleo, ela vai valer para todas as maneiras de entrar com dados
 
 \begin{figure}[H]
 \begin{centering}
-\includegraphics[width=1\textwidth,totalheight=0.8\textheight]{\string"C:/Users/Arthur Versiani/Desktop/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao/4-Execucao-Detalhamento-Construcao-Versao-2/imagens/cap6-fluxo-dados-interface\string".png}
+\includegraphics[width=0.75\textwidth,totalheight=0.5\textheight,keepaspectratio]{../imagens/cap6-fluxo-dados-interface}
 \par\end{centering}
 \caption{Fluxo de dados compartilhado pelas três formas de entrada da interface
 gráfica\label{fig:7.1}}
@@ -607,7 +601,7 @@ gráfica\label{fig:7.1}}
 \end{figure}
 
 Na Tabela \ref{tab:7.5} apresenta-se a relação das abas com os requisitos
-funcionais que cada uma delas implementa, e no Código \ref{lst:7.6} e \ref{lis:Atualiza=0000E7=0000E3o-do-painel}
+funcionais que cada uma delas implementa, e no Listagem \ref{lst:7.6}
 é mostrado o método que alimenta o painel de gráficos, o qual reutiliza
 as classes do núcleo sem que haja redundância de regras de cálculo.
 
@@ -616,7 +610,7 @@ as classes do núcleo sem que haja redundância de regras de cálculo.
 \caption{Abas da interface e requisitos atendidos\label{tab:7.5}}
 \par\end{centering}
 \begin{centering}
-\begin{tabular}{|>{\raggedright}p{3.4cm}||>{\raggedright}p{7.8cm}||>{\raggedright}p{4.2cm}|}
+\begin{tabular}{|>{\raggedright}p{3.3cm}||>{\raggedright}p{7.5cm}||>{\raggedright}p{4.1cm}|}
 \hline 
 \centering{}\textbf{Aba} & \centering{}\textbf{Função} & \centering{}\textbf{Requisitos}\tabularnewline
 \hline 
@@ -643,7 +637,7 @@ Material de Apoio & Resumo das fórmulas, dos tipos de corrosão, dos inibidores e
 \end{table}
 
 \begin{lstlisting}[caption={Atualização do painel
-de gráficos (trecho de gui/MainWindow.cpp)},label={lis:Atualiza=0000E7=0000E3o-do-painel},style={C++},caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}]
+de gráficos (trecho de gui/MainWindow.cpp)},label={lis:Atualiza=0000E7=0000E3o-do-painel},style={C++},breaklines=true,caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}]
 void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
 {
 const AnaliseCorrosao analise(fluido);

@@ -12,23 +12,23 @@ do projeto do sistema.
 
 \section{Projeto do Sistema\label{sec:Projeto-do-sistema-1}}
 
-Apresenta-se aqui as decisões que foram tomadas para dar sequência
+Apresentam-se aqui as decisões que foram tomadas para dar sequência
 ao desenvolvimento do software, as decisões necessárias para a implementação
 dos códigos.
 
 \subsection{Plataforma, linguagem e bibliotecas\label{subsec:plataforma-linguagem-e-bibliotecas}}
 
-A plataforma escolhida esta associada as disciplinas do setor de modelagem
+A plataforma escolhida está associada às disciplinas do setor de modelagem
 matemática computacional. A mesma usa o paradigma de programação orientada
 a objetos (POO), a linguagem de programação C++ e as interfaces gráficas
 são implementadas usando a biblioteca Qt. Estas escolhas se justificam
 pelo alto desempenho e por serem sistemas multiplataforma, funcionando
-em Windows, GNU/Linux, Mac OS.
+em Windows, GNU/Linux, macOS.
 
 \subsection{Arquitetura em pacotes e fluxo de controle\label{subsec:arquitetura-em-pacotes-e-fluxo-de-controle}}
 
 Como mostrado na Seção \ref{sec:Identifica=0000E7=0000E3o-de-pacotes},
-a arquitetura do sistema está organizado em pacotes que agrupam as
+a arquitetura do sistema está organizada em pacotes que agrupam as
 classes segundo responsabilidades bem definidas o que facilita a manutenção
 do código e permite alterar um comportamento em um único ponto, sem
 modificar o restante do programa, e as dependências entre eles foram
@@ -40,7 +40,7 @@ representadas no diagrama de pacotes (Figura \ref{fig:pacotes}).
 \item determinação da dose e
 \item visualização dos resultados.
 \end{itemize}
-O controle do fluxo de execução é feito na classe \emph{SimuladorCorossao},
+O controle do fluxo de execução é feito na classe \emph{SimuladorCorrosao},
 que chama, em cada fase do processo, as funções necessárias: leitura
 e validação dos dados do fluido, análise de corrosão, seleção do inibidor,
 cálculo da dosagem e apresentação dos resultados. Esse encadeamento
@@ -59,7 +59,7 @@ da dosagem, a eficiência do inibidor é também verificada, caso $\eta\le0$,
 é lançado o erro \emph{std::invalid\_argument}, evitando a divisão
 por zero ou por um valor negativo.
 
-Dessa forma, o tratamento de erros e exceções realizadas pelo software
+Dessa forma, o tratamento de erros e exceções realizados pelo software
 permite comunicar o erro ao usuário sem que seja interrompido de maneira
 brusca o programa.
 
@@ -93,7 +93,7 @@ aos dados seja restrito quando necessário.
 
 Depois de definidas as decisões de projeto, como a escolha da linguagem
 e bibliotecas, precisamos rever os diagramas, incorporar classes associadas
-as bibliotecas escolhidas e montar os diagramas de componentes e distribuição.
+às bibliotecas escolhidas e montar os diagramas de componentes e implantação.
 
 \subsection{Efeitos do projeto na análise\label{subsec:efeitos-do-projeto-na-analise}}
 
@@ -141,13 +141,13 @@ O \emph{SimuladorCorrosao}\texttt{ }coordena o núcleo de cálculo:
 utiliza \emph{Fluido, AnaliseCorrosao}, os inibidores e a \emph{CalculadoraDosagem}.
 Por isso o mesmo núcleo é reutilizado por dois executáveis: o de console
 (\emph{SoftwareDeCorrosao)}, cujo ponto de entrada é o \emph{main.cpp},
-e o gráfico (\emph{SoftwareDeCorrosaoGUI)}, em que a \emph{MainWindow}
+e o gráfico (\emph{SoftwareCorrosaoGUI)}, em que a \emph{MainWindow}
 utiliza o núcleo para realizar as simulações. A interface gráfica
 depende ainda do módulo Qt Widgets, enquanto o núcleo de cálculo não
 depende do Qt. Essa separação permite compilar e executar o núcleo
 mesmo sem a biblioteca gráfica.
 
-O arquivo \emph{CMakeLists.txt} efine os dois alvos de compilação
+O arquivo \emph{CMakeLists.txt} define os dois alvos de compilação
 e, na ausência do Qt, gera apenas o executável de console.
 
 \begin{figure}[H]
@@ -180,13 +180,4 @@ não depende do Qt e pode ser usado de forma independente.
 \par\end{centering}
 \caption{Diagrama de implantação\label{fig:implantacao}}
 \end{figure}
-
-\begin{description}
-\item [{Nota:}] ~\\
-Não perca de vista a visão do todo; do projeto de engenharia como
-um todo. Cada capítulo, cada seção, cada parágrafo deve se encaixar.
-Este é um diferencial fundamental do engenheiro em relação ao técnico,
-a capacidade de desenvolver projetos, de ver o todo e suas diferentes
-partes, de modelar processos/sistemas/produtos de engenharia.
-\end{description}
 
