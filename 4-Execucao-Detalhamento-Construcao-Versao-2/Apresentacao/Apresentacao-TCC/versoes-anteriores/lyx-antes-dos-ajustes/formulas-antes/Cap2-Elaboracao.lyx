@@ -1,0 +1,4820 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\end_preamble
+\use_default_options false
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package auto
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style apalike
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes true
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
+\author 2029516212 "Andr'e Duarte Bueno"
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lhead{
+\backslash
+thechapter
+\backslash
+space - Elaboração}  
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+Elaboração
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Elaboração
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Elaboracao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Após a definição dos objetivos,
+ da especificação e dos casos de uso apresentados no capítulo anterior,
+ inicia-se a etapa de elaboração do projeto de engenharia.
+ Esta etapa aprofunda a compreensão do problema de engenharia,
+ estabelece os fundamentos teóricos necessários à sua solução e organiza o sistema de software em pacotes,
+ de modo a ligar o conhecimento de engenharia de corrosão à implementação orientada a objetos em C++.
+\end_layout
+
+\begin_layout Standard
+Apresentam-se,
+ a seguir,
+ a análise de domínio,
+ a formulação teórica que sustenta os cálculos do software,
+ o fluxo geral de processamento e a identificação dos pacotes do sistema.
+\end_layout
+
+\begin_layout Section
+Análise de domínio
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Análise-de-domínio"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A análise de domínio inclui todos os conceitos e os fundamentos teóricos de engenharia de corrosão e de petróleo envolvidos no software,
+ servindo como base para determinar as variáveis que o usuário irá fornecer,
+ as regras que o software irá implementar e as classes que vão aparecer na modelagem.
+\end_layout
+
+\begin_layout Subsection
+Corrosão:
+ definição e mecanismos
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:corrosao-definicaoemecanismos"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A corrosão é a degradação gradual dos materiais,
+ principalmente dos metais,
+ devido a processos químicos ou eletroquímicos com o meio (TELLES,
+ 2003).
+ A corrosão é um fenômeno espontâneo,
+ no qual o metal tende a voltar à sua forma mais estável encontrada na natureza,
+ principalmente óxidos,
+ hidróxidos ou sais.
+ Na indústria de óleo e gás,
+ esse fenômeno é aumentado pela umidade,
+ pelos gases reativos (presença de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e 
+\begin_inset Formula $H₂S$
+\end_inset
+
+) e pelas variações de pressão,
+ temperatura e potencial eletroquímico.
+\end_layout
+
+\begin_layout Standard
+Nunes (2007) afirma que os mecanismos podem ser classificados em eletroquímicos e químicos.
+\end_layout
+
+\begin_layout Itemize
+A corrosão eletroquímica é a forma mais comum de corrosão e depende da presença de um eletrólito,
+ geralmente água líquida,
+ que favorece a formação de células de corrosão.
+ Uma célula de corrosão necessita de quatro componentes:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+região anódica (onde ocorre a oxidação e dissolução do metal),
+\end_layout
+
+\begin_layout Itemize
+região catódica (onde ocorrem as reações de redução),
+\end_layout
+
+\begin_layout Itemize
+eletrólito (que permite a condução iônica)
+\end_layout
+
+\begin_layout Itemize
+e uma conexão elétrica entre ânodo e cátodo (que permite o fluxo de elétrons).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A corrosão química,
+ por sua vez,
+ acontece na falta de água líquida,
+ por meio de uma reação direta entre o metal e o meio.
+\end_layout
+
+\begin_layout Standard
+No caso do ferro,
+ a reação anódica e as reações catódicas mais comuns em meio aquoso são:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Fe}\rightarrow\mathrm{Fe}^{2+}+2e^{-}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+2\mathrm{H}^{+}+2e^{-}\rightarrow\mathrm{H}_{2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{O}_{2}+2\mathrm{H}_{2}\mathrm{O}+4e^{-}\rightarrow4\mathrm{OH}^{-}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Segundo Gentil (1996),
+ os produtos formados na interface metal-meio influenciam o processo,
+ já que quando compactos e aderentes,
+ servem de barreira de proteção e,
+ quando porosos,
+ podem incrementar o ataque.
+
+\change_deleted 1771135964 1796066078
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Itemize
+se estas classificações (uniforme...) serão usadas no software ou resultados,
+ coloque como itens (alt-p-i ;
+ alt-p para informar que vai manuipular paragrafo e i para itemizer)Q
+\end_layout
+
+\end_inset
+
+Quanto à morfologia,
+ a corrosão pode ser classificada em:
+\end_layout
+
+\begin_layout Itemize
+Uniforme:
+ O ataque ocorre de forma homogênea em toda a superfície exposta,
+ com perda de espessura aproximadamente constante;
+\end_layout
+
+\begin_layout Itemize
+Localizada:
+ O ataque se concentra em regiões determinadas da superfície,
+ como ocorre nos pites
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+pites:
+ são cavidades pequenas e profundas que se formam em pontos isolados da superfície metálica,
+ geralmente pela ruptura local do filme protetor,
+ como na presença de íons cloreto.
+ Por terem pequena área e grande profundidade,
+ podem perfurar tubulações e equipamentos mesmo quando a perda de massa total é pequena,
+ o que torna esse tipo de corrosão especialmente perigoso.
+\end_layout
+
+\end_inset
+
+.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+coloque nota de rodapé explicando o que é um pites
+\end_layout
+
+\end_inset
+
+.
+
+\change_deleted 1771135964 1795973414
+ 
+\change_inserted 1771135964 1795973330
+
+\end_layout
+
+\begin_layout Standard
+Essa diferença é relevante para o software educacional desenvolvido,
+ uma vez que o modelo adotado estima uma taxa de corrosão generalizada e não o mecanismo localizado.
+ Como continuidade deste trabalho,
+ sugere-se,
+ em primeiro lugar,
+ a calibração da constante empírica 
+\begin_inset Formula $K$
+\end_inset
+
+ e das eficiências dos inibidores com dados experimentais ou de campo,
+ para que a dosagem estimada deixe de ser um indicador relativo e passe a representar valores aplicáveis.
+ No modelo de corrosão,
+ recomenda-se substituir a concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ pela sua pressão parcial,
+ obtida pela lei de Henry,
+ e incorporar a influência da pressão,
+ da formação do filme de carbonato de ferro (
+\begin_inset Formula $FeCO₃$
+\end_inset
+
+) e do regime de escoamento,
+ aproximando a taxa estimada dos modelos de referência da literatura,
+ além de incluir um termo próprio para o efeito do 
+\begin_inset Formula $H₂S$
+\end_inset
+
+.
+ Também se propõe incorporar a corrosão localizada,
+ como a corrosão por pites,
+ com critérios de risco baseados,
+ por exemplo,
+ na concentração de cloretos e na estabilidade do filme protetor,
+ complementando a taxa de corrosão uniforme atualmente estimada.
+ Em relação aos inibidores,
+ sugere-se representar a variação da eficiência com a concentração por meio da isoterma de adsorção de Langmuir,
+ considerar a combinação de inibidores em cenários com mais de um mecanismo de corrosão,
+ incluir inibidores verdes e biodegradáveis e criar um banco de dados de produtos comerciais com suas faixas de eficiência.
+ No software,
+ propõe-se centralizar os limiares de decisão em parâmetros configuráveis pelo professor,
+ automatizar os testes unitários,
+ permitir a exportação de relatórios e a comparação de vários cenários no mesmo gráfico.
+ Por fim,
+ recomenda-se aplicar o software em turmas da disciplina LEP01550,
+ com avaliações antes e depois do uso,
+ para medir o ganho de aprendizagem proporcionado pela ferramenta
+\change_inserted 1771135964 1795976518
+.
+\change_inserted 2029516212 1795871639
+
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795871686
+coloque a sugestão em trabalhos futuros;
+ tudo que for bacana e não fez vai para trabalhos futuros
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\begin_layout Subsection
+Ambientes corrosivos na produção de petróleo
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:ambientes-corrosivos-na-producao-de-petroleo"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A corrosão pode ser afetada e aumentada por vários motivos.
+ Os produtos de produção têm gases dissolvidos,
+ sais,
+ água de formação e condensados,
+ e se misturam com os metais em condições difíceis de pressão,
+ calor e fluxo,
+ conforme Groysman (2017).
+ Os principais fatores e variáveis levados em conta neste trabalho estão descritos a seguir.
+\end_layout
+
+\begin_layout Itemize
+Dióxido de carbono (
+\begin_inset Formula $CO₂$
+\end_inset
+
+)
+\change_inserted 1771135964 1796214094
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+O dióxido de carbono (
+\begin_inset Formula $CO₂$
+\end_inset
+
+),
+ ou gás carbônico,
+ é um produto químico que surge da combinação de um átomo de carbono e dois de oxigênio.
+ Quando o 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ é dissolvido na água,
+ cria ácido carbônico,
+ que se separa em bicarbonato e carbonato e torna o meio ácido.
+ O ácido carbônico reage com o ferro e gera íons 
+\begin_inset Formula $Fe^{2+}$
+\end_inset
+
+,
+ que podem se transformar em carbonato de ferro (
+\begin_inset Formula $FeCO₃$
+\end_inset
+
+).
+ Dependendo da densidade e da aderência desta camada,
+ ela serve como uma barreira parcial,
+ se essa barreira for pouco protetora ou for retirada por causa do fluxo,
+ a velocidade de ataque será alta.
+ Esse problema é chamado de corrosão doce (sweet corrosion) (GROYSMAN,
+ 2017).
+ A reação total é:
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Fe}+\mathrm{CO}_{2}+\mathrm{H}_{2}\mathrm{O}\rightarrow\mathrm{FeCO}_{3}+\mathrm{H}_{2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Sulfeto de hidrogênio (
+\begin_inset Formula $H₂S$
+\end_inset
+
+)
+\change_deleted 1771135964 1796214056
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+O sulfeto de hidrogênio (H₂S),
+ que também é chamado de ácido sulfídrico,
+ quando se encontra em meio aquoso,
+ se ioniza em 
+\begin_inset Formula $HS^{-}$
+\end_inset
+
+ e 
+\begin_inset Formula $S^{2-}$
+\end_inset
+
+,
+ que vão reagir com o ferro e formar sulfetos de ferro na superfície.
+ O filme resultante pode ser protetor ou não.
+ O 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ ainda,
+ dificulta a recombinação do hidrogênio atômico em 
+\begin_inset Formula $H₂$
+\end_inset
+
+,
+ o que facilita a difusão para a rede metálica,
+ reduzindo a tenacidade do aço e podendo induzir trincas por hidrogênio.
+ Esse meio é chamado de ácido (
+\emph on
+sour
+\emph default
+) e requer uma proteção especial.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Íons cloreto
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Os íons cloreto quebram os filmes protetores e favorecem a corrosão localizada.
+ A elevada salinidade também aumenta a condutividade do eletrólito,
+ o que favorece a corrosão eletroquímica,
+ conforme Bahadori (2014).
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Potencial hidrogeniônico (
+\begin_inset Formula $pH$
+\end_inset
+
+)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+O 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ potencial hidrogeniônico,
+ é o que indica se uma solução aquosa está ácida,
+ neutra ou básica,
+ em uma escala de 
+\begin_inset Formula $0$
+\end_inset
+
+ a 
+\begin_inset Formula $14$
+\end_inset
+
+,
+ onde os valores abaixo de 
+\begin_inset Formula $7$
+\end_inset
+
+ representam meios ácidos,
+ o valor 
+\begin_inset Formula $7$
+\end_inset
+
+ é neutro e os valores acima de 
+\begin_inset Formula $7$
+\end_inset
+
+ são meios básicos.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Temperatura e pressão
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A temperatura e a pressão também têm muita influência na corrosão,
+ o aumento da temperatura acelera a velocidade das reações,
+ enquanto a pressão aumenta a solubilidade dos gases agressivos na fase líquida.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Vazão
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A vazão influencia tanto a corrosão quanto a eficácia do inibidor,
+ que depende da presença de um filme na superfície.
+ Em regime laminar,
+ o transporte das espécies corrosivas e do inibidor até a parede é menor e o filme tende a permanecer estável.
+ Em regimes de escoamento turbulentos,
+\begin_inset space ~
+\end_inset
+
+a maior tensão de cisalhamento na parede pode retirar os filmes de 
+\begin_inset Formula $FeCO₃$
+\end_inset
+
+ e 
+\begin_inset Formula $FeS$
+\end_inset
+
+ e produzir corrosão-erosão (GROYSMAN,
+ 2017).
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+vazão também acontece em regime laminar;
+ releia o parágrafo,
+ o 
+\begin_inset Quotes eld
+\end_inset
+
+portanto
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Todos esses efeitos se manifestam de formas diferentes nos equipamentos.
+ Nos dutos,
+ nas linhas de fluxo e nas colunas de produção,
+ a corrosão interna por adelgaçamento e piteamento é a mais comum.
+ Nas válvulas,
+ nos flanges e nas conexões,
+ a corrosão sob depósito e a corrosão galvânica são muito comuns.
+ Nos equipamentos submarinos,
+ além da corrosão interna,
+ ocorre também a corrosão externa em ambiente marinho (GROYSMAN,
+ 2017).
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+inclua abaixo imagem mostrando estes equipamentos;
+ pode ser para a apresentação e depois da banca
+\end_layout
+
+\end_inset
+
+
+\change_inserted 1771135964 1795973830
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Corrosão em equipamentos da indústria de óleo e gás:
+ (a) duto de transferência com furo causado por corrosão interna;
+ (b) flange com a ranhura de vedação corroída;
+ (c) arranjo típico de equipamentos submarinos
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:corrosao-equipamentos"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/corrosao-equipamentos.png
+	width 100text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ (a) Mujiono e Mubarok (2024);
+ (b) Ji et al.
+ (2023 apud HAKIMIAN;
+ BOUZID;
+ HOF,
+ 2024a);
+ (c) Sotoodeh (2019 apud ODEYEMI;
+ ALABA,
+ 2025).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Para facilitar,
+ o software educacional não diferenciará os equipamentos e a análise será baseada no aço carbono em contato com o fluido do cenário informado.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+Coloque em trabalhos futuros;
+ diferentes materiais e diferentes equipamentos
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Métodos de controle e mitigação
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:metodos-de-controle-e-mitigacao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A corrosão não é eliminável,
+ mas pode ser controlada.
+ Os métodos mais usados na indústria são:
+ i) a seleção de materiais e revestimentos,
+ ii) a proteção catódica e o iii) uso de inibidores químicos que devem ser considerados complementares (POPOOLA et al.,
+ 2013).
+ 
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+textos corridos são mais fáceis de ler e mais fluidos;
+ mas este também é um problema,
+ lê-se rápido e nem sempre pontuamos os itens;
+ o uso de itemizações faz com que o cérebro pare,
+ leia o item e pense nele isoladamente;
+ a frase acima conecta eles;
+ em textos técnicos prefiro sentenças por ordenar as coisas
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Os 
+\emph on
+revestimentos
+\emph default
+ servem de barreira física entre o metal e o meio,
+ e a escolha do material a ser usado (aços carbono,
+ aços inoxidáveis martensíticos,
+ ligas de níquel e titânio) deve levar em consideração a composição do fluido,
+ a pressão e a temperatura.
+\end_layout
+
+\begin_layout Itemize
+A 
+\emph on
+proteção catódica 
+\emph default
+transforma toda a superfície metálica em cátodo,
+ seja por ânodos de sacrifício,
+ tais como zinco,
+ alumínio ou magnésio,
+ ou por corrente impressa.
+\end_layout
+
+\begin_layout Itemize
+Segundo Ahmed,
+ Liu e Liu (2025),
+ em situações de poços profundos,
+ de alta temperatura e pressão,
+ a combinação de 
+\emph on
+inibidores químicos
+\emph default
+,
+ revestimentos e ligas adequadas é a estratégia mais discutida,
+ e cada uma delas apresenta vantagens e limitações próprias.
+\end_layout
+
+\begin_layout Standard
+Dentre esses métodos,
+ este trabalho concentra-se nos inibidores de corrosão,
+ por três motivos:
+ i) a injeção de inibidores é o método mais diretamente ligado às condições do fluido produzido (
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ concentrações de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ salinidade,
+ temperatura e vazão),
+ que são justamente as variáveis de entrada do software;
+ ii) a seleção da classe de inibidor e o cálculo da dosagem podem ser formulados por regras de decisão e equações,
+ o que permite implementá-los em um modelo computacional didático;
+ e iii) ao contrário da seleção de materiais,
+ dos revestimentos e da proteção catódica,
+ em geral definidos na fase de projeto,
+ o tipo e a dose do inibidor podem ser ajustados ao longo da operação conforme as condições do poço mudam,
+ o que torna essa escolha uma decisão recorrente na produção (POPOOLA et al.,
+ 2013;
+ FINŠGAR;
+ JACKSON,
+ 2014).
+ Por isso,
+ a seleção de materiais,
+ os revestimentos e a proteção catódica são apresentados apenas como contexto,
+ e a subseção seguinte aprofunda os inibidores de corrosão.
+ A incorporação desses outros métodos ao software é sugerida como trabalho futuro.
+\change_deleted 1771135964 1796066160
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+acima tem:
+ revestimentos/catodos/inibidores;
+
+\change_deleted 1771135964 1796066155
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+e abaixo só vai ter a seção para inibidor?
+
+\change_deleted 1771135964 1796066155
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+coloque aqui um parágrafo justificando
+\end_layout
+
+\end_inset
+
+
+\change_inserted 2029516212 1795873224
+
+\end_layout
+
+\begin_layout Subsection
+Inibidores de corrosão
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:inibidores-de-corrosao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Os inibidores de corrosão são os compostos químicos que contribuem para diminuir a velocidade de corrosão,
+ através da alteração das reações eletroquímicas que ocorrem na interface metal/meio (GROYSMAN,
+ 2017).
+ A sua atuação consiste essencialmente na adsorção do composto inibidor sobre a superfície do metal,
+ que cria uma película de proteção que impede o transporte das espécies agressivas.
+
+\change_deleted 1771135964 1795971474
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+De acordo com a reação afetada,
+ os inibidores podem ser classificados em:
+ i) anódicos,
+ ii) catódicos ou iii) mistos.
+
+\change_deleted 1771135964 1795971474
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+A adsorção pode ocorrer fisicamente (fisissorção),
+ por meio das forças de Van der Waals,
+ ou quimicamente (quimissorção),
+ através de ligações que se formam com o metal.
+ Em diversos sistemas,
+ ambos os mecanismos estão presentes.
+\end_layout
+
+\begin_layout Standard
+Os inibidores orgânicos são os mais empregados na produção de petróleo.
+ Moléculas com heteroátomos tais como nitrogênio,
+ enxofre e oxigênio (por exemplo,
+ aminas,
+ imidazolinas e tióis),
+ se adsorvem bem no ferro e formam filmes hidrofóbicos que repelem a água ou a solução aquosa (FINŠGAR;
+ JACKSON,
+ 2014).
+
+\change_deleted 1771135964 1795971474
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+Os inibidores inorgânicos,
+ como cromatos,
+ fosfatos e molibdatos,
+ funcionam pela passivação,
+ porém,
+ são de uso limitado devido à sua toxicidade.
+
+\change_deleted 1771135964 1795971474
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+Mais recentemente,
+ os inibidores de origem renovável e biodegradável ganharam grande importância,
+ pois podem chegar a boas eficiências com menor impacto ambiental.
+ Kumar et al.
+ (2026) destacam,
+ entre eles,
+ os aminoácidos,
+ os biopolímeros e os extratos de plantas,
+ cujo desempenho depende do mecanismo de adsorção na superfície metálica e das condições de seu meio.
+
+\change_deleted 1771135964 1795971474
+ 
+\change_inserted 2029516212 1795873575
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:tipos-inibidores"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ resume a classificação dos inibidores quanto à reação afetada e à natureza química.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tipos de Inibidores
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:tipos-inibidores"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/tipos_inibidores.png
+	width 100text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A aplicação,
+ portanto,
+ varia de acordo com a fase de operação.
+
+\change_deleted 1771135964 1795971495
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Itemize
+Em 
+\emph on
+fluidos de perfuração 
+\emph default
+e completação,
+ os inibidores devem apresentar compatibilidade com sais e outros aditivos químicos.
+\end_layout
+
+\begin_layout Itemize
+Na 
+\emph on
+estimulação ácida
+\emph default
+,
+ em presença de 
+\change_inserted 1771135964 1795976449
+
+\begin_inset Formula $HCl$
+\end_inset
+
+
+\change_unchanged
+,
+ os inibidores são necessários para reduzir a solubilização do aço até mesmo quando a temperatura excede 120 °
+\change_inserted 1771135964 1795976441
+
+\begin_inset Formula $C$
+\end_inset
+
+
+\change_unchanged
+.
+\end_layout
+
+\begin_layout Itemize
+Nas 
+\emph on
+linhas de produção e transporte
+\emph default
+,
+ os inibidores podem ser introduzidos de maneira contínua ou intermitente e sua seleção deve levar em conta a compatibilidade com o fluido,
+ o tipo de fluxo e o custo de novas aplicações.
+\end_layout
+
+\begin_layout Standard
+Dentre as principais restrições práticas avaliadas nestas condições,
+ destacam-se a estabilidade térmica,
+ a reação com outros aditivos e a variação entre o desempenho no laboratório e o desempenho no campo,
+ o que indica que os resultados obtidos por este software devem ser considerados como estimativas.
+\end_layout
+
+\begin_layout Standard
+Nesta primeira versão o software não avaliará produtos comerciais,
+ e trabalhará com as classes de inibidores que representam o mecanismo de atuação predominante.
+\end_layout
+
+\begin_layout Section
+Formulação teórica
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:formulacao-teorica"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Esta seção fornece as bases teóricas e as equações matemáticas que serão utilizadas no software.
+ Na Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ estão as variáveis de entrada,
+ suas respectivas unidades e as faixas de valores mais comuns.
+ Essas faixas serão utilizadas como referência para a validação dos dados (RF02).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Parâmetros de entrada,
+ unidades e faixas típicas
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="8" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="2.5cm">
+<column alignment="center" valignment="top" width="1.8cm">
+<column alignment="center" valignment="top" width="2.7cm">
+<column alignment="block" valignment="top" width="7cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Parâmetro
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Unidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Faixa típica
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Influência principal
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $pH$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+–
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $3–7$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Acidez do meio;
+ quanto menor o 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ maior a agressividade
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0–100+$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Formação de ácido carbônico (corrosão doce)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $H₂S$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0–50+$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Corrosão sulfídrica severa
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Temperatura
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\,^{\circ}\mathrm{C}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $20–150$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Cinética das reações
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pressão
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mathrm{psi}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1000–10000$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Solubilidade dos gases
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Salinidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0–200000$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Condutividade do eletrólito
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Vazão
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $m^{3}/dia$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $100–10000$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Transporte de espécies e remoção de filmes
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Os intervalos da Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ são valores típicos de referência e não limites de validação:
+ o software
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+troque programa por software
+\end_layout
+
+\end_inset
+
+ rejeita apenas valores fisicamente impossíveis (como detalhado na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ciclo-1-propriedades-do-fluido"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+),
+ permitindo que o estudante explore condições fora delas.
+ Estes valores foram determinados com base na literatura de corrosão em óleo e gás.
+ O 
+\begin_inset Formula $pH$
+\end_inset
+
+ de 
+\begin_inset Formula $3$
+\end_inset
+
+ a 
+\begin_inset Formula $7$
+\end_inset
+
+ compreende a água saturada de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ com 
+\begin_inset Formula $pH$
+\end_inset
+
+ em torno de 
+\begin_inset Formula $4$
+\end_inset
+
+ e as salmouras tamponadas,
+ entre 
+\begin_inset Formula $5$
+\end_inset
+
+ e 
+\begin_inset Formula $7$
+\end_inset
+
+ (NEŠIĆ,
+ 2007);
+ em água produzida 
+\emph on
+offshore
+\emph default
+ foram medidos valores de 
+\begin_inset Formula $4{,}2$
+\end_inset
+
+ a 
+\begin_inset Formula $6{,}8$
+\end_inset
+
+ (EMAM;
+ MOAWAD;
+ ABOUL-GHEIT,
+ 2014).
+ A temperatura de 
+\begin_inset Formula $20$
+\end_inset
+
+ a 
+\begin_inset Formula $150\,^{\circ}\mathrm{C}$
+\end_inset
+
+ inclui as condições dos ensaios de corrosão por 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ com pico entre 
+\begin_inset Formula $60$
+\end_inset
+
+ e 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+ (NEŠIĆ,
+ 2007) e termina em 
+\begin_inset Formula $150\,^{\circ}\mathrm{C}$
+\end_inset
+
+,
+ acima do qual os inibidores orgânicos geralmente não são recomendados (SMITH,
+ 1999).
+ A salinidade de até 
+\begin_inset Formula $200.000\,\mathrm{ppm}$
+\end_inset
+
+ cobre águas produzidas com 
+\begin_inset Formula $196$
+\end_inset
+
+ a 
+\begin_inset Formula $264\,\mathrm{g/L}$
+\end_inset
+
+ de sólidos dissolvidos (EMAM;
+ MOAWAD;
+ ABOUL-GHEIT,
+ 2014),
+ embora a mediana de 
+\begin_inset Formula $50$
+\end_inset
+
+ estudos seja de 
+\begin_inset Formula $28\,\mathrm{g/L}$
+\end_inset
+
+ (CAMARILLO;
+ STRINGFELLOW,
+ 2018).
+ A pressão de 
+\begin_inset Formula $1.000$
+\end_inset
+
+ a 
+\begin_inset Formula $10.000\,\mathrm{psi}$
+\end_inset
+
+ (cerca de 
+\begin_inset Formula $7$
+\end_inset
+
+ a 
+\begin_inset Formula $69$
+\end_inset
+
+ MPa) é compatível com pressões na cabeça do poço que superam 
+\begin_inset Formula $10\,\mathrm{MPa}$
+\end_inset
+
+ (WANG;
+ SONG;
+ ZHANG,
+ 2019) e com pressões de fundo de 
+\begin_inset Formula $6.400$
+\end_inset
+
+ a 
+\begin_inset Formula $17.500\,\mathrm{psi}$
+\end_inset
+
+ (SMITH,
+ 1999),
+ sem pretender cobrir os poços de alta pressão e alta temperatura,
+ definidos acima de 
+\begin_inset Formula $500\,\mathrm{bar}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+O 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e o 
+\begin_inset Formula $H₂S$
+\end_inset
+
+ são informados em ppm,
+ em escala relativa ao cenário simulado,
+ pois nos campos o 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ é reportado em porcentagem do gás,
+ de 
+\begin_inset Formula $2$
+\end_inset
+
+ a 
+\begin_inset Formula $15\%$
+\end_inset
+
+ (SMITH,
+ 1999) e de 
+\begin_inset Formula $8$
+\end_inset
+
+ a 
+\begin_inset Formula $25\%$
+\end_inset
+
+ no campo de Lula (BRASIL,
+ 2020).
+ O limiar de 
+\begin_inset Formula $10\,\mathrm{ppm}$
+\end_inset
+
+ de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+ corresponde ao critério de serviço ácido da ISO 15156-2,
+ de pressão parcial de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+ acima de 
+\begin_inset Formula $0{,}3\,\mathrm{kPa}$
+\end_inset
+
+:
+ pela lei de Henry (SANDER,
+ 2023),
+ 
+\begin_inset Formula $10\,\mathrm{mg/L}$
+\end_inset
+
+ dissolvidos equivalem a cerca de 
+\begin_inset Formula $0{,}29\,\mathrm{kPa}$
+\end_inset
+
+.
+ O limiar de 
+\begin_inset Formula $20\,\mathrm{ppm}$
+\end_inset
+
+ de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ equivale a uma pressão parcial de aproximadamente 
+\begin_inset Formula $0{,}014\,\mathrm{atm}$
+\end_inset
+
+ e,
+ em água sem tampão,
+ a um 
+\begin_inset Formula $pH$
+\end_inset
+
+ próximo de 
+\begin_inset Formula $4{,}8$
+\end_inset
+
+,
+ o que sustenta o critério conjunto de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ superior a 
+\begin_inset Formula $20\,\mathrm{ppm}$
+\end_inset
+
+ e 
+\begin_inset Formula $pH$
+\end_inset
+
+ inferior a 
+\begin_inset Formula $6$
+\end_inset
+
+ para o inibidor orgânico.
+ Trata-se de um limiar conservador,
+ de caráter didático,
+ pois a gravidade da corrosão é definida pela taxa e por seus limites (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+Fundamentos termodinâmicos
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:fundamentos-termodinamicos"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Sob uma perspectiva termodinâmica,
+ o fenômeno da corrosão encontra-se diretamente correlacionado com a variação da energia livre de Gibbs.
+ Nesse contexto,
+ uma determinada reação eletroquímica é considerada espontânea se
+\change_inserted 2029516212 1795874266
+,
+
+\change_unchanged
+ e somente se
+\change_inserted 2029516212 1795874268
+,
+
+\change_unchanged
+ o valor de 
+\begin_inset Formula $\Delta G$
+\end_inset
+
+ for menor que zero,
+ como demonstrado pela seguinte expressão (GENTIL,
+ 1996):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Delta G=-nFE
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\Delta G$
+\end_inset
+
+ é a variação de energia livre de Gibbs 
+\begin_inset Formula $[(Jmol^{-1}]$
+\end_inset
+
+;
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+unidades dentro de [unidade]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $n$
+\end_inset
+
+ é o número de elétrons envolvidos na reação;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F$
+\end_inset
+
+ é a constante de Faraday,
+ aproximadamente 96 500 
+\begin_inset Formula $[Cmol^{-1}]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $E$
+\end_inset
+
+ é o potencial da célula de corrosão 
+\begin_inset Formula $[(V]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+O efeito da concentração e da temperatura sobre o potencial é descrito pela equação de Nernst (FONTANA,
+ 1986).
+ No caso de uma reação geral 
+\begin_inset Formula $lL+mM\rightarrow rR+qQ$
+\end_inset
+
+,
+ a equação de Nernst é dada por:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+E=E^{\circ}-\frac{RT}{nF}\ln\left(\frac{{a_{R}}^{r}\cdot{a_{Q}}^{q}}{{a_{L}}^{l}\cdot{a_{M}}^{m}}\right)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $E^{\circ}$
+\end_inset
+
+ é o potencial padrão 
+\begin_inset Formula $[(V]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $R$
+\end_inset
+
+ é a constante universal dos gases,8,314 J 
+\begin_inset Formula $[mol^{-1}K^{-1}]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $T$
+\end_inset
+
+ é a temperatura absoluta
+\begin_inset Formula $[(K]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $a_{i}$
+\end_inset
+
+ é a atividade da espécie i [adimensional].
+\end_layout
+
+\begin_layout Standard
+A 
+\begin_inset Formula $25\,^{\circ}\mathrm{C}$
+\end_inset
+
+ (
+\begin_inset Formula $298K$
+\end_inset
+
+),
+ a equação assume a forma simplificada:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+E=E^{\circ}-\frac{0{,}0591}{n}\log\left(\frac{{a_{R}}^{r}\cdot{a_{Q}}^{q}}{{a_{L}}^{l}\cdot{a_{M}}^{m}}\right)
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Estes conceitos dão sustentação aos diagramas de Pourbaix,
+ que mostram a relação entre potencial e 
+\begin_inset Formula $pH$
+\end_inset
+
+ e dividem as áreas de imunidade,
+ corrosão e passivação.
+ No caso do ferro,
+ em meio ácido acontece dissolução ativa,
+ enquanto em meios neutros a alcalinos pode haver passivação através de camadas de óxidos.
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:pourbaix"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ apresenta um diagrama simplificado de potencial e 
+\begin_inset Formula $pH$
+\end_inset
+
+ para o sistema 
+\begin_inset Formula $Fe–H₂O$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama simplificado de potencial e 
+\change_deleted 1771135964 1795976695
+pH
+\change_inserted 1771135964 1795976695
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ para o sistema 
+\change_deleted 1771135964 1795976699
+Fe – H₂O
+\change_inserted 1771135964 1795976699
+
+\begin_inset Formula $Fe–H₂O$
+\end_inset
+
+
+\change_unchanged
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:pourbaix"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/pourbaix_fe_h2o.png
+	lyxscale 200
+	width 60text%
+
+\end_inset
+
+
+\change_inserted 2029516212 1795874384
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+
+\change_inserted 2029516212 1795874410
+você pode entregar o diagrama para IA e pedir para melhorar qualidade e resolução;
+ verifique se ficou igual e troque
+\change_inserted 1771135964 1795971617
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\change_inserted 1771135964 1795975616
+Feito,
+ deu certo!
+ Utilizei o Gemini.
+ Adiciono algo na fonte que foi ajustado com IA?
+\change_unchanged
+
+\end_layout
+
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Gentil (1996,
+ p.
+ 116).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O 
+\begin_inset Formula $pH$
+\end_inset
+
+ entra no software por esta razão,
+ quanto mais ácido o meio,
+ maior será a agressividade.
+ As linhas de equilíbrio dependentes apenas do 
+\begin_inset Formula $pH$
+\end_inset
+
+ têm a forma:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+E=E^{\circ}-0{,}0591\mathrm{pH}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $E$
+\end_inset
+
+ é o potencial de equilíbrio 
+\begin_inset Formula $[V]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $E^{\circ}$
+\end_inset
+
+ é o potencial padrão 
+\begin_inset Formula $[V]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $0{,}0591$
+\end_inset
+
+ é o coeficiente angular da linha a 25 °C 
+\begin_inset Formula $[V]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\mathrm{pH}$
+\end_inset
+
+ é o potencial hidrogeniônico [adimensional].
+\change_inserted 1771135964 1795975653
+
+\end_layout
+
+\begin_layout Standard
+Enquanto a termodinâmica indica se o processo de corrosão é possível de acontecer ou não,
+ não indica a velocidade com que ela ocorre.
+ A corrosão depende de fatores cinéticos como,
+ por exemplo,
+ o transporte de massa,
+ a energia de ativação,
+ e a interface do metal com o meio.
+\end_layout
+
+\begin_layout Subsection
+Solubilidade dos gases e pressão parcial de CO₂
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:solubilidade-dos-gases-e-pressao-parcial-de-co2"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Segundo a lei de Henry,
+ a quantidade de gás dissolvida em uma fase líquida é proporcional à pressão parcial do gás:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+C_{CO_{2}}=k_{H}\cdot P_{CO_{2}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $C_{CO_{2}}$
+\end_inset
+
+ é a concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ dissolvido
+\change_inserted 1771135964 1795976373
+
+\begin_inset Formula $[mol/L]$
+\end_inset
+
+
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $k_{H}$
+\end_inset
+
+ é a constante de Henry,
+ que depende da temperatura e do meio
+\change_inserted 1771135964 1795976378
+ 
+\begin_inset Formula $[molL^{-1}\,\mathrm{atm}^{-1}]$
+\end_inset
+
+
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $P_{CO_{2}}$
+\end_inset
+
+ é a pressão parcial do 
+\begin_inset Formula $CO₂$
+\end_inset
+
+
+\change_inserted 1771135964 1795975748
+ 
+\change_deleted 1771135964 1795976368
+.
+\change_inserted 1771135964 1795976368
+
+\begin_inset Formula $[atm].$
+\end_inset
+
+
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+A pressão parcial é obtida a partir da fração molar do gás na mistura e da pressão total:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+P_{CO_{2}}=y_{CO_{2}}\cdot P
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1795975761
+Onde:
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795975761
+\begin_inset Formula $y_{CO_{2}}$
+\end_inset
+
+ é a fração molar do CO₂ na fase gasosa [adimensional];
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795975761
+\begin_inset Formula $P$
+\end_inset
+
+ é a pressão total do sistema [atm].
+\end_layout
+
+\begin_layout Standard
+Em sua versão atual,
+ a classe que define as propriedades do fluido recebe a concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ em ppm,
+ diretamente,
+ e utiliza a pressão total apenas para fins de seleção do inibidor.
+ Quando a fração molar não é conhecida,
+ adota-se a simplificação de usar o valor de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ informado.
+\end_layout
+
+\begin_layout Subsection
+Efeito da temperatura
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:efeito-da-temperatura"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A influência da temperatura na velocidade das reações é modelada utilizando uma simplificação do modelo de Arrhenius,
+ segundo o qual a velocidade das reações aumenta exponencialmente com a temperatura.
+ O fator de temperatura previamente calculado é definido como:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+f_{T}=e^{bT}\label{eq:fator-temperatura}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $f_{T}$
+\end_inset
+
+ é o fator de temperatura [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $b$
+\end_inset
+
+ é uma constante empírica,
+ adotada como 0,02 
+\begin_inset Formula $[\,^{\circ}\mathrm{C}^{-1}]$
+\end_inset
+
+;;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $T$
+\end_inset
+
+ é a temperatura ([
+\begin_inset Formula $°\text{C}$
+\end_inset
+
+].
+\end_layout
+
+\begin_layout Subsection
+Taxa de corrosão estimada
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:taxa-de-corrosao-estimada"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+As taxas de corrosão base são obtidas a partir de um modelo empírico simples que inclui a concentração de CO₂,
+ o efeito exponencial da temperatura e a acidez do meio.
+ A forma funcional foi derivada das tendências relatadas na literatura de corrosão por CO₂ (DE WAARD;
+ MILLIAMS,
+ 1975;
+ FONTANA,
+ 1986):
+ a taxa aumenta com a concentração de CO₂,
+ aumenta com a temperatura e diminui com o aumento do 
+\begin_inset Formula $pH$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+{CR}_{base}={CO}_{2}\cdot e^{bT}\cdot(7-\mathrm{pH})\label{eq:cr-base}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $CR_{base}$
+\end_inset
+
+ é a taxa de corrosão base,
+ em unidade relativa [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $CO₂$
+\end_inset
+
+ é a concentração de dióxido de carbono[ppm];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $T$
+\end_inset
+
+ é a temperatura [
+\begin_inset Formula $°\text{C}$
+\end_inset
+
+];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $pH$
+\end_inset
+
+ é o potencial hidrogeniônico [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $b$
+\end_inset
+
+ é a constante empírica (0,02) 
+\begin_inset Formula $[\,^{\circ}\mathrm{C}^{-1}]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+O termo 
+\begin_inset Formula $(7-pH)$
+\end_inset
+
+ representa o quanto o meio se distancia da neutralidade.
+ Portanto,
+ o modelo só funciona para 
+\begin_inset Formula $pH$
+\end_inset
+
+ menor que 
+\begin_inset Formula $7$
+\end_inset
+
+;
+ quando o 
+\begin_inset Formula $pH$
+\end_inset
+
+ é igual a 
+\begin_inset Formula $7$
+\end_inset
+
+,
+ a taxa estimada é zero e,
+ acima disso,
+ o termo fica negativo,
+ então a validação dos dados deve limitar a faixa de 
+\begin_inset Formula $pH$
+\end_inset
+
+ (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ Além disso,
+ é necessário informar que a Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:cr-base"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ não é o modelo original de De Waard e Milliams,
+ que relaciona o logaritmo da taxa com o inverso da temperatura absoluta e com o logaritmo da pressão parcial de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+.
+ Trata-se de uma expressão simplificada e didática,
+ que gera as mesmas tendências qualitativas.
+ Por ser relativa,
+ a taxa não tem unidade física,
+ e os limites de severidade da Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:tipo-e-severidade-da-corrosao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ foram estabelecidos para essa escala.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+trabalhos futuros usar a equação de De Waard completa
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Tipo e severidade da corrosão
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:tipo-e-severidade-da-corrosao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O mecanismo de corrosão predominante é definido pela natureza do fluido e a sua intensidade pela velocidade com que o processo ocorre.
+ As regras estão dispostas nas Tabelas 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ e 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Classificação do tipo de corrosão
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="6.9cm">
+<column alignment="block" valignment="top" width="7.6cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Condição
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Tipo de corrosão
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Sulfídrica (
+\shape italic
+sour corrosion
+\shape default
+)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\end_inset
+
+ (e
+\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
+\end_inset
+
+)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Doce (
+\shape italic
+sweet corrosion
+\shape default
+)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Demais casos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Branda (
+\shape italic
+mild
+\shape default
+)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Classificação da severidade pela taxa de corrosão
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.3"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="3">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="6.8cm">
+<column alignment="center" valignment="top" width="3.4cm">
+<column alignment="center" valignment="top" width="4.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Faixa de CR
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Severidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Fator de severidade (
+\begin_inset Formula $F_{s}$
+\end_inset
+
+)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CR<10$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Baixa
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $10≤CR<50$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Média
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,5
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CR≥50$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Alta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2,5
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Os limites (
+\change_deleted 2029516212 1795874790
+10
+\change_inserted 2029516212 1795874790
+
+\begin_inset Formula $10$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 2029516212 1795874793
+50
+\change_inserted 2029516212 1795874793
+
+\begin_inset Formula $50$
+\end_inset
+
+
+\change_unchanged
+) são parâmetros do modelo que podem ser modificados pelo usuário;
+ eles foram utilizados como parâmetros de controle para o contexto escolar.
+ O professor poderá alterá-los para ajustar o nível de dificuldade dos problemas.
+\end_layout
+
+\begin_layout Standard
+Além dos parâmetros de gravidade,
+ o modelo também considera parâmetros de temperatura (
+\begin_inset Formula $F_{T}$
+\end_inset
+
+) e de corrosividade (
+\begin_inset Formula $F_{c}$
+\end_inset
+
+) para determinar a velocidade e a quantidade (Tabelas 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.4"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ e 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.5"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ A taxa final é calculada da seguinte forma:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+{CR}_{final}={CR}_{base}\cdot F_{s}\cdot F_{T}\cdot F_{c}\label{eq:cr-final}
+\end{equation}
+
+\end_inset
+
+
+\change_inserted 1771135964 1795975999
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1771135964 1795976000
+Onde:
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976000
+\begin_inset Formula $CR_{final}$
+\end_inset
+
+ é a taxa de corrosão final estimada [adimensional];
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976035
+\begin_inset Formula $CR_{base}$
+\end_inset
+
+ é a taxa de corrosão base
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:cr-base"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976000
+\begin_inset Formula $F_{s}$
+\end_inset
+
+ é o fator de severidade [adimensional];
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976000
+\begin_inset Formula $F_{T}$
+\end_inset
+
+ é o fator de temperatura [adimensional];
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976000
+\begin_inset Formula $F_{c}$
+\end_inset
+
+ é o fator de corrosividade [adimensional].
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Fator de temperatura
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.4"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="9cm">
+<column alignment="center" valignment="top" width="5cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Temperatura (°C)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $T<40$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $40≤T≤80$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,3
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $T>80$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,8
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ com base na formulação teórica do projeto.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Fator de corrosividade
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.5"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="11.7cm">
+<column alignment="center" valignment="top" width="2.8cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Condição
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2,0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\end_inset
+
+ e 
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+
+\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,5
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Demais casos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1,0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ com base na formulação teórica do projeto.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O efeito da temperatura indica que o inibidor perde eficiência quando aquecido.
+ Ding et al.
+ (2020) demonstraram que a quantidade de inibidor necessária para conseguir uma eficiência equivalente a 
+\begin_inset Formula $50\,^{\circ}\mathrm{C}$
+\end_inset
+
+ em relação a 
+\begin_inset Formula $25\,^{\circ}\mathrm{C}$
+\end_inset
+
+ é aproximadamente oito vezes maior,
+ e não conseguiram observar qualquer tipo de inibição a 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+.
+ Shamsa et al.
+ (2022) mostraram que a hidrólise de um inibidor baseado em imidazolina aumenta com a temperatura,
+ tendo uma meia-vida de 
+\begin_inset Formula $20{,}5\,\mathrm{h}$
+\end_inset
+
+ a 
+\begin_inset Formula $70\,^{\circ}\mathrm{C}$
+\end_inset
+
+ e de 
+\begin_inset Formula $0{,}8\,\mathrm{h}$
+\end_inset
+
+ a 
+\begin_inset Formula $120\,^{\circ}\mathrm{C}$
+\end_inset
+
+.
+ Os pontos de ruptura em 
+\begin_inset Formula $40$
+\end_inset
+
+ e 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+ dividem assim três formas de atuação:
+ bom desempenho,
+ quantidade crescente e perda de eficiência do inibidor.
+ Os valores 
+\begin_inset Formula $1{,}0$
+\end_inset
+
+;
+ 
+\begin_inset Formula $1{,}3$
+\end_inset
+
+ e 
+\begin_inset Formula $1{,}8$
+\end_inset
+
+ são educativos e muito mais suaves do que as diferenças medidas nestas pesquisas
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+trabalhos futuros analisar outros valores para tabela fator corrosividade 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.5"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+ O aumento do fator acima de 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+ se relaciona com o inibidor e não com a velocidade de desgaste do aço,
+ que costuma diminuir nessa região pela formação de 
+\begin_inset Formula $FeCO₃$
+\end_inset
+
+ (NEŠIĆ,
+ 2007;
+ LI et al.,
+ 2019).
+\end_layout
+
+\begin_layout Subsection
+Critérios de seleção do inibidor
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:criterios-de-selecao-do-inibidor"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A classe de inibidor é selecionada de maneira lógica e sequencial,
+ sendo que o primeiro critério que for preenchido determina a classe (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.6"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ O H₂S é o mais importante,
+ pois o ambiente ácido necessita de proteção específica.
+ Depois,
+ são avaliadas as condições do inibidor orgânico,
+ que cria um filme adsorvido e é recomendado para ambientes com CO₂ e 
+\change_inserted 1771135964 1795976737
+
+\begin_inset Formula $pH$
+\end_inset
+
+
+\change_unchanged
+ baixo (SCHMITT,
+ 1984;
+ REVIE;
+ UHLIG,
+ 2008).
+ Posteriormente,
+ a salinidade alta sugere o inibidor catódico,
+ que diminui a reação catódica.
+ Se não houver nenhuma condição crítica,
+ o inibidor geral é utilizado como opção padrão.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Lógica de seleção da classe de inibidor
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:3.6"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="1.9cm">
+<column alignment="block" valignment="top" width="4.1cm">
+<column alignment="block" valignment="top" width="5.6cm">
+<column alignment="center" valignment="top" width="1.9cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Ordem
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Classe
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Critério
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Eficiência típica (η)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inibidor para H₂S
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0,93
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inibidor orgânico
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\end_inset
+
+ e 
+\begin_inset Formula $pH<6$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0,85
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inibidor catódico
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Salinidade >
+\begin_inset Formula $15000\,\mathrm{ppm}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0,80
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inibidor geral
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Nenhuma condição crítica
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0,70
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ com base na formulação teórica do projeto.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Eficiência do inibidor e adsorção
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:eficiencia-do-inibidor-e-adsorcao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A eficiência de um inibidor pode ser definida como sendo a diminuição relativa da taxa de corrosão que se consegue quando se utiliza um inibidor:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\eta=\frac{{CR}_{sem}-{CR}_{com}}{{CR}_{sem}}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\eta$
+\end_inset
+
+ é a eficiência do inibidor [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $CR_{sem}$
+\end_inset
+
+ é a taxa de corrosão sem inibidor 
+\begin_inset Formula $[mm/ano]$
+\end_inset
+
+;
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+coloque unidades dentro de [] se não tem coloque [admensional]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $CR_{com}$
+\end_inset
+
+ é a taxa de corrosão com inibidor
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+ 
+\family default
+\series default
+\shape default
+\size default
+\emph default
+\nospellcheck default
+\bar default
+\strikeout default
+\xout default
+\uuline default
+\uwave default
+\noun default
+\color inherit
+
+\begin_inset Formula $[mm/ano]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Na prática,
+ as amplitudes de variação dos valores geralmente se encontram entre 0,70 e 0,95.
+ O processo de formação do filme dos inibidores orgânicos pode ser modelado através da isoterma de adsorção de Langmuir,
+ onde a área da superfície coberta θ aumenta conforme a concentração do inibidor:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\theta=\frac{KC}{1+KC}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\theta$
+\end_inset
+
+ é o grau de recobrimento da superfície (
+\begin_inset Formula $0$
+\end_inset
+
+ a 
+\begin_inset Formula $1$
+\end_inset
+
+) [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K$
+\end_inset
+
+ é a constante de equilíbrio de adsorção
+\begin_inset Formula $[L/mol]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $C$
+\end_inset
+
+ é a concentração do inibidor 
+\begin_inset Formula $[mol/L]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+No software não se calcula a eficiência pela isoterma,
+ mas a cada categoria de inibidor é dado um valor de eficiência como propriedade do objeto.
+ No entanto,
+ a isoterma é usada para explicar que a eficiência aumenta com a quantidade de dose até atingir um máximo,
+ fenômeno que pode ser visto nos gráficos de eficiência em relação à quantidade de dose.
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+trabalhos futuros considerar as isotermas
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Modelo de dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:modelo-de-dosagem"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A dosagem estimada,
+ em 
+\begin_inset Formula $\mathrm{ppm}$
+\end_inset
+
+,
+ é obtida pela equação:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Dose}=\frac{K\cdot CR\cdot F_{s}\cdot F_{T}\cdot F_{c}\cdot F_{q}}{\eta}\label{eq:dose}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1771135964 1795976239
+\begin_inset Formula $\mathrm{Dose}$
+\end_inset
+
+ é a dosagem estimada do inibidor 
+\begin_inset Formula $[\mathrm{ppm}]$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K$
+\end_inset
+
+ é a constante empírica de ajuste (adotada como 
+\begin_inset Formula $0{,}1$
+\end_inset
+
+;
+ faixa de referência de 
+\begin_inset Formula $0{,}05$
+\end_inset
+
+ a 
+\begin_inset Formula $0{,}2$
+\end_inset
+
+)
+\change_inserted 1771135964 1795976229
+ 
+\begin_inset Formula $[\mathrm{ppm}]$
+\end_inset
+
+
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+CR é a taxa de corrosão estimada
+\change_inserted 1771135964 1795976181
+ [adimensional]
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F_{s}$
+\end_inset
+
+ é o fator de severidade (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.3"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+)
+\change_inserted 1771135964 1795976178
+[adimensional]
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F_{T}$
+\end_inset
+
+ é o fator de temperatura (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.4"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+)
+\change_inserted 1771135964 1795976184
+ [adimensional]
+\change_unchanged
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F_{c}$
+\end_inset
+
+ é o fator de corrosividade (Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.5"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+)[adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F_{q}$
+\end_inset
+
+ é o fator de vazão [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\eta$
+\end_inset
+
+ é a eficiência do inibidor selecionado (decimal) [adimensional].
+\end_layout
+
+\begin_layout Standard
+O fator de vazão representa o efeito do escoamento sobre o filme protetor:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F_{q}=1+\frac{Q}{1000}\label{eq:fq}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Onde:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $F_{q}$
+\end_inset
+
+ é o fator de vazão [adimensional];
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $Q$
+\end_inset
+
+ é a vazão
+\begin_inset Formula $[(m^{3}/dia])$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A equação descreve quatro conceitos físicos:
+ ambientes mais violentos exigem mais dose;
+ altas temperaturas aumentam a velocidade das reações e a degradação química;
+ vazões maiores ajudam a retirar o filme e precisam de mais produto;
+ e inibidores melhores permitem usar menos dose.
+ O valor de K e os fatores são calibrações de natureza empírica de caráter didático,
+ que não se baseiam em experimentos.
+\end_layout
+
+\begin_layout Standard
+Para estimar a vazão do fluido foi usado um índice de velocidade do fluido,
+ de forma que o filme protetor é removido pela velocidade do fluido,
+ aumentando a dose de inibidor necessária (NEŠIĆ,
+ 2007;
+ GROYSMAN,
+ 2017).
+ O fator 
+\begin_inset Formula $F_{q}=1+Q/1000$
+\end_inset
+
+ dobra a dose em 
+\begin_inset Formula $1.000\,\mathrm{m^{3}/dia}$
+\end_inset
+
+,
+ vazão que em coluna de 
+\begin_inset Formula $2\,7/8''$
+\end_inset
+
+ representa aproximadamente 
+\begin_inset Formula $4\,\mathrm{m/s}$
+\end_inset
+
+,
+ próxima da velocidade erosional de 
+\begin_inset Formula $4{,}3\,\mathrm{m/s}$
+\end_inset
+
+ obtida pela API RP 14E para massa específica de 
+\begin_inset Formula $800\,\mathrm{kg/m^{3}}$
+\end_inset
+
+ e 
+\begin_inset Formula $C=100$
+\end_inset
+
+(API,
+ 1991;
+ SVEDEMAN,
+ 1995).
+ A forma linear e o divisor 
+\begin_inset Formula $1000$
+\end_inset
+
+ são adotados por motivos didáticos
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+trabalhos futuros;
+ toda simplificação por motivos didáticos gera uma sugestão para trabalhos futuros,
+ teremos uma lista de coisas para outros alunos fazerem
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Premissas e limitações do modelo
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:premissas-e-limitacoes-do-modelo"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+O modelo é empírico e qualitativo,
+ não substitui modelos validados experimentalmente nem estudos de campo,
+ mas sim,
+ auxilia no ensino;
+\end_layout
+
+\begin_layout Itemize
+A taxa de corrosão é relativa (adimensional) e válida para aço carbono em meios com 
+\begin_inset Formula $pH$
+\end_inset
+
+ inferior a 
+\begin_inset Formula $7$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+A corrosão localizada,
+ corrosão sob tensão,
+ microbiológica e erosão-corrosão não são previstas,
+ mas sim,
+ citadas na análise de domínio;
+\end_layout
+
+\begin_layout Itemize
+Os fatores,
+ limiares,
+ a constante 
+\begin_inset Formula $K$
+\end_inset
+
+ e as eficiências são parâmetros de referência,
+ e que podem ser alterados sem modificar a estrutura do software;
+\end_layout
+
+\begin_layout Itemize
+O software escolhe uma 
+\series bold
+classe
+\series default
+ de inibidor,
+ e não um produto comercial.
+\end_layout
+
+\begin_layout Section
+Fluxo geral de processamento
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:fluxo-geral-de-processamento"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O processamento consiste em seis etapas interligadas:
+ entrada de dados,
+ análise das condições de corrosão,
+ seleção do inibidor,
+ cálculo da dosagem,
+ apresentação dos resultados e geração de gráficos.
+
+\change_deleted 1771135964 1795976883
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+Na fase de análise,
+ além de checar os intervalos de operação,
+ se estabelece qual é o tipo predominante de corrosão,
+ calcula-se a velocidade da mesma e quantifica-se a severidade.
+
+\change_deleted 1771135964 1795976883
+ 
+\change_inserted 2029516212 1795875545
+
+\end_layout
+
+\begin_layout Standard
+Os gráficos mostram a comparação entre os fatores de severidade,
+ a velocidade de corrosão e a dose em cada ponto para serem exibidos.
+\end_layout
+
+\begin_layout Section
+Identificação de pacotes – assuntos
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Identificação-de-pacotes"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A partir da análise do domínio,
+ o sistema foi organizado em cinco pacotes,
+ conforme mostra a Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:pacotes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Em cada um deles estão agrupadas as classes ou componentes cujas responsabilidades têm relação entre si.
+ As setas tracejadas indicam as dependências existentes entre eles:
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Aplicação
+\series default
+:
+ reúne os componentes que são responsáveis por inicializar e gerenciar o sistema,
+ incluindo a função principal 
+\emph on
+(main)
+\emph default
+,
+ a interface gráfica (
+\emph on
+main_gui
+\emph default
+ e 
+\emph on
+MainWindow
+\emph default
+)
+\change_deleted 1771135964 1796067289
+ 
+\change_unchanged
+ e o simulador (
+\emph on
+SimuladorCorrosao
+\emph default
+).
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Visualização
+\series default
+:
+ contém a classe 
+\emph on
+GraficoResultados
+\emph default
+,
+ que é responsável por exibir os resultados obtidos na simulação realizada no software.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Dosagem
+\series default
+:
+ reúne a classe 
+\emph on
+CalculadoraDosagem
+\emph default
+,
+ responsável por estimar a dosagem do inibidor com base nos parâmetros fornecidos no momento de definir o cenário,
+ nas informações da análise de corrosão e nas características do inibidor selecionado.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Inibidores
+\series default
+:
+ reúne a classe abstrata Inibidor,
+ suas implementações específicas 
+\begin_inset Newline newline
+\end_inset
+
+(
+\emph on
+InibidorOrganico
+\emph default
+,
+
+\emph on
+ InibidorH2S
+\emph default
+,
+ 
+\emph on
+InibidorCatodico
+\emph default
+ e 
+\emph on
+InibidorGeral
+\emph default
+) e a classe 
+\emph on
+SeletorInibidor
+\emph default
+,
+ que é responsável por escolher o tipo de inibidor de acordo com os critérios estabelecidos no software.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Modelo
+\series default
+:
+ reúne as classes 
+\emph on
+Fluido e AnaliseCorrosao
+\emph default
+,
+ que representam,
+ respectivamente,
+ as propriedades do fluido e as informações relacionadas à análise do processo corrosivo.
+\end_layout
+
+\begin_layout Section
+Diagrama de pacotes – assuntos
+\begin_inset CommandInset label
+LatexCommand label
+name "sec: Diagrama de pacotes – assuntos-1"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:pacotes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ apresenta o diagrama de pacotes do sistema,
+ evidenciando os cinco pacotes identificados na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Identificação-de-pacotes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ e as dependências entre eles.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de pacotes do sistema
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:pacotes"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_pacotes.png
+	width 100text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O pacote 
+\emph on
+Aplicação
+\emph default
+ tem dependências com os pacotes 
+\emph on
+Visualização
+\emph default
+,
+ 
+\emph on
+Dosagem
+\emph default
+ e 
+\emph on
+Inibidores
+\emph default
+,
+ refletindo sua função de coordenador da execução do sistema.
+ O pacote 
+\emph on
+Visualização
+\emph default
+ possui dependência com o pacote 
+\emph on
+Inibidores 
+\emph default
+para acessar as informações necessárias para geração de resultado,
+ em contrapartida o pacote 
+\family typewriter
+\emph on
+Dosagem
+\emph default
+ 
+\family default
+utiliza recursos dos pacotes 
+\emph on
+Inibidores
+\emph default
+ e 
+\emph on
+Modelo
+\emph default
+ para que possa realizar os cálculos.
+ O pacote 
+\emph on
+Inibidores
+\emph default
+,
+ por sua vez,
+ possui dependência com o pacote 
+\family typewriter
+Modelo
+\family default
+,
+ visto que os critérios de seleção consideram propriedades do fluido.
+ Dessa forma,
+ o diagrama de pacotes evidencia a separação entre a coordenação da aplicação,
+ a apresentação de resultados,
+ o cálculo da dosagem e a seleção dos inibidores.
+\end_layout
+
+\end_body
+\end_document

@@ -78,27 +78,27 @@ foram os esperados, com cobertura de todos os ramos da árvore de seleção.
 O programa também rejeitou entradas fora das faixas, com mensagem
 de erro, sem interromper a execução. Além disso, o comportamento do
 modelo foi consistente com as tendências da literatura: a taxa de
-corrosão cresce com o CO\textsubscript{2} e com a temperatura e diminui
-com o aumento do pH, o H\textsubscript{2}S determina a classe específica
-de inibidor, e a dose aumenta com a severidade e com a vazão. É importante
-diferenciar o alcance dessa validação: a concordância com o cálculo
-manual comprova que o código implementa corretamente as equações propostas,
-mas não comprova que as equações representem a corrosão real, o que
-exigiria dados experimentais. Por isso, o trabalho se situa no nível
-de maturidade TRL 3 a 4, como previsto na Seção \ref{sec:maturidade-tecnologica-e-comercial-pretendida}.
+corrosão cresce com o $CO_{2}$ e com a temperatura e diminui com
+o aumento do pH, o $H_{2}S$ determina a classe específica de inibidor,
+e a dose aumenta com a severidade e com a vazão. É importante diferenciar
+o alcance dessa validação: a concordância com o cálculo manual comprova
+que o código implementa corretamente as equações propostas, mas não
+comprova que as equações representem a corrosão real, o que exigiria
+dados experimentais. Por isso, o trabalho se situa no nível de maturidade
+TRL 3 a 4, como previsto na Seção \ref{sec:maturidade-tecnologica-e-comercial-pretendida}.
 \item Associar o uso do programa ao conteúdo da disciplina Fundamentos de
 Corrosão Aplicada à Indústria do Petróleo (LEP01550), sugerindo cenários
 para aulas e exercícios.
 
 O sexto objetivo foi atingido pela documentação do Capítulo \ref{chap:Documentacao-Desenvolvedor},
 que reúne o manual do usuário, cinco exercícios propostos para sala
-de aula (efeito do CO\textsubscript{2}, do pH, da temperatura, da
-presença de H\textsubscript{2}S e da vazão), a aba de material de
-apoio com o resumo das fórmulas e as instruções de compilação e extensão
-do código, que é distribuído como software livre sob a licença MIT.
-É importante notar, porém, que a utilidade pedagógica do programa
-não foi avaliada com estudantes e docentes, de modo que o ganho de
-aprendizagem permanece uma hipótese a ser testada.
+de aula (efeito do $CO_{2}$, do pH, da temperatura, da presença de
+$H_{2}S$ e da vazão), a aba de material de apoio com o resumo das
+fórmulas e as instruções de compilação e extensão do código, que é
+distribuído como software livre sob a licença MIT. É importante notar,
+porém, que a utilidade pedagógica do programa não foi avaliada com
+estudantes e docentes, de modo que o ganho de aprendizagem permanece
+uma hipótese a ser testada.
 \end{itemize}
 As limitações do estudo derivam, essencialmente, da essência do modelo
 e devem ser tidas em conta na análise dos resultados (Seções \ref{subsec:premissas-e-limitacoes-do-modelo}
@@ -110,7 +110,7 @@ por isso, as concentrações nos cenários mais severos atingem milhares
 de ppm, acima das concentrações comumente usadas no campo, devendo
 ser interpretadas como indicadores relativos entre os cenários, não
 como uma sugestão de concentração;
-\item O $H{{}_2}S$ não tem uma variável específica na equação da taxa de
+\item O $H_{2}S$ não tem uma variável específica na equação da taxa de
 corrosão, atuando somente pelo parâmetro corrosivo e pela escolha
 do inibidor, e, para $pH$ superior ou igual a 7, a taxa e a concentração
 são nulas;
@@ -152,8 +152,8 @@ e documentação), e o seu resultado é um produto que pode ser usado,
 avaliado e mantido por outras pessoas.
 
 O projeto também exigiu a integração de duas áreas distintas. Os fenômenos
-físico-químicos estudados na disciplina de corrosão (o efeito do $CO{{}_2}$,
-do $H{{}_2}S$, do $pH$, da salinidade e da temperatura) e os critérios
+físico-químicos estudados na disciplina de corrosão (o efeito do $CO_{2}$,
+do $H_{2}S$, do $pH$, da salinidade e da temperatura) e os critérios
 de seleção de inibidores precisaram ser traduzidos em equações, faixas
 de decisão e regras implementadas em classes C++. Nesse processo,
 a definição clara do escopo e das limitações do modelo (taxa de corrosão
@@ -224,14 +224,14 @@ a adaptação a um fluxo de trabalho próximo ao profissional.
 O produto final reúne o software, nas versões em modo terminal e com
 interface gráfica, e este documento, que funciona como manual técnico-científico
 e inclui o manual do usuário. O programa recebe sete parâmetros do
-fluido (pH, CO\textsubscript{2}, H\textsubscript{2}S, salinidade,
-temperatura, pressão e vazão), valida os dados, estima a taxa de corrosão,
-classifica o tipo e a severidade, escolhe a classe de inibidor, estima
-a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
-O manual do usuário apresenta as instruções de instalação e de uso,
-de modo que pessoas sem experiência em programação consigam executar
-o software. O resultado é considerado satisfatório e pode ser apresentado
-como exemplo de um projeto completo de engenharia, inclusive em processos
+fluido (pH, $CO_{2}$, $H_{2}S$, salinidade, temperatura, pressão
+e vazão), valida os dados, estima a taxa de corrosão, classifica o
+tipo e a severidade, escolhe a classe de inibidor, estima a dosagem
+em ppm e mostra os resultados de forma numérica e gráfica. O manual
+do usuário apresenta as instruções de instalação e de uso, de modo
+que pessoas sem experiência em programação consigam executar o software.
+O resultado é considerado satisfatório e pode ser apresentado como
+exemplo de um projeto completo de engenharia, inclusive em processos
 seletivos.
 \begin{itemize}
 \item Competências, Habilidades e Formação Profissional
@@ -263,19 +263,18 @@ trabalhos a serem desenvolvidos por outros colegas, alunos do curso.
 a expressão didática simplificada da taxa de corrosão base pela equação
 clássica de De Waard e Milliams, relacionando o logaritmo da taxa
 de corrosão ao inverso da temperatura absoluta e à pressão parcial
-de $\text{CO}_{2}$ \cite{corrosao-DeWaardMilliams1975,corrosao-Nesic2007}.
+de $CO_{2}$ \cite{corrosao-DeWaardMilliams1975,corrosao-Nesic2007}.
 \item \textbf{Cálculo físico da pressão parcial e solubilidade de gases:}
-substituir a entrada direta de $\text{CO}_{2}$ em ppm (e a multiplicação
-direta $\text{CO}_{2}\times\text{pressão}$) pelo cálculo rigoroso
-da pressão parcial a partir da fração molar na fase gasosa ($P_{\text{CO}_{2}}=y_{\text{CO}_{2}}\cdot P$)
+substituir a entrada direta de $CO_{2}$ em ppm (e a multiplicação
+direta $CO_{2}\times\text{pressão}$) pelo cálculo rigoroso da pressão
+parcial a partir da fração molar na fase gasosa ($P_{CO_{2}}=y_{CO_{2}}\cdot P$)
 e da concentração dissolvida via Lei de Henry, fazendo com que a pressão
 total passe a influenciar efetivamente os cálculos.
-\item \textbf{Inclusão de efeito quantitativo do $\text{H}_{2}\text{S}$
-e formação de filmes protetores:} incorporar um termo cinético específico
-para a atuação do $\text{H}_{2}\text{S}$ na taxa de corrosão, além
-de modelar a formação e a estabilidade de camadas protetoras de carbonato
-de ferro ($\text{FeCO}_{3}$) e sulfeto de ferro ($\text{FeS}$) em
-temperaturas elevadas.
+\item \textbf{Inclusão de efeito quantitativo do $H_{2}S$ e formação de
+filmes protetores:} incorporar um termo cinético específico para a
+atuação do $H_{2}S$ na taxa de corrosão, além de modelar a formação
+e a estabilidade de camadas protetoras de carbonato de ferro ($FeCO_{3}$)
+e sulfeto de ferro ($FeS$) em temperaturas elevadas.
 \item \textbf{Modelagem do regime de escoamento:} substituir o fator de
 vazão linear ($F_{q}=1+Q/1000$) por modelos hidrodinâmicos que considerem
 o diâmetro da tubulação, o número de Reynolds, a tensão de cisalhamento
@@ -306,8 +305,7 @@ as descontinuidades entre faixas e tornando os valores de dosagem
 suporte a inibidores verdes, renováveis e biodegradáveis (aminoácidos,
 biopolímeros e extratos vegetais), além de permitir a recomendação
 combinada de inibidores quando coexistirem múltiplos mecanismos agressivos
-(como $\text{CO}_{2}$, $\text{H}_{2}\text{S}$ e alta salinidade
-simultaneamente).
+(como $CO_{2}$, $H_{2}S$ e alta salinidade simultaneamente).
 \item \textbf{Banco de dados de produtos comerciais:} implementar um repositório
 consultável (CSV, JSON ou SQLite) contendo formulações comerciais
 reais, suas faixas de temperatura e pressão suportadas, compatibilidade
@@ -337,10 +335,9 @@ internas de processamento, oferecendo recuperação guiada na interface
 sem depender exclusivamente do encerramento ou descarte do objeto.
 \item \textbf{Parametrização externa das regras de negócio:} centralizar
 os limiares de decisão (como os limites de severidade 10 e 50, os
-cortes de $\text{H}_{2}\text{S}$ e $\text{CO}_{2}$ e as constantes
-empíricas) em um arquivo de configuração ou aba administrativa, permitindo
-que o docente ajuste o nível de dificuldade dos exercícios sem recompilar
-o código.
+cortes de $H_{2}S$ e $CO_{2}$ e as constantes empíricas) em um arquivo
+de configuração ou aba administrativa, permitindo que o docente ajuste
+o nível de dificuldade dos exercícios sem recompilar o código.
 \item \textbf{Automação da suíte de testes unitários:} integrar um \textit{framework}
 de testes automatizados (como GoogleTest ou Catch2) ao \texttt{CMakeLists.txt}
 para executar continuamente os testes de valores de fronteira a cada
@@ -356,7 +353,7 @@ de geração da documentação.
 \item \textbf{Comparação simultânea de múltiplos cenários e análise de sensibilidade:}
 permitir sobrepor curvas de diferentes cenários no mesmo gráfico e
 gerar curvas paramétricas automáticas, mostrando a variação da taxa
-de corrosão e da dosagem em função da temperatura ou do $\text{pH}$.
+de corrosão e da dosagem em função da temperatura ou do $pH$.
 \item \textbf{Simulação de perfil ao longo da profundidade do poço:} implementar
 a variação acoplada de pressão e temperatura em função da profundidade
 (já prevista na concepção do UC-01), exibindo o perfil de corrosividade

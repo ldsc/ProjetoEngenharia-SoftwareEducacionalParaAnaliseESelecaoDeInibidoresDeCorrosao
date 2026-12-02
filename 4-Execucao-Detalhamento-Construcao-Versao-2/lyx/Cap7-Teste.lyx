@@ -1287,7 +1287,7 @@ CalculadoraDosagem
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $Q=0\,\text{m³/dia}$
+\begin_inset Formula $Q=0\,\text{m^{3}/dia}$
 \end_inset
 
 
@@ -1377,7 +1377,7 @@ nolink "false"
 
  é possível,
  mas a taxa de corrosão será zero devido ao termo (
-\begin_inset Formula $7−pH$
+\begin_inset Formula $7-pH$
 \end_inset
 
 ) da Equação 
@@ -1586,7 +1586,7 @@ Os cenários não foram escolhidos de forma arbitrária.
 \begin_layout Itemize
 Divisão em classes de equivalência:
  cada tipo de inibidor (
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -1633,12 +1633,12 @@ Análise de valores-limite:
 Tabela de decisão:
  o Cenário 7 cumpre ao mesmo tempo todas as condições da árvore de decisão,
  para garantir que a ordem de prioridade do código (
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  depois 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com 
@@ -1654,7 +1654,7 @@ Tabela de decisão:
 Durante a validação,
  um cenário proposto inicialmente,
  com 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  alto e 
@@ -1663,7 +1663,7 @@ Durante a validação,
 
 ,
  foi rejeitado por mostrar uma limitação do modelo (falta de termo direto para o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  na taxa de corrosão
@@ -1719,7 +1719,7 @@ nolink "false"
  o fator de acidez é determinado como 
 \family typewriter
 
-\begin_inset Formula $\text{máx}(7−pH;0);$
+\begin_inset Formula $\text{máx}(7-pH;0);$
 \end_inset
 
  
@@ -1727,7 +1727,7 @@ nolink "false"
 a taxa base é dada por 
 \family typewriter
 
-\begin_inset Formula $CR_{base}=CO₂·e^{(0{,}02·T)}$
+\begin_inset Formula $CR_{base}=CO_{2}\cdot e^{(0{,}02\cdot T)}$
 \end_inset
 
 
@@ -1829,7 +1829,7 @@ nolink "false"
 
 );
  e a dose é dada por 
-\begin_inset Formula $\text{Dose}=K·CR_{base}·Fs·Ft·Fc·Fq/η$
+\begin_inset Formula $\text{Dose}=K\cdot CR_{base}\cdot Fs\cdot Ft\cdot Fc\cdot Fq/\eta $
 \end_inset
 
 ,
@@ -1880,7 +1880,7 @@ No código-fonte (classe CalculadoraDosagem),
  A taxa de corrosão final 
 \family typewriter
 
-\begin_inset Formula $CR_{final}=CR_{base}·Fs·Ft·Fc$
+\begin_inset Formula $CR_{final}=CR_{base}\cdot Fs\cdot Ft\cdot Fc$
 \end_inset
 
  
@@ -1889,14 +1889,14 @@ No código-fonte (classe CalculadoraDosagem),
  porém não é utilizada na equação da dose.
  As eficiências consideradas por classe são aquelas atribuídas no código:
  Inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  
 \family typewriter
 
-\begin_inset Formula $η=0{,}93$
+\begin_inset Formula $\eta =0{,}93$
 \end_inset
 
 ;
@@ -2043,7 +2043,7 @@ Descrição
 
 \series bold
 \size footnotesize
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  
@@ -2063,7 +2063,7 @@ Descrição
 
 \series bold
 \size footnotesize
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  
@@ -2123,7 +2123,7 @@ Salin.
 
 \series bold
 \size footnotesize
-\begin_inset Formula $P(\mathrm{psi})/Q(m³/dia)$
+\begin_inset Formula $P(\mathrm{psi})/Q(m^{3}/dia)$
 \end_inset
 
 
@@ -3290,7 +3290,7 @@ name "subsec:cenario-1-sour-acentuado"
 \begin_layout Standard
 Esta amostra representa o ambiente clássico ácido (sour),
  onde temos uma concentração alta de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  (ácido sulfídrico) o que aumentaria a severidade do meio corrosivo e o risco de operação.
@@ -3312,7 +3312,7 @@ Efeito de cada uma das variáveis neste cenário:
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=25\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=25\,\mathrm{ppm}$
 \end_inset
 
 (maior que 
@@ -3377,7 +3377,7 @@ H2S
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=60\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=60\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -3437,7 +3437,7 @@ Ft = 1,3
 \end_inset
 
  e 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  maior que 
@@ -3469,14 +3469,14 @@ pH
 :
  também satisfazem os critérios do inibidor catódico e do orgânico,
  porém não são testados já que o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  tem prioridade.
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Vazão}=5.000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{Vazão}=5.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -3580,7 +3580,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−5{,}50;0)$
+\begin_inset Formula $\text{máx}(7-5{,}50;0)$
 \end_inset
 
 
@@ -3615,7 +3615,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02·65)}=e^{1{,}3000}$
+\begin_inset Formula $e^{(0{,}02\cdot 65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -3654,7 +3654,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $60·3{,}669297·1{,}50$
+\begin_inset Formula $60\cdot 3{,}669297\cdot 1{,}50$
 \end_inset
 
 
@@ -3689,7 +3689,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=25>10$
+\begin_inset Formula $H_{2}S=25>10$
 \end_inset
 
 
@@ -3805,7 +3805,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=25>10$
+\begin_inset Formula $H_{2}S=25>10$
 \end_inset
 
 
@@ -3844,7 +3844,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $330{,}2367·2{,}50·1{,}30·2{,}00$
+\begin_inset Formula $330{,}2367\cdot 2{,}50\cdot 1{,}30\cdot 2{,}00$
 \end_inset
 
 
@@ -3879,11 +3879,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=25>10?$
+\begin_inset Formula $H_{2}S=25>10?$
 \end_inset
 
  Sim → Inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 (demais condições não avaliadas)
@@ -3896,7 +3896,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor para 
-\begin_inset Formula $H₂S;η=0{,}93$
+\begin_inset Formula $H_{2}S;\eta =0{,}93$
 \end_inset
 
 
@@ -3962,7 +3962,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·330{,}2367·2{,}50·1{,}30·2{,}00·6{,}00/0{,}93$
+\begin_inset Formula $0{,}1\cdot 330{,}2367\cdot 2{,}50\cdot 1{,}30\cdot 2{,}00\cdot 6{,}00/0{,}93$
 \end_inset
 
 
@@ -4011,14 +4011,14 @@ O caso atual testa o ramo sour da árvore de decisão com um resultado fisicamen
 
 :
  este valor zera o fator de acidez 
-\begin_inset Formula $(7−pH)$
+\begin_inset Formula $(7-pH)$
 \end_inset
 
  e,
  consequentemente,
  a taxa de corrosão,
  mesmo com uma concentração elevada de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .
@@ -4035,8 +4035,12 @@ nolink "false"
 \end_inset
 
 :
- a equação da taxa de corrosão mantém a estrutura do mecanismo por CO₂ e não inclui um termo específico para o
-\begin_inset Formula $H₂S$
+ a equação da taxa de corrosão mantém a estrutura do mecanismo por 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e não inclui um termo específico para o
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -4147,8 +4151,74 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra1-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra1-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 1 (AMOSTRA 1):
+ Sour acentuado
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
-Cenário 2 – 
+Cenário 2 –
 \emph on
 Sweet
 \emph default
@@ -4169,7 +4239,7 @@ sweet
 \emph default
 ) severa,
  em que há concentração significativa de dióxido de carbono (
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ),
@@ -4192,7 +4262,7 @@ Influência dos parâmetros (efeito de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=40\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=40\,\mathrm{ppm}$
 \end_inset
 
  (
@@ -4200,11 +4270,11 @@ Influência dos parâmetros (efeito de cada variável neste cenário):
 \end_inset
 
 ) e 
-\begin_inset Formula $H₂S=5\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=5\,\mathrm{ppm}$
 \end_inset
 
  (
-\begin_inset Formula $≤10\,\mathrm{ppm}$
+\begin_inset Formula $\leq 10\,\mathrm{ppm}$
 \end_inset
 
 ):
@@ -4264,7 +4334,7 @@ nolink "false"
 ),
  mas no software só entra na seleção do inibidor,
  onde perde a prioridade para o critério de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com 
@@ -4275,7 +4345,7 @@ nolink "false"
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Vazão}=8.000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{Vazão}=8.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -4375,7 +4445,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−5{,}20;0)$
+\begin_inset Formula $\text{máx}(7-5{,}20;0)$
 \end_inset
 
 
@@ -4410,7 +4480,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02·75)}=e^{1{,}5000}$
+\begin_inset Formula $e^{(0{,}02\cdot 75)}=e^{1{,}5000}$
 \end_inset
 
 
@@ -4449,7 +4519,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $40·4{,}481689·1{,}80$
+\begin_inset Formula $40\cdot 4{,}481689\cdot 1{,}80$
 \end_inset
 
 
@@ -4484,11 +4554,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=5≤10$
+\begin_inset Formula $H_{2}S=5\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=40>20$
+\begin_inset Formula $CO_{2}=40>20$
 \end_inset
 
 
@@ -4604,11 +4674,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=5≤10$
+\begin_inset Formula $H_{2}S=5\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=40>20$
+\begin_inset Formula $CO_{2}=40>20$
 \end_inset
 
 
@@ -4647,7 +4717,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $322{,}6816·2{,}50·1{,}30·1{,}50$
+\begin_inset Formula $322{,}6816\cdot 2{,}50\cdot 1{,}30\cdot 1{,}50$
 \end_inset
 
 
@@ -4682,11 +4752,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?$
+\begin_inset Formula $H_{2}S>10?$
 \end_inset
 
  Não → 
-\begin_inset Formula $CO₂=40>20$
+\begin_inset Formula $CO_{2}=40>20$
 \end_inset
 
  e 
@@ -4704,7 +4774,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Orgânico;
-\begin_inset Formula $η=0{,}85$
+\begin_inset Formula $\eta =0{,}85$
 \end_inset
 
 
@@ -4770,7 +4840,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02·65)}=e^{1{,}3000}$
+\begin_inset Formula $e^{(0{,}02\cdot 65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -4814,7 +4884,7 @@ Fonte:
 \begin_layout Standard
 A alta salinidade não ativa o ramo do inibidor catódico,
  pois a condição de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com 
@@ -4929,6 +4999,76 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra2-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra2-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 2 (AMOSTRA 2):
+ 
+\emph on
+Sweet
+\emph default
+ severa
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Cenário 3 – Sweet intensa,
  T alta
@@ -4949,7 +5089,7 @@ Corrosão doce que supera em agressividade a do Cenário
 ,
  neste caso,
  a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é superior e a temperatura é maior,
@@ -4966,13 +5106,13 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=120\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=120\,\mathrm{ppm}$
 \end_inset
 
 :
  no limite superior da faixa de referência típica;
  é o maior valor de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  entre os cenários que não são extremos.
@@ -5007,7 +5147,7 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 ;
  mesmo assim a taxa é maior,
  devido à influência do 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e da temperatura.
@@ -5020,14 +5160,14 @@ Papel dos parâmetros (impacto de cada variável neste cenário):
 :
  atenderia ao critério catódico,
  mas o critério orgânico (
-\begin_inset Formula $CO₂>20epH<6$
+\begin_inset Formula $CO_{2}>20epH<6$
 \end_inset
 
 ) é dominante.
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=3\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=3\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -5131,7 +5271,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−5{,}80;0)$
+\begin_inset Formula $\text{máx}(7-5{,}80;0)$
 \end_inset
 
 
@@ -5171,7 +5311,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0{,}02·95)}=e^{1{,}9000}$
+\begin_inset Formula $e^{(0{,}02\cdot 95)}=e^{1{,}9000}$
 \end_inset
 
 
@@ -5210,7 +5350,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $120·6{,}685894·1{,}20$
+\begin_inset Formula $120\cdot 6{,}685894\cdot 1{,}20$
 \end_inset
 
 
@@ -5245,11 +5385,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=3≤10$
+\begin_inset Formula $H_{2}S=3\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=120>20$
+\begin_inset Formula $CO_{2}=120>20$
 \end_inset
 
 
@@ -5365,11 +5505,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=3≤10$
+\begin_inset Formula $H_{2}S=3\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=120>20$
+\begin_inset Formula $CO_{2}=120>20$
 \end_inset
 
 
@@ -5408,7 +5548,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $962{,}7688·2{,}50·1{,}80·1{,}50$
+\begin_inset Formula $962{,}7688\cdot 2{,}50\cdot 1{,}80\cdot 1{,}50$
 \end_inset
 
 
@@ -5443,11 +5583,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?$
+\begin_inset Formula $H_{2}S>10?$
 \end_inset
 
  Não → 
-\begin_inset Formula $CO₂=120>20$
+\begin_inset Formula $CO_{2}=120>20$
 \end_inset
 
  e 
@@ -5466,7 +5606,7 @@ Seleção do inibidor
 \begin_layout Plain Layout
 Inibidor Orgânico;
  
-\begin_inset Formula $η=0{,}85$
+\begin_inset Formula $\eta =0{,}85$
 \end_inset
 
 
@@ -5532,7 +5672,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·962{,}7688·2{,}50·1{,}80·1{,}50·5{,}00/0{,}85$
+\begin_inset Formula $0{,}1\cdot 962{,}7688\cdot 2{,}50\cdot 1{,}80\cdot 1{,}50\cdot 5{,}00/0{,}85$
 \end_inset
 
 
@@ -5586,7 +5726,7 @@ O cenário verifica o comportamento do modelo sob alta severidade térmica e qu�
 ) dentre todas aquelas não extremas.
  Essa resposta é condizente com o que se espera,
  pois em ambientes com temperatura mais elevada e concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  maior,
@@ -5690,6 +5830,77 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra3-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra3-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 3 (AMOSTRA 3):
+ 
+\emph on
+Sweet
+\emph default
+ intensa,
+ T alta
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-3"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Cenário 4 – Leve,
  baixo risco
@@ -5705,11 +5916,11 @@ name "subsec:cenario-4-leve-baixo-risco"
 \begin_layout Standard
 O cenário 4 representa um ambiente de baixa agressividade,
  onde observamos níveis baixos de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -5727,11 +5938,11 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=5\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=5\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S=2\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=2\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -5770,7 +5981,7 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Salinidade}=5.000\,\mathrm{ppm}(≤15.000\,\mathrm{ppm})$
+\begin_inset Formula $\text{Salinidade}=5.000\,\mathrm{ppm}(\leq 15.000\,\mathrm{ppm})$
 \end_inset
 
 :
@@ -5779,7 +5990,7 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Vazão}=1.000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{Vazão}=1.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -5879,7 +6090,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−6{,}80;0)$
+\begin_inset Formula $\text{máx}(7-6{,}80;0)$
 \end_inset
 
 
@@ -5915,7 +6126,7 @@ Termo de temperatura
 
 \begin_layout Plain Layout
 0
-\begin_inset Formula $e^{(0{,}02·35)}=e^{0{,}7000}$
+\begin_inset Formula $e^{(0{,}02\cdot 35)}=e^{0{,}7000}$
 \end_inset
 
 
@@ -5964,7 +6175,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $5·2{,}013753·0{,}20$
+\begin_inset Formula $5\cdot 2{,}013753\cdot 0{,}20$
 \end_inset
 
 
@@ -5999,11 +6210,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=2≤10$
+\begin_inset Formula $H_{2}S=2\leq 10$
 \end_inset
 
  e
-\begin_inset Formula $CO₂=5≤20$
+\begin_inset Formula $CO_{2}=5\leq 20$
 \end_inset
 
 
@@ -6119,11 +6330,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=2≤10$
+\begin_inset Formula $H_{2}S=2\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=5≤20$
+\begin_inset Formula $CO_{2}=5\leq 20$
 \end_inset
 
 
@@ -6162,7 +6373,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2{,}0138·1{,}00·1{,}00·1{,}00$
+\begin_inset Formula $2{,}0138\cdot 1{,}00\cdot 1{,}00\cdot 1{,}00$
 \end_inset
 
 
@@ -6197,11 +6408,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?$
+\begin_inset Formula $H_{2}S>10?$
 \end_inset
 
  Não → 
-\begin_inset Formula $CO₂>20$
+\begin_inset Formula $CO_{2}>20$
 \end_inset
 
  e 
@@ -6223,7 +6434,7 @@ Não → Inibidor Geral (padrão)
 \begin_layout Plain Layout
 Inibidor Geral;
  
-\begin_inset Formula $η=0{,}70$
+\begin_inset Formula $\eta =0{,}70$
 \end_inset
 
 
@@ -6289,7 +6500,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·2{,}0138·1{,}00·1{,}00·1{,}00·2{,}00/0{,}70$
+\begin_inset Formula $0{,}1\cdot 2{,}0138\cdot 1{,}00\cdot 1{,}00\cdot 1{,}00\cdot 2{,}00/0{,}70$
 \end_inset
 
 
@@ -6445,6 +6656,73 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra4-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra4-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 4 (AMOSTRA 4):
+ Leve,
+ baixo risco
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-4"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Cenário 5 – Leve,
  catódico (baixa)
@@ -6462,11 +6740,11 @@ Neste caso,
  a corrosão continua branda e dominada por mecanismos de reação catódica:
  o pH está próximo da neutralidade,
  há pouca quantidade de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -6513,11 +6791,11 @@ Impacto dos parâmetros (efeito de cada elemento nesse contexto):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂=8\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=8\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S=1\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=1\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -6543,7 +6821,7 @@ Impacto dos parâmetros (efeito de cada elemento nesse contexto):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Vazão}=3.000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{Vazão}=3.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -6642,7 +6920,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−6{,}90;0)$
+\begin_inset Formula $\text{máx}(7-6{,}90;0)$
 \end_inset
 
 
@@ -6682,7 +6960,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0{,}02·55)}=e^{1{,}1000}$
+\begin_inset Formula $e^{(0{,}02\cdot 55)}=e^{1{,}1000}$
 \end_inset
 
 
@@ -6721,7 +6999,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $8·3{,}004166·0{,}10$
+\begin_inset Formula $8\cdot 3{,}004166\cdot 0{,}10$
 \end_inset
 
 
@@ -6756,11 +7034,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=1≤10$
+\begin_inset Formula $H_{2}S=1\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=8≤20$
+\begin_inset Formula $CO_{2}=8\leq 20$
 \end_inset
 
 
@@ -6876,11 +7154,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=1≤10$
+\begin_inset Formula $H_{2}S=1\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=8≤20$
+\begin_inset Formula $CO_{2}=8\leq 20$
 \end_inset
 
 
@@ -6919,7 +7197,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2{,}4033·1{,}00·1{,}30·1{,}00$
+\begin_inset Formula $2{,}4033\cdot 1{,}00\cdot 1{,}30\cdot 1{,}00$
 \end_inset
 
 
@@ -6954,11 +7232,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?\text{Não}$
+\begin_inset Formula $H_{2}S>10?\text{Não}$
 \end_inset
 
  → 
-\begin_inset Formula $CO₂>20$
+\begin_inset Formula $CO_{2}>20$
 \end_inset
 
  e 
@@ -6980,7 +7258,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $η=0{,}80$
+\begin_inset Formula $\eta =0{,}80$
 \end_inset
 
 
@@ -7046,7 +7324,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·2{,}4033·1{,}00·1{,}30·1{,}00·4{,}00/0{,}80$
+\begin_inset Formula $0{,}1\cdot 2{,}4033\cdot 1{,}00\cdot 1{,}30\cdot 1{,}00\cdot 4{,}00/0{,}80$
 \end_inset
 
 
@@ -7208,6 +7486,73 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra5-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra5-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 5 (AMOSTRA 5):
+ Leve,
+ catódico (baixa)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-5"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Cenário 6 – Leve,
  catódico (média)
@@ -7230,11 +7575,11 @@ A corrosão permanece suave,
 
  é pouco ácido,
  possui pouca presença de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -7268,7 +7613,7 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=10\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=10\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -7305,11 +7650,11 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂≤20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}\leq 20\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -7321,7 +7666,7 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Vazão}=2.500\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{Vazão}=2.500\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -7420,7 +7765,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−6{,}50;0)$
+\begin_inset Formula $\text{máx}(7-6{,}50;0)$
 \end_inset
 
 
@@ -7455,7 +7800,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02·45)}=e^{0{,}9000}$
+\begin_inset Formula $e^{(0{,}02\cdot 45)}=e^{0{,}9000}$
 \end_inset
 
 
@@ -7494,7 +7839,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10·2{,}459603·0{,}50$
+\begin_inset Formula $10\cdot 2{,}459603\cdot 0{,}50$
 \end_inset
 
 
@@ -7529,7 +7874,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=2≤10eCO₂=10≤20$
+\begin_inset Formula $H_{2}S=2\leq 10eCO_{2}=10\leq 20$
 \end_inset
 
 
@@ -7645,11 +7990,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=2≤10$
+\begin_inset Formula $H_{2}S=2\leq 10$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂=10≤20$
+\begin_inset Formula $CO_{2}=10\leq 20$
 \end_inset
 
 
@@ -7688,7 +8033,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $12{,}2980·1{,}50·1{,}30·1{,}00$
+\begin_inset Formula $12{,}2980\cdot 1{,}50\cdot 1{,}30\cdot 1{,}00$
 \end_inset
 
 
@@ -7723,11 +8068,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10?$
+\begin_inset Formula $H_{2}S>10?$
 \end_inset
 
  Não → 
-\begin_inset Formula $CO₂>20$
+\begin_inset Formula $CO_{2}>20$
 \end_inset
 
  e 
@@ -7748,7 +8093,7 @@ Sim → Inibidor Catódico
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $η=0{,}80$
+\begin_inset Formula $\eta =0{,}80$
 \end_inset
 
 
@@ -7814,7 +8159,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·12{,}2980·1{,}50·1{,}30·1{,}00·3{,}50/0{,}80$
+\begin_inset Formula $0{,}1\cdot 12{,}2980\cdot 1{,}50\cdot 1{,}30\cdot 1{,}00\cdot 3{,}50/0{,}80$
 \end_inset
 
 
@@ -7980,6 +8325,73 @@ Fonte:
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra6-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra6-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 6 (AMOSTRA 6):
+ Leve,
+ catódico (média)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-6"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Cenário 7 – Extremo combinado
 \begin_inset CommandInset label
@@ -7995,12 +8407,12 @@ name "subsec:cenario-7-extremo-combinado"
 Neste cenário foi realizado o teste de estresse,
  onde o processo de corrosão é decorrente de uma agressividade extrema,
  caracterizada por alto teor de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  alto teor de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
@@ -8024,12 +8436,12 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S=40\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=40\,\mathrm{ppm}$
 \end_inset
 
 ,
  
-\begin_inset Formula $CO₂=90\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=90\,\mathrm{ppm}$
 \end_inset
 
  com 
@@ -8043,11 +8455,11 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 :
  as três condições de escolha são válidas simultaneamente;
  o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  é dominante e determina o Inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .
@@ -8087,7 +8499,7 @@ Impacto dos parâmetros (efeito de cada variável neste caso):
 \end_inset
 
  e 
-\begin_inset Formula $\text{vazão}=9.000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{vazão}=9.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 :
@@ -8200,7 +8612,7 @@ Fator de acidez
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\text{máx}(7−4{,}80;0)$
+\begin_inset Formula $\text{máx}(7-4{,}80;0)$
 \end_inset
 
 
@@ -8235,7 +8647,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02·110)}=e^{2{,}2000}$
+\begin_inset Formula $e^{(0{,}02\cdot 110)}=e^{2{,}2000}$
 \end_inset
 
 
@@ -8274,7 +8686,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $90·9{,}025013·2{,}20$
+\begin_inset Formula $90\cdot 9{,}025013\cdot 2{,}20$
 \end_inset
 
 
@@ -8309,7 +8721,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=40>10$
+\begin_inset Formula $H_{2}S=40>10$
 \end_inset
 
 
@@ -8425,7 +8837,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=40>10$
+\begin_inset Formula $H_{2}S=40>10$
 \end_inset
 
 
@@ -8464,7 +8876,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.786{,}9527·2{,}50·1{,}80·2{,}00$
+\begin_inset Formula $1.786{,}9527\cdot 2{,}50\cdot 1{,}80\cdot 2{,}00$
 \end_inset
 
 
@@ -8499,11 +8911,11 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S=40>10?$
+\begin_inset Formula $H_{2}S=40>10?$
 \end_inset
 
  Sim → Inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  (demais condições não avaliadas)
@@ -8515,8 +8927,12 @@ Seleção do inibidor
 \begin_inset Text
 
 \begin_layout Plain Layout
-Inibidor para H₂S;
-\begin_inset Formula $η=0{,}93$
+Inibidor para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+;
+\begin_inset Formula $\eta =0{,}93$
 \end_inset
 
 
@@ -8582,7 +8998,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1·1.786{,}9527·2{,}50·1{,}80·2{,}00·10{,}00/0{,}93$
+\begin_inset Formula $0{,}1\cdot 1.786{,}9527\cdot 2{,}50\cdot 1{,}80\cdot 2{,}00\cdot 10{,}00/0{,}93$
 \end_inset
 
 
@@ -8628,7 +9044,7 @@ Constitui o teste de estresse da bateria.
  Por um lado,
  mostra que mesmo com todos os dados verdadeiros,
  o esquema de prioridade (
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  primeiro) é seguido,
@@ -8730,6 +9146,72 @@ name "fig:8.8"
 \begin_layout Plain Layout
 \align center
 
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra7-graficos-a.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/teste-amostra7-graficos-b.png
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Aba Gráficos do software para o Cenário 7 (AMOSTRA 7):
+ Extremo combinado
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:graficos-cenario-7"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
 \size small
 Fonte:
  Autoria própria (2026).
@@ -9338,7 +9820,7 @@ Diferença (%)
 
 \size footnotesize
 Inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -9738,7 +10220,7 @@ Inibidor Catódico
 
 \size footnotesize
 Inibidor para
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -9862,7 +10344,7 @@ name "sec:comparacao-com-a-literatura"
 Além da verificação numérica,
  verifica-se se o comportamento do modelo é coerente com as tendências descritas na literatura:
  a taxa de corrosão aumenta com a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e com a temperatura e diminui com o aumento do 
@@ -9875,7 +10357,7 @@ Além da verificação numérica,
  FONTANA,
  1986);
  ambientes com 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  necessitam de classe específica de inibidor (ISO 15156);
@@ -9886,12 +10368,12 @@ Além da verificação numérica,
 
 \begin_layout Itemize
 Influência do 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e da temperatura:
  do Cenário 2 (
-\begin_inset Formula $CO₂=40\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=40\,\mathrm{ppm}$
 \end_inset
 
 ;
@@ -9900,7 +10382,7 @@ Influência do
 \end_inset
 
 ) para o Cenário 3 (
-\begin_inset Formula $CO₂=120\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=120\,\mathrm{ppm}$
 \end_inset
 
 ;
@@ -9977,7 +10459,7 @@ Influência do
 Influência da severidade:
  os Cenários 5 e 6 usam o mesmo inibidor (Catódico,
  
-\begin_inset Formula $η=0{,}80$
+\begin_inset Formula $\eta =0{,}80$
 \end_inset
 
 );
@@ -9996,7 +10478,7 @@ Influência da severidade:
 
 \begin_layout Itemize
 Prioridade do 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 :
@@ -10010,7 +10492,7 @@ Prioridade do
 
 ,
  o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  define a classe do inibidor mesmo quando os critérios orgânico e catódico também são satisfeitos,
@@ -10107,12 +10589,12 @@ Os dados obtidos demonstram que,
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  sem termo próprio na taxa de corrosão:
  o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  apenas afeta o resultado através do 
@@ -10123,7 +10605,7 @@ Os dados obtidos demonstram que,
  Quando o pH é maior que ou igual a 7,
  a taxa de corrosão base é nula e a dose também,
  mesmo quando o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  está elevado (como no caso do cenário descartado,
@@ -10169,12 +10651,12 @@ Saltos por faixas:
 
 ;
  
-\begin_inset Formula $CO₂=20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=20\,\mathrm{ppm}$
 \end_inset
 
 ;
  
-\begin_inset Formula $H₂S=10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=10\,\mathrm{ppm}$
 \end_inset
 
 ),
@@ -10236,7 +10718,7 @@ nolink "false"
 
 ,
  tais como a calibração do modelo e a inclusão de um termo de corrosão por 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .

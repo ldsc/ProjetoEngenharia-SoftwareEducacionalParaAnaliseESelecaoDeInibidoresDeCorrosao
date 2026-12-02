@@ -337,7 +337,7 @@ A validação dos parâmetros do fluido é realizada pela própria classe que ar
  Já no cálculo da dosagem,
  a eficiência do inibidor é também verificada,
  caso 
-\begin_inset Formula $η≤0$
+\begin_inset Formula $\eta \leq 0$
 \end_inset
 
 ,
@@ -373,11 +373,11 @@ O software educacional permite que o usuário faça uma simulação de ensaios c
 
 ,
  concentrações de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,

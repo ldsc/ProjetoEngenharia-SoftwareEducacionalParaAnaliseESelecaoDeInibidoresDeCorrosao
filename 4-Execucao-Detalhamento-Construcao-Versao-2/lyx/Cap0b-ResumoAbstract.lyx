@@ -132,9 +132,11 @@
 \begin_body
 
 \begin_layout Standard
+\noindent
+\align left
 
 \emph on
-Software educacional para análise e seleção de inibidores de corrosão
+SOFTWARE EDUCACIONAL PARA ANÁLISE E SELEÇÃO DE INIBIDORES DE CORROSÃO
 \begin_inset Separator latexpar
 \end_inset
 
@@ -217,10 +219,6 @@ Este trabalho objetiva,
 
 \end_inset
 
-
-\change_deleted 1771135964 1796064586
- 
-\change_unchanged
 
 \end_layout
 
@@ -311,12 +309,14 @@ Corrosão.
 \end_layout
 
 \begin_layout Standard
+\noindent
+\align left
 
 \emph on
 \lang english
-Educational software for corrosion analysis and corrosion inhibitor selection
+EDUCATIONAL SOFTWARE FOR ANALYSIS AND SELECTION OF CORROSION INHIBITORS
 \lang brazilian
-.
+
 \begin_inset Separator latexpar
 \end_inset
 

@@ -448,8 +448,16 @@ nolink "false"
  sem interromper a execução.
  Além disso,
  o comportamento do modelo foi consistente com as tendências da literatura:
- a taxa de corrosão cresce com o CO₂ e com a temperatura e diminui com o aumento do pH,
- o H₂S determina a classe específica de inibidor,
+ a taxa de corrosão cresce com o 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e com a temperatura e diminui com o aumento do pH,
+ o 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ determina a classe específica de inibidor,
  e a dose aumenta com a severidade e com a vazão.
  É importante diferenciar o alcance dessa validação:
  a concordância com o cálculo manual comprova que o código implementa corretamente as equações propostas,
@@ -492,10 +500,18 @@ nolink "false"
 
 ,
  que reúne o manual do usuário,
- cinco exercícios propostos para sala de aula (efeito do CO₂,
+ cinco exercícios propostos para sala de aula (efeito do 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+,
  do pH,
  da temperatura,
- da presença de H₂S e da vazão),
+ da presença de 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ e da vazão),
  a aba de material de apoio com o resumo das fórmulas e as instruções de compilação e extensão do código,
  que é distribuído como software livre sob a licença MIT.
  É importante notar,
@@ -549,7 +565,7 @@ A taxa de corrosão é relativa (adimensional) e a constante
 
 \begin_layout Itemize
 O 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  não tem uma variável específica na equação da taxa de corrosão,
@@ -655,12 +671,12 @@ Diferentemente das disciplinas teóricas do curso,
 \begin_layout Standard
 O projeto também exigiu a integração de duas áreas distintas.
  Os fenômenos físico-químicos estudados na disciplina de corrosão (o efeito do 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  do 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -799,8 +815,16 @@ O produto final reúne o software,
  e este documento,
  que funciona como manual técnico-científico e inclui o manual do usuário.
  O programa recebe sete parâmetros do fluido (pH,
- CO₂,
- H₂S,
+ 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+,
  salinidade,
  temperatura,
  pressão e vazão),
@@ -896,7 +920,7 @@ Adoção do modelo completo de De Waard e Milliams:
 \series default
  substituir a expressão didática simplificada da taxa de corrosão base pela equação clássica de De Waard e Milliams,
  relacionando o logaritmo da taxa de corrosão ao inverso da temperatura absoluta e à pressão parcial de 
-\begin_inset Formula $\text{CO}_{2}$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  
@@ -918,15 +942,15 @@ Cálculo físico da pressão parcial e solubilidade de gases:
 
 \series default
  substituir a entrada direta de 
-\begin_inset Formula $\text{CO}_{2}$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  em ppm (e a multiplicação direta 
-\begin_inset Formula $\text{CO}_{2}\times\text{pressão}$
+\begin_inset Formula $CO_{2}\times\text{pressão}$
 \end_inset
 
 ) pelo cálculo rigoroso da pressão parcial a partir da fração molar na fase gasosa (
-\begin_inset Formula $P_{\text{CO}_{2}}=y_{\text{CO}_{2}}\cdot P$
+\begin_inset Formula $P_{CO_{2}}=y_{CO_{2}}\cdot P$
 \end_inset
 
 ) e da concentração dissolvida via Lei de Henry,
@@ -938,23 +962,23 @@ Cálculo físico da pressão parcial e solubilidade de gases:
 \series bold
 \lang portuguese
 Inclusão de efeito quantitativo do 
-\begin_inset Formula $\text{H}_{2}\text{S}$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  e formação de filmes protetores:
 
 \series default
  incorporar um termo cinético específico para a atuação do 
-\begin_inset Formula $\text{H}_{2}\text{S}$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  na taxa de corrosão,
  além de modelar a formação e a estabilidade de camadas protetoras de carbonato de ferro (
-\begin_inset Formula $\text{FeCO}_{3}$
+\begin_inset Formula $FeCO_{3}$
 \end_inset
 
 ) e sulfeto de ferro (
-\begin_inset Formula $\text{FeS}$
+\begin_inset Formula $FeS$
 \end_inset
 
 ) em temperaturas elevadas.
@@ -1064,12 +1088,12 @@ Novas classes de inibidores e sinergia (combinações):
  renováveis e biodegradáveis (aminoácidos,
  biopolímeros e extratos vegetais),
  além de permitir a recomendação combinada de inibidores quando coexistirem múltiplos mecanismos agressivos (como 
-\begin_inset Formula $\text{CO}_{2}$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $\text{H}_{2}\text{S}$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  e alta salinidade simultaneamente).
@@ -1226,11 +1250,11 @@ Parametrização externa das regras de negócio:
 \series default
  centralizar os limiares de decisão (como os limites de severidade 10 e 50,
  os cortes de 
-\begin_inset Formula $\text{H}_{2}\text{S}$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  e 
-\begin_inset Formula $\text{CO}_{2}$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e as constantes empíricas) em um arquivo de configuração ou aba administrativa,
@@ -1289,7 +1313,7 @@ Comparação simultânea de múltiplos cenários e análise de sensibilidade:
 \series default
  permitir sobrepor curvas de diferentes cenários no mesmo gráfico e gerar curvas paramétricas automáticas,
  mostrando a variação da taxa de corrosão e da dosagem em função da temperatura ou do 
-\begin_inset Formula $\text{pH}$
+\begin_inset Formula $pH$
 \end_inset
 
 .

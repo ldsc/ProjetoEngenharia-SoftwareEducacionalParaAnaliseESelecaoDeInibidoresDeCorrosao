@@ -818,12 +818,12 @@ Fluido
 
 ,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -852,12 +852,12 @@ Validar( )
 
 ,
  sem 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -952,7 +952,7 @@ name "tab:7.2"
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="2.7cm">
-<column alignment="center" valignment="top" width="3.0cm">
+<column alignment="center" valignment="top" width="3cm">
 <column alignment="center" valignment="top" width="4.4cm">
 <column alignment="center" valignment="top" width="4.5cm">
 <row>
@@ -1321,6 +1321,24 @@ justifique o uso de exceçoes como sendo uma opção didática,
 
 \change_unchanged
 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}"
 inline false
@@ -1496,7 +1514,7 @@ Importante ressaltar o comportamento frente aos valores limites.
  a taxa de corrosão base também é nula.
  Uma temperatura negativa,
  como 
-\begin_inset Formula $−10\,^{\circ}\mathrm{C}$
+\begin_inset Formula $-10\,^{\circ}\mathrm{C}$
 \end_inset
 
 ,
@@ -1512,7 +1530,7 @@ Importante ressaltar o comportamento frente aos valores limites.
 \end_inset
 
  ou uma concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  negativa geram uma exceção do tipo 
@@ -1542,7 +1560,7 @@ Adicionalmente,
  a classe fornece três valores resultantes.
  O fator de temperatura,
  obtido como 
-\begin_inset Formula $e^{(0{,}02·T)}$
+\begin_inset Formula $e^{(0{,}02\cdot T)}$
 \end_inset
 
 ,
@@ -1559,7 +1577,7 @@ nolink "false"
 
 .
  O fator de acidez é obtido como o valor máximo entre zero e 
-\begin_inset Formula $(7−pH)$
+\begin_inset Formula $(7-pH)$
 \end_inset
 
 ,
@@ -1588,7 +1606,7 @@ PressaoParcialCO2( )
  
 \family default
 resulta no produto entre a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e a pressão do sistema,
@@ -1627,7 +1645,7 @@ verifique se esta lá em trabalhos futuros
 
  deverá validar antes de mudar.
  O segundo é que o produto 
-\begin_inset Formula $CO₂×pressão$
+\begin_inset Formula $CO_{2}\times pressão$
 \end_inset
 
 não tem significado físico direto como pressão parcial,
@@ -1706,6 +1724,24 @@ tuple "list"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}"
 inline false
@@ -1852,7 +1888,7 @@ nolink "false"
 
 ,
  onde o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  é considerado prioritariamente na ordem de verificação.
@@ -2041,7 +2077,7 @@ Tipo de corrosão
 \begin_layout Plain Layout
 
 \family typewriter
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  > 10
@@ -2050,7 +2086,7 @@ Tipo de corrosão
 \begin_layout Plain Layout
 
 \family typewriter
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  > 20
@@ -2168,7 +2204,7 @@ Fator térmico
 \end_layout
 
 \begin_layout Plain Layout
-\begin_inset Formula $40≤T≤80$
+\begin_inset Formula $40\leq T\leq80$
 \end_inset
 
 
@@ -2295,7 +2331,7 @@ amostra do software?
  H2S 25 ppm;
  temperatura 65 °C).
  A taxa base é 
-\begin_inset Formula $60×e^{(0{,}02×65)}×(7−5{,}5)=60×3{,}6693×1{,}5≈330{,}24$
+\begin_inset Formula $60\times e^{(0{,}02\times65)}\times(7-5{,}5)=60\times3{,}6693\times1{,}5\approx330{,}24$
 \end_inset
 
 .
@@ -2325,7 +2361,7 @@ amostra do software?
 e uma vez que o H2S excede 10 ppm,
  então o tipo é Sour e Fc = 2,0.
  A taxa final será de 
-\begin_inset Formula $330{,}24×2{,}5×1{,}3×2{,}0≈2.146{,}54$
+\begin_inset Formula $330{,}24\times2{,}5\times1{,}3\times2{,}0\approx2.146{,}54$
 \end_inset
 
 .
@@ -2435,7 +2471,8 @@ name "sec:ciclo-3-inibidores-e-selecao"
 
 \begin_layout Standard
 No terceiro ciclo foi implementada a hierarquia de inibidores,
- que é onde a orientação a objetos aparece mais claramente no projeto. A classe 
+ que é onde a orientação a objetos aparece mais claramente no projeto.
+ A classe 
 \emph on
 Inibidor
 \emph default
@@ -2542,7 +2579,7 @@ name "tab:7.4"
 <features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1.4cm">
 <column alignment="left" valignment="top" width="2.9cm">
-<column alignment="left" valignment="top" width="1.0cm">
+<column alignment="left" valignment="top" width="1cm">
 <column alignment="left" valignment="top" width="4.1cm">
 <column alignment="left" valignment="top" width="4.6cm">
 <row>
@@ -2847,6 +2884,24 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}"
 inline false
@@ -3002,6 +3057,24 @@ tuple "list"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}"
 inline false
@@ -3080,7 +3153,8 @@ Deve-se fazer uma consideração de
 design
 \emph default
 :
- os limites de cada parâmetro de seleção ocorrem duas vezes no programa, nos métodos 
+ os limites de cada parâmetro de seleção ocorrem duas vezes no programa,
+ nos métodos 
 \emph on
 EhAplicavel( ) 
 \emph default
@@ -3206,6 +3280,24 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}"
 inline false
@@ -3311,7 +3403,7 @@ Considerando ainda o caso da Amostra
 
 ,
  a vazão de 
-\begin_inset Formula $5.000\,\mathrm{m³/dia}$
+\begin_inset Formula $5.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
  resulta em
@@ -3320,17 +3412,17 @@ Considerando ainda o caso da Amostra
 
 ,
  e o inibidor escolhido é o de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  sendo 
-\begin_inset Formula $η=0{,}93$
+\begin_inset Formula $\eta=0{,}93$
 \end_inset
 
 .
  A dose será então
-\begin_inset Formula $\text{Dose}=(0{,}1×330{,}24×2{,}5×1{,}3×2{,}0×6{,}0)/0{,}93≈1.384{,}86\,\mathrm{ppm}$
+\begin_inset Formula $\text{Dose}=(0{,}1\times330{,}24\times2{,}5\times1{,}3\times2{,}0\times6{,}0)/0{,}93\approx1.384{,}86\,\mathrm{ppm}$
 \end_inset
 
 ,
@@ -3641,10 +3733,10 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/cap6-fluxo-dados-interface.png
-
 	width 75text%
 	height 50theight%
 	keepAspectRatio
+
 \end_inset
 
 
@@ -3962,6 +4054,24 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+
 \begin_inset listings
 lstparams "style={C++},breaklines=true,caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}"
 inline false
@@ -4088,9 +4198,49 @@ GraficoResultados
  e também oferece um controle completo sobre o visual.
  O painel está dividido em seis seções:
  o perfil do fluido simulado,
- as barras de fatores de correção Fs,
- FT,
- Fc e Fq (conforme o RF09),
+ as barras de fatores de correção 
+\change_deleted 1771135964 1796232290
+Fs
+\change_inserted 1771135964 1796232290
+
+\begin_inset Formula $F_{s}$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796232315
+FT
+\change_inserted 1771135964 1796232315
+
+\begin_inset Formula $F_{T}$
+\end_inset
+
+
+\change_unchanged
+,
+ 
+\change_deleted 1771135964 1796232324
+Fc
+\change_inserted 1771135964 1796232324
+
+\begin_inset Formula $F_{c}$
+\end_inset
+
+
+\change_unchanged
+ e 
+\change_deleted 1771135964 1796232343
+Fq
+\change_inserted 1771135964 1796232343
+
+\begin_inset Formula $F_{q}$
+\end_inset
+
+
+\change_unchanged
+ (conforme o RF09),
  a evolução da taxa de corrosão em cada fator aplicado,
  a comparação entre a taxa base e a taxa final (coloridas por severidade),
  um medidor circular com a eficiência do inibidor escolhido e um cartão com a dose recomendada.
@@ -4455,7 +4605,7 @@ Classe
 CalculadoraDosagem
 \emph default
  com exceção para 
-\begin_inset Formula $η≤0$
+\begin_inset Formula $\eta\leq0$
 \end_inset
 
 

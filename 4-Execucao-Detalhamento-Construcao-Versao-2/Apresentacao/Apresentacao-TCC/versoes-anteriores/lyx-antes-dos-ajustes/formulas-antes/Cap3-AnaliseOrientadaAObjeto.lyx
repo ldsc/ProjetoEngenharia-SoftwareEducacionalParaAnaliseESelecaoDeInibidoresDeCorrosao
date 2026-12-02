@@ -1,0 +1,5121 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+% para usar abnt tem de instalar os arquivos: dnf install texlive-abnt2
+% verificar onde os mesmos estão: rpm -ql texlive-abntex2
+% reconfigurar o latex e o lyx (lyx->ferramentas->reconfigurar). E ativar linhas abaixo.
+% na aba de configuração do lyx, mude a classe de documento para abnt.
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+
+%Fonte: https://github.com/abntex/abntex2/wiki/HowToFormatarCodigoFonte
+\usepackage{listings}
+%\renewcommand{\lstlistingname}{Listagem}
+% Altera o nome padrão do rótulo usado no comando \autoref{}
+\renewcommand{\lstlistingname}{Código}
+% Altera o rótulo a ser usando no elemento pré-textual "Lista de código"
+%\renewcommand{\lstlistlistingname}{Lista de códigos}
+\end_preamble
+\use_default_options false
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package auto
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement p
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes true
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\author 1771135964 "Arthur Versiani"
+\author 2029516212 "Andr'e Duarte Bueno"
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lhead{
+\backslash
+thechapter
+\backslash
+space - Análise Orientada a Objeto}  
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+AOO
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+AOO
+\end_layout
+
+\end_inset
+
+ – Análise Orientada a Objeto
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Analise-Orientada-a-Objeto"
+
+\end_inset
+
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Análise orientada a objeto
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:AOO"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Um paradigma de programação é uma forma lógica de como pensar um software,
+ como modelar o mesmo.
+ No paradigma da orientação a objeto a construção do software é baseada na AOO - Análise Orientada a Objetos a mesma visa a construção de objetos que se relacionam.
+ Em engenharia tenta-se fazer uma ponte conceitual entre objetos do mundo real e objetos na memória do computador.
+ A AOO utiliza regras para identificar os objetos de interesse,
+ as relações entre os pacotes(conjunto de objetos fortemente inter-relacionados),
+ as classes(o projeto de como o objeto será construído,
+ incluindo seus atributos e métodos/funções),
+ as relações e as dependências entre as classes,
+ incluindo agregações,
+ heranças,
+ e associações e .
+ O modelo de análise deve ser conciso e mostrar o que deve ser feito,
+ sem se preocupar com a forma como será implementado.
+ O resultado é um conjunto de diagramas que identificam os objetos que irão compor o software e seus relacionamentos.
+ Importante notar que o modelo final poderá ser implementador em diferentes linguagens de programação que dão suporte a orientação a objetos.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+como é da área de geologia deixei mais claro o que se faz neste capítulo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagramas de classes
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Diagramas-de-classes"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:classes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ ilustra o diagrama de classes,
+ o qual representa a estrutura estática do software educacional criado.
+ Cabe destacar que,
+ por convenção de programação,
+ os identificadores utilizados no código-fonte (nomes de classes,
+ atributos,
+ métodos e variáveis) não possuem acentos nem espaços.
+ Por esse motivo,
+ ao longo deste capítulo,
+ aparecem nomes como 
+\emph on
+GraficoResultados
+\emph default
+ e 
+\emph on
+SimuladorCorrosao
+\emph default
+,
+ escritos sem acentuação e com as palavras unidas,
+ cada uma iniciada por letra maiúscula.
+ Para diferenciá-los do texto corrido,
+ os termos que pertencem ao programa são apresentados em fonte monoespaçada.
+ Este diagrama mostra as classes,
+ os seus atributos,
+ os seus métodos e os seus relacionamentos.
+ A classe 
+\emph on
+MainWindow
+\emph default
+ é o elemento mais importante da interface gráfica,
+ pois permite que o usuário interaja com o sistema.
+ O usuário pode passar parâmetros de entrada,
+ executar as simulações e ver os resultados.
+ A classe 
+\emph on
+SimuladorCorrosao
+\emph default
+ é responsável por gerenciar o processo de simulação,
+ seja com os dados pré-sugeridos,
+ seja com o cenário definido no sistema.
+\end_layout
+
+\begin_layout Standard
+A classe 
+\emph on
+Fluido
+\emph default
+ representa as condições físico-químicas e operacionais do cenário analisado.
+ Ela guarda parâmetros como o 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ as concentrações de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ a salinidade,
+ a temperatura,
+ a pressão e a vazão.
+ Estes dados são usados depois pela classe
+\emph on
+ AnaliseCorrosao
+\emph default
+.
+ Ela é responsável por calcular a taxa de corrosão,
+ determinar o seu tipo,
+ a sua gravidade e obter os fatores de correção que o modelo usa.
+\end_layout
+
+\begin_layout Standard
+A classe
+\emph on
+ SeletorInibidor
+\emph default
+ é responsável por escolher o inibidor mais adequado para usar de acordo com as necessidades do cenário definido.
+ Para isso,
+ usa-se a classe abstrata Inibidor.
+ Ela estabelece atributos e comportamentos comuns às classes concretas 
+\emph on
+InibidorOrganico,
+ InibidorH2S,
+ InibidorCatodico
+\emph default
+ e
+\emph on
+ InibidorGeral.
+
+\emph default
+ Estas subclasses são responsáveis por implementar os métodos específicos de identificação do tipo e avaliação da aplicabilidade do inibidor.
+ Isso mostra o uso de herança e polimorfismo.
+\end_layout
+
+\begin_layout Standard
+A classe CalculadoraDosagem,
+ é responsável por estimar a dosagem com base nas propriedades do fluido,
+ nos resultados da análise de corrosão e na eficiência do inibidor escolhido.
+ Por fim,
+ a classe 
+\emph on
+GraficoResultados
+\emph default
+ é responsável por uma apresentação gráfica dos dados.
+ Ela oferece métodos para gerar gráficos comparativos.
+ Assim,
+ toda a estrutura que sugerimos ajuda a separar as responsabilidades de cada classe.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+Tarefas:
+ precisa imprimir uma cópia e verificar a qualidade das imagens;
+ provavel que precise melhorar a resolução.
+ Ok testarei amanhã imprimindo.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de classes do sistema
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_classes.png
+	lyxscale 50
+	width 100text%
+	height 80theight%
+	scaleBeforeRotation
+	rotateAngle 360
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+width 100text%
+	height 80theight%\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de classes do sistema, ampliado (parte 1 de 4: MainWindow e GraficoResultados)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes-p1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_classes_parte1.png
+	lyxscale 50
+	width 14cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ recorte ampliado da Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:classes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de classes do sistema, ampliado (parte 2 de 4: SimuladorCorrosao, CalculadoraDosagem e SeletorInibidor)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes-p2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_classes_parte2.png
+	lyxscale 50
+	width 14cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ recorte ampliado da Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:classes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de classes do sistema, ampliado (parte 3 de 4: AnaliseCorrosao e Fluido)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes-p3"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_classes_parte3.png
+	lyxscale 50
+	width 16cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ recorte ampliado da Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:classes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de classes do sistema, ampliado (parte 4 de 4: hierarquia de inibidores)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:classes-p4"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/diagrama_classes_parte4.png
+	lyxscale 50
+	width 16cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026),
+ recorte ampliado da Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:classes"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Tabela
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+É importante destacar que nomes de variáveis,
+ funções e identificadores de programas não utilizam acentos nem espaços.
+ Por isso,
+ ao longo do texto e do código,
+ aparecem nomes como 
+\emph on
+graficoResultados
+\emph default
+ e AnaliseCorrosao (sem acentuação),
+ sempre destacados em fonte monoespaçada quando se referem a elementos do programa.
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:4.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ é um dicionário de classes,
+ a mesma relaciona cada classe do sistema à sua responsabilidade principal.
+ Em seguida,
+ as Tabelas 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:4.2"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ a 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:4.13"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ detalham as classes,
+ com seus atributos,
+ métodos e colaboradores.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Correspondência entre as classes e suas responsabilidades
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.3cm">
+<column alignment="block" valignment="top" width="12.2cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Classe
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MainWindow
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gerenciar a janela principal,
+ receber as entradas do usuário,
+ executar as simulações e exibir os resultados e relatórios.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Simulador
+\change_inserted 2029516212 1795891161
+
+\begin_inset Newline newline
+\end_inset
+
+
+\change_unchanged
+Corrosao
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gerenciar a execução das simulações,
+ tratar as amostras e ligar as fases de análise,
+ escolha e cálculo.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Fluido
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Guardar e validar os dados físico-químicos e operacionais do fluido (
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ 
+\begin_inset Formula $CO₂$
+\end_inset
+
+,
+ 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ salinidade,
+ temperatura,
+ pressão e vazão).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+AnaliseCorrosao
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calcular a taxa,
+ o tipo e a gravidade da corrosão e achar os fatores relacionados ao modelo.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inibidor
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Definir a estrutura comum e a interface das classes de inibidores.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+InibidorOrganico,
+ InibidorH2S,
+ InibidorCatodico,
+ InibidorGeral
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Criar classes especiais de inibidores,
+ com propriedades e regras de uso diferentes.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+SeletorInibidor
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Escolher e criar o inibidor baseado nas características do fluido e na sequência das regras dadas.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calculadora
+\change_inserted 2029516212 1795891172
+
+\begin_inset Newline newline
+\end_inset
+
+
+\change_unchanged
+Dosagem
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calcular a dosagem aproximada do inibidor usando as informações do fluido,
+ da análise e da eficiência adotada.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GraficoResultados
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Estruturar e criar gráficos para resultados e dos fatores considerados na análise.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe
+\change_inserted 1771135964 1796067694
+ 
+\change_unchanged
+
+\emph on
+MainWindow
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.2"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gerenciar a interação do usuário com o software e apresentar os resultados da simulação por meio da interface gráfica.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+graficoResultados:
+ objeto do tipo 
+\emph on
+GraficoResultados
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+MainWindow( )
+\family typewriter
+\emph default
+;
+
+\family default
+ métodos de resposta às ações do usuário,
+ como 
+\emph on
+OnSimularFormulario( )
+\emph default
+,
+ 
+\emph on
+OnEnviarParametros( )
+\emph default
+,
+ 
+\emph on
+OnReiniciarAmostra( )
+\emph default
+,
+ 
+\emph on
+OnCarregarAmostras( ),
+ OnMostrarAmostras( ) e AtualizarPainelGraficos(
+\family typewriter
+\emph default
+ ).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+GraficoResultados
+\emph default
+ e 
+\emph on
+SimuladorCorrosao
+\family typewriter
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+SimuladorCorrosao
+\family typewriter
+\emph default
+o
+\family default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.3"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Coordenar a execução das simulações,
+ organizar o processamento das amostras e integrar as etapas de análise e seleção do inibidor e cálculo da dosagem.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+amostras:
+ coleção de objetos do tipo Fluido.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+SimuladorCorrosao ( )
+\emph default
+ e 
+\emph on
+Executar ( )
+\emph default
+,
+ responsável por iniciar o processamento
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos complementares
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+CarregarAmostrasPadrao( ),
+ ExecutarSimulacao( ),
+ ExecutarInterativo( )
+\emph default
+ e métodos 
+\emph on
+Imprimir...( )
+\emph default
+,
+ destinados à execução,
+ à apresentação e à organização dos resultados.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Fluido,
+ AnaliseCorrosao,
+ SeletorInibidor,
+ Inibidor 
+\emph default
+e
+\emph on
+ CalculadoraDosagem.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+Fluido
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.4"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Armazenar,
+ consultar,
+ definir e validar os parâmetros utilizados na caracterização do fluido e do cenário operacional.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+pH,
+ co2,
+ h2s,
+ salinidade,
+ temperatura,
+ pressao e vazao,
+ todos do tipo double.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtores,
+ métodos de consulta (
+\emph on
+PH( ),
+ CO2( ),
+ H2S( ),
+ Salinidade( ),
+ Temperatura( ),
+ Pressao( )
+\emph default
+ e 
+\emph on
+Vazao( )
+\emph default
+,
+ e métodos de definição dos parâmetros.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos complementares
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+FatorTemperatura( ),
+ PressaoParcialCO2( ),
+ FatorAcidez( ),
+ FatorCorrosivo( ),
+ FatorSeveridade( ),
+ Imprimir( ) 
+\emph default
+e
+\emph on
+ Validar( ).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+SimuladorCorrosao,
+ AnaliseCorrosao,
+ CalculadoraDosagem,
+ SeletorInibidor 
+\emph default
+e
+\emph on
+ Inibidor.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+AnaliseCorrosao
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.5"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Analisar as condições de corrosividade do fluido e determinar os indicadores utilizados na avaliação do cenário.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+fluido,
+ taxaCorrosao,
+ taxaCorrosaoFinal,
+ tipoCorrosao,
+ severidade,
+ fatorSeveridade,
+ fatorTemperatura e fatorCorrosivo.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\change_deleted 1771135964 1796068612
+C
+\change_unchanged
+Construtor 
+\emph on
+AnaliseCorrosao(
+\change_inserted 1771135964 1796068616
+ 
+\change_unchanged
+)
+\emph default
+,
+ consultas 
+\emph on
+TaxaCorrosao(
+\change_inserted 1771135964 1796068620
+ 
+\change_unchanged
+),
+ TaxaCorrosaoFinal(
+\change_inserted 1771135964 1796068621
+ 
+\change_unchanged
+),
+ TipoCorrosao(
+\change_inserted 1771135964 1796068630
+ 
+\change_unchanged
+),
+ Severidade(
+\change_inserted 1771135964 1796068628
+ 
+\change_unchanged
+),
+ FatorSeveridade(
+\change_inserted 1771135964 1796068625
+ 
+\change_unchanged
+),
+ FatorTemperatura(
+\change_inserted 1771135964 1796068623
+ 
+\change_unchanged
+),
+ FatorCorrosivo(
+\change_inserted 1771135964 1796068633
+ 
+\change_unchanged
+),
+ Analisar(
+\change_inserted 1771135964 1796068635
+ 
+\change_unchanged
+) 
+\emph default
+e 
+\emph on
+Imprimir(
+\change_inserted 1771135964 1796068637
+ 
+\change_unchanged
+).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos complementares
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+CalcularTaxaBaseCorrosao( ),
+ DeterminarTipoCorrosao( ),
+ DeterminarSeveridade( )
+\emph default
+ e os métodos de cálculo dos fatores de correção.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Fluido,
+ 
+\emph default
+utilizada para obter os parâmetros de entrada,
+ e 
+\emph on
+SimuladorCorrosao
+\emph default
+ ,
+ que coordena a execução da análise.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe
+\change_inserted 1771135964 1796068739
+ 
+\emph on
+CalculadoraDosagem
+\change_deleted 1771135964 1796068743
+
+\emph default
+ 
+\family typewriter
+CalculadoraDosagem
+\change_unchanged
+
+\family default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.6"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.3cm">
+<column alignment="block" valignment="top" width="12.2cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calcular a dosagem estimada de inibidor com base nas propriedades do fluido,
+ na análise de corrosão e nas características do inibidor selecionado.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+constanteEmpirica:
+
+\emph default
+ constante empírica do tipo 
+\emph on
+double
+\emph default
+ ,
+ utilizada no cálculo.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+CalcularDose(fluido,
+ analise,
+ inibidor):
+ double e FatorDeVazao(fluido):
+ double.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos internos complementares
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+FatorDeVazao( )
+\emph default
+ determina o fator associado à vazão; 
+\emph on
+CalcularDose ( )
+\emph default
+ combina a taxa de corrosão e os fatores considerados no modelo para estimar a dosagem.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Fluido,
+ AnaliseCorrosao
+\emph default
+ e 
+\emph on
+Inibidor
+\emph default
+,
+ cujos dados são utilizados como entradas para os cálculos.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+SeletorInibidor
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.7"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.5cm">
+<column alignment="block" valignment="top" width="12cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Selecionar uma instância de inibidor com base nas propriedades do fluido analisado.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Não há atributos declarados.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Selecionar(fluido:
+ Fluido):
+ Inibidor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Fluido 
+\emph default
+e a classe abstrata 
+\emph on
+Inibidor
+\emph default
+,
+ incluindo suas subclasses especializadas.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+Inibidor
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.8"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Definir os atributos e comportamentos comuns às diferentes categorias de inibidores utilizadas pelo software.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+nome:
+ string,
+ eficiencia:
+ double 
+\emph default
+e
+\emph on
+ descricao:
+ string.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+Inibidor(nome,
+ eficiencia,
+ descricao)
+\emph default
+;
+ métodos de consulta 
+\emph on
+Nome( ),
+ Eficiencia( )
+\emph default
+ e
+\emph on
+ Descricao( );
+
+\emph default
+ métodos virtuais 
+\emph on
+Tipo( )
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Característica da classe
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Classe abstrata que fornece uma interface comum para as subclasses concretas,
+ permitindo o uso de polimorfismo.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Fluido,
+ SeletorInibidor
+\emph default
+ e as subclasses 
+\emph on
+InibidorH2S,
+ InibidorCatodico,
+ InibidorGeral
+\emph default
+ e 
+\emph on
+InibidorOrganico.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe
+\emph on
+ InibidorH2S
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.9"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.2cm">
+<column alignment="block" valignment="top" width="12.3cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Representar uma categoria de inibidor cuja aplicabilidade é avaliada para condições relacionadas à presença de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
+descricao
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+InibidorH2S( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido:
+ Fluido):
+ bool.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Critério de aplicabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+O método 
+\emph on
+EhAplicavel(
+\change_inserted 1771135964 1796069480
+ 
+\change_unchanged
+) 
+\emph default
+retorna verdadeiro quando a concentração de H₂S é superior a 10 ppm.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Inibidor,
+ 
+\emph default
+da qual herda os atributos e comportamentos comuns,
+ e 
+\emph on
+Fluido,
+ 
+\emph default
+utilizado na avaliação de aplicabilidade.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+InibidorCatodico
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.10"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.2cm">
+<column alignment="block" valignment="top" width="12.3cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Representar a categoria de inibidor catódico considerada pelo software para cenários com salinidade elevada.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
+descricao
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+InibidorCatodico( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido:
+ Fluido):
+ bool.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Critérios de aplicabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+O método 
+\emph on
+EhAplicavel(
+\change_inserted 1771135964 1796069477
+ 
+\change_unchanged
+)
+\family typewriter
+\emph default
+ 
+\family default
+retorna verdadeiro quando a salinidade é superior a 15.000,
+ conforme a unidade adotada no código.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Inibidor,
+
+\emph default
+ como classe-base,
+ e 
+\emph on
+Fluido,
+
+\emph default
+ utilizado na avaliação das condições do cenário.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+InibidorGeral
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.11"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.2cm">
+<column alignment="block" valignment="top" width="12.3cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Representar a categoria geral de inibidor utilizada como alternativa padrão quando os critérios específicos de seleção não são atendidos.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
+descricao
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+InibidorGeral( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido:
+ Fluido):
+ bool.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Critérios de aplicabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+O método 
+\emph on
+EhAplicavel( )
+\emph default
+ retorna verdadeiro para qualquer objeto Fluido,
+ funcionando como alternativa geral.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Inibidor,
+
+\emph default
+ como classe-base,
+ e 
+\emph on
+Fluido
+\emph default
+,
+ utilizado na avaliação de aplicabilidade.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe 
+\emph on
+InibidorOrganico
+\emph default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.12"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.2cm">
+<column alignment="block" valignment="top" width="12.3cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Representar a categoria de inibidor orgânico considerada na seleção e avaliação de aplicabilidade pelo software.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Herda de Inibidor os atributos
+\emph on
+ nome,
+ eficiencia
+\emph default
+ e 
+\emph on
+descricao
+\emph default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Construtor 
+\emph on
+InibidorOrganico( ),
+ Tipo( ):
+ string
+\emph default
+ e 
+\emph on
+EhAplicavel(fluido:
+ Fluido):
+ bool.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Critérios de aplicabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+O método 
+\emph on
+EhAplicavel( )
+\family typewriter
+\emph default
+ 
+\family default
+retorna verdadeiro quando a concentração de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ é superior a 
+\begin_inset Formula $20\,\mathrm{ppm}$
+\end_inset
+
+ e o 
+\begin_inset Formula $pH$
+\end_inset
+
+ é inferior a 
+\begin_inset Formula $6{,}0$
+\end_inset
+
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Inibidor,
+
+\emph default
+ como classe-base,
+ e 
+\emph on
+Fluido
+\emph default
+,
+ utilizado na avaliação de aplicabilidade.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Análise Classe
+\change_inserted 1771135964 1796069567
+ 
+\emph on
+GraficoResultados
+\change_deleted 1771135964 1796069581
+
+\emph default
+ 
+\family typewriter
+GraficoResultados
+\change_unchanged
+
+\family default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:4.13"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="block" valignment="top" width="3.1cm">
+<column alignment="block" valignment="top" width="12.4cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Campo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Descrição
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Responsabilidade
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gerar e atualizar representações gráficas dos resultados da simulação,
+ permitindo comparar os fatores considerados na análise de corrosão e na dosagem.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Atributos principais
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+temDados:
+ bool,
+ tipoCorrosao:
+ QString,
+ severidade:
+ QString,
+ taxaCorrosaoBase:
+ double,
+ taxaCorrosaoFinal:
+ double,
+ nomeInibidor:
+ QString,
+ eficienciaInibidor:
+ double 
+\emph default
+e
+\emph on
+ doseRecomendada:
+ double.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos públicos
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+AtualizarResultados(fluido,
+ analise,
+ inibidor,
+ fatorVazao,
+ dose):
+ void;
+ Limpar( ):
+ void;
+ paintEvent(evento):
+ void;
+ 
+\emph default
+e métodos para desenhar gráficos comparativos,
+ barras verticais e cartões de dose.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Métodos complementares
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+DesenharGraficoComparativo( ),
+ DesenharBarrasVerticais( ),
+ DesenharComparativo( ),
+ DesenharGaugeEficiencia( ) 
+\emph default
+e
+\emph on
+ DesenharCartaoDose( ).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Colaboradores
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="block" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+MainWindow,
+ 
+\emph default
+que atualiza e apresenta os gráficos,
+ e as classes 
+\emph on
+Fluido
+\emph default
+ e 
+\emph on
+AnaliseCorrosao
+\emph default
+,
+ cujos dados são utilizados na representação dos resultados.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de sequência – eventos
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Eventos
+\end_layout
+
+\end_inset
+
+ e mensagens
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Mensagens
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Diagrama de sequência
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:diagrama de sequência"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O diagrama de sequência é um diagrama comportamental da 
+\emph on
+Linguagem de Modelagem Unificada (UML) 
+\emph default
+usado para mostrar as interações entre os objetos de um sistema no tempo.
+ Com linhas de vida e mensagens em ordem temporal,
+ o objetivo do diagrama é
+\change_deleted 1771135964 1795978886
+ 
+\change_unchanged
+ mostrar os métodos chamados,
+ os dados passados e os valores retornados na execução de uma função.
+ Com o diagrama de sequência é possível ver a ordem das coisas e como os componentes trabalham juntos para processar os dados.
+\end_layout
+
+\begin_layout Subsection
+Diagrama de sequência geral
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:seq-geral"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Na Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:seq-geral"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ é mostrado o diagrama de sequência geral do software educacional para análise e escolha de inibidores de corrosão,
+ que vai desde a entrada de dados até o retorno dos resultados ao usuário.
+ A primeira coisa que acontece é que a função principal (main) cria um objeto da classe 
+\emph on
+SimuladorCorrosao
+\emph default
+,
+ que vai preparar as amostras padrão por meio do método 
+\emph on
+AmostrasPadrao( )
+\emph default
+.
+ Depois,
+ o usuário vai escolher uma das duas opções de execução,
+ que são:
+ usar as amostras que já foram criadas antes,
+ ou colocar os parâmetros do cenário manualmente.
+\end_layout
+
+\begin_layout Standard
+Se o usuário escolher a opção entrada manual,
+ o simulador vai pedir os valores de 
+\begin_inset Formula $pH$
+\end_inset
+
+,
+ as concentrações de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ e 
+\begin_inset Formula $H₂S$
+\end_inset
+
+,
+ a salinidade,
+ a temperatura,
+ a pressão e a vazão.
+ Com esses dados,
+ um objeto da classe Fluido vai ser criado,
+ e os parâmetros vão ser passados para o método 
+\emph on
+Validar( )
+\emph default
+.
+ Se o software achar algum valor inválido,
+ uma exceção vai ser lançada,
+ o problema vai ser mostrado e os dados vão ser pedidos novamente,
+ até que a validação seja feita.
+\end_layout
+
+\begin_layout Standard
+Depois que a validação for feita,
+ o simulador vai processar as amostras uma a uma e vai fazer uma única simulação,
+ dependendo da opção que o usuário escolheu.
+ Para cada cenário,
+ uma instância de 
+\emph on
+AnaliseCorrosao
+\emph default
+ vai ser criada,
+ e o método
+\emph on
+ Analisar(
+\change_inserted 1771135964 1796070802
+ 
+\change_unchanged
+)
+\emph default
+ vai determinar os indicadores que vão ser usados para avaliar as condições corrosivas.
+ Depois,
+ a classe 
+\emph on
+SeletorInibidor
+\emph default
+ vai receber as propriedades do fluido e vai escolher uma instância da categoria de inibidor que melhor se encaixe nos critérios que foram implementados.
+\end_layout
+
+\begin_layout Standard
+Depois que a análise e o inibidor estiverem definidos,
+ o simulador vai usar a classe 
+\emph on
+CalculadoraDosagem
+\emph default
+ através do método 
+\emph on
+CalcularDose( )
+\emph default
+.
+ A calculadora vai retornar a dosagem que foi estimada em partes por milhão 
+\begin_inset Formula $(\mathrm{ppm})$
+\end_inset
+
+,
+ e com isso o simulador vai poder juntar todas as informações que obteve e mostrar para o usuário o tipo e a severidade da corrosão,
+ o inibidor que foi escolhido para ser usado e a dose que foi calculada.
+ Com tudo isso,
+ esse diagrama serve para mostrar tanto o caminho principal de execução do software,
+ quanto os mecanismos que são usados para validar e tratar as entradas que não são válidas.
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+precisa melhorar a precisão dos diagramas;
+\end_layout
+
+\begin_layout Plain Layout
+adicione nos arquivos do plantuml a linha:
+\end_layout
+
+\begin_layout Plain Layout
+skinparam dpi 300
+\end_layout
+
+\begin_layout Plain Layout
+precisa adicionar na pasta uml os arquivos com texto,
+ arquivos nomeDiagrama.pml,
+ assim é possível editar diretamente e gerar novamente em png usando o comando:
+
+\change_deleted 1771135964 1796070798
+ 
+\change_unchanged
+
+\end_layout
+
+\begin_layout Plain Layout
+plantuml nomeDiagrama.pml
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de sequência geral
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:seq-geral"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/seq_geral.png
+	lyxscale 150
+	width 100text%
+	rotateAngle 360
+
+	width 106text%
+	height 88theight%
+	width 100text%
+	height 88theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Diagrama de sequência específico:
+ cálculo da dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:seq-especifico"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O diagrama de sequência para o cálculo da dosagem do inibidor está ilustrado na Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:seq-dosagem"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ com a colaboração entre as classes 
+\emph on
+SimuladorCorrosao,
+ CalculadoraDosagem,
+ Fluido,
+ AnaliseCorrosao
+\emph default
+ e 
+\emph on
+Inibidor
+\emph default
+.
+ O simulador inicia o cálculo chamando o método 
+\emph on
+CalcularDose(fluido,
+ analise,
+ inibidor)
+\emph default
+.
+ A calculadora consulta o método 
+\emph on
+Eficiencia( ) 
+\emph default
+do objeto 
+\emph on
+Inibidor
+\family typewriter
+\emph default
+ 
+\family default
+para obter a eficiência 
+\begin_inset Formula $η$
+\end_inset
+
+ usada no modelo.
+ Se 
+\begin_inset Formula $η≤0$
+\end_inset
+
+,
+ é lançada uma exceção 
+\emph on
+invalid_argument
+\emph default
+,
+ impedindo que o cálculo continue com um valor de eficiência inválido.
+ Se não,
+ a calculadora calcula o fator de vazão como
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F_{q}=1+\frac{Q}{1000}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+e utiliza o objeto 
+\emph on
+AnaliseCorrosao
+\emph default
+ para obter os seguintes parâmetros:
+ a taxa de corrosão (
+\begin_inset Formula $CR$
+\end_inset
+
+),
+ o fator de severidade (
+\begin_inset Formula $F_{s}$
+\end_inset
+
+),
+ o fator de correção de temperatura (
+\begin_inset Formula $F_{T}$
+\end_inset
+
+) e o fator corrosivo (
+\begin_inset Formula $F_{c}$
+\end_inset
+
+).
+ Com estes parâmetros e a constante empírica 
+\begin_inset Formula $K$
+\end_inset
+
+,
+ aplica-se a equação de dosagem.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Dose}=\frac{K\cdot CR\cdot F_{s}\cdot F_{T}\cdot F_{c}\cdot F_{q}}{\eta}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+No modelo implementado e mostrado no gráfico,
+ a constante empírica é definida como 
+\begin_inset Formula $K=0{,}1$
+\end_inset
+
+.
+ Depois disso,
+ o cálculo da dose estimada,
+ em partes por milhão 
+\begin_inset Formula $(\mathrm{ppm})$
+\end_inset
+
+,
+ é devolvido ao simulador para ser mostrado ao usuário mais tarde.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de sequência do cálculo da dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:seq-dosagem"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/seq_dosagem.png
+	width 100text%
+	height 80theight%
+
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de comunicação
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+comunicação
+\end_layout
+
+\end_inset
+
+ – colaboração
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+colaboração
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Diagrama-de-Comunicação"
+
+\end_inset
+
+
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+Diagrama de colaboração
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "par:Diagrama-de-colaboração:"
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+O diagrama de comunicação é um diagrama de comportamento da Linguagem de Modelagem Unificada (UML),
+ que mostra as interações entre os objetos de um sistema,
+ evidenciando as relações entre eles e as mensagens trocadas para realizar uma funcionalidade específica.
+ Diferente do diagrama de sequência,
+ que dá mais importância à ordem temporal das interações,
+ o diagrama de comunicação se concentra na estrutura dos objetos e usa números para identificar a ordem das mensagens.
+ Mostra os possíveis relacionamentos,
+ chamadas de funções entre dois objetos.
+\end_layout
+
+\begin_layout Standard
+Para diferenciar os dois considere um diagrama de sequência que mostra a ordem temporal em que o professor prepara e ministra uma aula;
+ irão aparecer vários objetos se relacionando,
+ entre eles a apostila,
+ o aluno,
+ etc.
+ Um segundo diagrama de sequência pode mostrar a ordem temporal de atendimento a um aluno.
+ No diagrama de comunicação construímos e analisamos o relacionamento de pares de objetos,
+ por exemplo professor-aluno,
+ todas as possíveis relações entre os dois.
+\end_layout
+
+\begin_layout Subsection
+Comunicação da simulação de corrosão
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:comunicacao-da-simulacao-de-corrosao"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:com-simulacao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ apresenta o diagrama de comunicação da simulação de corrosão,
+ evidenciando a colaboração entre o usuário,
+ a função principal (main) e os objetos responsáveis pela execução,
+ pela validação dos dados,
+ pela análise de corrosão,
+ pela seleção do inibidor e pelo cálculo da dosagem.
+\end_layout
+
+\begin_layout Standard
+A princípio,
+ o usuário seleciona a aba de execução que quer seguir,
+ que aciona o método 
+\emph on
+Executar( )
+\family typewriter
+\emph default
+ 
+\family default
+ou 
+\emph on
+ExecutarInterativo( )
+\family typewriter
+\emph default
+ 
+\family default
+da classe 
+\emph on
+SimuladorCorrosao
+\emph default
+.
+ De acordo com a opção decidida,
+ o sistema utiliza as amostras padrão ou solicita os parâmetros do cenário estipulado pelo usuário.
+ Na entrada manual,
+ a simulação cria o objeto 
+\family typewriter
+Fluido
+\family default
+ e solicita a validação de suas propriedades por meio do método 
+\family typewriter
+Validar()
+\family default
+.
+ Caso os dados sejam considerados inválidos pelo software,
+ uma exceção é lançada e o usuário é orientado a fornecer novos dados.
+\end_layout
+
+\begin_layout Standard
+Após dados validados,
+ o simulador cria um objeto 
+\emph on
+AnaliseCorrosao
+\emph default
+ e aciona o método 
+\emph on
+Analisar( )
+\family typewriter
+\emph default
+.
+
+\family default
+ Posteriormente,
+ encaminha o fluido ao 
+\emph on
+SeletorInibidor
+\emph default
+,
+ que consulta as propriedades relevantes e cria uma instância da classe concreta de inibidor aplicável.
+ O simulador solicita,
+ então,
+ à 
+\emph on
+CalculadoraDosagem
+\emph default
+ o cálculo da dosagem,
+ fornecendo as referências ao fluido,
+ à análise e ao inibidor selecionado.
+\end_layout
+
+\begin_layout Standard
+As mensagens numeradas representam a sequência de colaboração entre os objetos.
+ O diagrama também indica que determinadas operações se repetem para cada amostra,
+ quando utilizada a modalidade de amostras padrão,
+ enquanto na entrada manual o processamento corresponde ao cenário informado pelo usuário.
+ Ao final,
+ o simulador reúne os resultados e os disponibiliza para apresentação.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de comunicação
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:com-simulacao"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/com_simulacao.png
+	lyxscale 150
+	width 100text%
+	height 80theight%
+	rotateAngle 360
+
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Comunicação do cálculo da dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:comunicacao-do-calculo-da-dosagem"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:com-dosagem"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ mostra o diagrama de comunicação que faz o cálculo da dosagem.
+ Esse diagrama explica as informações que vão e vêm entre a classe 
+\emph on
+CalculadoraDosagem
+\emph default
+ e os objetos
+\emph on
+ Inibidor,
+ Fluido 
+\emph default
+e 
+\emph on
+AnaliseCorrosao
+\emph default
+.
+ O processo começa quando o simulador chama 
+\emph on
+CalcularDose (fluido,
+ analise,
+ inibidor)
+\emph default
+.
+ Depois,
+ a calculadora diz quanto o inibidor funciona usando 
+\emph on
+Eficiencia( )
+\emph default
+.
+ Se o número for zero ou menos que zero,
+ a execução é parada por um problema chamado 
+\emph on
+invalid_argument
+\emph default
+.
+ Isso significa que as outras perguntas que são necessárias para fazer o cálculo não são feitas.
+ Quando o número do inibidor é aceito,
+ a calculadora faz 
+\emph on
+FatorDeVazao(fluido)
+\emph default
+ e vê quanto é a vazão usando 
+\family typewriter
+\emph on
+Vazao( )
+\family default
+\emph default
+.
+ Assim,
+ ela encontra o número 
+\begin_inset Formula $F_{q}$
+\end_inset
+
+.
+ Depois disso,
+ ela pede para a classe 
+\emph on
+AnaliseCorrosao
+\family typewriter
+\emph default
+ 
+\family default
+a taxa que o material corrói,
+ o número de severidade,
+ o número de temperatura que corrige e o número de corrosividade.
+ Ela usa esses números na Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:dose"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ junto com o número empírico 
+\begin_inset Formula $K=0{,}1$
+\end_inset
+
+ e o número do inibidor.
+\end_layout
+
+\begin_layout Standard
+Quando a calculadora termina o cálculo,
+ ela mostra para o simulador o número da dosagem do inibidor em ppm.
+ Como a 
+\emph on
+CalculadoraDosagem
+\change_inserted 1771135964 1796071253
+
+\emph default
+ 
+\change_unchanged
+é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
+ ela aparece no diagrama sem nenhum objeto criado.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de comunicação cálculo da dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:com-dosagem"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/com_dosagem.png
+	lyxscale 150
+	width 100text%
+	height 80theight%
+
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de estado
+\begin_inset Index idx
+range none
+pageformat default
+status collapsed
+
+\begin_layout Plain Layout
+estado
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+range none
+pageformat default
+status open
+
+\begin_layout Plain Layout
+Diagrama de estado
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:diagrama-de-estado"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O diagrama de máquina de estados é um diagrama comportamental da UML que mostra os possíveis estados de um objeto ou processo ao longo do seu ciclo de vida,
+ juntamente com as transições que ocorrem devido a eventos,
+ condições ou operações.
+ Isso possibilita determinar quais são as condições necessárias para progredir de um estado para o próximo e quais são as opções disponíveis caso ocorram situações fora do comum.
+ O estado de um objeto esta relacionado aos valores quantitativos de suas propriedades,
+ mas é mais descritivo.
+ Por exemplo,
+ o comportamento de uma garrafa com água pura depende do estado da água (sólida/líquida/gasosa),
+ que esta associado ao valor da temperatura e pressão da água.
+ Note que o estado nos ajuda a identificar de forma mais clara como estamos e para onde podemos ir.
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:estados"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ mostra como se dá o ciclo de vida de uma simulação,
+ desde quando são informados os parâmetros do fluido até quando são mostrados os resultados ou quando ocorre o fim do ciclo por causa de um erro.
+ O processo começa no estado 
+\emph on
+DadosInformados
+\emph default
+,
+ que é quando o usuário informa os parâmetros.
+ A validação desses valores,
+ de acordo com as faixas de valores permitidas pelo software,
+ é feita por meio da operação 
+\emph on
+Validar( )
+\emph default
+.
+ Se os parâmetros forem válidos,
+ o sistema passa para o estado 
+\emph on
+Validado
+\emph default
+.
+ Caso contrário,
+ ocorre uma exceção e o cenário passa para
+\emph on
+ Invalido
+\emph default
+,
+ o que exige que os dados sejam corrigidos e inseridos novamente de forma correta para que a validação seja refeita.
+ Uma vez validada a informação,
+ a análise dos indicadores de corrosão é realizada pela operação 
+\emph on
+Analisar( )
+\emph default
+,
+ que leva o processo para o estado 
+\emph on
+CorrosaoAnalisada
+\emph default
+.
+ Depois disso,
+ o inibidor adequado para o cenário analisado é definido pelo método 
+\emph on
+Selecionar(fluido)
+\emph default
+,
+ que leva ao estado 
+\emph on
+InibidorSelecionado
+\emph default
+.
+ Em seguida,
+ o caminho que o fluxo vai tomar depende do resultado da operação 
+\emph on
+CalcularDose( )
+\emph default
+.
+ Se a eficiência do inibidor for maior do que zero e o cálculo for terminado,
+ o processo passa para 
+\emph on
+DosagemCalculada
+\emph default
+.
+ Com isso,
+ o sistema mostra o tipo e a gravidade da corrosão,
+ o inibidor que foi escolhido e a dose que foi calculada,
+ chegando ao estado 
+\emph on
+ResultadoApresentado
+\family typewriter
+\emph default
+.
+
+\family default
+ Se a eficiência for inválida e a calculadora gerar uma exceção,
+ o processo passa para 
+\emph on
+ErroDosagem
+\emph default
+,
+ o que faz com que o fluxo seja encerrado sem que uma dosagem calculada com sucesso seja mostrada.
+ Dessa forma,
+ o diagrama mostra quais são os estados mais importantes da simulação e quais são os caminhos de exceção que estão previstos para quando os dados são inválidos ou quando ocorre algum erro no cálculo da dosagem.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de máquina de estados do cenário de simulação:
+ classe
+\change_inserted 1771135964 1796071551
+ 
+\emph on
+SimuladorCorrosao
+\change_deleted 1771135964 1796071556
+
+\emph default
+ 
+\family typewriter
+SimuladorCorrosao
+\change_unchanged
+
+\family default
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:estados"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/estados_simulacao.png
+	width 100text%
+	height 80theight%
+
+	width 100text%
+	height 88theight%
+	width 100text%
+	height 88theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Diagrama de atividades
+\begin_inset CommandInset label
+LatexCommand label
+name "sec: Diagrama de atividades"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O diagrama de atividades é um diagrama comportamental da UML que mostra o fluxo de execução de um processo,
+ mostrando a ordem das ações,
+ as decisões condicionais,
+ as possíveis ramificações e o término do processamento.
+ Quando organizado em raias onde cada raia tem um objeto(diferentes cores na Figura),
+ permite
+\change_deleted 1771135964 1795978969
+ 
+\change_unchanged
+ identificar as responsabilidades atribuídas a cada classe ou componente que participa da execução.
+\end_layout
+
+\begin_layout Standard
+O fluxo de atividades para calcular a dosagem do inibidor é mostrado na Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:atividades"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ onde as responsabilidades são divididas entre as classes
+\change_inserted 1771135964 1796071624
+ 
+\change_unchanged
+
+\emph on
+SimuladorCorrosao,
+ CalculadoraDosagem,
+ Inibidor,
+ Fluido 
+\emph default
+e 
+\emph on
+AnaliseCorrosao
+\emph default
+.
+\change_deleted 1771135964 1796071643
+.
+
+\change_unchanged
+ O processo começa com o pedido do cálculo,
+ seguido pela obtenção da eficiência do inibidor.
+ Se a eficiência for menor ou igual a zero 
+\begin_inset Formula $\eta\leq0$
+\end_inset
+
+,
+ uma exceção é lançada pelo sistema e o cálculo é interrompido.
+ Se não for menor ou igual a zero 
+\begin_inset Formula $\eta\leq0$
+\end_inset
+
+,
+ a calculadora calcula o fator de vazão 
+\begin_inset Formula ${(F}_{q}),$
+\end_inset
+
+ pela expressão 
+\begin_inset Formula $F_{q}=1+\frac{Q}{1000}$
+\end_inset
+
+,
+ e obtém os parâmetros para aplicar a equação de dosagem.
+ O fator de severidade 
+\begin_inset Formula ${(F}_{s})$
+\end_inset
+
+ é dado pela classificação da corrosão:
+ 
+\begin_inset Formula $2{,}5$
+\end_inset
+
+ para alta,
+ 
+\begin_inset Formula $1{,}5$
+\end_inset
+
+ para média e 
+\begin_inset Formula $1{,}0$
+\end_inset
+
+ para baixa.
+ O fator de temperatura 
+\begin_inset Formula $(F_{T})$
+\end_inset
+
+ leva em conta a temperatura de operação,
+ que vale 
+\begin_inset Formula $1{,}8$
+\end_inset
+
+ para temperaturas acima de 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $1{,}3$
+\end_inset
+
+ para temperaturas entre 
+\begin_inset Formula $40\,^{\circ}\mathrm{C}$
+\end_inset
+
+ e 
+\begin_inset Formula $80\,^{\circ}\mathrm{C}$
+\end_inset
+
+ e 
+\begin_inset Formula $1{,}0$
+\end_inset
+
+ para temperaturas abaixo de 
+\begin_inset Formula $40\,^{\circ}\mathrm{C}$
+\end_inset
+
+.
+ O fator corrosivo 
+\begin_inset Formula ${(F}_{c})$
+\end_inset
+
+ leva em conta a composição do fluido,
+ que vale 
+\begin_inset Formula $2{,}0$
+\end_inset
+
+ para concentrações de 
+\begin_inset Formula $H₂S$
+\end_inset
+
+ maiores que 
+\begin_inset Formula $10\,\mathrm{ppm}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $1{,}5$
+\end_inset
+
+ para concentrações de 
+\begin_inset Formula $CO₂$
+\end_inset
+
+ maiores que 
+\begin_inset Formula $20\,\mathrm{ppm}$
+\end_inset
+
+ e 
+\begin_inset Formula $1{,}0$
+\end_inset
+
+ para os outros casos.
+ Depois de obter os fatores,
+ a calculadora usa a equação de dosagem apresentada na Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:dose"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ e usa a taxa de corrosão (
+\begin_inset Formula $CR$
+\end_inset
+
+),
+ a constante empírica (
+\begin_inset Formula $K$
+\end_inset
+
+) e a eficiência do inibidor 
+\begin_inset Formula $(\eta$
+\end_inset
+
+).
+ Finalmente,
+ a dose estimada é retornada ao simulador e mostrada ao usuário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Diagrama de atividades do cálculo da dosagem
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:atividades"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename ../imagens/atividades_dosagem.png
+	lyxscale 150
+	width 100text%
+	height 80theight%
+	rotateAngle 360
+
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

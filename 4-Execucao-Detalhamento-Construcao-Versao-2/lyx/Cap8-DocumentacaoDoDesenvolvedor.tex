@@ -21,12 +21,12 @@ O software foi desenvolvido como material de apoio para a disciplina
 \textbf{Fundamentos de Corrosão Aplicada à Indústria do Petróleo},
 do curso de Engenharia de Exploração e Produção de Petróleo da UENF.
 
-O Usuário informa sete propriedades do fluido ($pH$, $CO{{}_2}$,
-$H{{}_2}S$, salinidade, temperatura, pressão e vazão) e o programa
-retorna quatro respostas: o tipo de corrosão, a severidade, o inibidor
-recomendado e a dosagem em $\mathrm{ppm}$. A vantagem para o ensino
-é que o usuário pode alterar um parâmetro por vez e observar e analisar
-imediatamente o efeito sobre cada resposta.
+O Usuário informa sete propriedades do fluido ($pH$, $CO_{2}$, $H_{2}S$,
+salinidade, temperatura, pressão e vazão) e o programa retorna quatro
+respostas: o tipo de corrosão, a severidade, o inibidor recomendado
+e a dosagem em $\mathrm{ppm}$. A vantagem para o ensino é que o usuário
+pode alterar um parâmetro por vez e observar e analisar imediatamente
+o efeito sobre cada resposta.
 
 É necessário lembrar, ao usar o programa, que as equações são uma
 simplificação didática, sem calibração experimental. Os resultados
@@ -124,8 +124,8 @@ Essas faixas são uma ajuda: O programa permite qualquer valor que
 exista fisicamente, mesmo que não esteja na faixa normal, o que nos
 permite ver o que acontece em situações ruins. O que o programa não
 permite são valores que não existem fisicamente, por exemplo, $pH$
-menor que 0 ou maior que $14$ ou quantidades negativas de $H{{}_2}S$
-e $CO{{}_2}$.
+menor que 0 ou maior que $14$ ou quantidades negativas de $H_{2}S$
+e $CO_{2}$.
 
 \begin{table}[H]
 \begin{centering}
@@ -141,11 +141,11 @@ $pH$ & -- & $4$ a $8$ (válido de $0$ a $14$) & Mede a acidez da água. Quanto men
 é o meio.\tabularnewline
 \hline 
 \hline 
-$CO{{}_2}$ & $\mathrm{ppm}$ & $0$ a $1.000$ & Dióxido de carbono dissolvido. Acima de $20\,\mathrm{ppm}$ o modelo
+$CO_{2}$ & $\mathrm{ppm}$ & $0$ a $1.000$ & Dióxido de carbono dissolvido. Acima de $20\,\mathrm{ppm}$ o modelo
 considera corrosão doce (\emph{sweet}).\tabularnewline
 \hline 
 \hline 
-$H{{}_2}S$ & $\mathrm{ppm}$ & $0$ a $200$ & Sulfeto de hidrogênio dissolvido. Acima de $10\,\mathrm{ppm}$ o modelo
+$H_{2}S$ & $\mathrm{ppm}$ & $0$ a $200$ & Sulfeto de hidrogênio dissolvido. Acima de $10\,\mathrm{ppm}$ o modelo
 considera corrosão ácida (\emph{sour}).\tabularnewline
 \hline 
 \hline 
@@ -158,7 +158,7 @@ Temperatura & $\,^{\circ}\mathrm{C}$ & $20$ a $150$ & Quanto mais quente, mais r
 Pressão & $\mathrm{psi}$ & $500$ a $5.000$ & Pressão do sistema de produção.\tabularnewline
 \hline 
 \hline 
-Vazão & $m{{}^3}/dia$ & $100$ a $10.000$ & Volume de fluido produzido por dia. Vazões altas aumentam a dose necessária.\tabularnewline
+Vazão & $m^{3}/dia$ & $100$ a $10.000$ & Volume de fluido produzido por dia. Vazões altas aumentam a dose necessária.\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -176,7 +176,7 @@ presentes: o nome do parâmetro, uma caixa numérica com a unidade,
 e um botão \textquotedbl + Ver faixa de referência\textquotedbl .
 Quando o usuário clica neste botão, aparece um quadro de cor azul
 que mostra a unidade, a faixa normal de valores e uma sugestão (por
-exemplo, em qual valor o $CO{{}_2}$ começa a valer o regime doce).
+exemplo, em qual valor o $CO_{2}$ começa a valer o regime doce).
 Se o usuário clicar novamente, o quadro desaparece. A Figura \ref{fig:b794}
 ilustra a aba Formulário, onde os parâmetros são inseridos, e a Figura
 \ref{fig:b797} mostra os sete campos e suas respectivas faixas de
@@ -227,13 +227,12 @@ para ver a análise visual.
 \subsection{Exemplo guiado}
 
 Para reproduzir a Amostra 1 do software no formulário, digite $pH=5{,}5;$
-$CO{{}_2}=60\,\mathrm{ppm};$ $H{{}_2}S=25\,\mathrm{ppm};$ $\text{salinidade}=80000\,\mathrm{ppm};$
+$CO_{2}=60\,\mathrm{ppm};$ $H_{2}S=25\,\mathrm{ppm};$ $\text{salinidade}=80000\,\mathrm{ppm};$
 $\text{temperatura}=65\,^{\circ}\mathrm{C};$ $\text{pressão}=4000\,\mathrm{psi};$
-$\text{vazão}=5000\,\mathrm{m{{}^3}/dia}$, e clique em Simular. O
-relatório deve mostrar a corrosão ácida (\emph{sour}), severidade
-alta, inibidor para $H{{}_2}S$ com eficiência de $93$ e dosagem
-recomendada de $1384{,}86\,\mathrm{ppm}$. Se o resultado for esse,
-o formulário está funcionando como esperado.
+$\text{vazão}=5000\,\mathrm{m^{3}/dia}$, e clique em Simular. O relatório
+deve mostrar a corrosão ácida (\emph{sour}), severidade alta, inibidor
+para $H_{2}S$ com eficiência de $93$ e dosagem recomendada de $1384{,}86\,\mathrm{ppm}$.
+Se o resultado for esse, o formulário está funcionando como esperado.
 
 \section{Aba Amostras Padrão}
 
@@ -256,10 +255,10 @@ de resultados, que está vazia até que a primeira simulação seja realizada
 \end{figure}
 
 Ao abrir a lista, aparecem sete opções de amostras padrão para escolher,
-cada uma com seu número, nome e os valores de pH, CO\textsubscript{2},
-H\textsubscript{2}S, salinidade, pressão, temperatura e vazão. Cada
-amostra foi escolhida para exercitar uma situação diferente do modelo,
-como mostrado na Tabela \ref{tab:AmostraPadraoDetalhamento}.
+cada uma com seu número, nome e os valores de pH, $CO_{2}$, $H_{2}S$,
+salinidade, pressão, temperatura e vazão. Cada amostra foi escolhida
+para exercitar uma situação diferente do modelo, como mostrado na
+Tabela \ref{tab:AmostraPadraoDetalhamento}.
 
 \begin{table}[H]
 \begin{centering}
@@ -271,14 +270,14 @@ como mostrado na Tabela \ref{tab:AmostraPadraoDetalhamento}.
 \centering{}\textbf{Nº} & \centering{}\textbf{Amostra} & \centering{}\textbf{Resultado esperado} & \centering{}\textbf{O que ilustra}\tabularnewline
 \hline 
 \hline 
-\centering{}1 & \emph{Sour} acentuado & \emph{Sour}, Alta; inibidor $H{{}_2}S$;$1.384{,}86\,\mathrm{ppm}$ & H\textsubscript{2}S acima de 10 ppm define o inibidor para $H{{}_2}S$.\tabularnewline
+\centering{}1 & \emph{Sour} acentuado & \emph{Sour}, Alta; inibidor $H_{2}S$;$1.384{,}86\,\mathrm{ppm}$ & $H_{2}S$ acima de 10 ppm define o inibidor para $H_{2}S$.\tabularnewline
 \hline 
 \hline 
-\centering{}2 & \emph{Sweet} severa & \emph{Sweet}, Alta; inibidor orgânico; 1.665,61 ppm & Mesmo com salinidade alta, $CO{{}_2}$ e $pH$ são avaliados antes.\tabularnewline
+\centering{}2 & \emph{Sweet} severa & \emph{Sweet}, Alta; inibidor orgânico; 1.665,61 ppm & Mesmo com salinidade alta, $CO_{2}$ e $pH$ são avaliados antes.\tabularnewline
 \hline 
 \hline 
 \centering{}3 & \emph{Sweet} intensa / T alta & \emph{Sweet}, Alta; inibidor orgânico; $3.822{,}76\,\mathrm{ppm}$ & Temperatura acima de $80\,^{\circ}\mathrm{C}$ ($F_{T}=1{,}8$) e
-$CO{{}_2}$ elevado.\tabularnewline
+$CO_{2}$ elevado.\tabularnewline
 \hline 
 \hline 
 \centering{}4 & Leve / baixo risco & Leve, Baixa; inibidor geral; $0{,}58\,\mathrm{ppm}$ & Fluido brando: a dose é a menor de todas.\tabularnewline
@@ -290,7 +289,7 @@ $CO{{}_2}$ elevado.\tabularnewline
 \centering{}6 & Leve / catódico (média) & Leve, Média; inibidor catódico; $10{,}49\,\mathrm{ppm}$ & Compara o efeito da severidade ($F_{s}$) com a Amostra $5$.\tabularnewline
 \hline 
 \hline 
-\centering{}7 & Extremo combinado & Sour, Alta; inibidor $H{{}_2}S$; $17.293{,}09\,\mathrm{ppm}$ & Teste de estresse: todos os critérios ao mesmo tempo.\tabularnewline
+\centering{}7 & Extremo combinado & Sour, Alta; inibidor $H_{2}S$; $17.293{,}09\,\mathrm{ppm}$ & Teste de estresse: todos os critérios ao mesmo tempo.\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
@@ -361,8 +360,8 @@ o pH do fluido? (0 a 14; típico 4 a 8)\textquotedblright .
 \item Digite o valor no campo inferior e pressione Enter ou clique em Enviar.
 A resposta aparece na conversa e a pergunta seguinte é exibida. Podem
 ser usados o ponto ou a vírgula como separador decimal.
-\item Responda às sete perguntas, que seguem a ordem: $pH$, $CO{{}_2}$,
-$H{{}_2}S$, salinidade, temperatura, pressão e vazão.
+\item Responda às sete perguntas, que seguem a ordem: $pH$, $CO_{2}$,
+$H_{2}S$, salinidade, temperatura, pressão e vazão.
 \item Após a última resposta, o software apresenta o relatório completo
 na própria conversa e a mensagem \textquotedblleft Simulação concluída!\textquotedblright .
 \item A aba Gráficos é atualizada com o resultado.
@@ -437,7 +436,7 @@ a severidade.\tabularnewline
 \hline 
 \hline 
 Eficiência do inibidor selecionado & Medidor circular com a eficiência do inibidor (por exemplo, $93\%$
-para o inibidor de $H{{}_2}S$).\tabularnewline
+para o inibidor de $H_{2}S$).\tabularnewline
 \hline 
 \hline 
 Dosagem recomendada & Cartão em destaque, na parte inferior, com a dose final em ppm.\tabularnewline
@@ -528,16 +527,16 @@ fluido e análise de corrosão\label{fig:RelatorioSimulacaoAmostra1}}
 Propriedades do fluido & Repete os sete dados informados, com as unidades.\tabularnewline
 \hline 
 \hline 
-Tipo de corrosão & Mecanismo predominante: Corrosão Ácida (\emph{Sour}) se $H{{}_2}S>10\,\mathrm{ppm}$;
-Corrosão Doce (\emph{Sweet}) se $CO{{}_2}>20\,\mathrm{ppm}$; Leve
-nos demais casos.\tabularnewline
+Tipo de corrosão & Mecanismo predominante: Corrosão Ácida (\emph{Sour}) se $H_{2}S>10\,\mathrm{ppm}$;
+Corrosão Doce (\emph{Sweet}) se $CO_{2}>20\,\mathrm{ppm}$; Leve nos
+demais casos.\tabularnewline
 \hline 
 \hline 
 Severidade & Baixa, Média ou Alta, conforme a taxa base. A palavra é colorida para
 chamar a atenção (Alta aparece em vermelho).\tabularnewline
 \hline 
 \hline 
-Taxa base de corrosão & Índice calculado só com $CO{{}_2}$, temperatura e $pH$. É o ponto
+Taxa base de corrosão & Índice calculado só com $CO_{2}$, temperatura e $pH$. É o ponto
 de partida do modelo.\tabularnewline
 \hline 
 \hline 
@@ -590,8 +589,8 @@ erros possíveis na simulação e como solucioná-los.
 Mensagem \textquotedblleft $pH$ deve estar entre $0$ e $14$.\textquotedblright{} & O valor informado de pH está fora do intervalo físico possível. & Corrija o valor. No Modo Perguntas, a conversa recomeça do início.\tabularnewline
 \hline 
 \hline 
-Mensagens de que $CO{{}_2}$, $H{{}_2}S$, salinidade, pressão ou
-vazão \textquotedblleft não pode ser negativo(a)\textquotedblright{} & Foi informado um valor negativo. & Informe um valor igual ou maior que zero.\tabularnewline
+Mensagens de que $CO_{2}$, $H_{2}S$, salinidade, pressão ou vazão
+\textquotedblleft não pode ser negativo(a)\textquotedblright{} & Foi informado um valor negativo. & Informe um valor igual ou maior que zero.\tabularnewline
 \hline 
 \hline 
 Mensagem \textquotedblleft Temperatura não pode ser menor que o zero
@@ -601,7 +600,7 @@ absoluto.\textquotedblright{} & Foi informada uma temperatura abaixo de $-273{,}
 Mensagem \textquotedblleft Isso não parece um número válido.\textquotedblright{} & No Modo Perguntas, foi digitado texto em vez de número. & Digite apenas o número, usando ponto ou vírgula decimal.\tabularnewline
 \hline 
 \hline 
-Taxa de corrosão e dose iguais a zero & O $pH$ informado é $7$ ou maior, ou o $CO{{}_2}$ é zero. & Reduza o $pH$ ou aumente o $CO{{}_2}$. O modelo prevê corrosão apenas
+Taxa de corrosão e dose iguais a zero & O $pH$ informado é $7$ ou maior, ou o $CO_{2}$ é zero. & Reduza o $pH$ ou aumente o $CO_{2}$. O modelo prevê corrosão apenas
 em meio ácido.\tabularnewline
 \hline 
 \hline 
@@ -629,27 +628,27 @@ Como o software foi estruturado como material complementar da disciplina,
 propõe-se um roteiro de exercícios em que o discente altera um parâmetro
 por vez e interpreta o efeito sobre a taxa, a severidade, o inibidor
 sugerido e sua respectiva dosagem. Todos os exercícios abaixo partem
-de um mesmo cenário base na aba Formulário: $pH=5{,}5$; $H{{}_2}S=0$;
+de um mesmo cenário base na aba Formulário: $pH=5{,}5$; $H_{2}S=0$;
 $\text{salinidade}=5000\,\mathrm{ppm}$; $\text{pressão}=2000\,\mathrm{psi}$;
-$\text{vazão}1000\,\mathrm{m{{}^3}/dia}$, e os demais valores indicados
+$\text{vazão}1000\,\mathrm{m^{3}/dia}$, e os demais valores indicados
 em cada exercício. Os valores das tabelas foram obtidos executando
 o próprio código do programa e servem de gabarito. A sugestão é pedir
 ao estudante que simule antes de olhar a tabela e depois compare.
 
 \subsection{\label{subsec:Exerc=0000EDcio-1--Efeito}Exercício 1 - Efeito da
-concentração de $CO{{}_2}$}
+concentração de $CO_{2}$}
 
-Mantenha $\text{temperatura}=30\,^{\circ}\mathrm{C}$ e varie o $CO{{}_2}$.
-Pergunta: o que acontece quando o $CO{{}_2}$ ultrapassa $20\,\mathrm{ppm}$?
+Mantenha $\text{temperatura}=30\,^{\circ}\mathrm{C}$ e varie o $CO_{2}$.
+Pergunta: o que acontece quando o $CO_{2}$ ultrapassa $20\,\mathrm{ppm}$?
 
 \begin{table}[H]
 \begin{centering}
-\caption{Gabarito do Exercício 1 (variação do CO\textsubscript{2})\label{tab:Exercicio1}}
+\caption{Gabarito do Exercício 1 (variação do $CO_{2}$)\label{tab:Exercicio1}}
 \par\end{centering}
 \begin{centering}
 \begin{tabular}{|>{\raggedright}p{2.3cm}||>{\raggedright}p{2.3cm}||>{\raggedright}p{2.5cm}||>{\raggedright}p{3.3cm}||>{\raggedright}p{3.7cm}|}
 \hline 
-$CO{{}_2}(\mathrm{ppm})$ & \textbf{Taxa base} & \textbf{Severidade} & \textbf{Tipo de corrosão} & \textbf{Inibidor e dose}\tabularnewline
+$CO_{2}(\mathrm{ppm})$ & \textbf{Taxa base} & \textbf{Severidade} & \textbf{Tipo de corrosão} & \textbf{Inibidor e dose}\tabularnewline
 \hline 
 \hline 
 $10$ & $27{,}33$ & Média & Leve & Geral; $11{,}71\,\mathrm{ppm}$\tabularnewline
@@ -665,15 +664,15 @@ $100$ & $273{,}32$ & Alta & Doce (\emph{Sweet}) & Orgânico; $241{,}16\,\mathrm{p
 \centering{}Fonte: Autoria própria (2026).
 \end{table}
 
-Discussão: ao passar de $20\,\mathrm{ppm}$ de $CO{{}_2}$, a corrosão
+Discussão: ao passar de $20\,\mathrm{ppm}$ de $CO_{2}$, a corrosão
 passa a ser classificada como doce, o fator $F_{c}$ sobe de $1{,}0$
 para $1{,}5$ e o inibidor muda de geral para orgânico. Observe também
-que a taxa base é proporcional ao $CO{{}_2}$: dobrar o $CO{{}_2}$
-de $50$ para $100$ ppm dobra a taxa e a dose.
+que a taxa base é proporcional ao $CO_{2}$: dobrar o $CO_{2}$ de
+$50$ para $100$ ppm dobra a taxa e a dose.
 
 \subsection{Exercício 2 - Efeito da pH}
 
-Mantenha $CO{{}_2}=50\,\mathrm{ppm}$ e $\text{temperatura}=30\,^{\circ}\mathrm{C}$
+Mantenha $CO_{2}=50\,\mathrm{ppm}$ e $\text{temperatura}=30\,^{\circ}\mathrm{C}$
 e varie o $pH$ de $4$ a $7$. Pergunta: por que a dose cai quando
 o $pH$ aumenta?
 
@@ -715,7 +714,7 @@ do modelo.
 
 \subsection{Exercício 3 - Efeito da temperatura}
 
-Use $CO{{}_2}=50\,\mathrm{ppm}$ e varie a temperatura em torno dos
+Use $CO_{2}=50\,\mathrm{ppm}$ e varie a temperatura em torno dos
 limites de $40\,^{\circ}\mathrm{C}$ e $80\,^{\circ}\mathrm{C}$.
 Pergunta: por que um pequeno aumento de temperatura pode causar um
 salto na dose?
@@ -755,40 +754,40 @@ sobe cerca de $30\%$, por causa do degrau. É uma boa oportunidade
 para discutir que fatores em degraus são simplificações de uma variação
 real que é contínua.
 
-\subsection{Exercício 4 - Introdução do $H{{}_2}S$}
+\subsection{Exercício 4 - Introdução do $H_{2}S$}
 
-Use $pH=5{,}5$; $CO{{}_2}=50\,\mathrm{ppm}$ e $\text{temperatura}=60\,^{\circ}\mathrm{C}$.
-Simule com $H{{}_2}S=0$ e depois com $H{{}_2}S=15\,\mathrm{ppm}$.
+Use $pH=5{,}5$; $CO_{2}=50\,\mathrm{ppm}$ e $\text{temperatura}=60\,^{\circ}\mathrm{C}$.
+Simule com $H_{2}S=0$ e depois com $H_{2}S=15\,\mathrm{ppm}$.
 
 \begin{table}[H]
 \begin{centering}
-\caption{Gabarito do Exercício 4 (introdução do H\textsubscript{2}S)\label{tab:Exercicio4}}
+\caption{Gabarito do Exercício 4 (introdução do $H_{2}S$)\label{tab:Exercicio4}}
 \par\end{centering}
 \begin{centering}
 \begin{tabular}{|>{\raggedright}p{2.7cm}||>{\raggedright}p{2.7cm}||>{\raggedright}p{3.3cm}||>{\raggedright}p{2.5cm}||>{\raggedright}p{2.9cm}|}
 \hline 
-\textbf{$H{{}_2}S(\mathrm{ppm})$} & \textbf{Taxa base} & \textbf{Tipo} & \textbf{Inibidor} & \textbf{Dose (ppm)}\tabularnewline
+\textbf{$H_{2}S(\mathrm{ppm})$} & \textbf{Taxa base} & \textbf{Tipo} & \textbf{Inibidor} & \textbf{Dose (ppm)}\tabularnewline
 \hline 
 \hline 
 $0$ & $249{,}01$ & Doce (Sweet) & Orgânico & $285{,}63$\tabularnewline
 \hline 
 \hline 
-$15$ & $249{,}01$ & Ácida (Sour) & $H{{}_2}S$ & $348{,}08$\tabularnewline
+$15$ & $249{,}01$ & Ácida (Sour) & $H_{2}S$ & $348{,}08$\tabularnewline
 \hline 
 \end{tabular}
 \par\end{centering}
 \centering{}Fonte: Autoria própria (2026).
 \end{table}
 
-Discussão: o $H{{}_2}S$ não altera a taxa base, que depende apenas
-de $CO{{}_2}$, temperatura e $pH$. O efeito aparece no tipo de corrosão,
+Discussão: o $H_{2}S$ não altera a taxa base, que depende apenas
+de $CO_{2}$, temperatura e $pH$. O efeito aparece no tipo de corrosão,
 no fator $F_{c}$ (de $1{,}5$ para $2{,}0$) e na troca do inibidor
-para o de $H{{}_2}S$, mais eficiente ($\eta$ de $0{,}85$ para $0{,}93$).
+para o de $H_{2}S$, mais eficiente ($\eta$ de $0{,}85$ para $0{,}93$).
 Vale perguntar à turma se essa simplificação do modelo é realista.
 
 \subsection{Exercício 5 - Efeito da vazão}
 
-Use $pH=5{,}5$; $CO{{}_2}=50\,\mathrm{ppm}$ e $\text{temperatura}=60\,^{\circ}\mathrm{C}$,
+Use $pH=5{,}5$; $CO_{2}=50\,\mathrm{ppm}$ e $\text{temperatura}=60\,^{\circ}\mathrm{C}$,
 e varie a vazão.
 
 \begin{table}[H]
@@ -798,7 +797,7 @@ e varie a vazão.
 \begin{centering}
 \begin{tabular}{|>{\raggedright}p{4.5cm}||>{\raggedright}p{3.3cm}||>{\raggedright}p{7.1cm}|}
 \hline 
-\textbf{$\text{Vazão}(m{{}^3}/dia)$} & \textbf{Fator $F_{q}$} & \textbf{Dose (ppm), inibidor orgânico}\tabularnewline
+\textbf{$\text{Vazão}(m^{3}/dia)$} & \textbf{Fator $F_{q}$} & \textbf{Dose (ppm), inibidor orgânico}\tabularnewline
 \hline 
 \hline 
 $100$ & $1{,}1$ & $157{,}10$\tabularnewline
@@ -840,6 +839,8 @@ o \texttt{Qt }$5$). Em sistemas Ubuntu e Debian, o Qt pode ser instalado
 com o pacote qt6-base-dev. Os passos, a partir da pasta do projeto,
 são
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Compilação},label={lis:Compila=0000E7=0000E3o},style={C++},caption={Compilação do projeto},label={lst:8.1}]
 cmake -B build
 cmake --build build
@@ -961,7 +962,7 @@ Fatores de severidade $F_{s}$ & 1,0; 1,5; 2,5 & AnaliseCorrosao::CalcularFatorSe
 Limites e fatores de temperatura $F_{T}$ & $40$ e $80\,^{\circ}\mathrm{C}$; $1{,}0$; $1{,}3$; $1{,}8$ & AnaliseCorrosao::CalcularFatorTemperatura\tabularnewline
 \hline 
 \hline 
-Limiares e fatores $F_{c}$ & $H{{}_2}S$ > $10$; $CO{{}_2}$ > $20$; $2{,}0$; $1{,}5$; $1{,}0$ & AnaliseCorrosao::CalcularFatorCorrosivo e DeterminarTipoCorrosao\tabularnewline
+Limiares e fatores $F_{c}$ & $H_{2}S$ > $10$; $CO_{2}$ > $20$; $2{,}0$; $1{,}5$; $1{,}0$ & AnaliseCorrosao::CalcularFatorCorrosivo e DeterminarTipoCorrosao\tabularnewline
 \hline 
 \hline 
 Critérios e eficiências dos inibidores & \ref{tab:7.4} & Inibidor.cpp (construtores, EhAplicavel e Selecionar)\tabularnewline

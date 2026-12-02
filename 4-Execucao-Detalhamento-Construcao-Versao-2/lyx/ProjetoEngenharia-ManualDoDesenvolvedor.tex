@@ -58,11 +58,18 @@
 % Para uso de listagens de código
 \usepackage{color}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+\definecolor{olive}{rgb}{0.5,0.5,0}
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 
 %Fonte: https://github.com/abntex/abntex2/wiki/HowToFormatarCodigoFonte
 \usepackage{listings}
+\usepackage{textcomp}
+\input{estilo-listagem-cpp.tex}
+% Arquivos de ../codigos estao em UTF-8 e o documento em latin9
+\inputencoding{utf8}
+\lstset{literate={^^c3^^a1}{{\'a}}1 {^^c3^^a9}{{\'e}}1 {^^c3^^ad}{{\'i}}1 {^^c3^^b3}{{\'o}}1 {^^c3^^ba}{{\'u}}1 {^^c3^^a2}{{\^a}}1 {^^c3^^aa}{{\^e}}1 {^^c3^^b4}{{\^o}}1 {^^c3^^a3}{{\~a}}1 {^^c3^^b5}{{\~o}}1 {^^c3^^a0}{{\`a}}1 {^^c3^^a7}{{\c c}}1 {^^c3^^81}{{\'A}}1 {^^c3^^89}{{\'E}}1 {^^c3^^8d}{{\'I}}1 {^^c3^^93}{{\'O}}1 {^^c3^^9a}{{\'U}}1 {^^c3^^83}{{\~A}}1 {^^c3^^87}{{\c C}}1 {^^c2^^b0}{{\textdegree}}1 {^^c2^^b3}{{\textthreesuperior}}1 {^^e2^^80^^93}{{--}}1}
+\inputencoding{latin9}
 %\renewcommand{\lstlistingname}{Listagem}
 % Altera o nome padrão do rótulo usado no comando \autoref{}
 \renewcommand{\lstlistingname}{Código}
@@ -88,9 +95,7 @@
 \renewcommand{\lstlistlistingname}{Listagens}
 
 \begin{document}
-\include{Base}\include{Cap0-Capa-ProjetoTCC}
-
-\include{Cap0b-ResumoAbstract}
+\include{Base}\include{Cap0-Capa-ProjetoTCC}\include{Cap0b-ResumoAbstract}
 
 \tableofcontents{}
 

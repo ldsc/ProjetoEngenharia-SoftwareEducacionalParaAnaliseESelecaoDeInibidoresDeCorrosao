@@ -226,11 +226,11 @@ A corrosão é a degradação gradual dos materiais,
  Na indústria de óleo e gás,
  esse fenômeno é aumentado pela umidade,
  pelos gases reativos (presença de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ) e pelas variações de pressão,
@@ -281,7 +281,7 @@ No caso do ferro,
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\mathrm{Fe}\rightarrow\mathrm{Fe}^{2+}+2e^{-}
+Fe\rightarrow{Fe}^{2+}+2e^{-}
 \end{equation}
 
 \end_inset
@@ -292,7 +292,7 @@ No caso do ferro,
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-2\mathrm{H}^{+}+2e^{-}\rightarrow\mathrm{H}_{2}
+2H^{+}+2e^{-}\rightarrow{H}_{2}
 \end{equation}
 
 \end_inset
@@ -303,7 +303,7 @@ No caso do ferro,
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\mathrm{O}_{2}+2\mathrm{H}_{2}\mathrm{O}+4e^{-}\rightarrow4\mathrm{OH}^{-}
+O_{2}+2H_{2}O+4e^{-}\rightarrow4OH^{-}
 \end{equation}
 
 \end_inset
@@ -398,20 +398,20 @@ Essa diferença é relevante para o software educacional desenvolvido,
  para que a dosagem estimada deixe de ser um indicador relativo e passe a representar valores aplicáveis.
  No modelo de corrosão,
  recomenda-se substituir a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  pela sua pressão parcial,
  obtida pela lei de Henry,
  e incorporar a influência da pressão,
  da formação do filme de carbonato de ferro (
-\begin_inset Formula $FeCO₃$
+\begin_inset Formula $FeCO_{3}$
 \end_inset
 
 ) e do regime de escoamento,
  aproximando a taxa estimada dos modelos de referência da literatura,
  além de incluir um termo próprio para o efeito do 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .
@@ -480,7 +480,7 @@ A corrosão pode ser afetada e aumentada por vários motivos.
 
 \begin_layout Itemize
 Dióxido de carbono (
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 )
@@ -491,14 +491,14 @@ Dióxido de carbono (
 \begin_deeper
 \begin_layout Itemize
 O dióxido de carbono (
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ),
  ou gás carbônico,
  é um produto químico que surge da combinação de um átomo de carbono e dois de oxigênio.
  Quando o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é dissolvido na água,
@@ -510,7 +510,7 @@ O dióxido de carbono (
 
 ,
  que podem se transformar em carbonato de ferro (
-\begin_inset Formula $FeCO₃$
+\begin_inset Formula $FeCO_{3}$
 \end_inset
 
 ).
@@ -527,7 +527,7 @@ O dióxido de carbono (
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\mathrm{Fe}+\mathrm{CO}_{2}+\mathrm{H}_{2}\mathrm{O}\rightarrow\mathrm{FeCO}_{3}+\mathrm{H}_{2}
+Fe+CO_{2}+H_{2}O\rightarrow{FeCO}_{3}+H_{2}
 \end{equation}
 
 \end_inset
@@ -537,7 +537,7 @@ O dióxido de carbono (
 
 \begin_layout Itemize
 Sulfeto de hidrogênio (
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 )
@@ -547,7 +547,11 @@ Sulfeto de hidrogênio (
 
 \begin_deeper
 \begin_layout Itemize
-O sulfeto de hidrogênio (H₂S),
+O sulfeto de hidrogênio (
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+),
  que também é chamado de ácido sulfídrico,
  quando se encontra em meio aquoso,
  se ioniza em 
@@ -562,13 +566,13 @@ O sulfeto de hidrogênio (H₂S),
  que vão reagir com o ferro e formar sulfetos de ferro na superfície.
  O filme resultante pode ser protetor ou não.
  O 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  ainda,
  dificulta a recombinação do hidrogênio atômico em 
-\begin_inset Formula $H₂$
+\begin_inset Formula $H_{2}$
 \end_inset
 
 ,
@@ -666,7 +670,7 @@ A vazão influencia tanto a corrosão quanto a eficácia do inibidor,
 \end_inset
 
 a maior tensão de cisalhamento na parede pode retirar os filmes de 
-\begin_inset Formula $FeCO₃$
+\begin_inset Formula $FeCO_{3}$
 \end_inset
 
  e 
@@ -887,11 +891,11 @@ Dentre esses métodos,
 
 ,
  concentrações de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -1317,7 +1321,7 @@ Influência principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $3–7$
+\begin_inset Formula $3-7$
 \end_inset
 
 
@@ -1346,7 +1350,7 @@ Acidez do meio;
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 
@@ -1370,7 +1374,7 @@ Acidez do meio;
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0–100+$
+\begin_inset Formula $0-100+$
 \end_inset
 
 
@@ -1393,7 +1397,7 @@ Formação de ácido carbônico (corrosão doce)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -1417,7 +1421,7 @@ Formação de ácido carbônico (corrosão doce)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0–50+$
+\begin_inset Formula $0-50+$
 \end_inset
 
 
@@ -1461,7 +1465,7 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $20–150$
+\begin_inset Formula $20-150$
 \end_inset
 
 
@@ -1505,7 +1509,7 @@ Pressão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1000–10000$
+\begin_inset Formula $1000-10000$
 \end_inset
 
 
@@ -1549,7 +1553,7 @@ Salinidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0–200000$
+\begin_inset Formula $0-200000$
 \end_inset
 
 
@@ -1593,7 +1597,7 @@ Vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $100–10000$
+\begin_inset Formula $100-10000$
 \end_inset
 
 
@@ -1679,7 +1683,7 @@ nolink "false"
 \end_inset
 
  compreende a água saturada de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com 
@@ -1726,7 +1730,7 @@ offshore
 \end_inset
 
  inclui as condições dos ensaios de corrosão por 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com pico entre 
@@ -1815,17 +1819,17 @@ offshore
 
 \begin_layout Standard
 O 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  são informados em ppm,
  em escala relativa ao cenário simulado,
  pois nos campos o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é reportado em porcentagem do gás,
@@ -1853,12 +1857,12 @@ O
 \end_inset
 
  de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  corresponde ao critério de serviço ácido da ISO 15156-2,
  de pressão parcial de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  acima de 
@@ -1882,7 +1886,7 @@ O
 \end_inset
 
  de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  equivale a uma pressão parcial de aproximadamente 
@@ -1901,7 +1905,7 @@ O
 
 ,
  o que sustenta o critério conjunto de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  superior a 
@@ -2153,7 +2157,7 @@ nolink "false"
 \end_inset
 
  para o sistema 
-\begin_inset Formula $Fe–H₂O$
+\begin_inset Formula $Fe-H_{2}O$
 \end_inset
 
 .
@@ -2184,10 +2188,14 @@ pH
 \change_unchanged
  para o sistema 
 \change_deleted 1771135964 1795976699
-Fe – H₂O
+Fe – 
+\begin_inset Formula $H_{2}O$
+\end_inset
+
+
 \change_inserted 1771135964 1795976699
 
-\begin_inset Formula $Fe–H₂O$
+\begin_inset Formula $Fe-H_{2}O$
 \end_inset
 
 
@@ -2280,7 +2288,7 @@ O
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-E=E^{\circ}-0{,}0591\mathrm{pH}
+E=E^{\circ}-0{,}0591pH
 \end{equation}
 
 \end_inset
@@ -2326,7 +2334,7 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\mathrm{pH}$
+\begin_inset Formula $pH$
 \end_inset
 
  é o potencial hidrogeniônico [adimensional].
@@ -2345,7 +2353,11 @@ Enquanto a termodinâmica indica se o processo de corrosão é possível de acon
 \end_layout
 
 \begin_layout Subsection
-Solubilidade dos gases e pressão parcial de CO₂
+Solubilidade dos gases e pressão parcial de 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:solubilidade-dos-gases-e-pressao-parcial-de-co2"
@@ -2380,7 +2392,7 @@ Onde:
 \end_inset
 
  é a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  dissolvido
@@ -2415,7 +2427,7 @@ Onde:
 \end_inset
 
  é a pressão parcial do 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 
@@ -2460,7 +2472,11 @@ Onde:
 \begin_inset Formula $y_{CO_{2}}$
 \end_inset
 
- é a fração molar do CO₂ na fase gasosa [adimensional];
+ é a fração molar do 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ na fase gasosa [adimensional];
 \end_layout
 
 \begin_layout Itemize
@@ -2475,7 +2491,7 @@ Onde:
 \begin_layout Standard
 Em sua versão atual,
  a classe que define as propriedades do fluido recebe a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  em ppm,
@@ -2483,7 +2499,7 @@ Em sua versão atual,
  e utiliza a pressão total apenas para fins de seleção do inibidor.
  Quando a fração molar não é conhecida,
  adota-se a simplificação de usar o valor de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  informado.
@@ -2545,7 +2561,7 @@ Onde:
 \end_inset
 
  é a temperatura ([
-\begin_inset Formula $°\text{C}$
+\begin_inset Formula ${}^{\circ}\text{C}$
 \end_inset
 
 ].
@@ -2563,14 +2579,26 @@ name "subsec:taxa-de-corrosao-estimada"
 \end_layout
 
 \begin_layout Standard
-As taxas de corrosão base são obtidas a partir de um modelo empírico simples que inclui a concentração de CO₂,
+As taxas de corrosão base são obtidas a partir de um modelo empírico simples que inclui a concentração de 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+,
  o efeito exponencial da temperatura e a acidez do meio.
- A forma funcional foi derivada das tendências relatadas na literatura de corrosão por CO₂ (DE WAARD;
+ A forma funcional foi derivada das tendências relatadas na literatura de corrosão por 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ (DE WAARD;
  MILLIAMS,
  1975;
  FONTANA,
  1986):
- a taxa aumenta com a concentração de CO₂,
+ a taxa aumenta com a concentração de 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+,
  aumenta com a temperatura e diminui com o aumento do 
 \begin_inset Formula $pH$
 \end_inset
@@ -2581,7 +2609,7 @@ As taxas de corrosão base são obtidas a partir de um modelo empírico simples 
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-{CR}_{base}={CO}_{2}\cdot e^{bT}\cdot(7-\mathrm{pH})\label{eq:cr-base}
+{CR}_{base}={CO}_{2}\cdot e^{bT}\cdot(7-pH)\label{eq:cr-base}
 \end{equation}
 
 \end_inset
@@ -2602,7 +2630,7 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é a concentração de dióxido de carbono[ppm];
@@ -2613,7 +2641,7 @@ Onde:
 \end_inset
 
  é a temperatura [
-\begin_inset Formula $°\text{C}$
+\begin_inset Formula ${}^{\circ}\text{C}$
 \end_inset
 
 ];
@@ -2695,7 +2723,7 @@ nolink "false"
 
  não é o modelo original de De Waard e Milliams,
  que relaciona o logaritmo da taxa com o inverso da temperatura absoluta e com o logaritmo da pressão parcial de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 .
@@ -2829,7 +2857,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -2856,11 +2884,11 @@ sour corrosion
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}>20\,\mathrm{ppm}$
 \end_inset
 
  (e
-\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
 \end_inset
 
 )
@@ -3036,7 +3064,7 @@ Baixa
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10≤CR<50$
+\begin_inset Formula $10\leq CR<50$
 \end_inset
 
 
@@ -3068,7 +3096,7 @@ Média
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR≥50$
+\begin_inset Formula $CR\geq 50$
 \end_inset
 
 
@@ -3343,7 +3371,7 @@ Temperatura (°C)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $40≤T≤80$
+\begin_inset Formula $40\leq T\leq 80$
 \end_inset
 
 
@@ -3470,7 +3498,7 @@ Condição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3493,7 +3521,7 @@ Condição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}>20\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -3511,7 +3539,7 @@ Condição
 \noun off
 \color none
 
-\begin_inset Formula $H₂S≤10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3652,7 +3680,7 @@ reference "tab:3.5"
 
  se relaciona com o inibidor e não com a velocidade de desgaste do aço,
  que costuma diminuir nessa região pela formação de 
-\begin_inset Formula $FeCO₃$
+\begin_inset Formula $FeCO_{3}$
 \end_inset
 
  (NEŠIĆ,
@@ -3686,11 +3714,19 @@ nolink "false"
 \end_inset
 
 ).
- O H₂S é o mais importante,
+ O 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ é o mais importante,
  pois o ambiente ácido necessita de proteção específica.
  Depois,
  são avaliadas as condições do inibidor orgânico,
- que cria um filme adsorvido e é recomendado para ambientes com CO₂ e 
+ que cria um filme adsorvido e é recomendado para ambientes com 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e 
 \change_inserted 1771135964 1795976737
 
 \begin_inset Formula $pH$
@@ -3807,7 +3843,11 @@ Eficiência típica (η)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Inibidor para H₂S
+Inibidor para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -3816,7 +3856,7 @@ Inibidor para H₂S
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S>10\,\mathrm{ppm}$
 \end_inset
 
 
@@ -3857,7 +3897,7 @@ Inibidor orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}>20\,\mathrm{ppm}$
 \end_inset
 
  e 

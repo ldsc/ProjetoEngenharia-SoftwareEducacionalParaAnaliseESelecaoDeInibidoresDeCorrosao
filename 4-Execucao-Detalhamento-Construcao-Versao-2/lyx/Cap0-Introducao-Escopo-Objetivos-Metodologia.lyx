@@ -327,7 +327,7 @@ Nos sistemas de produção,
  como nos casos de poços profundos,
  onde a combinação de altas pressões e temperaturas com gases ácidos,
  como 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  
@@ -345,7 +345,7 @@ status collapsed
 \end_inset
 
 e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -356,12 +356,12 @@ e
  2025).
  Altas pressões e temperaturas se associam com a presença de espécies agressivas,
  tais como o dióxido de carbono 
-\begin_inset Formula $(CO₂)$
+\begin_inset Formula $(CO_{2})$
 \end_inset
 
 ,
  o sulfeto de hidrogênio 
-\begin_inset Formula $(H₂S)$
+\begin_inset Formula $(H_{2}S)$
 \end_inset
 
  e os íons cloreto 
@@ -373,14 +373,14 @@ e
  em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
  2014).
  O 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
  denominada sweet corrosion (NEŠIC,
  2007).
  O 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -407,7 +407,15 @@ Entre as formas de mitigação,
  Revisões mais recentes mostram que a pesquisa em inibidores avança atualmente também para compostos orgânicos de origem natural,
  os quais são menos tóxicos,
  e seu desempenho depende de mecanismos de adsorção na superfície metálica e das condições do meio observado,
- como a presença de CO₂ e H₂S (KUMAR et al.,
+ como a presença de 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ (KUMAR et al.,
  2026).
 \end_layout
 
@@ -595,11 +603,11 @@ O grande diferencial do projeto está na possibilidade de reunir,
 Como a corrosão em sistema de produção não se dá por apenas uma única variável,
  seu estudo inclui a análise simultânea do pH,
  concentração de 
-\begin_inset Formula $CO₂\text{}$
+\begin_inset Formula $CO_{2}\text{}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -609,7 +617,7 @@ Como a corrosão em sistema de produção não se dá por apenas uma única vari
  Por exemplo,
  na análise,
  o estudante pode comparar um caso de baixa concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  com um de alta concentração,
@@ -693,7 +701,9 @@ name "fig:metodologia"
 \align center
 \begin_inset Graphics
 	filename ../imagens/metodologia.png
-	special height=0.8\textheight
+	width 100text%
+	height 95theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -741,7 +751,15 @@ Na definição do problema foram identificados o problema de engenharia,
  o escopo,
  o público-alvo e os objetivos.
  A fundamentação teórica reuniu os conceitos de corrosão,
- o papel do CO₂ e do H₂S,
+ o papel do 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e do 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+,
  as classes de inibidores,
  os critérios de seleção e os modelos de taxa de corrosão e de dosagem,
  que serão apresentados no Capítulo 
@@ -818,6 +836,14 @@ Diagrams as Code
  a ferramenta viabiliza a construção de artefatos gráficos a partir de descrições textuais estruturadas.
  Essa abordagem garantiu a padronização visual das representações conforme as especificações da UML,
  facilitou o controle dos modelos junto ao código-fonte e conferiu uma maior agilidade nas atualizações e manutenções dos diagramas ao longo dos ciclos do projeto.
+\end_layout
+
+\begin_layout Standard
+Durante o desenvolvimento,
+ utilizaram-se as ferramentas de inteligência artificial Gemini (Google) e Claude (Anthropic) como apoio técnico pontual.
+ O uso concentrou-se na identificação e correção de erros de compilação e execução do código em C++,
+ principalmente os relacionados à interface gráfica,
+ na automatização de tarefas de edição e formatação do documento em LyX/LaTeX e na melhoria da resolução e da qualidade das imagens utilizadas no trabalho.
 \end_layout
 
 \begin_layout Section

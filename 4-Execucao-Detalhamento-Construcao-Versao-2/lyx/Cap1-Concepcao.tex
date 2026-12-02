@@ -42,8 +42,8 @@ de simulação e interface, com apresentação dos resultados e gráficos.\tabularnew
 Linguagem e paradigma & C++ com programação orientada a objetos.\tabularnewline
 \hline 
 \hline 
-Entrada de dados & $pH$, concentração de $CO{{}_2}$ $(\mathrm{ppm})$, concentração
-de $H{{}_2}S$ $(\mathrm{ppm})$, temperatura ($\,^{\circ}\mathrm{C}$),
+Entrada de dados & $pH$, concentração de $CO_{2}$ $(\mathrm{ppm})$, concentração de
+$H_{2}S$ $(\mathrm{ppm})$, temperatura ($\,^{\circ}\mathrm{C}$),
 pressão $(\mathrm{psi})$, salinidade $(\mathrm{ppm})$ e vazão $(m^{3}/dia)$.\tabularnewline
 \hline 
 \hline 
@@ -67,8 +67,8 @@ mais preparados para a indústria de óleo e gás.\tabularnewline
 
 \section{Especificação\label{sec:especificacao}}
 
-Os dados de $pH$, concentração de $CO{{}_2}$ $(\mathrm{ppm})$,
-concentração de $H{{}_2}S$ $(\mathrm{ppm})$, temperatura $(\,^{\circ}\mathrm{C})$,
+Os dados de $pH$, concentração de $CO_{2}$ $(\mathrm{ppm})$, concentração
+de $H_{2}S$ $(\mathrm{ppm})$, temperatura $(\,^{\circ}\mathrm{C})$,
 pressão $(\mathrm{psi})$, salinidade $(\mathrm{ppm})$ e vazão $(m^{3}/dia)$
 são fornecidos pelo usuário como parâmetros referentes ao cenário
 de produção do fluido e ao poço. Os dados são validados fisicamente
@@ -118,7 +118,7 @@ relação de rastreabilidade entre ele, os casos de uso e os testes.
 \hline 
 \hline 
 RF01 & Permitir que os parâmetros do cenário sejam fornecidos como dados
-de entrada: $pH$, $CO{{}_2}$, $H{{}_2}S$, salinidade, temperatura,
+de entrada: $pH$, $CO_{2}$, $H_{2}S$, salinidade, temperatura,
 pressão e vazão. & UC-01 & Alta\tabularnewline
 \hline 
 \hline 
@@ -126,7 +126,7 @@ RF02 & Validar os dados de entrada, rejeitando aqueles que estiverem fora
 das faixas operacionais definidas e justificando o porquê. & UC-02 & Alta\tabularnewline
 \hline 
 \hline 
-RF03 & Calcular a taxa de corrosão estimada ($CR$) a partir de $CO{{}_2}$,
+RF03 & Calcular a taxa de corrosão estimada ($CR$) a partir de $CO_{2}$,
 temperatura e $pH$. & UC-02 & Alta\tabularnewline
 \hline 
 \hline 
@@ -137,8 +137,8 @@ RF05 & Identificar a severidade da corrosão (baixa, média ou alta) com base
 na taxa de corrosão. & UC-02 & Alta\tabularnewline
 \hline 
 \hline 
-RF06 & Escolher a classe de inibidor ($H{{}_2}S$, orgânico, catódico ou
-geral) conforme a lógica de escolha. & UC-02 & Alta\tabularnewline
+RF06 & Escolher a classe de inibidor ($H_{2}S$, orgânico, catódico ou geral)
+conforme a lógica de escolha. & UC-02 & Alta\tabularnewline
 \hline 
 \hline 
 RF07 & Estimar a dosagem do inibidor, em ppm, considerando severidade, temperatura,
@@ -310,7 +310,7 @@ O usuário estabelece o cenário especificando duas séries de dados
 \item A primeira consiste nas condições de operação: profundidade, vazão,
 pressão e temperatura.
 \item A segunda é composta pelas propriedades do fluido: salinidade, quantidade
-de $H{{}_2}S$, concentração de $CO{{}_2}$ e $pH$.
+de $H_{2}S$, concentração de $CO_{2}$ e $pH$.
 \end{itemize}
 A Tabela \ref{tab:2.5} detalha o caso de uso UC-01, com seus atores,
 pré-condições, fluxos e pós-condições.
@@ -357,7 +357,7 @@ de operação.
 \par\end{raggedright}
 \begin{raggedright}
 4. O usuário informa as propriedades do fluido: salinidade, concentração
-de $H{{}_2}S$, concentração de $CO{{}_2}$ e $pH$.
+de $H_{2}S$, concentração de $CO_{2}$ e $pH$.
 \par\end{raggedright}
 \raggedright{}5. O sistema reúne os dados informados para a análise
 de corrosão.\tabularnewline

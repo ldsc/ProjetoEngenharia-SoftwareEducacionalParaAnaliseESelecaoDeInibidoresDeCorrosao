@@ -367,7 +367,7 @@ Entrada de dados
 
 ,
  concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  
@@ -376,7 +376,7 @@ Entrada de dados
 
 ,
  concentração de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  
@@ -513,7 +513,7 @@ Os dados de
 
 ,
  concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  
@@ -522,7 +522,7 @@ Os dados de
 
 ,
  concentração de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  
@@ -791,12 +791,12 @@ Permitir que os parâmetros do cenário sejam fornecidos como dados de entrada:
 
 ,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -884,7 +884,7 @@ Calcular a taxa de corrosão estimada (
 \end_inset
 
 ) a partir de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
@@ -1009,7 +1009,7 @@ RF06
 
 \begin_layout Plain Layout
 Escolher a classe de inibidor (
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -1975,12 +1975,12 @@ A primeira consiste nas condições de operação:
 A segunda é composta pelas propriedades do fluido:
  salinidade,
  quantidade de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
@@ -2230,12 +2230,12 @@ Fluxo principal
  O usuário informa as propriedades do fluido:
  salinidade,
  concentração de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 

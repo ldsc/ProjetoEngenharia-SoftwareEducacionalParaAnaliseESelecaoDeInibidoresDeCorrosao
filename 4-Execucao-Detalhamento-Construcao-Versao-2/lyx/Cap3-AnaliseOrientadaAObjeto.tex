@@ -40,8 +40,8 @@ pré-sugeridos, seja com o cenário definido no sistema.
 
 A classe \emph{Fluido} representa as condições físico-químicas e operacionais
 do cenário analisado. Ela guarda parâmetros como o $pH$, as concentrações
-de $CO{{}_2}$ e $H{{}_2}S$, a salinidade, a temperatura, a pressão
-e a vazão. Estes dados são usados depois pela classe\emph{ AnaliseCorrosao}.
+de $CO_{2}$ e $H_{2}S$, a salinidade, a temperatura, a pressão e
+a vazão. Estes dados são usados depois pela classe\emph{ AnaliseCorrosao}.
 Ela é responsável por calcular a taxa de corrosão, determinar o seu
 tipo, a sua gravidade e obter os fatores de correção que o modelo
 usa.
@@ -149,8 +149,7 @@ fases de análise, escolha e cálculo.\tabularnewline
 \hline 
 \hline 
 Fluido & Guardar e validar os dados físico-químicos e operacionais do fluido
-($pH$, $CO{{}_2}$, $H{{}_2}S$, salinidade, temperatura, pressão
-e vazão).\tabularnewline
+($pH$, $CO_{2}$, $H_{2}S$, salinidade, temperatura, pressão e vazão).\tabularnewline
 \hline 
 \hline 
 AnaliseCorrosao & Calcular a taxa, o tipo e a gravidade da corrosão e achar os fatores
@@ -426,7 +425,7 @@ InibidorCatodico, InibidorGeral} e \emph{InibidorOrganico.}\tabularnewline
 \hline 
 \hline 
 Responsabilidade & Representar uma categoria de inibidor cuja aplicabilidade é avaliada
-para condições relacionadas à presença de $H{{}_2}S$.\tabularnewline
+para condições relacionadas à presença de $H_{2}S$.\tabularnewline
 \hline 
 \hline 
 Atributos principais & Herda de Inibidor os atributos\emph{ nome, eficiencia} e \emph{descricao}.\tabularnewline
@@ -437,7 +436,7 @@ Fluido): bool.}\tabularnewline
 \hline 
 \hline 
 Critério de aplicabilidade & O método \emph{EhAplicavel( ) }retorna verdadeiro quando a concentração
-de H\textsubscript{2}S é superior a 10 ppm.\tabularnewline
+de $H_{2}S$ é superior a 10 ppm.\tabularnewline
 \hline 
 \hline 
 Colaboradores & \emph{Inibidor, }da qual herda os atributos e comportamentos comuns,
@@ -536,8 +535,8 @@ Fluido): bool.}\tabularnewline
 \hline 
 \hline 
 Critérios de aplicabilidade & O método \emph{EhAplicavel( )}\texttt{ }retorna verdadeiro quando
-a concentração de $CO{{}_2}$ é superior a $20\,\mathrm{ppm}$ e o
-$pH$ é inferior a $6{,}0$.\tabularnewline
+a concentração de $CO_{2}$ é superior a $20\,\mathrm{ppm}$ e o $pH$
+é inferior a $6{,}0$.\tabularnewline
 \hline 
 \hline 
 Colaboradores & \emph{Inibidor,} como classe-base, e \emph{Fluido}, utilizado na avaliação
@@ -610,12 +609,12 @@ que são: usar as amostras que já foram criadas antes, ou colocar os
 parâmetros do cenário manualmente.
 
 Se o usuário escolher a opção entrada manual, o simulador vai pedir
-os valores de $pH$, as concentrações de $CO{{}_2}$ e $H{{}_2}S$,
-a salinidade, a temperatura, a pressão e a vazão. Com esses dados,
-um objeto da classe Fluido vai ser criado, e os parâmetros vão ser
-passados para o método \emph{Validar( )}. Se o software achar algum
-valor inválido, uma exceção vai ser lançada, o problema vai ser mostrado
-e os dados vão ser pedidos novamente, até que a validação seja feita.
+os valores de $pH$, as concentrações de $CO_{2}$ e $H_{2}S$, a
+salinidade, a temperatura, a pressão e a vazão. Com esses dados, um
+objeto da classe Fluido vai ser criado, e os parâmetros vão ser passados
+para o método \emph{Validar( )}. Se o software achar algum valor inválido,
+uma exceção vai ser lançada, o problema vai ser mostrado e os dados
+vão ser pedidos novamente, até que a validação seja feita.
 
 Depois que a validação for feita, o simulador vai processar as amostras
 uma a uma e vai fazer uma única simulação, dependendo da opção que
@@ -656,7 +655,7 @@ as classes \emph{SimuladorCorrosao, CalculadoraDosagem, Fluido, AnaliseCorrosao}
 e \emph{Inibidor}. O simulador inicia o cálculo chamando o método
 \emph{CalcularDose(fluido, analise, inibidor)}. A calculadora consulta
 o método \emph{Eficiencia( ) }do objeto \emph{Inibidor}\texttt{ }para
-obter a eficiência $\eta$ usada no modelo. Se $\eta\le0$, é lançada
+obter a eficiência $\eta$ usada no modelo. Se $\eta\leq0$, é lançada
 uma exceção \emph{invalid\_argument}, impedindo que o cálculo continue
 com um valor de eficiência inválido. Se não, a calculadora calcula
 o fator de vazão como
@@ -870,9 +869,9 @@ acima de $80\,^{\circ}\mathrm{C}$, $1{,}3$ para temperaturas entre
 $40\,^{\circ}\mathrm{C}$ e $80\,^{\circ}\mathrm{C}$ e $1{,}0$ para
 temperaturas abaixo de $40\,^{\circ}\mathrm{C}$. O fator corrosivo
 ${(F}_{c})$ leva em conta a composição do fluido, que vale $2{,}0$
-para concentrações de $H{{}_2}S$ maiores que $10\,\mathrm{ppm}$,
-$1{,}5$ para concentrações de $CO{{}_2}$ maiores que $20\,\mathrm{ppm}$
-e $1{,}0$ para os outros casos. Depois de obter os fatores, a calculadora
+para concentrações de $H_{2}S$ maiores que $10\,\mathrm{ppm}$, $1{,}5$
+para concentrações de $CO_{2}$ maiores que $20\,\mathrm{ppm}$ e
+$1{,}0$ para os outros casos. Depois de obter os fatores, a calculadora
 usa a equação de dosagem apresentada na Equação \ref{eq:dose}, e
 usa a taxa de corrosão ($CR$), a constante empírica ($K$) e a eficiência
 do inibidor $(\eta$). Finalmente, a dose estimada é retornada ao

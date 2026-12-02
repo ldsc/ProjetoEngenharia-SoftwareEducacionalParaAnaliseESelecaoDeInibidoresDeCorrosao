@@ -103,13 +103,13 @@ sendo um exemplo a constante \texttt{K} da dosagem, declarada como
 \section{Ciclo 1: propriedades do fluido\label{sec:ciclo-1-propriedades-do-fluido}}
 
 O primeiro ciclo foi implementado pela classe \emph{Fluido}, que é
-o meio corrosivo. Ela guarda sete parâmetros de entrada ($pH$, $CO{{}_2}$,
-$H{{}_2}S$, salinidade, temperatura, pressão e vazão) e fornece um
+o meio corrosivo. Ela guarda sete parâmetros de entrada ($pH$, $CO_{2}$,
+$H_{2}S$, salinidade, temperatura, pressão e vazão) e fornece um
 construtor padrão, um construtor completo, métodos de leitura e de
 modificação e o método privado \emph{Validar( )}, que valida os valores.
 O construtor padrão cria um fluido neutro com $pH$ 7, temperatura
 de $25\,^{\circ}\mathrm{C}$ e pressão de $14{,}7\,\mathrm{psi}$,
-sem $CO{{}_2}$, $H{{}_2}S$, salinidade ou vazão. O construtor completo
+sem $CO_{2}$, $H_{2}S$, salinidade ou vazão. O construtor completo
 chama\emph{ Validar( )} antes de terminar, de modo que não é possível
 criar um objeto Fluido com dados inválidos. Esse é o ponto de atendimento
 do requisito RF02 e a base para o tratamento de erros descrito na
@@ -159,6 +159,8 @@ Vazão & m\textthreesuperior /dia & menor que 0 & Vazão não pode ser negativa.\ta
 \centering{}{\small Fonte: Autoria própria (2026).}{\small\par}
 \end{table}
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Construtor completo e método de validação da classe Fluido (trecho
 de Fluido.cpp)},style={C++},breaklines=true,caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}]
 Fluido::Fluido(double pH, double co2, double h2s, double salinidade,
@@ -204,7 +206,7 @@ porém o fator de acidez equivalente é considerado nulo e, consequentemente,
 a taxa de corrosão base também é nula. Uma temperatura negativa, como
 $-10\,^{\circ}\mathrm{C}$, também é aceitável, e apenas é rejeitada
 se estiver abaixo do zero absoluto. Por outro lado, um $pH$ de $15$
-ou uma concentração de $CO{{}_2}$ negativa geram uma exceção do tipo
+ou uma concentração de $CO_{2}$ negativa geram uma exceção do tipo
 \emph{std::invalid\_argument}, que é tratada pela camada de apresentação
 e convertida em uma mensagem para o usuário, não causando o encerramento
 do programa. Esses cenários foram confirmados nos testes da Seção
@@ -216,8 +218,8 @@ resultantes. O fator de temperatura, obtido como $e^{(0{,}02\cdot T)}$,
 obtido como o valor máximo entre zero e $(7-pH)$, que é igual ao
 termo de acidez da Equação \ref{eq:cr-base} e evita que um $pH$
 básico gere uma taxa negativa. Por último, o método \emph{PressaoParcialCO2(
-)}\texttt{ }resulta no produto entre a concentração de $CO{{}_2}$
-e a pressão do sistema, que aparece nos relatórios como um indicador
+)}\texttt{ }resulta no produto entre a concentração de $CO_{2}$ e
+a pressão do sistema, que aparece nos relatórios como um indicador
 relativo e não entra nas equações de taxa e de dosagem.
 
 Foram encontrados dois problemas com esse ciclo. O primeiro é que
@@ -227,7 +229,7 @@ a exceção é gerada, mas o objeto continua com o valor rejeitado. No
 fluxo atual do software não há problema, pois os fluidos são sempre
 criados pelo construtor completo e descartados em caso de erro, mas
 uma versão futura deverá validar antes de mudar. O segundo é que
-o produto $CO{{}_2}\times press\tilde{a}o$não tem significado físico
+o produto $CO_{2}\times press\tilde{a}o$não tem significado físico
 direto como pressão parcial, que precisaria da fração molar do gás;
 por isso foi mantido apenas como informação complementar.
 
@@ -244,6 +246,8 @@ da taxa base, a definição do tipo, a classificação da severidade,
 o cálculo dos três fatores e, por último, a taxa final. A Listagem
 \ref{lst:7.2} mostra a essência dessa classe.
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Núcleo da classe AnaliseCorrosao
 (trechos de AnaliseCorrosao.cpp)},label={lis:N=0000FAcleo-da-classe},style={C++},breaklines=true,caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}]
 void AnaliseCorrosao::Analisar()
@@ -275,8 +279,8 @@ return "Leve";
 \par\end{center}
 
 A taxa base é calculada pela Equação \ref{eq:cr-base}. O modo de
-corrosão é definido pela Tabela \ref{tab:3.2}, onde o $H{{}_2}S$
-é considerado prioritariamente na ordem de verificação. Os nomes dos
+corrosão é definido pela Tabela \ref{tab:3.2}, onde o $H_{2}S$ é
+considerado prioritariamente na ordem de verificação. Os nomes dos
 rótulos no código são \textquotedblleft Corrosão Ácida (\emph{Sour})\textquotedblright ,
 \textquotedblleft Corrosão Doce (\emph{Sweet})\textquotedblright{}
 e \textquotedblleft Leve\textquotedblright , os quais correspondem
@@ -299,9 +303,9 @@ devem ser tratados.
 \centering{}\textbf{Grandeza} & \centering{}\textbf{Condição (como no código)} & \centering{}\textbf{Resultado}\tabularnewline
 \hline 
 \hline 
-Tipo de corrosão & \texttt{$H{{}_2}S$ > 10}
+Tipo de corrosão & \texttt{$H_{2}S$ > 10}
 
-\texttt{$CO{{}_2}$ > 20}
+\texttt{$CO_{2}$ > 20}
 
 demais casos & Corrosão Ácida (\emph{Sour})
 
@@ -323,7 +327,7 @@ Alta (Fs = 2,5)\tabularnewline
 \hline 
 Fator térmico $F_{T}$ & $T<40$
 
-$40\le T\le80$
+$40\leq T\leq80$
 
 $T>80$ & 1,0
 
@@ -415,6 +419,8 @@ metal-fluido.\tabularnewline
 \centering{}{\small Fonte: Autoria própria (2026).}{\small\par}
 \end{table}
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h
 e Inibidor.cpp)},style={C++},breaklines=true,caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}]
 class Inibidor
@@ -452,6 +458,8 @@ e sem risco de vazamento. No Capítulo \ref{chap:Teste} será verificado
 o efeito dessa ordem de importância, em amostras nas quais mais de
 um critério é satisfeito ao mesmo tempo.
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Método de seleção
 do inibidor (trecho de Inibidor.cpp)},label={lis:M=0000E9todo-de-sele=0000E7=0000E3o},style={C++},breaklines=true,caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}]
 std::unique_ptr<Inibidor> SeletorInibidor::Selecionar(const Fluido& fluido)
@@ -498,6 +506,8 @@ negativa. O fator de vazão da equação \ref{eq:fq} é obtido pelo método\emph{
 FatorDeVazao( )}, público devido à sua utilização nos relatórios e
 nos gráficos.
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},style={C++},breaklines=true,caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}]
 double CalculadoraDosagem::CalcularDose(const Fluido& fluido,
 const AnaliseCorrosao& analise,
@@ -523,8 +533,8 @@ return 1.0 + (fluido.Vazao() / 1000.0);
 {\small Fonte: Autoria própria (2026).}{\small\par}
 \par\end{center}
 
-Considerando ainda o caso da Amostra $1$, a vazão de $5.000\,\mathrm{m{{}^3}/dia}$
-resulta em$Fq=1+5000/1000=6{,}0$, e o inibidor escolhido é o de $H{{}_2}S$,
+Considerando ainda o caso da Amostra $1$, a vazão de $5.000\,\mathrm{m^{3}/dia}$
+resulta em$Fq=1+5000/1000=6{,}0$, e o inibidor escolhido é o de $H_{2}S$,
 sendo $\eta=0{,}93$. A dose será então$\text{Dose}=(0{,}1\times330{,}24\times2{,}5\times1{,}3\times2{,}0\times6{,}0)/0{,}93\approx1.384{,}86\,\mathrm{ppm}$,
 exatamente como se calcula manualmente na Seção \ref{subsec:cenario-1-sour-acentuado}.
 Essa coincidência também evidencia a abrangência do modelo: nas amostras
@@ -636,6 +646,8 @@ Material de Apoio & Resumo das fórmulas, dos tipos de corrosão, dos inibidores e
 \centering{}{\small Fonte: Autoria própria (2026).}{\small\par}
 \end{table}
 
+\lstset{language=[ISO]C++}
+\lstset{style=C++}
 \begin{lstlisting}[caption={Atualização do painel
 de gráficos (trecho de gui/MainWindow.cpp)},label={lis:Atualiza=0000E7=0000E3o-do-painel},style={C++},breaklines=true,caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}]
 void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
@@ -679,12 +691,12 @@ uso do módulo Qt Charts. Esta opção reduz as dependências de instalação,
 o que é consistente com o requisito de portabilidade (RNF03), e também
 oferece um controle completo sobre o visual. O painel está dividido
 em seis seções: o perfil do fluido simulado, as barras de fatores
-de correção Fs, FT, Fc e Fq (conforme o RF09), a evolução da taxa
-de corrosão em cada fator aplicado, a comparação entre a taxa base
-e a taxa final (coloridas por severidade), um medidor circular com
-a eficiência do inibidor escolhido e um cartão com a dose recomendada.
-A Figura \ref{fig:7.2} mostra a parte inferior do painel para a Amostra
-7.
+de correção $F_{s}$, $F_{T}$, $F_{c}$ e $F_{q}$ (conforme o RF09),
+a evolução da taxa de corrosão em cada fator aplicado, a comparação
+entre a taxa base e a taxa final (coloridas por severidade), um medidor
+circular com a eficiência do inibidor escolhido e um cartão com a
+dose recomendada. A Figura \ref{fig:7.2} mostra a parte inferior
+do painel para a Amostra 7.
 
 \begin{figure}[H]
 \begin{centering}
@@ -745,7 +757,7 @@ as sete amostras padrão e com dados inválidos.
 3 & Hierarquia de inibidores e \emph{SeletorInibidor} & Inibidor conforme a ordem e os critérios definidos\tabularnewline
 \hline 
 \hline 
-4 & Classe \emph{CalculadoraDosagem} com exceção para $\eta\le0$ & Dose conforme a equação e exceção para eficiência inválida\tabularnewline
+4 & Classe \emph{CalculadoraDosagem} com exceção para $\eta\leq0$ & Dose conforme a equação e exceção para eficiência inválida\tabularnewline
 \hline 
 \hline 
 5 & Simulador e menu em modo terminal & Simulações e resultados em modo terminal\tabularnewline

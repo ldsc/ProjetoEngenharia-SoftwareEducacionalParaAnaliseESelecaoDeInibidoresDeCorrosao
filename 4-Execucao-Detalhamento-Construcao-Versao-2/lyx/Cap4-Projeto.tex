@@ -55,7 +55,7 @@ A divisão das funções em classes com responsabilidades .
 A validação dos parâmetros do fluido é realizada pela própria classe
 que armazena os dados, a qual lança exceções quando os valores não
 pertencem aos intervalos e critérios estabelecidos. Já no cálculo
-da dosagem, a eficiência do inibidor é também verificada, caso $\eta\le0$,
+da dosagem, a eficiência do inibidor é também verificada, caso $\eta\leq0$,
 é lançado o erro \emph{std::invalid\_argument}, evitando a divisão
 por zero ou por um valor negativo.
 
@@ -67,7 +67,7 @@ brusca o programa.
 
 O software educacional permite que o usuário faça uma simulação de
 ensaios com amostras de dados que ele próprio entra, por meio de parâmetros
-do fluido ($pH$, concentrações de $CO{{}_2}$ e $H{{}_2}S$, salinidade,
+do fluido ($pH$, concentrações de $CO_{2}$ e $H_{2}S$, salinidade,
 temperatura, pressão, vazão). Depois de tudo ter sido processado,
 os resultados são exibidos para o usuário através da interface gráfica,
 que indica dados sobre a corrosão, o inibidor escolhido e a quantidade

@@ -1,0 +1,945 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\lstset{
+  inputencoding=utf8,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1 {Á}{{\'A}}1 {À}{{\`A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Õ}{{\~O}}1 {Ô}{{\^O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1 {°}{{\textdegree}}1
+}
+\end_preamble
+\options normaltoc, sumarioincompleto
+\use_default_options false
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_title "Título da Monografia - Dissertação - Tese"
+\pdf_author "Nome do Autor"
+\pdf_subject "Descrever assunto"
+\pdf_keywords "Copiar do resumo"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref page
+\pdf_pdfusetitle true
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style apalike
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 1
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Código-fonte
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lhead{Apêndice 
+\backslash
+thechapter:
+ Código-fonte}
+\backslash
+rhead{
+\backslash
+thepage}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Este apêndice reúne o código-fonte em C++ desenvolvido pela autora,
+ organizado por pacote conforme a Seção 2.4.
+ Cada arquivo é apresentado em uma listagem numerada.
+ O código completo,
+ com a documentação e os arquivos de compilação,
+ está disponível no repositório do projeto.
+\end_layout
+
+\begin_layout Standard
+A biblioteca CGnuplot (CGnuplot.h e CGnuplot.cpp),
+ de terceiros,
+ usada para a geração de gráficos via Gnuplot,
+ não foi reproduzida neste apêndice por não ser de autoria própria.
+\end_layout
+
+\begin_layout Section
+main.cpp (Ponto de entrada (modo console))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/main.cpp"
+lstparams "style={C++},caption={main.cpp (Ponto de entrada (modo console))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+SimuladorCorrosao.h (Pacote Simulação e Interface)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/SimuladorCorrosao.h"
+lstparams "style={C++},caption={SimuladorCorrosao.h (Pacote Simulação e Interface)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+SimuladorCorrosao.cpp (Pacote Simulação e Interface)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/SimuladorCorrosao.cpp"
+lstparams "style={C++},caption={SimuladorCorrosao.cpp (Pacote Simulação e Interface)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+Fluido.h (Pacote Dados do Fluido)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/Fluido.h"
+lstparams "style={C++},caption={Fluido.h (Pacote Dados do Fluido)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+Fluido.cpp (Pacote Dados do Fluido)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/Fluido.cpp"
+lstparams "style={C++},caption={Fluido.cpp (Pacote Dados do Fluido)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+AnaliseCorrosao.h (Pacote Análise de Corrosão)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/AnaliseCorrosao.h"
+lstparams "style={C++},caption={AnaliseCorrosao.h (Pacote Análise de Corrosão)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+AnaliseCorrosao.cpp (Pacote Análise de Corrosão)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/AnaliseCorrosao.cpp"
+lstparams "style={C++},caption={AnaliseCorrosao.cpp (Pacote Análise de Corrosão)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+Inibidor.h (Pacote Seleção de Inibidores)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/Inibidor.h"
+lstparams "style={C++},caption={Inibidor.h (Pacote Seleção de Inibidores)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+Inibidor.cpp (Pacote Seleção de Inibidores)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/Inibidor.cpp"
+lstparams "style={C++},caption={Inibidor.cpp (Pacote Seleção de Inibidores)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+CalculadoraDosagem.h (Pacote Cálculo de Dosagem)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/CalculadoraDosagem.h"
+lstparams "style={C++},caption={CalculadoraDosagem.h (Pacote Cálculo de Dosagem)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/CalculadoraDosagem.cpp"
+lstparams "style={C++},caption={CalculadoraDosagem.cpp (Pacote Cálculo de Dosagem)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+CMakeLists.txt (Configuração de compilação)
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/CMakeLists.txt"
+lstparams "style={C++},language={},caption={CMakeLists.txt (Configuração de compilação)}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/main_gui.cpp (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/main_gui.cpp"
+lstparams "style={C++},caption={gui/main\_gui.cpp (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/Estilo.h (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/Estilo.h"
+lstparams "style={C++},caption={gui/Estilo.h (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/MainWindow.h (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/MainWindow.h"
+lstparams "style={C++},caption={gui/MainWindow.h (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/MainWindow.cpp (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/MainWindow.cpp"
+lstparams "style={C++},caption={gui/MainWindow.cpp (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/GraficoResultados.h (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/GraficoResultados.h"
+lstparams "style={C++},caption={gui/GraficoResultados.h (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\begin_layout Section
+gui/GraficoResultados.cpp (Interface gráfica (Qt))
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
+\begin_inset CommandInset include
+LatexCommand lstinputlisting
+filename "../codigos/gui/GraficoResultados.cpp"
+lstparams "style={C++},caption={gui/GraficoResultados.cpp (Interface gráfica (Qt))}"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size small
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+
+
+\end_body
+\end_document

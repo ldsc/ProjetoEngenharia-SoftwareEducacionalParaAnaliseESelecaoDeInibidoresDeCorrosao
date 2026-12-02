@@ -303,11 +303,11 @@ Fluido
 
 ,
  as concentrações de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -874,12 +874,12 @@ Guardar e validar os dados físico-químicos e operacionais do fluido (
 
 ,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -2666,7 +2666,7 @@ Responsabilidade
 
 \begin_layout Plain Layout
 Representar uma categoria de inibidor cuja aplicabilidade é avaliada para condições relacionadas à presença de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .
@@ -2756,7 +2756,11 @@ EhAplicavel(
 \change_unchanged
 ) 
 \emph default
-retorna verdadeiro quando a concentração de H₂S é superior a 10 ppm.
+retorna verdadeiro quando a concentração de 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ é superior a 10 ppm.
 \end_layout
 
 \end_inset
@@ -3414,7 +3418,7 @@ EhAplicavel( )
  
 \family default
 retorna verdadeiro quando a concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é superior a 
@@ -3848,11 +3852,11 @@ Se o usuário escolher a opção entrada manual,
 
 ,
  as concentrações de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -4068,12 +4072,12 @@ Inibidor
  
 \family default
 para obter a eficiência 
-\begin_inset Formula $η$
+\begin_inset Formula $\eta $
 \end_inset
 
  usada no modelo.
  Se 
-\begin_inset Formula $η≤0$
+\begin_inset Formula $\eta \leq 0$
 \end_inset
 
 ,
@@ -5003,7 +5007,7 @@ AnaliseCorrosao
 \end_inset
 
  para concentrações de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  maiores que 
@@ -5016,7 +5020,7 @@ AnaliseCorrosao
 \end_inset
 
  para concentrações de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  maiores que 

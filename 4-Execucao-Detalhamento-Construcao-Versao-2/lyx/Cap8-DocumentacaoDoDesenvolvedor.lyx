@@ -199,12 +199,12 @@ O Usuário informa sete propriedades do fluido (
 
 ,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -728,11 +728,11 @@ reference "tab:ParametrosEntrada"
 \end_inset
 
  ou quantidades negativas de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  e 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 .
@@ -889,7 +889,7 @@ Mede a acidez da água.
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 
@@ -949,7 +949,7 @@ sweet
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -1168,7 +1168,7 @@ Vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $m³/dia$
+\begin_inset Formula $m^{3}/dia$
 \end_inset
 
 
@@ -1241,7 +1241,7 @@ O Formulário consiste na forma mais simples de utilizar o programa.
  aparece um quadro de cor azul que mostra a unidade,
  a faixa normal de valores e uma sugestão (por exemplo,
  em qual valor o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  começa a valer o regime doce).
@@ -1440,11 +1440,11 @@ Para reproduzir a Amostra 1 do software no formulário,
 \end_inset
 
  
-\begin_inset Formula $CO₂=60\,\mathrm{ppm};$
+\begin_inset Formula $CO_{2}=60\,\mathrm{ppm};$
 \end_inset
 
  
-\begin_inset Formula $H₂S=25\,\mathrm{ppm};$
+\begin_inset Formula $H_{2}S=25\,\mathrm{ppm};$
 \end_inset
 
  
@@ -1460,7 +1460,7 @@ Para reproduzir a Amostra 1 do software no formulário,
 \end_inset
 
  
-\begin_inset Formula $\text{vazão}=5000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{vazão}=5000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 ,
@@ -1472,7 +1472,7 @@ sour
 ),
  severidade alta,
  inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  com eficiência de 
@@ -1565,8 +1565,16 @@ Ao abrir a lista,
  aparecem sete opções de amostras padrão para escolher,
  cada uma com seu número,
  nome e os valores de pH,
- CO₂,
- H₂S,
+ 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+,
  salinidade,
  pressão,
  temperatura e vazão.
@@ -1703,7 +1711,7 @@ Sour
 ,
  Alta;
  inibidor 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ;
@@ -1719,8 +1727,11 @@ Sour
 \begin_inset Text
 
 \begin_layout Plain Layout
-H₂S acima de 10 ppm define o inibidor para 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ acima de 10 ppm define o inibidor para 
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 .
@@ -1775,7 +1786,7 @@ Sweet
 \begin_layout Plain Layout
 Mesmo com salinidade alta,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
@@ -1845,7 +1856,7 @@ Temperatura acima de
 \end_inset
 
 ) e 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  elevado.
@@ -2028,7 +2039,7 @@ Extremo combinado
 Sour,
  Alta;
  inibidor 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ;
@@ -2359,12 +2370,12 @@ Responda às sete perguntas,
 
 ,
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -2743,7 +2754,7 @@ Medidor circular com a eficiência do inibidor (por exemplo,
 \end_inset
 
  para o inibidor de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ).
@@ -3221,7 +3232,7 @@ Mecanismo predominante:
 Sour
 \emph default
 ) se 
-\begin_inset Formula $H₂S>10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S>10\,\mathrm{ppm}$
 \end_inset
 
 ;
@@ -3230,7 +3241,7 @@ Sour
 Sweet
 \emph default
 ) se 
-\begin_inset Formula $CO₂>20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}>20\,\mathrm{ppm}$
 \end_inset
 
 ;
@@ -3278,7 +3289,7 @@ Taxa base de corrosão
 
 \begin_layout Plain Layout
 Índice calculado só com 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
@@ -3585,12 +3596,12 @@ Corrija o valor.
 
 \begin_layout Plain Layout
 Mensagens de que 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
  
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
@@ -3634,7 +3645,7 @@ Mensagem “Temperatura não pode ser menor que o zero absoluto.”
 
 \begin_layout Plain Layout
 Foi informada uma temperatura abaixo de 
-\begin_inset Formula $−273{,}15\,^{\circ}\mathrm{C}$
+\begin_inset Formula $-273{,}15\,^{\circ}\mathrm{C}$
 \end_inset
 
 .
@@ -3707,7 +3718,7 @@ O
 
  ou maior,
  ou o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  é zero.
@@ -3724,7 +3735,7 @@ Reduza o
 \end_inset
 
  ou aumente o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 .
@@ -3886,7 +3897,7 @@ Como o software foi estruturado como material complementar da disciplina,
 
 ;
  
-\begin_inset Formula $H₂S=0$
+\begin_inset Formula $H_{2}S=0$
 \end_inset
 
 ;
@@ -3901,7 +3912,7 @@ Como o software foi estruturado como material complementar da disciplina,
 
 ;
  
-\begin_inset Formula $\text{vazão}1000\,\mathrm{m³/dia}$
+\begin_inset Formula $\text{vazão}1000\,\mathrm{m^{3}/dia}$
 \end_inset
 
 
@@ -3946,7 +3957,7 @@ name "subsec:Exercício-1--Efeito"
 \end_inset
 
 Exercício 1 - Efeito da concentração de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 
@@ -3958,13 +3969,13 @@ Mantenha
 \end_inset
 
  e varie o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 .
  Pergunta:
  o que acontece quando o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  ultrapassa 
@@ -3987,7 +3998,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Gabarito do Exercício 1 (variação do CO₂)
+Gabarito do Exercício 1 (variação do 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+)
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:Exercicio1"
@@ -4017,7 +4032,7 @@ name "tab:Exercicio1"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CO₂(\mathrm{ppm})$
+\begin_inset Formula $CO_{2}(\mathrm{ppm})$
 \end_inset
 
 
@@ -4277,7 +4292,7 @@ Discussão:
 \end_inset
 
  de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
@@ -4296,12 +4311,12 @@ Discussão:
 
  e o inibidor muda de geral para orgânico.
  Observe também que a taxa base é proporcional ao 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 :
  dobrar o 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  de 
@@ -4325,7 +4340,7 @@ Exercício 2
 
 \begin_layout Standard
 Mantenha 
-\begin_inset Formula $CO₂=50\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=50\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -4761,7 +4776,7 @@ Discussão:
 
 ,
  maior o fator de acidez 
-\begin_inset Formula $(7−pH)$
+\begin_inset Formula $(7-pH)$
 \end_inset
 
  e maior a taxa.
@@ -4792,7 +4807,7 @@ Exercício 3 - Efeito da temperatura
 
 \begin_layout Standard
 Use 
-\begin_inset Formula $CO₂=50\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=50\,\mathrm{ppm}$
 \end_inset
 
  e varie a temperatura em torno dos limites de 
@@ -5174,7 +5189,7 @@ Discussão:
 
 \begin_layout Subsection
 Exercício 4 - Introdução do 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -5187,7 +5202,7 @@ Use
 
 ;
  
-\begin_inset Formula $CO₂=50\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=50\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -5196,11 +5211,11 @@ Use
 
 .
  Simule com 
-\begin_inset Formula $H₂S=0$
+\begin_inset Formula $H_{2}S=0$
 \end_inset
 
  e depois com 
-\begin_inset Formula $H₂S=15\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S=15\,\mathrm{ppm}$
 \end_inset
 
 .
@@ -5219,7 +5234,11 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Gabarito do Exercício 4 (introdução do H₂S)
+Gabarito do Exercício 4 (introdução do 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+)
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:Exercicio4"
@@ -5251,7 +5270,7 @@ name "tab:Exercicio4"
 \begin_layout Plain Layout
 
 \series bold
-\begin_inset Formula $H₂S(\mathrm{ppm})$
+\begin_inset Formula $H_{2}S(\mathrm{ppm})$
 \end_inset
 
 
@@ -5398,7 +5417,7 @@ Orgânico
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -5440,12 +5459,12 @@ Fonte:
 \begin_layout Standard
 Discussão:
  o 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  não altera a taxa base,
  que depende apenas de 
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 ,
@@ -5468,12 +5487,12 @@ Discussão:
 \end_inset
 
 ) e na troca do inibidor para o de 
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 ,
  mais eficiente (
-\begin_inset Formula $η$
+\begin_inset Formula $\eta $
 \end_inset
 
  de 
@@ -5499,7 +5518,7 @@ Use
 
 ;
  
-\begin_inset Formula $CO₂=50\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}=50\,\mathrm{ppm}$
 \end_inset
 
  e 
@@ -5553,7 +5572,7 @@ name "tab:Exercicio5"
 \begin_layout Plain Layout
 
 \series bold
-\begin_inset Formula $\text{Vazão}(m³/dia)$
+\begin_inset Formula $\text{Vazão}(m^{3}/dia)$
 \end_inset
 
 
@@ -5809,6 +5828,23 @@ Qt
 \end_layout
 
 \begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{language=[ISO]C++}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+lstset{style=C++}
+\end_layout
+
+\end_inset
+
 \begin_inset listings
 lstparams "style={C++},caption={Compilação do projeto},label={lst:8.1}"
 inline false
@@ -6519,7 +6555,7 @@ Limiares e fatores
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H₂S$
+\begin_inset Formula $H_{2}S$
 \end_inset
 
  > 
@@ -6528,7 +6564,7 @@ Limiares e fatores
 
 ;
  
-\begin_inset Formula $CO₂$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  > 
