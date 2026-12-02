@@ -364,10 +364,10 @@ name "tab:8.1"
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4cm">
-<column alignment="left" valignment="top" width="4.3cm">
-<column alignment="left" valignment="top" width="5.7cm">
-<column alignment="left" valignment="top" width="2.2cm">
+<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="3.6cm">
+<column alignment="left" valignment="top" width="4.7cm">
+<column alignment="left" valignment="top" width="2cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -830,34 +830,11 @@ AnaliseCorrosao
 \noun default
 \color inherit
 
-\begin_inset Formula $(CO_{2}=4{,}9;pH=5)$
+\begin_inset Formula $(CO_{2}=4{,}9;pH=5;T=0)$
 \end_inset
 
-
-\change_inserted 1771135964 1796077463
-
-\end_layout
-
-\begin_layout Plain Layout
 
 \change_inserted 1771135964 1796077479
-
-\family roman
-\series medium
-\shape up
-\size normal
-\emph off
-\nospellcheck off
-\bar no
-\strikeout off
-\xout off
-\uuline off
-\uwave off
-\noun off
-\color none
-\begin_inset Formula $(T=0)$
-\end_inset
-
 
 \end_layout
 
@@ -1535,6 +1512,8 @@ status open
 	filename ../imagens/teste-amostra1-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -1547,6 +1526,8 @@ status open
 	filename ../imagens/teste-amostra1-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -2003,14 +1984,14 @@ name "tab:8.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="8">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="1.03cm">
-<column alignment="left" valignment="top" width="2.21cm">
-<column alignment="left" valignment="top" width="1.03cm">
+<column alignment="left" valignment="top" width="0.9cm">
+<column alignment="left" valignment="top" width="1.9cm">
+<column alignment="left" valignment="top" width="0.9cm">
 <column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="1.55cm">
-<column alignment="left" valignment="top" width="1.55cm">
-<column alignment="left" valignment="top" width="1.32cm">
-<column alignment="left" valignment="top" width="1.77cm">
+<column alignment="left" valignment="top" width="1.4cm">
+<column alignment="left" valignment="top" width="1.6cm">
+<column alignment="left" valignment="top" width="1.2cm">
+<column alignment="left" valignment="top" width="3cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3544,8 +3525,8 @@ name "tab:8.3"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -4111,6 +4092,8 @@ status open
 	filename ../imagens/teste-amostra1-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -4123,6 +4106,8 @@ status open
 	filename ../imagens/teste-amostra1-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -4335,8 +4320,8 @@ name "tab:8.4"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -4885,6 +4870,8 @@ status open
 	filename ../imagens/teste-amostra2-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -4897,6 +4884,8 @@ status open
 	filename ../imagens/teste-amostra2-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -5087,8 +5076,8 @@ name "tab:8.5"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -5645,6 +5634,8 @@ status open
 	filename ../imagens/teste-amostra3-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -5657,6 +5648,8 @@ status open
 	filename ../imagens/teste-amostra3-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -5831,8 +5824,8 @@ name "tab:8.6"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -6396,6 +6389,8 @@ status open
 	filename ../imagens/teste-amostra4-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -6408,6 +6403,8 @@ status open
 	filename ../imagens/teste-amostra4-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -6590,8 +6587,8 @@ name "tab:8.7"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -7155,6 +7152,8 @@ status open
 	filename ../imagens/teste-amostra5-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -7167,6 +7166,8 @@ status open
 	filename ../imagens/teste-amostra5-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -7364,8 +7365,8 @@ name "tab:8.8"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -7923,6 +7924,8 @@ status open
 	filename ../imagens/teste-amostra6-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -7935,6 +7938,8 @@ status open
 	filename ../imagens/teste-amostra6-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -8140,8 +8145,8 @@ name "tab:8.9"
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="7.8cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="7.5cm">
 <column alignment="left" valignment="top" width="3.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -8680,6 +8685,8 @@ status open
 	filename ../imagens/teste-amostra7-a.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -8692,6 +8699,8 @@ status open
 	filename ../imagens/teste-amostra7-b.png
 	lyxscale 150
 	width 100text%
+	height 80theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -8816,16 +8825,12 @@ name "tab:8.10"
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="8">
+<lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="1.12cm">
-<column alignment="left" valignment="top" width="2.4cm">
-<column alignment="left" valignment="top" width="1.52cm">
-<column alignment="left" valignment="top" width="1.28cm">
-<column alignment="left" valignment="top" width="2cm">
-<column alignment="left" valignment="top" width="1.12cm">
-<column alignment="left" valignment="top" width="2cm">
-<column alignment="left" valignment="top" width="1.52cm">
+<column alignment="left" valignment="top" width="1.8cm">
+<column alignment="left" valignment="top" width="5cm">
+<column alignment="left" valignment="top" width="3cm">
+<column alignment="left" valignment="top" width="3cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -8875,6 +8880,388 @@ Severidade
 \series bold
 \size footnotesize
 CR_base
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Corrosão Ácida (Sour)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Alta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $330{,}24$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Corrosão Doce (Sweet)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Alta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $322{,}68$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Corrosão Doce (Sweet)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Alta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $962{,}77$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Leve
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Baixa
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $2{,}01$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Leve
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Baixa
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $2{,}40$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Leve
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Média
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $12{,}30$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Corrosão Ácida (Sour)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+Alta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size footnotesize
+\begin_inset Formula $1.786{,}95$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="8" columns="5">
+<features tabularvalignment="middle">
+<column alignment="left" valignment="top" width="1.6cm">
+<column alignment="left" valignment="top" width="3.4cm">
+<column alignment="left" valignment="top" width="1.3cm">
+<column alignment="left" valignment="top" width="3.9cm">
+<column alignment="left" valignment="top" width="2.1cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\align center
+
+\series bold
+\size footnotesize
+Cen.
 \end_layout
 
 \end_inset
@@ -8940,42 +9327,6 @@ Diferença (%)
 
 \size footnotesize
 1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Corrosão Ácida (Sour)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Alta
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $330{,}24$
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -9056,42 +9407,6 @@ Inibidor para
 \begin_layout Plain Layout
 
 \size footnotesize
-Corrosão Doce (Sweet)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Alta
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $322{,}68$
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
 Inibidor Orgânico
 \end_layout
 
@@ -9148,42 +9463,6 @@ Inibidor Orgânico
 
 \size footnotesize
 3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Corrosão Doce (Sweet)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Alta
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $962{,}77$
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -9260,42 +9539,6 @@ Inibidor Orgânico
 \begin_layout Plain Layout
 
 \size footnotesize
-Leve
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Baixa
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $2{,}01$
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
 Inibidor Geral
 \end_layout
 
@@ -9352,42 +9595,6 @@ Inibidor Geral
 
 \size footnotesize
 5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Leve
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Baixa
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $2{,}40$
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -9464,42 +9671,6 @@ Inibidor Catódico
 \begin_layout Plain Layout
 
 \size footnotesize
-Leve
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Média
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $12{,}30$
-\end_inset
-
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
 Inibidor Catódico
 \end_layout
 
@@ -9556,42 +9727,6 @@ Inibidor Catódico
 
 \size footnotesize
 7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Corrosão Ácida (Sour)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-Alta
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\size footnotesize
-\begin_inset Formula $1.786{,}95$
-\end_inset
-
-
 \end_layout
 
 \end_inset

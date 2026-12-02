@@ -215,7 +215,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -689,7 +689,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -721,7 +721,7 @@ name "tab:2.2"
 <lyxtabular version="3" rows="10" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="1.6cm">
-<column alignment="block" valignment="top" width="10.8cm">
+<column alignment="block" valignment="top" width="8.8cm">
 <column alignment="center" valignment="top" width="1.6cm">
 <column alignment="center" valignment="top" width="2.1cm">
 <row>
@@ -1224,7 +1224,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -1255,8 +1255,8 @@ name "tab:2.3"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="3">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="1.7cm">
-<column alignment="block" valignment="top" width="10.6cm">
+<column alignment="center" valignment="top" width="1.6cm">
+<column alignment="block" valignment="top" width="10.0cm">
 <column alignment="block" valignment="top" width="3.2cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -1628,7 +1628,7 @@ name "subsec:uc-geral"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -1690,7 +1690,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2010,7 +2010,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2060,7 +2060,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2381,7 +2381,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2431,7 +2431,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2753,7 +2753,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -2803,7 +2803,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -3175,7 +3175,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset Float figure
-placement H
+placement htbp
 alignment document
 wide false
 sideways false
@@ -3225,7 +3225,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset Float table
-placement H
+placement htbp
 alignment document
 wide false
 sideways false

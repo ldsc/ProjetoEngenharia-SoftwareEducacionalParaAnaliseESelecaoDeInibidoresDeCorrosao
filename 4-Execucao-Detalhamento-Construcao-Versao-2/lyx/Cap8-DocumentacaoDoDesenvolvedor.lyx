@@ -473,9 +473,9 @@ name "tab:AbasSoftware"
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="2.9cm">
-<column alignment="left" valignment="top" width="6.2cm">
-<column alignment="left" valignment="top" width="6.9cm">
+<column alignment="left" valignment="top" width="2.6cm">
+<column alignment="left" valignment="top" width="5.8cm">
+<column alignment="left" valignment="top" width="6.5cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -772,10 +772,10 @@ name "tab:ParametrosEntrada"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="2.3cm">
-<column alignment="left" valignment="top" width="1.8cm">
-<column alignment="left" valignment="top" width="3.7cm">
-<column alignment="left" valignment="top" width="8.3cm">
+<column alignment="left" valignment="top" width="2.2cm">
+<column alignment="left" valignment="top" width="1.7cm">
+<column alignment="left" valignment="top" width="3.4cm">
+<column alignment="left" valignment="top" width="7.2cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -1614,10 +1614,10 @@ name "tab:AmostraPadraoDetalhamento"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="1.5cm">
-<column alignment="left" valignment="top" width="3.5cm">
-<column alignment="left" valignment="top" width="5.1cm">
-<column alignment="left" valignment="top" width="5.9cm">
+<column alignment="left" valignment="top" width="1.4cm">
+<column alignment="left" valignment="top" width="3.3cm">
+<column alignment="left" valignment="top" width="4.8cm">
+<column alignment="left" valignment="top" width="5.0cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -2581,8 +2581,8 @@ name "tab:GuiaGraficos"
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="2">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.4cm">
-<column alignment="left" valignment="top" width="11.6cm">
+<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="11.1cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3079,9 +3079,13 @@ name "fig:RelatorioSimulacaoAmostra1"
 \align center
 \begin_inset Graphics
 	filename ../imagens/fig-48.png
-	scale 80
+	width 100text%
 
 \end_inset
+\end_layout
+
+\begin_layout Plain Layout
+\align center
 
 
 \begin_inset Graphics
@@ -3150,8 +3154,8 @@ name "tab:SignificadosRelatorio"
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="2">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.2cm">
-<column alignment="left" valignment="top" width="11.8cm">
+<column alignment="left" valignment="top" width="4.0cm">
+<column alignment="left" valignment="top" width="11.3cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3494,9 +3498,9 @@ name "tab:Duvidas"
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="5.5cm">
-<column alignment="left" valignment="top" width="4.7cm">
-<column alignment="left" valignment="top" width="5.8cm">
+<column alignment="left" valignment="top" width="5.1cm">
+<column alignment="left" valignment="top" width="4.4cm">
+<column alignment="left" valignment="top" width="5.4cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -4003,11 +4007,11 @@ name "tab:Exercicio1"
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="5">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="2.6cm">
-<column alignment="left" valignment="top" width="2.6cm">
-<column alignment="left" valignment="top" width="2.8cm">
+<column alignment="left" valignment="top" width="2.3cm">
+<column alignment="left" valignment="top" width="2.3cm">
+<column alignment="left" valignment="top" width="2.5cm">
+<column alignment="left" valignment="top" width="3.3cm">
 <column alignment="left" valignment="top" width="3.7cm">
-<column alignment="left" valignment="top" width="4.2cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -4382,11 +4386,11 @@ name "tab:Exercicio2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="5">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="1.8cm">
-<column alignment="left" valignment="top" width="3.5cm">
-<column alignment="left" valignment="top" width="3.7cm">
+<column alignment="left" valignment="top" width="1.6cm">
+<column alignment="left" valignment="top" width="3.1cm">
 <column alignment="left" valignment="top" width="3.3cm">
-<column alignment="left" valignment="top" width="3.7cm">
+<column alignment="left" valignment="top" width="2.9cm">
+<column alignment="left" valignment="top" width="3.2cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -4837,10 +4841,10 @@ name "tab:Exercicio3"
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="2.7cm">
+<column alignment="left" valignment="top" width="2.4cm">
+<column alignment="left" valignment="top" width="2.8cm">
 <column alignment="left" valignment="top" width="3.1cm">
-<column alignment="left" valignment="top" width="3.4cm">
-<column alignment="left" valignment="top" width="6.8cm">
+<column alignment="left" valignment="top" width="6.2cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -5235,11 +5239,11 @@ name "tab:Exercicio4"
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="5">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.1cm">
-<column alignment="left" valignment="top" width="3.1cm">
-<column alignment="left" valignment="top" width="3.7cm">
-<column alignment="left" valignment="top" width="2.9cm">
+<column alignment="left" valignment="top" width="2.7cm">
+<column alignment="left" valignment="top" width="2.7cm">
 <column alignment="left" valignment="top" width="3.3cm">
+<column alignment="left" valignment="top" width="2.5cm">
+<column alignment="left" valignment="top" width="2.9cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -5539,9 +5543,9 @@ name "tab:Exercicio5"
 \begin_inset Tabular
 <lyxtabular version="3" rows="4" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.9cm">
-<column alignment="left" valignment="top" width="3.5cm">
-<column alignment="left" valignment="top" width="7.6cm">
+<column alignment="left" valignment="top" width="4.5cm">
+<column alignment="left" valignment="top" width="3.3cm">
+<column alignment="left" valignment="top" width="7.1cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -6295,9 +6299,9 @@ name "tab:ParametrosAjustaveis"
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.9cm">
-<column alignment="left" valignment="top" width="4.3cm">
-<column alignment="left" valignment="top" width="6.7cm">
+<column alignment="left" valignment="top" width="3.0cm">
+<column alignment="left" valignment="top" width="3.0cm">
+<column alignment="left" valignment="top" width="8.7cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -6360,11 +6364,8 @@ Constante b da exponencial de temperatura
 
 \begin_layout Plain Layout
 
-\emph on
 Fluido::FatorTemperatura 
-\emph default
 e
-\emph on
  AnaliseCorrosao::CalcularTaxaBaseCorrosao
 \end_layout
 
@@ -6402,7 +6403,6 @@ Limites de severidade
 
 \begin_layout Plain Layout
 
-\emph on
 AnaliseCorrosao::DeterminarSeveridade
 \end_layout
 
@@ -6439,7 +6439,6 @@ Fatores de severidade
 
 \begin_layout Plain Layout
 
-\emph on
 AnaliseCorrosao::CalcularFatorSeveridade
 \end_layout
 
@@ -6496,7 +6495,6 @@ Limites e fatores de temperatura
 
 \begin_layout Plain Layout
 
-\emph on
 AnaliseCorrosao::CalcularFatorTemperatura
 \end_layout
 
@@ -6562,11 +6560,8 @@ Limiares e fatores
 
 \begin_layout Plain Layout
 
-\emph on
 AnaliseCorrosao::CalcularFatorCorrosivo 
-\emph default
 e
-\emph on
  DeterminarTipoCorrosao
 \end_layout
 
@@ -6608,12 +6603,9 @@ tuple "list"
 
 \begin_layout Plain Layout
 
-\emph on
 Inibidor.cpp (construtores,
  EhAplicavel 
-\emph default
 e
-\emph on
  Selecionar)
 \end_layout
 
@@ -6651,7 +6643,6 @@ Constante empírica
 
 \begin_layout Plain Layout
 
-\emph on
 CalculadoraDosagem.h (constanteEmpirica)
 \end_layout
 
@@ -6685,7 +6676,6 @@ Fator de vazão
 
 \begin_layout Plain Layout
 
-\emph on
 CalculadoraDosagem::FatorDeVazao
 \end_layout
 

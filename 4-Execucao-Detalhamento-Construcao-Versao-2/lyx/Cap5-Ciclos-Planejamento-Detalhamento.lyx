@@ -274,10 +274,10 @@ name "tab:6.1"
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="4">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="1.5cm">
-<column alignment="block" valignment="top" width="7.8cm">
-<column alignment="block" valignment="top" width="3.2cm">
-<column alignment="center" valignment="top" width="1.5cm">
+<column alignment="center" valignment="top" width="1.2cm">
+<column alignment="block" valignment="top" width="5.9cm">
+<column alignment="block" valignment="top" width="4.3cm">
+<column alignment="center" valignment="top" width="2.5cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -661,9 +661,9 @@ name "tab:6.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="3">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="1.7cm">
-<column alignment="block" valignment="top" width="7.2cm">
-<column alignment="block" valignment="top" width="6.6cm">
+<column alignment="center" valignment="top" width="1.6cm">
+<column alignment="block" valignment="top" width="7.0cm">
+<column alignment="block" valignment="top" width="6.4cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -955,7 +955,7 @@ name "tab:6.3"
 <lyxtabular version="3" rows="6" columns="4">
 <features tabularvalignment="middle">
 <column alignment="block" valignment="top" width="2.16cm">
-<column alignment="block" valignment="top" width="5.54cm">
+<column alignment="block" valignment="top" width="3.54cm">
 <column alignment="block" valignment="top" width="3.46cm">
 <column alignment="block" valignment="top" width="3.46cm">
 <row>

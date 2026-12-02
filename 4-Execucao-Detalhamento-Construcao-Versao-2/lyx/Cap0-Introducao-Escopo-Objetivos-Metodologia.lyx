@@ -24,6 +24,7 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\raggedbottom
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -106,7 +107,7 @@
 \quotes_style english
 \dynamic_quotes 0
 \papercolumns 1
-\papersides 2
+\papersides 1
 \paperpagestyle fancy
 \tablestyle default
 \tracking_changes true

@@ -244,7 +244,8 @@ Nunes (2007) afirma que os mecanismos podem ser classificados em eletroquímicos
 \begin_layout Itemize
 A corrosão eletroquímica é a forma mais comum de corrosão e depende da presença de um eletrólito,
  geralmente água líquida,
- que favorece a formação de células de corrosão. Uma célula de corrosão necessita de quatro componentes:
+ que favorece a formação de células de corrosão.
+ Uma célula de corrosão necessita de quatro componentes:
 \end_layout
 
 \begin_deeper
@@ -347,7 +348,8 @@ Uniforme:
 \end_layout
 
 \begin_layout Itemize
-Localizada: O ataque se concentra em regiões determinadas da superfície,
+Localizada:
+ O ataque se concentra em regiões determinadas da superfície,
  como ocorre nos pites
 \begin_inset Foot
 status open
@@ -482,9 +484,12 @@ Dióxido de carbono (
 \end_inset
 
 )
+\change_inserted 1771135964 1796214094
+
 \end_layout
 
-\begin_layout Standard
+\begin_deeper
+\begin_layout Itemize
 O dióxido de carbono (
 \begin_inset Formula $CO₂$
 \end_inset
@@ -518,6 +523,7 @@ O dióxido de carbono (
  A reação total é:
 \end_layout
 
+\end_deeper
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
@@ -535,6 +541,8 @@ Sulfeto de hidrogênio (
 \end_inset
 
 )
+\change_deleted 1771135964 1796214056
+
 \end_layout
 
 \begin_deeper
@@ -700,7 +708,8 @@ Todos esses efeitos se manifestam de formas diferentes nos equipamentos.
  a corrosão sob depósito e a corrosão galvânica são muito comuns.
  Nos equipamentos submarinos,
  além da corrosão interna,
- ocorre também a corrosão externa em ambiente marinho (GROYSMAN, 2017).
+ ocorre também a corrosão externa em ambiente marinho (GROYSMAN,
+ 2017).
 \begin_inset Note Note
 status collapsed
 
@@ -2243,7 +2252,9 @@ Feito,
 \begin_layout Plain Layout
 \align center
 Fonte:
- Gentil (1996, p. 116).
+ Gentil (1996,
+ p.
+ 116).
 \end_layout
 
 \end_inset

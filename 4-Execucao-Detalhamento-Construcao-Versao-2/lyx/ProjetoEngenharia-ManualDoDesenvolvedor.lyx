@@ -41,6 +41,7 @@
 % O estilo abntex2-alf.bst usa \htmladdnormallink nas URLs da bibliografia
 \providecommand{\htmladdnormallink}[2]{\href{#2}{#1}}
 \AtBeginDocument{\providecommand{\lyxmathsym}[1]{\ifmmode\mbox{#1}\else#1\fi}}
+\raggedbottom
 \end_preamble
 \options normaltoc, sumarioincompleto
 \use_default_options false

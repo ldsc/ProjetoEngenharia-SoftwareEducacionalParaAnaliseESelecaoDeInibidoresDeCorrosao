@@ -364,10 +364,10 @@ name "tab:7.1"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.4cm">
-<column alignment="left" valignment="top" width="4.9cm">
-<column alignment="left" valignment="top" width="2.5cm">
-<column alignment="left" valignment="top" width="3.5cm">
+<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="4.6cm">
+<column alignment="left" valignment="top" width="2.4cm">
+<column alignment="left" valignment="top" width="3.3cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -951,10 +951,10 @@ name "tab:7.2"
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="2.9cm">
-<column alignment="center" valignment="top" width="3.2cm">
-<column alignment="center" valignment="top" width="4.6cm">
-<column alignment="center" valignment="top" width="4.7cm">
+<column alignment="center" valignment="top" width="2.7cm">
+<column alignment="center" valignment="top" width="3.0cm">
+<column alignment="center" valignment="top" width="4.4cm">
+<column alignment="center" valignment="top" width="4.5cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -1010,11 +1010,7 @@ Mensagem da exceção
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula 
-\[
-pH
-\]
-
+\begin_inset Formula $pH$
 \end_inset
 
 
@@ -1055,11 +1051,7 @@ pH deve estar entre 0 e 14.
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula 
-\[
-CO₂
-\]
-
+\begin_inset Formula $CO_{2}$
 \end_inset
 
 
@@ -1100,11 +1092,7 @@ CO2 não pode ser negativo.
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula 
-\[
-H₂S
-\]
-
+\begin_inset Formula $H_{2}S$
 \end_inset
 
 
@@ -1334,7 +1322,7 @@ justifique o uso de exceçoes como sendo uma opção didática,
 \change_unchanged
 
 \begin_inset listings
-lstparams "style={C++},caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}"
+lstparams "style={C++},breaklines=true,caption={Construtor completo e método de validação da classe Fluido (trecho de Fluido.cpp)},label={lst:7.1}"
 inline false
 status open
 
@@ -1719,7 +1707,7 @@ tuple "list"
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "style={C++},caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}"
+lstparams "style={C++},breaklines=true,caption={Núcleo da classe AnaliseCorrosao (trechos de AnaliseCorrosao.cpp)},label={lst:7.2}"
 inline false
 status open
 
@@ -1996,9 +1984,9 @@ name "tab:7.3"
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.9cm">
-<column alignment="left" valignment="top" width="5.6cm">
-<column alignment="left" valignment="top" width="5.9cm">
+<column alignment="left" valignment="top" width="3.8cm">
+<column alignment="left" valignment="top" width="5.4cm">
+<column alignment="left" valignment="top" width="5.7cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -2553,10 +2541,10 @@ name "tab:7.4"
 <lyxtabular version="3" rows="5" columns="5">
 <features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1.4cm">
-<column alignment="left" valignment="top" width="3.6cm">
-<column alignment="left" valignment="top" width="1.7cm">
-<column alignment="left" valignment="top" width="4.2cm">
-<column alignment="left" valignment="top" width="4.7cm">
+<column alignment="left" valignment="top" width="2.9cm">
+<column alignment="left" valignment="top" width="1.0cm">
+<column alignment="left" valignment="top" width="4.1cm">
+<column alignment="left" valignment="top" width="4.6cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -2860,7 +2848,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "style={C++},caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}"
+lstparams "style={C++},breaklines=true,caption={Classe-base Inibidor e uma classe derivada (trechos de Inibidor.h e Inibidor.cpp)},label={lst:7.3}"
 inline false
 status open
 
@@ -3015,7 +3003,7 @@ tuple "list"
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "style={C++},caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}"
+lstparams "style={C++},breaklines=true,caption={Método de seleção do inibidor (trecho de Inibidor.cpp)},label={lst:7.4}"
 inline false
 status open
 
@@ -3219,7 +3207,7 @@ nolink "false"
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "style={C++},caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}"
+lstparams "style={C++},breaklines=true,caption={Cálculo da dosagem (CalculadoraDosagem.cpp)},label={lst:7.5}"
 inline false
 status open
 
@@ -3653,9 +3641,10 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/cap6-fluxo-dados-interface.png
-	width 100text%
-	height 80theight%
 
+	width 75text%
+	height 50theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -3755,9 +3744,9 @@ name "tab:7.5"
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.4cm">
-<column alignment="left" valignment="top" width="7.8cm">
-<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="3.3cm">
+<column alignment="left" valignment="top" width="7.5cm">
+<column alignment="left" valignment="top" width="4.1cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3974,7 +3963,7 @@ Fonte:
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "style={C++},caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}"
+lstparams "style={C++},breaklines=true,caption={Atualização do painel de gráficos (trecho de gui/MainWindow.cpp)},label={lst:7.6}"
 inline false
 status open
 

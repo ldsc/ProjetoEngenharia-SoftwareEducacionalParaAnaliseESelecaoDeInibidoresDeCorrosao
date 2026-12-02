@@ -240,6 +240,10 @@ frame=lines,
 \end_layout
 
 \begin_layout Plain Layout
+breaklines=true,
+\end_layout
+
+\begin_layout Plain Layout
 % tamanho da fonte e tipo de fonte
 \end_layout
 

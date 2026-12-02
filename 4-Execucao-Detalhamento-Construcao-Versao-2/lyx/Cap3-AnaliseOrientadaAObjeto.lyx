@@ -1085,7 +1085,7 @@ name "tab:4.2"
 <lyxtabular version="3" rows="5" columns="2">
 <features tabularvalignment="middle">
 <column alignment="block" valignment="top" width="3.1cm">
-<column alignment="block" valignment="top" width="12.6cm">
+<column alignment="block" valignment="top" width="12.4cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3991,6 +3991,11 @@ name "fig:seq-geral"
 	width 100text%
 	rotateAngle 360
 
+	width 106text%
+	height 88theight%
+	width 100text%
+	height 88theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -4189,6 +4194,11 @@ name "fig:seq-dosagem"
 	width 100text%
 	height 80theight%
 
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -4200,6 +4210,13 @@ Fonte:
  Autoria própria (2026).
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage newpage
 \end_inset
 
 
@@ -4429,6 +4446,11 @@ name "fig:com-simulacao"
 	height 80theight%
 	rotateAngle 360
 
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -4601,6 +4623,11 @@ name "fig:com-dosagem"
 	width 100text%
 	height 80theight%
 
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -4811,6 +4838,11 @@ name "fig:estados"
 	width 100text%
 	height 80theight%
 
+	width 100text%
+	height 88theight%
+	width 100text%
+	height 88theight%
+	keepAspectRatio
 \end_inset
 
 
@@ -5064,6 +5096,11 @@ name "fig:atividades"
 	height 80theight%
 	rotateAngle 360
 
+	width 100text%
+	height 80theight%
+	width 100text%
+	height 80theight%
+	keepAspectRatio
 \end_inset
 
 
