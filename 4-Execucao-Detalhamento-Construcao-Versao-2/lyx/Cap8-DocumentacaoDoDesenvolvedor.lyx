@@ -25,6 +25,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -53,6 +56,7 @@
 \bibtex_command default
 \index_command default
 \float_placement H
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -1625,7 +1629,7 @@ name "tab:AmostraPadraoDetalhamento"
 <column alignment="left" valignment="top" width="1.4cm">
 <column alignment="left" valignment="top" width="3.3cm">
 <column alignment="left" valignment="top" width="4.8cm">
-<column alignment="left" valignment="top" width="5.0cm">
+<column alignment="left" valignment="top" width="5cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -3043,7 +3047,8 @@ Interpretação dos resultados
 \end_layout
 
 \begin_layout Standard
-O relatório gerado pelas abas Formulário, Amostras Padrão e Modo Perguntas seguem a mesma estrutura,
+O relatório gerado pelas abas Formulário,
+ Amostras Padrão e Modo Perguntas seguem a mesma estrutura,
  em quatro blocos numerados,
  como na Figura 
 \begin_inset CommandInset ref
@@ -3093,12 +3098,12 @@ name "fig:RelatorioSimulacaoAmostra1"
 	width 100text%
 
 \end_inset
+
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-
-
 \begin_inset Graphics
 	filename ../imagens/fig-49.png
 	width 100text%
@@ -3165,7 +3170,7 @@ name "tab:SignificadosRelatorio"
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="2">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="4.0cm">
+<column alignment="left" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="11.3cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -5492,7 +5497,7 @@ Discussão:
 
 ,
  mais eficiente (
-\begin_inset Formula $\eta $
+\begin_inset Formula $\eta$
 \end_inset
 
  de 
@@ -5845,6 +5850,7 @@ lstset{style=C++}
 
 \end_inset
 
+
 \begin_inset listings
 lstparams "style={C++},caption={Compilação do projeto},label={lst:8.1}"
 inline false
@@ -6016,6 +6022,7 @@ nolink "false"
 tuple "list"
 
 \end_inset
+
  e 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -6335,8 +6342,8 @@ name "tab:ParametrosAjustaveis"
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="3">
 <features tabularvalignment="middle">
-<column alignment="left" valignment="top" width="3.0cm">
-<column alignment="left" valignment="top" width="3.0cm">
+<column alignment="left" valignment="top" width="3cm">
+<column alignment="left" valignment="top" width="3cm">
 <column alignment="left" valignment="top" width="8.7cm">
 <row>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -6399,10 +6406,7 @@ Constante b da exponencial de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-Fluido::FatorTemperatura 
-e
- AnaliseCorrosao::CalcularTaxaBaseCorrosao
+Fluido::FatorTemperatura e AnaliseCorrosao::CalcularTaxaBaseCorrosao
 \end_layout
 
 \end_inset
@@ -6438,7 +6442,6 @@ Limites de severidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 AnaliseCorrosao::DeterminarSeveridade
 \end_layout
 
@@ -6474,7 +6477,6 @@ Fatores de severidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 AnaliseCorrosao::CalcularFatorSeveridade
 \end_layout
 
@@ -6530,7 +6532,6 @@ Limites e fatores de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 AnaliseCorrosao::CalcularFatorTemperatura
 \end_layout
 
@@ -6595,10 +6596,7 @@ Limiares e fatores
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-AnaliseCorrosao::CalcularFatorCorrosivo 
-e
- DeterminarTipoCorrosao
+AnaliseCorrosao::CalcularFatorCorrosivo e DeterminarTipoCorrosao
 \end_layout
 
 \end_inset
@@ -6638,11 +6636,8 @@ tuple "list"
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 Inibidor.cpp (construtores,
- EhAplicavel 
-e
- Selecionar)
+ EhAplicavel e Selecionar)
 \end_layout
 
 \end_inset
@@ -6678,7 +6673,6 @@ Constante empírica
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 CalculadoraDosagem.h (constanteEmpirica)
 \end_layout
 
@@ -6711,7 +6705,6 @@ Fator de vazão
 \begin_inset Text
 
 \begin_layout Plain Layout
-
 CalculadoraDosagem::FatorDeVazao
 \end_layout
 

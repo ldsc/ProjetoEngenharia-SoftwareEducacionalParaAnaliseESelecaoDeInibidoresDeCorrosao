@@ -25,6 +25,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -53,6 +56,7 @@
 \bibtex_command default
 \index_command default
 \float_placement H
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -1829,7 +1833,7 @@ nolink "false"
 
 );
  e a dose é dada por 
-\begin_inset Formula $\text{Dose}=K\cdot CR_{base}\cdot Fs\cdot Ft\cdot Fc\cdot Fq/\eta $
+\begin_inset Formula $\text{Dose}=K\cdot CR_{base}\cdot Fs\cdot Ft\cdot Fc\cdot Fq/\eta$
 \end_inset
 
 ,
@@ -1896,7 +1900,7 @@ No código-fonte (classe CalculadoraDosagem),
  
 \family typewriter
 
-\begin_inset Formula $\eta =0{,}93$
+\begin_inset Formula $\eta=0{,}93$
 \end_inset
 
 ;
@@ -3615,7 +3619,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02\cdot 65)}=e^{1{,}3000}$
+\begin_inset Formula $e^{(0{,}02\cdot65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -3654,7 +3658,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $60\cdot 3{,}669297\cdot 1{,}50$
+\begin_inset Formula $60\cdot3{,}669297\cdot1{,}50$
 \end_inset
 
 
@@ -3844,7 +3848,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $330{,}2367\cdot 2{,}50\cdot 1{,}30\cdot 2{,}00$
+\begin_inset Formula $330{,}2367\cdot2{,}50\cdot1{,}30\cdot2{,}00$
 \end_inset
 
 
@@ -3896,7 +3900,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor para 
-\begin_inset Formula $H_{2}S;\eta =0{,}93$
+\begin_inset Formula $H_{2}S;\eta=0{,}93$
 \end_inset
 
 
@@ -3962,7 +3966,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 330{,}2367\cdot 2{,}50\cdot 1{,}30\cdot 2{,}00\cdot 6{,}00/0{,}93$
+\begin_inset Formula $0{,}1\cdot330{,}2367\cdot2{,}50\cdot1{,}30\cdot2{,}00\cdot6{,}00/0{,}93$
 \end_inset
 
 
@@ -4207,6 +4211,7 @@ name "fig:graficos-cenario-1"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -4274,7 +4279,7 @@ Influência dos parâmetros (efeito de cada variável neste cenário):
 \end_inset
 
  (
-\begin_inset Formula $\leq 10\,\mathrm{ppm}$
+\begin_inset Formula $\leq10\,\mathrm{ppm}$
 \end_inset
 
 ):
@@ -4480,7 +4485,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02\cdot 75)}=e^{1{,}5000}$
+\begin_inset Formula $e^{(0{,}02\cdot75)}=e^{1{,}5000}$
 \end_inset
 
 
@@ -4519,7 +4524,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $40\cdot 4{,}481689\cdot 1{,}80$
+\begin_inset Formula $40\cdot4{,}481689\cdot1{,}80$
 \end_inset
 
 
@@ -4554,7 +4559,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=5\leq 10$
+\begin_inset Formula $H_{2}S=5\leq10$
 \end_inset
 
  e 
@@ -4674,7 +4679,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=5\leq 10$
+\begin_inset Formula $H_{2}S=5\leq10$
 \end_inset
 
  e 
@@ -4717,7 +4722,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $322{,}6816\cdot 2{,}50\cdot 1{,}30\cdot 1{,}50$
+\begin_inset Formula $322{,}6816\cdot2{,}50\cdot1{,}30\cdot1{,}50$
 \end_inset
 
 
@@ -4774,7 +4779,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Orgânico;
-\begin_inset Formula $\eta =0{,}85$
+\begin_inset Formula $\eta=0{,}85$
 \end_inset
 
 
@@ -4840,7 +4845,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02\cdot 65)}=e^{1{,}3000}$
+\begin_inset Formula $e^{(0{,}02\cdot65)}=e^{1{,}3000}$
 \end_inset
 
 
@@ -5059,6 +5064,7 @@ name "fig:graficos-cenario-2"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -5311,7 +5317,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0{,}02\cdot 95)}=e^{1{,}9000}$
+\begin_inset Formula $e^{(0{,}02\cdot95)}=e^{1{,}9000}$
 \end_inset
 
 
@@ -5350,7 +5356,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $120\cdot 6{,}685894\cdot 1{,}20$
+\begin_inset Formula $120\cdot6{,}685894\cdot1{,}20$
 \end_inset
 
 
@@ -5385,7 +5391,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=3\leq 10$
+\begin_inset Formula $H_{2}S=3\leq10$
 \end_inset
 
  e 
@@ -5505,7 +5511,7 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=3\leq 10$
+\begin_inset Formula $H_{2}S=3\leq10$
 \end_inset
 
  e 
@@ -5548,7 +5554,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $962{,}7688\cdot 2{,}50\cdot 1{,}80\cdot 1{,}50$
+\begin_inset Formula $962{,}7688\cdot2{,}50\cdot1{,}80\cdot1{,}50$
 \end_inset
 
 
@@ -5606,7 +5612,7 @@ Seleção do inibidor
 \begin_layout Plain Layout
 Inibidor Orgânico;
  
-\begin_inset Formula $\eta =0{,}85$
+\begin_inset Formula $\eta=0{,}85$
 \end_inset
 
 
@@ -5672,7 +5678,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 962{,}7688\cdot 2{,}50\cdot 1{,}80\cdot 1{,}50\cdot 5{,}00/0{,}85$
+\begin_inset Formula $0{,}1\cdot962{,}7688\cdot2{,}50\cdot1{,}80\cdot1{,}50\cdot5{,}00/0{,}85$
 \end_inset
 
 
@@ -5891,6 +5897,7 @@ name "fig:graficos-cenario-3"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -5981,7 +5988,7 @@ Impacto dos parâmetros (efeito de cada parâmetro nesta situação):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $\text{Salinidade}=5.000\,\mathrm{ppm}(\leq 15.000\,\mathrm{ppm})$
+\begin_inset Formula $\text{Salinidade}=5.000\,\mathrm{ppm}(\leq15.000\,\mathrm{ppm})$
 \end_inset
 
 :
@@ -6126,7 +6133,7 @@ Termo de temperatura
 
 \begin_layout Plain Layout
 0
-\begin_inset Formula $e^{(0{,}02\cdot 35)}=e^{0{,}7000}$
+\begin_inset Formula $e^{(0{,}02\cdot35)}=e^{0{,}7000}$
 \end_inset
 
 
@@ -6175,7 +6182,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $5\cdot 2{,}013753\cdot 0{,}20$
+\begin_inset Formula $5\cdot2{,}013753\cdot0{,}20$
 \end_inset
 
 
@@ -6210,11 +6217,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=2\leq 10$
+\begin_inset Formula $H_{2}S=2\leq10$
 \end_inset
 
  e
-\begin_inset Formula $CO_{2}=5\leq 20$
+\begin_inset Formula $CO_{2}=5\leq20$
 \end_inset
 
 
@@ -6330,11 +6337,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=2\leq 10$
+\begin_inset Formula $H_{2}S=2\leq10$
 \end_inset
 
  e 
-\begin_inset Formula $CO_{2}=5\leq 20$
+\begin_inset Formula $CO_{2}=5\leq20$
 \end_inset
 
 
@@ -6373,7 +6380,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2{,}0138\cdot 1{,}00\cdot 1{,}00\cdot 1{,}00$
+\begin_inset Formula $2{,}0138\cdot1{,}00\cdot1{,}00\cdot1{,}00$
 \end_inset
 
 
@@ -6434,7 +6441,7 @@ Não → Inibidor Geral (padrão)
 \begin_layout Plain Layout
 Inibidor Geral;
  
-\begin_inset Formula $\eta =0{,}70$
+\begin_inset Formula $\eta=0{,}70$
 \end_inset
 
 
@@ -6500,7 +6507,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 2{,}0138\cdot 1{,}00\cdot 1{,}00\cdot 1{,}00\cdot 2{,}00/0{,}70$
+\begin_inset Formula $0{,}1\cdot2{,}0138\cdot1{,}00\cdot1{,}00\cdot1{,}00\cdot2{,}00/0{,}70$
 \end_inset
 
 
@@ -6713,6 +6720,7 @@ name "fig:graficos-cenario-4"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -6960,7 +6968,7 @@ Termo de temperatura
  
 \change_unchanged
 
-\begin_inset Formula $e^{(0{,}02\cdot 55)}=e^{1{,}1000}$
+\begin_inset Formula $e^{(0{,}02\cdot55)}=e^{1{,}1000}$
 \end_inset
 
 
@@ -6999,7 +7007,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $8\cdot 3{,}004166\cdot 0{,}10$
+\begin_inset Formula $8\cdot3{,}004166\cdot0{,}10$
 \end_inset
 
 
@@ -7034,11 +7042,11 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=1\leq 10$
+\begin_inset Formula $H_{2}S=1\leq10$
 \end_inset
 
  e 
-\begin_inset Formula $CO_{2}=8\leq 20$
+\begin_inset Formula $CO_{2}=8\leq20$
 \end_inset
 
 
@@ -7154,11 +7162,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=1\leq 10$
+\begin_inset Formula $H_{2}S=1\leq10$
 \end_inset
 
  e 
-\begin_inset Formula $CO_{2}=8\leq 20$
+\begin_inset Formula $CO_{2}=8\leq20$
 \end_inset
 
 
@@ -7197,7 +7205,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $2{,}4033\cdot 1{,}00\cdot 1{,}30\cdot 1{,}00$
+\begin_inset Formula $2{,}4033\cdot1{,}00\cdot1{,}30\cdot1{,}00$
 \end_inset
 
 
@@ -7258,7 +7266,7 @@ Seleção do inibidor
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $\eta =0{,}80$
+\begin_inset Formula $\eta=0{,}80$
 \end_inset
 
 
@@ -7324,7 +7332,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 2{,}4033\cdot 1{,}00\cdot 1{,}30\cdot 1{,}00\cdot 4{,}00/0{,}80$
+\begin_inset Formula $0{,}1\cdot2{,}4033\cdot1{,}00\cdot1{,}30\cdot1{,}00\cdot4{,}00/0{,}80$
 \end_inset
 
 
@@ -7543,6 +7551,7 @@ name "fig:graficos-cenario-5"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -7650,11 +7659,11 @@ Influência dos parâmetros (efeito de cada variável neste ambiente):
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Formula $CO_{2}\leq 20\,\mathrm{ppm}$
+\begin_inset Formula $CO_{2}\leq20\,\mathrm{ppm}$
 \end_inset
 
  e 
-\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq10\,\mathrm{ppm}$
 \end_inset
 
 :
@@ -7800,7 +7809,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02\cdot 45)}=e^{0{,}9000}$
+\begin_inset Formula $e^{(0{,}02\cdot45)}=e^{0{,}9000}$
 \end_inset
 
 
@@ -7839,7 +7848,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $10\cdot 2{,}459603\cdot 0{,}50$
+\begin_inset Formula $10\cdot2{,}459603\cdot0{,}50$
 \end_inset
 
 
@@ -7874,7 +7883,7 @@ Tipo de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=2\leq 10eCO_{2}=10\leq 20$
+\begin_inset Formula $H_{2}S=2\leq10eCO_{2}=10\leq20$
 \end_inset
 
 
@@ -7990,11 +7999,11 @@ Fator
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $H_{2}S=2\leq 10$
+\begin_inset Formula $H_{2}S=2\leq10$
 \end_inset
 
  e 
-\begin_inset Formula $CO_{2}=10\leq 20$
+\begin_inset Formula $CO_{2}=10\leq20$
 \end_inset
 
 
@@ -8033,7 +8042,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $12{,}2980\cdot 1{,}50\cdot 1{,}30\cdot 1{,}00$
+\begin_inset Formula $12{,}2980\cdot1{,}50\cdot1{,}30\cdot1{,}00$
 \end_inset
 
 
@@ -8093,7 +8102,7 @@ Sim → Inibidor Catódico
 
 \begin_layout Plain Layout
 Inibidor Catódico;
-\begin_inset Formula $\eta =0{,}80$
+\begin_inset Formula $\eta=0{,}80$
 \end_inset
 
 
@@ -8159,7 +8168,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 12{,}2980\cdot 1{,}50\cdot 1{,}30\cdot 1{,}00\cdot 3{,}50/0{,}80$
+\begin_inset Formula $0{,}1\cdot12{,}2980\cdot1{,}50\cdot1{,}30\cdot1{,}00\cdot3{,}50/0{,}80$
 \end_inset
 
 
@@ -8382,6 +8391,7 @@ name "fig:graficos-cenario-6"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -8647,7 +8657,7 @@ Termo de temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e^{(0{,}02\cdot 110)}=e^{2{,}2000}$
+\begin_inset Formula $e^{(0{,}02\cdot110)}=e^{2{,}2000}$
 \end_inset
 
 
@@ -8686,7 +8696,7 @@ Taxa base
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $90\cdot 9{,}025013\cdot 2{,}20$
+\begin_inset Formula $90\cdot9{,}025013\cdot2{,}20$
 \end_inset
 
 
@@ -8876,7 +8886,7 @@ Taxa final
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $1.786{,}9527\cdot 2{,}50\cdot 1{,}80\cdot 2{,}00$
+\begin_inset Formula $1.786{,}9527\cdot2{,}50\cdot1{,}80\cdot2{,}00$
 \end_inset
 
 
@@ -8932,7 +8942,7 @@ Inibidor para
 \end_inset
 
 ;
-\begin_inset Formula $\eta =0{,}93$
+\begin_inset Formula $\eta=0{,}93$
 \end_inset
 
 
@@ -8998,7 +9008,7 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $0{,}1\cdot 1.786{,}9527\cdot 2{,}50\cdot 1{,}80\cdot 2{,}00\cdot 10{,}00/0{,}93$
+\begin_inset Formula $0{,}1\cdot1.786{,}9527\cdot2{,}50\cdot1{,}80\cdot2{,}00\cdot10{,}00/0{,}93$
 \end_inset
 
 
@@ -9212,6 +9222,7 @@ name "fig:graficos-cenario-7"
 
 \begin_layout Plain Layout
 \align center
+
 \size small
 Fonte:
  Autoria própria (2026).
@@ -10459,7 +10470,7 @@ Influência do
 Influência da severidade:
  os Cenários 5 e 6 usam o mesmo inibidor (Catódico,
  
-\begin_inset Formula $\eta =0{,}80$
+\begin_inset Formula $\eta=0{,}80$
 \end_inset
 
 );

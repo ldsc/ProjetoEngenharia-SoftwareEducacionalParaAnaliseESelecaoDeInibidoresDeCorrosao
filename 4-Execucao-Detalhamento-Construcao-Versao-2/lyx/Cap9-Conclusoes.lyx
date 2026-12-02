@@ -25,6 +25,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -53,6 +56,7 @@
 \bibtex_command default
 \index_command default
 \float_placement H
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -696,20 +700,7 @@ O projeto também exigiu a integração de duas áreas distintas.
  da modelagem orientada a objetos,
  da linguagem C++ e da construção da interface gráfica,
  que foi a etapa mais longa do projeto.
-\change_deleted 1771135964 1796078571
-
-\end_layout
-
-\begin_layout Itemize
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-responda as perguntas
-\end_layout
-
-\end_inset
-
+\change_deleted 1771135964 1796234649
 
 \end_layout
 
@@ -862,6 +853,8 @@ Ao conduzir um projeto completo do início ao fim,
  verificar o resultado e documentá-lo para outras pessoas.
  Por isso,
  o trabalho representa uma etapa importante na formação da autora como futura engenheira.
+\change_deleted 1771135964 1796234626
+
 \end_layout
 
 \begin_layout Standard

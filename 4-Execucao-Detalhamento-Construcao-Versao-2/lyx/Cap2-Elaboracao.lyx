@@ -25,6 +25,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -53,6 +56,7 @@
 \bibtex_command default
 \index_command default
 \float_placement H
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -2561,7 +2565,7 @@ Onde:
 \end_inset
 
  é a temperatura ([
-\begin_inset Formula ${}^{\circ}\text{C}$
+\begin_inset Formula $^{\circ}\text{C}$
 \end_inset
 
 ].
@@ -2641,7 +2645,7 @@ Onde:
 \end_inset
 
  é a temperatura [
-\begin_inset Formula ${}^{\circ}\text{C}$
+\begin_inset Formula $^{\circ}\text{C}$
 \end_inset
 
 ];
@@ -2888,7 +2892,7 @@ sour corrosion
 \end_inset
 
  (e
-\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq10\,\mathrm{ppm}$
 \end_inset
 
 )
@@ -3096,7 +3100,7 @@ Média
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $CR\geq 50$
+\begin_inset Formula $CR\geq50$
 \end_inset
 
 
@@ -3371,7 +3375,7 @@ Temperatura (°C)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $40\leq T\leq 80$
+\begin_inset Formula $40\leq T\leq80$
 \end_inset
 
 
@@ -3539,7 +3543,7 @@ Condição
 \noun off
 \color none
 
-\begin_inset Formula $H_{2}S\leq 10\,\mathrm{ppm}$
+\begin_inset Formula $H_{2}S\leq10\,\mathrm{ppm}$
 \end_inset
 
 

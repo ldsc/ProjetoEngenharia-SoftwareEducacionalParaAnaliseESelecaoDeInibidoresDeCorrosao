@@ -17,6 +17,9 @@
 \usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
 \usepackage {helvet}
 \renewcommand {\familydefault}{\sfdefault}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \options normaltoc, sumarioincompleto
 \use_default_options false
@@ -45,6 +48,8 @@
 \output_sync 0
 \bibtex_command default
 \index_command default
+\float_placement class
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true

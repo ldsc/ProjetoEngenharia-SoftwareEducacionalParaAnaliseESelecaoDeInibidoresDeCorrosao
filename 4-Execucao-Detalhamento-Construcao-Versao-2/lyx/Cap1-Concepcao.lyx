@@ -25,6 +25,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -53,6 +56,7 @@
 \bibtex_command default
 \index_command default
 \float_placement ph
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -549,7 +553,8 @@ Os dados de
 \end_inset
 
  são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluido e ao poço.
- Os dados são validados fisicamente pelo software, que rejeita valores de pH fora do intervalo de 0 a 14,
+ Os dados são validados fisicamente pelo software,
+ que rejeita valores de pH fora do intervalo de 0 a 14,
  concentrações,
  pressão e vazão negativas e temperaturas abaixo do zero absoluto (−273,15 °C).
  Quando um valor é inválido,
@@ -1256,7 +1261,7 @@ name "tab:2.3"
 <lyxtabular version="3" rows="8" columns="3">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="1.6cm">
-<column alignment="block" valignment="top" width="10.0cm">
+<column alignment="block" valignment="top" width="10cm">
 <column alignment="block" valignment="top" width="3.2cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
@@ -1535,7 +1540,8 @@ name "subsec:delimitacao"
 \begin_layout Standard
 Não fazem parte do âmbito deste projeto a previsão de corrosão localizada (por exemplo,
  corrosão em frestas e corrosão sob tensão) e a pesquisa em arquivos de dados comerciais de inibidores.
- O modelo mostra a corrosão de maneira simples e empírica, ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
+ O modelo mostra a corrosão de maneira simples e empírica,
+ ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
 \end_layout
 
 \begin_layout Standard

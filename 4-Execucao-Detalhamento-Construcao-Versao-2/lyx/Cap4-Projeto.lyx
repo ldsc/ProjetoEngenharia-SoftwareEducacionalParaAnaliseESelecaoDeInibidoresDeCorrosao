@@ -24,6 +24,9 @@
 % Informa que vai usar o pacote listings, 
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -52,6 +55,7 @@
 \bibtex_command default
 \index_command default
 \float_placement p
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -337,7 +341,7 @@ A validação dos parâmetros do fluido é realizada pela própria classe que ar
  Já no cálculo da dosagem,
  a eficiência do inibidor é também verificada,
  caso 
-\begin_inset Formula $\eta \leq 0$
+\begin_inset Formula $\eta\leq0$
 \end_inset
 
 ,

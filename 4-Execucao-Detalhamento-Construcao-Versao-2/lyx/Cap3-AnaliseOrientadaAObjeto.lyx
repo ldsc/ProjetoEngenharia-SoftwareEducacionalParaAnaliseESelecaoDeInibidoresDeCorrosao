@@ -35,6 +35,9 @@
 \renewcommand{\lstlistingname}{Código}
 % Altera o rótulo a ser usando no elemento pré-textual "Lista de código"
 %\renewcommand{\lstlistlistingname}{Lista de códigos}
+\pdfpxdimen=1in
+\divide\pdfpxdimen by 300
+\pdfimageresolution=300
 \end_preamble
 \use_default_options false
 \master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
@@ -63,6 +66,7 @@
 \bibtex_command default
 \index_command default
 \float_placement p
+\float_alignment class
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
@@ -429,8 +433,7 @@ Fonte:
 
 \end_layout
 
-width 100text%
-	height 80theight%\begin_layout Standard
+\begin_layout Standard
 \begin_inset Float figure
 placement H
 alignment document
@@ -443,7 +446,9 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de classes do sistema, ampliado (parte 1 de 4: MainWindow e GraficoResultados)
+Diagrama de classes do sistema,
+ ampliado (parte 1 de 4:
+ MainWindow e GraficoResultados)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:classes-p1"
@@ -485,6 +490,7 @@ nolink "false"
 tuple "list"
 
 \end_inset
+
 .
 \end_layout
 
@@ -506,7 +512,10 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de classes do sistema, ampliado (parte 2 de 4: SimuladorCorrosao, CalculadoraDosagem e SeletorInibidor)
+Diagrama de classes do sistema,
+ ampliado (parte 2 de 4:
+ SimuladorCorrosao,
+ CalculadoraDosagem e SeletorInibidor)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:classes-p2"
@@ -548,6 +557,7 @@ nolink "false"
 tuple "list"
 
 \end_inset
+
 .
 \end_layout
 
@@ -569,7 +579,9 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de classes do sistema, ampliado (parte 3 de 4: AnaliseCorrosao e Fluido)
+Diagrama de classes do sistema,
+ ampliado (parte 3 de 4:
+ AnaliseCorrosao e Fluido)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:classes-p3"
@@ -611,6 +623,7 @@ nolink "false"
 tuple "list"
 
 \end_inset
+
 .
 \end_layout
 
@@ -632,7 +645,9 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de classes do sistema, ampliado (parte 4 de 4: hierarquia de inibidores)
+Diagrama de classes do sistema,
+ ampliado (parte 4 de 4:
+ hierarquia de inibidores)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:classes-p4"
@@ -674,6 +689,7 @@ nolink "false"
 tuple "list"
 
 \end_inset
+
 .
 \end_layout
 
@@ -2128,7 +2144,8 @@ Métodos internos complementares
 \emph on
 FatorDeVazao( )
 \emph default
- determina o fator associado à vazão; 
+ determina o fator associado à vazão;
+ 
 \emph on
 CalcularDose ( )
 \emph default
@@ -3993,13 +4010,10 @@ name "fig:seq-geral"
 	filename ../imagens/seq_geral.png
 	lyxscale 150
 	width 100text%
-	rotateAngle 360
-
-	width 106text%
-	height 88theight%
-	width 100text%
 	height 88theight%
 	keepAspectRatio
+	rotateAngle 360
+
 \end_inset
 
 
@@ -4072,12 +4086,12 @@ Inibidor
  
 \family default
 para obter a eficiência 
-\begin_inset Formula $\eta $
+\begin_inset Formula $\eta$
 \end_inset
 
  usada no modelo.
  Se 
-\begin_inset Formula $\eta \leq 0$
+\begin_inset Formula $\eta\leq0$
 \end_inset
 
 ,
@@ -4197,12 +4211,8 @@ name "fig:seq-dosagem"
 	filename ../imagens/seq_dosagem.png
 	width 100text%
 	height 80theight%
-
-	width 100text%
-	height 80theight%
-	width 100text%
-	height 80theight%
 	keepAspectRatio
+
 \end_inset
 
 
@@ -4448,13 +4458,9 @@ name "fig:com-simulacao"
 	lyxscale 150
 	width 100text%
 	height 80theight%
+	keepAspectRatio
 	rotateAngle 360
 
-	width 100text%
-	height 80theight%
-	width 100text%
-	height 80theight%
-	keepAspectRatio
 \end_inset
 
 
@@ -4626,12 +4632,8 @@ name "fig:com-dosagem"
 	lyxscale 150
 	width 100text%
 	height 80theight%
-
-	width 100text%
-	height 80theight%
-	width 100text%
-	height 80theight%
 	keepAspectRatio
+
 \end_inset
 
 
@@ -4840,13 +4842,9 @@ name "fig:estados"
 \begin_inset Graphics
 	filename ../imagens/estados_simulacao.png
 	width 100text%
-	height 80theight%
-
-	width 100text%
-	height 88theight%
-	width 100text%
 	height 88theight%
 	keepAspectRatio
+
 \end_inset
 
 
@@ -5098,13 +5096,9 @@ name "fig:atividades"
 	lyxscale 150
 	width 100text%
 	height 80theight%
+	keepAspectRatio
 	rotateAngle 360
 
-	width 100text%
-	height 80theight%
-	width 100text%
-	height 80theight%
-	keepAspectRatio
 \end_inset
 
 
