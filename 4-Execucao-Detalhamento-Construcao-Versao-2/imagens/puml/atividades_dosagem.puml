@@ -1,0 +1,74 @@
+@startuml atividades_dosagem
+' Diagrama de atividades - cálculo da dosagem (imagens/atividades_dosagem.png)
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam activity {
+  BackgroundColor White
+  BorderColor #555555
+  DiamondBackgroundColor #FFFFE0
+}
+title **Diagrama de Atividades – Cálculo da Dosagem do Inibidor**
+
+|#DCE9F7|SimuladorCorrosao|
+|#FCEFD5|CalculadoraDosagem|
+|#F7DFE0|Inibidor|
+|#EDE3F3|Fluido|
+|#E2F0DF|AnaliseCorrosao|
+
+|SimuladorCorrosao|
+start
+:Solicitar cálculo da dosagem\n(fluido, análise, inibidor);
+|CalculadoraDosagem|
+:Receber fluido, análise e inibidor;
+|Inibidor|
+:Fornecer\neficiência (<math>\eta</math>);
+|CalculadoraDosagem|
+if (<math>\eta \leq 0</math>?) then (sim)
+  :Lançar invalid_argument;
+  |SimuladorCorrosao|
+  :Capturar exceção\n“eficiência inválida”;
+  end
+else (não)
+  |Fluido|
+  :Fornecer vazão (<math>Q</math>);
+  |CalculadoraDosagem|
+  :Calcular <latex>F_q = 1 + Q/1000</latex>;
+  |AnaliseCorrosao|
+  :Fornecer taxa de corrosão (CR)\ne severidade;
+  switch (Severidade?)
+  case (Alta)
+    :<math>F_s</math> = 2,5;
+  case (Média)
+    :<math>F_s</math> = 1,5;
+  case (Baixa)
+    :<math>F_s</math> = 1,0;
+  endswitch
+  |Fluido|
+  :Fornecer\ntemperatura,\nH<sub>2</sub>S e CO<sub>2</sub>;
+  |AnaliseCorrosao|
+  switch (Temperatura?)
+  case (> 80 °C)
+    :<math>F_T</math> = 1,8;
+  case (40 a 80 °C)
+    :<math>F_T</math> = 1,3;
+  case (< 40 °C)
+    :<math>F_T</math> = 1,0;
+  endswitch
+  switch (Composição?)
+  case (H<sub>2</sub>S > 10 ppm)
+    :<math>F_c</math> = 2,0;
+  case (CO<sub>2</sub> > 20 ppm)
+    :<math>F_c</math> = 1,5;
+  case (demais casos)
+    :<math>F_c</math> = 1,0;
+  endswitch
+  |CalculadoraDosagem|
+  :Receber CR, <math>F_s</math>, <math>F_T</math> e <math>F_c</math>;
+  :Calcular\nDose = <latex>(K \cdot CR \cdot F_s \cdot F_T \cdot F_c \cdot F_q)/\eta</latex>;
+  note right: <math>K</math> = constanteEmpirica = 0,1
+  :Retornar dose (ppm);
+  |SimuladorCorrosao|
+  :Exibir dosagem recomendada\nao usuário;
+  stop
+endif
+@enduml

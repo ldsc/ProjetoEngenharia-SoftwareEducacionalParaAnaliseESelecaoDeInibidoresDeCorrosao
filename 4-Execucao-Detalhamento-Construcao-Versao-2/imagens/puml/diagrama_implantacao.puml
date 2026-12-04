@@ -1,0 +1,22 @@
+@startuml diagrama_implantacao
+' Diagrama de implantação (imagens/diagrama_implantacao.png)
+skinparam shadowing false
+skinparam defaultFontSize 15
+title **Diagrama de implantação – Software Educacional para Análise e Seleção de Inibidores de Corrosão**
+
+node "**Ambiente de desenvolvimento\n(Windows, MinGW-w64)**" as Dev {
+  artifact "Código-fonte C++20\nCMakeLists.txt" as Src
+  artifact "Visual Studio Code\n+ CMake Tools" as IDE
+}
+node "**Computador do usuário (Windows)**" as User {
+  artifact "SoftwareDeCorrosao.exe\n(console)" as Exe1
+  artifact "SoftwareCorrosaoGUI.exe" as Exe2
+  artifact "DLLs do Qt 6" as Dll
+  folder "assets\n(logotipo da UENF)" as Assets
+}
+Src --> IDE
+IDE --> Exe1 : compila
+IDE --> Exe2 : compila
+Exe2 ..> Dll : usa
+Exe2 ..> Assets : lê
+@enduml

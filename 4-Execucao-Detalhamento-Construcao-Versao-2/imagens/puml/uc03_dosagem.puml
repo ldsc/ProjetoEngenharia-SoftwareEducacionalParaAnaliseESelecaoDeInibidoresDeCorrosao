@@ -1,0 +1,32 @@
+@startuml uc03_dosagem
+' UC-03 - Cálculo da dosagem do inibidor (imagens/uc03_dosagem.png)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+actor "Usuário" as U
+rectangle "**UC-03 – Cálculo da dosagem do inibidor**" {
+  usecase "Setar parâmetros" as A
+  usecase "Obter taxa de\ncorrosão (CR)" as H
+  usecase "Determinar eficiência\ndo inibidor (<math>\eta</math>)" as G
+  usecase "Calcular fator de\nseveridade (<math>F_s</math>)" as F
+  usecase "Calcular fator de\ntemperatura (<math>F_T</math>)" as E
+  usecase "Calcular fator de\ncorrosividade (<math>F_c</math>)" as D
+  usecase "Calcular fator de\nvazão (<math>F_q</math>)" as C
+  usecase "Determinar dosagem\nfinal (ppm)" as B1
+  usecase "Aplicar equação\nde dosagem" as B
+}
+U --> A
+A ..> H : <<include>>
+A ..> G : <<include>>
+A ..> F : <<include>>
+A ..> E : <<include>>
+A ..> D : <<include>>
+A ..> C : <<include>>
+A ..> B : <<include>>
+B ..> B1 : <<include>>
+@enduml

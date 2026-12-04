@@ -1,0 +1,52 @@
+@startuml diagrama_pacotes
+' Diagrama de pacotes (imagens/diagrama_pacotes.png)
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam package {
+  BorderColor #333333
+}
+skinparam class {
+  BackgroundColor White
+  BorderColor #666666
+}
+title **Diagrama de Pacotes – Software Educacional de Inibidores de Corrosão**
+
+package "Aplicação" #DDEAF7 {
+  class main
+  class main_gui
+  class SimuladorCorrosao
+  class MainWindow
+}
+package "Visualização" #E2F0DF {
+  class GraficoResultados
+}
+package "Dosagem" #FDF0D5 {
+  class CalculadoraDosagem
+}
+package "Inibidores" #F7DFE0 {
+  abstract class Inibidor
+  class InibidorOrganico
+  class InibidorH2S
+  class InibidorCatodico
+  class InibidorGeral
+  class SeletorInibidor
+}
+package "Modelo" #EDE3F3 {
+  class Fluido
+  class AnaliseCorrosao
+}
+hide members
+hide circle
+
+"Aplicação" ..> "Visualização" : <<usa>>
+"Aplicação" ..> "Dosagem" : <<usa>>
+"Visualização" ..> "Inibidores" : <<usa>>
+"Dosagem" ..> "Inibidores" : <<usa>>
+"Inibidores" ..> "Modelo" : <<usa>>
+
+note as N
+Setas tracejadas: dependência (<<usa>>)
+end note
+@enduml

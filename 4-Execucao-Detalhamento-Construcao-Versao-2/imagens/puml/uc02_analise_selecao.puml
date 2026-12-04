@@ -1,0 +1,34 @@
+@startuml uc02_analise_selecao
+' UC-02 - Análise de corrosão e seleção do inibidor (imagens/uc02_analise_selecao.png)
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+actor "Usuário" as U
+rectangle "**UC-02 – Análise de corrosão e seleção do inibidor**" {
+  usecase "Setar parâmetros" as A
+  usecase "Validar parâmetros" as B
+  usecase "Analisar corrosão" as C
+  usecase "Calcular taxa de\ncorrosão (CR)" as D
+  usecase "Classificar tipo de\ncorrosão" as E
+  usecase "Determinar severidade\nda corrosão" as F
+  usecase "Selecionar classe\nde inibidor" as G
+  usecase "Avaliar condições\ndo cenário" as H
+  usecase "Comparar critérios\nde aplicabilidade" as I
+  usecase "Determinar classe\nrecomendada" as J
+}
+U --> A
+A ..> B : <<include>>
+B ..> C : <<include>>
+C ..> D : <<include>>
+D ..> E : <<include>>
+E ..> F : <<include>>
+F ..> G : <<include>>
+G ..> H : <<include>>
+H ..> I : <<include>>
+I ..> J : <<include>>
+@enduml

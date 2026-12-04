@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,textcomp}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+
+\definecolor{navy}{RGB}{11,46,79}
+\definecolor{teal}{RGB}{27,138,143}
+\definecolor{rust}{RGB}{194,86,43}
+\definecolor{sand}{RGB}{245,240,231}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Guia de estudo do código}
+\fancyhead[R]{\small TCC -- Inibidores de corrosão}
+\fancyfoot[C]{\thepage}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  backgroundcolor=\color{sand},rulecolor=\color{teal},columns=fullflexible,
+  keepspaces=true,showstringspaces=false,
+  literate={ã}{{\~a}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ç}{{\c c}}1 {õ}{{\~o}}1 {ê}{{\^e}}1 {Ç}{{\c C}}1}
+
+\newtcolorbox{dica}[1][]{colback=sand,colframe=teal,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries}
+\newtcolorbox{alerta}[1][]{colback=red!4,colframe=rust,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries}
+\newcommand{\cod}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Guia de estudo do código e do programa}\\[4pt]
+{\large Software educacional para análise e seleção de inibidores de corrosão}\\[2pt]
+{\small Documento de preparação para a defesa -- o que o programa faz, como foi feito e com o quê}
+\end{center}
+
+\begin{dica}[Como usar este guia]
+Leia as seções 1 a 4 para ter o mapa geral; estude as seções 5 a 7 até conseguir explicar cada classe sem olhar; use a seção 8 para os números dos cenários e a seção 12 para saber onde o código é fraco \emph{antes} que a banca descubra. A seção 13 é uma cola de uma página para o dia anterior. As perguntas e respostas ficam no documento \emph{Banco de perguntas da banca}.
+\end{dica}
+
+\tableofcontents
+\newpage
+
+%------------------------------------------------------------
+\section{Visão geral em um minuto}
+
+\textbf{O que é.} Um programa em C++ que recebe as propriedades de um fluido de produção de petróleo (pH, CO$_2$, H$_2$S, salinidade, temperatura, pressão e vazão), estima a taxa de corrosão do aço carbono, classifica o tipo e a severidade, escolhe o tipo de inibidor adequado e calcula uma dose sugerida. É uma ferramenta didática para a disciplina de Fundamentos de Corrosão (LENEP/UENF), não uma ferramenta preditiva de campo.
+
+\textbf{Dois executáveis, um só núcleo.}
+\begin{itemize}
+\item \cod{SoftwareDeCorrosao}: versão de console, com menu (1 = amostras padrão, 2 = digitar um fluido, 0 = sair).
+\item \cod{SoftwareCorrosaoGUI}: interface gráfica em Qt Widgets, com cinco abas (Formulário, Amostras Padrão, Modo Perguntas, Gráficos, Material de Apoio).
+\item O \textbf{núcleo de cálculo} (\cod{Fluido}, \cod{AnaliseCorrosao}, \cod{Inibidor}, \cod{SeletorInibidor} e \cod{CalculadoraDosagem}) não depende do Qt: os dois executáveis compilam os mesmos arquivos.
+\end{itemize}
+
+\textbf{Números para citar.} Cerca de 2\,900 linhas próprias de C++ no núcleo e na interface (o \cod{CGnuplot} soma mais 2\,240 linhas, herdadas e não usadas pelo cálculo); padrão C++20; CMake 3.27 ou superior; Qt 6 (ou Qt 5 como alternativa); 5 pacotes; 7 amostras padrão; 16 testes unitários; 6 ciclos de desenvolvimento; 9 RF, 7 RNF e 4 casos de uso.
+
+%------------------------------------------------------------
+\section{Tecnologias usadas e por que cada uma}
+
+\begin{longtable}{@{}p{3.2cm}p{5.2cm}p{7cm}@{}}
+\toprule
+\textbf{Tecnologia} & \textbf{Para que serve aqui} & \textbf{Por que foi escolhida} \\
+\midrule
+\endhead
+C++20 & Linguagem de todo o código & Linguagem da disciplina e do laboratório; permite herança e polimorfismo explícitos; gera executável nativo, rápido e sem interpretador; é a linguagem nativa do Qt. \\
+CMake ($\ge$ 3.27) & Gera os arquivos de compilação (\cod{CMakeLists.txt}) & Funciona em Windows, Linux e macOS; mesmo arquivo para console e interface; detecta o Qt sozinho e, se não achar, compila só o console. \\
+Qt 6 Widgets (ou Qt 5) & Interface gráfica & Biblioteca madura em C++; janelas, abas, botões, \cod{QPainter} para desenhar os gráficos; sinais e slots ligam botões às funções. \\
+g++ / MinGW & Compilador & O TCC cita \cod{g++} com padrão C++20; no Windows usa-se MinGW com o Qt. \\
+Git e GitHub & Versionamento e distribuição & Qualquer pessoa clona e compila; histórico do trabalho; diagramas versionados junto com o código. \\
+PlantUML & Diagramas UML & Diagramas escritos como texto: versionáveis, reproduzíveis, mesma figura no TCC e nos slides. \\
+LyX / \LaTeX{} & TCC e slides & Equações, referências e listagens padronizadas; as listagens do apêndice vêm direto dos arquivos de \cod{codigos/} via \cod{\textbackslash lstinputlisting}. \\
+VS Code + CMake Tools & Editor e build & Ambiente gratuito, usado no desenvolvimento e descrito no manual de compilação. \\
+gnuplot / CGnuplot & Gráficos externos (console) & Classe herdada do laboratório; está no \cod{CMakeLists.txt} do console, mas \textbf{o cálculo não a chama}. Os gráficos da interface são desenhados com \cod{QPainter}. \\
+\bottomrule
+\end{longtable}
+
+\begin{alerta}[Cuidado com o CGnuplot]
+O \cod{CMakeLists.txt} compila \cod{CGnuplot.cpp} no executável de console, mas nenhuma classe do cálculo o utiliza. Se perguntarem ``onde o gnuplot é usado?'', a resposta honesta é: foi herdado do template do laboratório, está disponível para evolução, mas os gráficos entregues são feitos em Qt (\cod{GraficoResultados}). Ver também a questão de licença no documento de perguntas.
+\end{alerta}
+
+%------------------------------------------------------------
+\section{Estrutura de arquivos}
+
+Pasta \cod{4-Execucao-Detalhamento-Construcao-Versao-2/codigos/}:
+
+\begin{longtable}{@{}p{5.9cm}p{10.3cm}@{}}
+\toprule
+\textbf{Arquivo} & \textbf{Responsabilidade} \\
+\midrule
+\endhead
+\cod{main.cpp} & Menu de console; trata a opção digitada e as exceções; no Windows ajusta o console para UTF-8 (\cod{SetConsoleOutputCP}). \\
+\cod{Fluido.h/.cpp} & Dados do fluido, validação e três grandezas derivadas. \\
+\cod{AnaliseCorrosao.h/.cpp} & Taxa base, tipo, severidade, fatores Fs, Ft, Fc e taxa final. \\
+\cod{Inibidor.h/.cpp} & Classe abstrata \cod{Inibidor}, quatro derivadas e o \cod{SeletorInibidor}. \\
+\cod{CalculadoraDosagem.h/.cpp} & Fórmula da dose e fator de vazão. \\
+\cod{SimuladorCorrosao.h/.cpp} & Orquestra o fluxo no console; guarda as 7 amostras padrão; imprime os relatórios. \\
+\cod{CGnuplot.h/.cpp} & Interface com o gnuplot (herdada; não usada no cálculo). \\
+\cod{gui/main\_gui.cpp} & Cria a \cod{QApplication}, aplica a folha de estilo e mostra a janela. \\
+\cod{gui/MainWindow.h/.cpp} & Janela principal: cria as abas, lê os campos, chama o núcleo e monta o relatório em HTML. \\
+\cod{gui/GraficoResultados.h/.cpp} & Widget que desenha gráficos com \cod{QPainter} (barras, evolução, comparativo, ``gauge'' de eficiência, cartão da dose). \\
+\cod{gui/Estilo.h} & Cores e folha de estilo (QSS) da interface. \\
+\cod{CMakeLists.txt} & Define os dois alvos e copia a pasta \cod{assets/} (logos) para junto do executável. \\
+\cod{LICENSE} & Licença MIT desta pasta (ver seção 11). \\
+\bottomrule
+\end{longtable}
+
+Os cinco pacotes do diagrama de arquitetura do TCC correspondem a: interface gráfica, simulador (orquestração), análise de corrosão, inibidores/dosagem e dados do fluido.
+
+%------------------------------------------------------------
+\section{O fluxo completo, passo a passo}
+
+\begin{enumerate}
+\item \textbf{Entrada.} O usuário informa pH, CO$_2$ (ppm), H$_2$S (ppm), salinidade (ppm), temperatura (\textdegree C), pressão (psi) e vazão (m$^3$/dia), no console ou nos campos da interface.
+\item \textbf{Validação.} O construtor de \cod{Fluido} chama \cod{Validar()}. Se algo for inválido (pH fora de 0--14, valores negativos, temperatura abaixo do zero absoluto), lança \cod{std::invalid\_argument}.
+\item \textbf{Análise.} \cod{AnaliseCorrosao} recebe o fluido e, no construtor, executa \cod{Analisar()}: calcula a taxa base, o tipo, a severidade, os fatores Fs, Ft, Fc e a taxa final.
+\item \textbf{Seleção do inibidor.} \cod{SeletorInibidor::Selecionar(fluido)} aplica a ordem de prioridade (H$_2$S, depois orgânico, depois catódico, por fim geral) e devolve um \cod{std::unique\_ptr<Inibidor>} para o objeto da classe derivada correspondente.
+\item \textbf{Dosagem.} \cod{CalculadoraDosagem::CalcularDose(fluido, analise, inibidor)} aplica a fórmula e devolve a dose em ppm (indicador relativo).
+\item \textbf{Saída.} O console imprime as seções; a interface monta um relatório em HTML e atualiza a aba de gráficos.
+\end{enumerate}
+
+\begin{dica}[Frase pronta]
+``O núcleo recebe um \cod{Fluido} válido e devolve três respostas: quão severa é a corrosão, qual inibidor usar e quanto dele; a interface e o console são apenas duas formas de entrar e sair com esses dados.''
+\end{dica}
+
+%------------------------------------------------------------
+\section{Classe por classe}
+
+\subsection{\cod{Fluido} -- os dados e a primeira barreira de erro}
+\begin{itemize}
+\item \textbf{Atributos privados} (encapsulamento): \cod{pH, co2, h2s, salinidade, temperatura, pressao, vazao}, todos \cod{double}.
+\item \textbf{Construtor padrão}: pH 7, CO$_2$ 0, H$_2$S 0, salinidade 0, temperatura 25\,\textdegree C, pressão 14,7 psi, vazão 0 (fluido neutro). \emph{Não chama} \cod{Validar()}, pois os valores já são válidos.
+\item \textbf{Construtor completo}: usa lista de inicialização e chama \cod{Validar()}.
+\item \textbf{Getters} (\cod{PH()}, \cod{CO2()}, \ldots) são \cod{const}; \textbf{setters} (\cod{DefinirPH(\ldots)}) atribuem e revalidam.
+\item \textbf{Derivados}: \cod{FatorTemperatura()} $=e^{0{,}02\,T}$; \cod{PressaoParcialCO2()} $=\mathrm{CO_2}\times P$; \cod{FatorAcidez()} $=\max(0;\,7-\mathrm{pH})$.
+\end{itemize}
+
+\subsection{\cod{AnaliseCorrosao} -- o coração do modelo}
+Guarda uma \textbf{referência constante} ao fluido (\cod{const Fluido\&}) e os resultados. O construtor é \cod{explicit} e chama \cod{Analisar()}.
+\begin{itemize}
+\item \cod{CalcularTaxaBaseCorrosao()} $=\mathrm{CO_2}\cdot e^{0{,}02\,T}\cdot(7-\mathrm{pH})_+$.
+\item \cod{DeterminarTipoCorrosao()}: H$_2$S $>10$ $\Rightarrow$ ``Corrosão Ácida (Sour)''; senão CO$_2$ $>20$ $\Rightarrow$ ``Corrosão Doce (Sweet)''; senão ``Leve''.
+\item \cod{DeterminarSeveridade(taxa)}: $<10$ Baixa; $<50$ Média; senão Alta (usa a taxa \emph{base}).
+\item Fatores: Fs (1,0 / 1,5 / 2,5), Ft (T $<40$: 1,0; $40\le T\le80$: 1,3; $>80$: 1,8), Fc (H$_2$S $>10$: 2,0; CO$_2$ $>20$: 1,5; senão 1,0).
+\item \textbf{Taxa final} $=\mathrm{taxa\ base}\times F_s\times F_T\times F_c$.
+\end{itemize}
+
+\subsection{\cod{Inibidor} e derivadas -- herança e polimorfismo}
+\begin{itemize}
+\item \cod{Inibidor} é \textbf{abstrata}: tem os atributos protegidos \cod{nome}, \cod{eficiencia}, \cod{descricao} e dois métodos virtuais puros, \cod{Tipo()} e \cod{EhAplicavel(const Fluido\&)}, além de \textbf{destrutor virtual} (\cod{virtual \~{}Inibidor() = default}), necessário para apagar corretamente um objeto derivado por ponteiro da base.
+\item Quatro derivadas, cada uma com nome, eficiência e descrição fixados no construtor e os dois métodos sobrescritos com \cod{override}.
+\end{itemize}
+
+\begin{longtable}{@{}llp{7cm}@{}}
+\toprule
+\textbf{Classe} & \textbf{Eficiência} & \textbf{\cod{EhAplicavel} verdadeiro quando} \\
+\midrule
+\cod{InibidorH2S} & 0,93 & H$_2$S $>10$ ppm \\
+\cod{InibidorOrganico} & 0,85 & CO$_2$ $>20$ ppm \textbf{e} pH $<6$ \\
+\cod{InibidorCatodico} & 0,80 & salinidade $>15\,000$ ppm \\
+\cod{InibidorGeral} & 0,70 & sempre (alternativa padrão) \\
+\bottomrule
+\end{longtable}
+
+\subsection{\cod{SeletorInibidor} -- fábrica estática}
+Método estático \cod{Selecionar(const Fluido\&)} que devolve \cod{std::unique\_ptr<Inibidor>}, criado com \cod{std::make\_unique}. A ordem de prioridade é fixa: H$_2$S, orgânico, catódico, geral. O \cod{unique\_ptr} garante que o objeto seja apagado sozinho (sem \cod{delete}, sem vazamento) e permite devolver o tipo derivado pelo tipo base.
+
+\begin{alerta}[Ponto fraco real]
+Os critérios aparecem \emph{duas vezes}: dentro de cada \cod{EhAplicavel} e dentro de \cod{Selecionar}. O seletor não chama \cod{EhAplicavel}. Se alguém mudar um limite num lugar e esquecer o outro, os dois divergem. Está registrado como evolução possível (lista ordenada de inibidores que percorre \cod{EhAplicavel}).
+\end{alerta}
+
+\subsection{\cod{CalculadoraDosagem}}
+Classe só de métodos estáticos e uma constante \cod{static constexpr double constanteEmpirica = 0.1}.
+\[
+\text{Dose}=\frac{K\cdot \mathrm{CR}\cdot F_s\cdot F_T\cdot F_c\cdot F_q}{\eta},\qquad K=0{,}1,\quad F_q=1+\frac{Q}{1000},
+\]
+em que CR é a taxa \emph{base}, $\eta$ a eficiência do inibidor e $Q$ a vazão (m$^3$/dia). Se $\eta\le0$, lança \cod{std::invalid\_argument}. Note que $\mathrm{CR}\cdot F_s\cdot F_T\cdot F_c$ é exatamente a taxa final; logo, Dose $=K\cdot$ taxa final $\cdot F_q/\eta$.
+
+\subsection{\cod{SimuladorCorrosao} -- o orquestrador do console}
+Guarda um \cod{std::vector<Fluido>} com as amostras; \cod{AmostrasPadrao()} é estático e usado também pela interface; \cod{Executar()} roda todas as amostras dentro de \cod{try/catch}; \cod{ExecutarInterativo()} lê um fluido do usuário (\cod{LerDouble} repete até receber número válido). As funções \cod{Imprimir\ldots} formatam a saída com \cod{std::fixed} e \cod{setprecision(2)}.
+
+\subsection{Interface: \cod{MainWindow} e \cod{GraficoResultados}}
+\begin{itemize}
+\item \cod{MainWindow} herda de \cod{QMainWindow}, usa \cod{Q\_OBJECT} e o mecanismo de \textbf{sinais e slots} (\cod{OnSimularFormulario}, \cod{OnRodarAmostraSelecionada}, \cod{OnRodarTodasAmostras}, \cod{OnEnviarRespostaChat}, \cod{OnReiniciarChat}). O Qt gera o código de meta-objetos pelo \cod{AUTOMOC} do CMake.
+\item Cinco abas: \textbf{Formulário} (campos com faixa de referência e unidade), \textbf{Amostras Padrão}, \textbf{Modo Perguntas} (fluxo estilo chat, uma pergunta por vez), \textbf{Gráficos} e \textbf{Material de Apoio} (fórmulas e conceitos em HTML).
+\item \cod{MontarFluido} cria o \cod{Fluido} (a validação do construtor lança exceção, capturada na interface e mostrada ao usuário); \cod{GerarRelatorioHtml} monta o relatório.
+\item \cod{GraficoResultados} herda de \cod{QWidget}, recebe os dados em \cod{AtualizarDados} e desenha tudo em \cod{paintEvent} com \cod{QPainter}: barras verticais, evolução da taxa, comparativo de taxas, ``gauge'' de eficiência e cartão da dose, com cor por severidade.
+\end{itemize}
+
+%------------------------------------------------------------
+\section{Fórmulas e constantes (para ter de cabeça)}
+
+\begin{longtable}{@{}p{6.5cm}p{9.7cm}@{}}
+\toprule
+\textbf{Grandeza} & \textbf{Regra} \\
+\midrule
+\endhead
+Fator de acidez & $\max(0;\,7-\mathrm{pH})$ \\
+Taxa base & $\mathrm{CO_2}\cdot e^{0{,}02\,T}\cdot(7-\mathrm{pH})$ \\
+Tipo de corrosão & H$_2$S $>10$: ácida; CO$_2$ $>20$: doce; senão leve \\
+Severidade (taxa base) & $<10$ baixa; $10$ a $50$ média; $\ge50$ alta \\
+Fs & 1,0 / 1,5 / 2,5 \\
+Ft (temperatura) & $<40$\,\textdegree C: 1,0; $40$ a $80$: 1,3; $>80$: 1,8 \\
+Fc (corrosivo) & H$_2$S $>10$: 2,0; CO$_2$ $>20$: 1,5; senão 1,0 \\
+Taxa final & taxa base $\times F_s\times F_T\times F_c$ \\
+Inibidor (prioridade) & H$_2$S $>10$ (0,93); CO$_2$ $>20$ e pH $<6$ (0,85); salinidade $>15\,000$ (0,80); geral (0,70) \\
+Fator de vazão & $F_q=1+Q/1000$ \\
+Dose & $0{,}1\cdot\mathrm{taxa\ final}\cdot F_q/\eta$ \\
+Pressão parcial de CO$_2$ & $\mathrm{CO_2}\times P$ (derivada; não entra na taxa) \\
+\bottomrule
+\end{longtable}
+
+\begin{alerta}[Limites de aplicação]
+Se pH $\ge7$ o fator de acidez é zero: taxa, severidade ``baixa'' e dose zero. O modelo vale para aço carbono em meio ácido; as unidades (ppm, psi, m$^3$/dia) e as constantes são \emph{didáticas}, não calibradas com medidas.
+\end{alerta}
+
+%------------------------------------------------------------
+\section{Conceitos de C++ e orientação a objetos: onde cada um aparece}
+
+\begin{longtable}{@{}p{4cm}p{12.2cm}@{}}
+\toprule
+\textbf{Conceito} & \textbf{Onde está no código e como explicar} \\
+\midrule
+\endhead
+Encapsulamento & Atributos \cod{private} em \cod{Fluido}; acesso por getters/setters; \cod{Validar()} privado garante que nenhum objeto válido vire inválido. \\
+Herança & \cod{InibidorOrganico}, \cod{InibidorH2S}, \cod{InibidorCatodico} e \cod{InibidorGeral} herdam de \cod{Inibidor} (\cod{public}). \\
+Polimorfismo & Código que recebe \cod{const Inibidor\&} chama \cod{Tipo()} e \cod{Eficiencia()} sem saber qual derivada é; a versão correta é escolhida em execução (ligação dinâmica). \\
+Classe abstrata & \cod{Inibidor} tem métodos virtuais puros (\cod{= 0}); não se instancia \cod{Inibidor} diretamente. \\
+\cod{override} & Marca que o método derivado sobrescreve um virtual da base; o compilador acusa erro se a assinatura não bater. \\
+Destrutor virtual & Garante que, ao apagar uma derivada por ponteiro da base, o destrutor correto rode. \\
+\cod{std::unique\_ptr} / \cod{make\_unique} & \cod{SeletorInibidor::Selecionar} devolve posse exclusiva do objeto; sem \cod{new}/\cod{delete} manual. \\
+Referência constante (\cod{const T\&}) & Parâmetros como \cod{const Fluido\&} evitam cópia e impedem alteração. \\
+Métodos \cod{const} & Getters e cálculos que não alteram o objeto são marcados \cod{const}. \\
+Exceções & \cod{throw std::invalid\_argument} em \cod{Validar} e na dosagem; \cod{try/catch} em \cod{main}, \cod{Executar} e na interface. \\
+Lista de inicialização & Todos os construtores (\cod{: pH(pH), co2(co2), \ldots}). \\
+\cod{static} & \cod{AmostrasPadrao()}, \cod{SeletorInibidor::Selecionar} e os métodos de \cod{CalculadoraDosagem} não dependem de um objeto. \\
+\cod{constexpr} & \cod{constanteEmpirica} é constante de compilação. \\
+\cod{explicit} & Construtor de \cod{AnaliseCorrosao} impede conversão implícita de \cod{Fluido}. \\
+\cod{std::vector}, \cod{std::string} & Contêiner das amostras e textos de tipo/severidade. \\
+Qt: sinais e slots, \cod{Q\_OBJECT}, MOC & Ligam botões a funções sem acoplar as classes; \cod{AUTOMOC} gera o código auxiliar. \\
+Compilação condicional & \cod{\#ifdef \_WIN32} em \cod{main.cpp} para a página de código do console. \\
+\bottomrule
+\end{longtable}
+
+%------------------------------------------------------------
+\section{As sete amostras padrão e os resultados esperados}
+
+Calculados pelas mesmas fórmulas do código (conferem com o TCC: menor dose 0,58 ppm, maior 17\,293,09 ppm, cenário 1 com 1\,384,86 ppm).
+
+\begin{center}\small
+\begin{tabular}{@{}clllrrl@{}}
+\toprule
+\# & pH/CO$_2$/H$_2$S/T & Tipo & Severidade & Taxa base & Taxa final & Inibidor e dose (ppm) \\
+\midrule
+1 & 5,5/60/25/65 & Ácida & Alta & 330,24 & 2\,146,54 & H$_2$S -- 1\,384,86 \\
+2 & 5,2/40/5/75 & Doce & Alta & 322,68 & 1\,573,07 & Orgânico -- 1\,665,61 \\
+3 & 5,8/120/3/95 & Doce & Alta & 962,77 & 6\,498,69 & Orgânico -- 3\,822,76 \\
+4 & 6,8/5/2/35 & Leve & Baixa & 2,01 & 2,01 & Geral -- 0,58 \\
+5 & 6,9/8/1/55 & Leve & Baixa & 2,40 & 3,12 & Catódico -- 1,56 \\
+6 & 6,5/10/2/45 & Leve & Média & 12,30 & 23,98 & Catódico -- 10,49 \\
+7 & 4,8/90/40/110 & Ácida & Alta & 1\,786,95 & 16\,082,57 & H$_2$S -- 17\,293,09 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Conta do cenário 1 (sabê-la de cabeça).} $60\cdot e^{0{,}02\cdot65}\cdot(7-5{,}5)=60\cdot3{,}669\cdot1{,}5=330{,}24$. Severidade alta ($\ge50$): $F_s=2{,}5$; $T=65$: $F_T=1{,}3$; H$_2$S $=25>10$: $F_c=2{,}0$. Taxa final $=330{,}24\cdot2{,}5\cdot1{,}3\cdot2{,}0=2\,146{,}54$. Inibidor de H$_2$S ($\eta=0{,}93$); $F_q=1+5000/1000=6$. Dose $=0{,}1\cdot2\,146{,}54\cdot6/0{,}93=1\,384{,}86$ ppm.
+
+\textbf{Demonstração ao vivo.} Amostra 4 com pH 5,5 $\to$ 6,5: a taxa base cai proporcionalmente a $(7-\mathrm{pH})$, de $1{,}5$ para $0{,}5$ (um terço), mostrando o efeito de um parâmetro de cada vez.
+
+\textbf{Cobertura da árvore de decisão.} Os sete cenários exercitam todos os ramos: tipo ácida/doce/leve; severidade baixa/média/alta; os quatro inibidores; as três faixas de temperatura.
+
+%------------------------------------------------------------
+\section{Testes: o que existe de fato}
+
+\begin{itemize}
+\item \textbf{16 testes unitários} por classe, com valores de fronteira (< versus $\le$): \cod{Fluido} (RF02), \cod{AnaliseCorrosao} (RF03--RF05), \cod{SeletorInibidor} (RF06), \cod{CalculadoraDosagem} (RF07). Todos aprovados (Tabela do Cap.~7).
+\item \textbf{Teste de integração} do fluxo completo (RF01 a RF08).
+\item \textbf{Sete cenários de validação} comparados com cálculo manual independente: diferença de 0,00\%.
+\item Compilação com \cod{g++}, C++20, junto dos arquivos-fonte; sem framework externo (Google Test, Catch2 etc.).
+\end{itemize}
+
+\begin{alerta}[Verifique antes da defesa]
+Procurei no repositório e \textbf{não há arquivos-fonte dos testes} em \cod{codigos/} (nenhum \cod{.cpp} de teste nem alvo de teste no \cod{CMakeLists.txt}). Se a banca pedir para ver o código dos testes, tenha o arquivo à mão (ou a tabela do Cap.~7 e a saída do programa) e esteja pronta para dizer que foram programas de teste escritos à parte, compilados com o \cod{g++}. Considere incluir o arquivo no repositório. O Cap.~7 também tem uma nota de rascunho (inset \emph{Note} do LyX, que não sai no PDF) perguntando se o compilador foi o da GNU, o clang ou o da Microsoft: confirme e, se quiser, apague a nota.
+\end{alerta}
+
+Os testes \textbf{comprovam} que o código implementa a especificação (regras, fronteiras, aritmética). \textbf{Não comprovam} que o modelo reproduz medidas de campo: não houve calibração nem dados experimentais (TRL 3 a 4).
+
+%------------------------------------------------------------
+\section{Como compilar e executar}
+
+\textbf{Linux (Fedora/Ubuntu), console e interface:}
+\begin{lstlisting}
+cd 4-Execucao-Detalhamento-Construcao-Versao-2/codigos
+cmake -B build
+cmake --build build
+./build/SoftwareDeCorrosao        # console
+./build/SoftwareCorrosaoGUI       # interface (se o Qt foi encontrado)
+\end{lstlisting}
+
+\textbf{Windows (VS Code + CMake Tools + Qt/MinGW):}
+\begin{lstlisting}
+cmake -DCMAKE_PREFIX_PATH="C:/Qt/6.7.0/mingw_64" -B build
+cmake --build build
+\end{lstlisting}
+
+O CMake procura Qt 6; se não achar, tenta Qt 5; se não achar nenhum, avisa e compila só o console. A pasta \cod{assets/} (logos da UENF) é copiada para junto do executável após cada compilação.
+
+%------------------------------------------------------------
+\section{Licenças: resumo (detalhes no banco de perguntas)}
+
+\begin{longtable}{@{}p{4.6cm}p{11.6cm}@{}}
+\toprule
+\textbf{Onde} & \textbf{O que diz} \\
+\midrule
+\endhead
+\cod{LICENSE} na \textbf{raiz} do repositório & GNU GPL versão 3 (29 de junho de 2007). Veio do repositório-modelo do laboratório (primeiro commit em julho de 2023). O \cod{README} do modelo lista ``Tipo de Licença: GPL''. \\
+\cod{codigos/LICENSE} & \textbf{MIT}, ``Copyright (c) 2025 ytdevplayground'' (origem: o \emph{Projeto\_template} do canal devplayground). \\
+TCC (Cap.~1, 8 e 9) e slide 56 & Declaram o software sob licença \textbf{MIT}. \\
+Qt & Duplo: LGPLv3/GPLv3 ou comercial; uso aberto é permitido. \\
+\bottomrule
+\end{longtable}
+
+\begin{alerta}[Ponto a resolver]
+O repositório tem \textbf{duas licenças} (GPLv3 na raiz e MIT na pasta do código), e o texto da MIT traz como titular o autor do modelo de projeto, não você. Entenda a explicação na seção ``Licenças'' do banco de perguntas e, se possível, alinhe com o orientador antes da defesa: o ideal é ter uma frase única e coerente para dizer, no TCC, nos slides e no repositório.
+\end{alerta}
+
+%------------------------------------------------------------
+\section{Limites e fragilidades do código (conhecê-los é a melhor defesa)}
+
+\begin{enumerate}
+\item \textbf{Modelo didático, não calibrado.} A taxa $\mathrm{CO_2}\,e^{0{,}02T}(7-\mathrm{pH})$ reproduz tendências, não valores em mm/ano.
+\item \textbf{Temperatura contada duas vezes.} Entra de forma contínua na taxa base ($e^{0{,}02T}$) e de novo em degraus no fator Ft. É deliberado no modelo didático (o degrau representa perda de eficiência do inibidor), mas uma banca atenta pode estranhar.
+\item \textbf{H$_2$S fora da taxa base.} O efeito entra só via Fc e pela escolha do inibidor.
+\item \textbf{Limiares duplicados} entre \cod{Selecionar} e \cod{EhAplicavel} (ver seção 5).
+\item \textbf{Severidade usa a taxa base}, não a final; é uma escolha de projeto que deve ser dita.
+\item \textbf{Textos como chaves.} Tipo e severidade são \cod{std::string} (``Baixa'', ``Média'', ``Alta''); \cod{CalcularFatorSeveridade} compara strings. Um \cod{enum class} seria mais seguro; fica como melhoria.
+\item \textbf{\cod{AnaliseCorrosao} guarda \cod{const Fluido\&}.} Se o \cod{Fluido} for destruído antes da análise, a referência fica pendurada. No uso atual (objetos locais no mesmo escopo) é seguro.
+\item \textbf{Setters validam depois de atribuir.} Se \cod{DefinirPH(20)} lançar exceção, o objeto já ficou com o valor inválido. No uso atual os objetos são criados já validados e não alterados.
+\item \textbf{Unidades.} CO$_2$ em ppm multiplicado por pressão em psi dá a ``pressão parcial'' (grandeza derivada, só informativa); não é a definição termodinâmica (fração molar $\times$ pressão total).
+\item \textbf{Prioridade fixa.} Com H$_2$S e salinidade altos, só o inibidor de H$_2$S é sugerido; misturas ficam como trabalho futuro.
+\item \textbf{Sem leitura de arquivos, sem banco de dados, sem persistência} dos resultados.
+\item \textbf{Inconsistência menor:} o código da disciplina aparece como LEP01550 na aba de material de apoio e LEP01545 no \cod{README\_GUI.md}; confirme qual é o correto.
+\end{enumerate}
+
+%------------------------------------------------------------
+\section{Cola de uma página}
+
+\begin{tcolorbox}[colback=white,colframe=navy,boxrule=0.8pt,arc=2pt]
+\textbf{Em uma frase:} programa em C++20 com núcleo orientado a objetos (\cod{Fluido} $\to$ \cod{AnaliseCorrosao} $\to$ \cod{SeletorInibidor} $\to$ \cod{CalculadoraDosagem}), duas interfaces (console e Qt) e documentação com UML.
+
+\textbf{Taxa:} CO$_2\cdot e^{0{,}02T}\cdot(7-\mathrm{pH})$. \textbf{Final:} $\times F_s\times F_T\times F_c$ (2,5/1,3/2,0 no cenário 1).
+
+\textbf{Inibidor:} H$_2$S $>10$ (0,93) $\to$ CO$_2>20$ e pH$<6$ (0,85) $\to$ sal $>15\,000$ (0,80) $\to$ geral (0,70).
+
+\textbf{Dose:} $0{,}1\cdot$ taxa final $\cdot(1+Q/1000)/\eta$. Cenário 1: $330{,}24\to2\,146{,}54\to1\,384{,}86$ ppm.
+
+\textbf{OO:} \cod{Inibidor} abstrata + 4 derivadas (\cod{override}, destrutor virtual); \cod{unique\_ptr}; exceções; \cod{const}\&; \cod{static}; núcleo sem Qt.
+
+\textbf{Testes:} 16 unitários + integração + 7 cenários, diferença 0,00\% contra cálculo manual; não prova exatidão de campo (TRL 3--4).
+
+\textbf{Licença:} código em \cod{codigos/}: MIT; raiz do repositório: GPLv3 (herdada do modelo do laboratório); MIT é compatível com GPLv3; Qt é LGPLv3/GPLv3.
+
+\textbf{Dose mínima / máxima:} 0,58 ppm (amostra 4) / 17\,293,09 ppm (amostra 7).
+\end{tcolorbox}
+
+\end{document}

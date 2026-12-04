@@ -1,0 +1,213 @@
+%============================================================
+\part{A interface gráfica (Qt)}
+
+\section{Como a interface funciona, em visão geral}
+
+\begin{itemize}
+\item \textbf{Ponto de entrada}: \cod{gui/main\_gui.cpp}. Cria a aplicação, aplica a folha de estilo, mostra a janela e entra no laço de eventos.
+\item \textbf{Janela}: \cod{MainWindow} (herda \cod{QMainWindow}) com cabeçalho e cinco abas.
+\item \textbf{Três entradas, um só cálculo}: Formulário, Amostras Padrão e Modo Perguntas terminam em \cod{GerarRelatorioHtml(fluido)} e \cod{AtualizarPainelGraficos(fluido)}, que chamam o \emph{mesmo núcleo} (\cod{AnaliseCorrosao}, \cod{SeletorInibidor}, \cod{CalculadoraDosagem}).
+\item \textbf{Gráficos}: \cod{GraficoResultados} desenha tudo com \cod{QPainter}, sem Qt Charts.
+\item \textbf{A interface não tem regra de negócio}: só coleta, chama o núcleo e apresenta. As exceções do núcleo viram \cod{QMessageBox}.
+\end{itemize}
+
+\subsection{\cod{main\_gui.cpp}}
+\fonte{}{gui/main_gui.cpp}
+
+\begin{itemize}
+\item \cod{QApplication app(argc, argv);} inicializa o Qt (argumentos de linha de comando incluídos).
+\item \cod{app.setStyleSheet(ObterFolhaDeEstilos());} aplica o QSS a \textbf{todos} os widgets.
+\item \cod{MainWindow janela; janela.show();} cria a janela \emph{na pilha} e a exibe.
+\item \cod{return app.exec();} entra no laço de eventos; só retorna quando a última janela fecha.
+\end{itemize}
+
+\section{\cod{MainWindow.h}}
+\fonte{firstline=1,lastline=113,firstnumber=1}{gui/MainWindow.h}
+
+\begin{itemize}
+\item \textbf{Declarações antecipadas} (\cod{class QLabel;} \ldots): evitam incluir todos os cabeçalhos do Qt no \cod{.h}; os \cod{\#include} reais ficam no \cod{.cpp}.
+\item \cod{Q\_OBJECT}: obrigatório para classes com \cod{slots}.
+\item \cod{explicit MainWindow(QWidget* parent = nullptr);}: construtor; \cod{parent} é o pai (por padrão, nenhum).
+\item \cod{private slots:} cinco funções que respondem a eventos: \cod{OnSimularFormulario}, \cod{OnEnviarRespostaChat}, \cod{OnReiniciarChat}, \cod{OnRodarAmostraSelecionada}, \cod{OnRodarTodasAmostras}.
+\item \textbf{Métodos \cod{Criar\ldots}}: cada um monta uma parte da interface e devolve um \cod{QWidget*}.
+\item \textbf{Lógica compartilhada, \cod{static}}: \cod{MontarFluido}, \cod{GerarRelatorioHtml}, \cod{GerarRelatorioAmostrasHtml}: não dependem de estado da janela.
+\item \textbf{Ponteiros para widgets} (\cod{spinPH}, \cod{areaChat}, \ldots): guardados para ler/escrever depois. Os widgets pertencem ao pai, não à \cod{MainWindow} diretamente.
+\item \textbf{Estado do chat}: \cod{perguntasChat} (\cod{QVector<QString>}), \cod{respostasChat} (\cod{QVector<double>}), \cod{indicePerguntaAtual} (\cod{int}).
+\end{itemize}
+
+\section{\cod{MainWindow.cpp}: construção da janela}
+\fonte{firstline=34,lastline=71,firstnumber=34}{gui/MainWindow.cpp}
+
+\textbf{Construtor} (34--71):
+\begin{enumerate}
+\item lista de inicialização: \cod{indicePerguntaAtual(0)}, \cod{graficoResultados(nullptr)};
+\item título, tamanho inicial 1180$\times$780 e tamanho mínimo 980$\times$640;
+\item cria o widget central com um \cod{QVBoxLayout}; adiciona o cabeçalho; cria o \cod{QTabWidget} e adiciona as cinco abas (cada \cod{Criar\ldots} devolve o conteúdo); \cod{addWidget(abas, 1)}: o ``1'' é o \emph{fator de alongamento} (a aba ocupa o espaço que sobra);
+\item \cod{setCentralWidget(central)}: a janela adota o widget (assume a posse);
+\item preenche \cod{perguntasChat} com as sete perguntas e chama \cod{IniciarOuReiniciarChat()}.
+\end{enumerate}
+
+\textbf{\cod{CriarCabecalho} e \cod{CarregarLogo}} (73--144): o cabeçalho é um \cod{QFrame} com \cod{QHBoxLayout}: logo da UENF à esquerda e título/subtítulo centralizados. \cod{CarregarLogo} tenta carregar \cod{assets/uenf.png} num \cod{QPixmap}; se o arquivo não existir (\cod{pixmap.isNull()}), mostra o texto alternativo ``UENF'' numa caixa estilizada, para a interface \textbf{não quebrar}. O caminho é \textbf{relativo} ao diretório de execução, por isso o CMake copia \cod{assets/} ao lado do executável.
+
+\textbf{Aba Formulário} (\cod{CriarAbaFormulario}, 146--294): \cod{QSplitter} horizontal: painel de entrada (esquerda, 270--340 px) e painel de resultado (direita). A parte central é a \textbf{lambda \cod{criarCampo}}:
+\begin{itemize}
+\item recebe rótulo, sufixo da unidade, mínimo, máximo, valor padrão e texto da faixa de referência;
+\item cria um \cod{QDoubleSpinBox} (duas casas, intervalo, sufixo, \emph{tooltip}) e um botão ``+ Ver faixa de referência'' (um \cod{QToolButton} \emph{checkable}) que mostra/oculta o rótulo da faixa;
+\item o \cod{connect} do sinal \cod{toggled} usa outra lambda que alterna a visibilidade e o texto do botão;
+\item devolve o \cod{QDoubleSpinBox*}, atribuído a \cod{spinPH}, \cod{spinCO2} etc.
+\end{itemize}
+A lambda captura \cod{layoutEntrada} \textbf{por valor} (\cod{[layoutEntrada]}), pois é um ponteiro. Os campos ficam dentro de um \cod{QScrollArea}; o botão ``Simular'' fica \emph{fora} da rolagem para estar sempre visível. Intervalos dos campos: pH 0--14; CO$_2$, H$_2$S, salinidade, pressão e vazão 0--1\,000\,000; temperatura de $-273{,}15$ a 1\,000 \textdegree C; valores padrão pH 7, temperatura 25, pressão 14,7, demais 0.
+
+\fonte{firstline=296,lastline=320,firstnumber=296}{gui/MainWindow.cpp}
+
+\textbf{\cod{OnSimularFormulario}} (296--320): lê os sete valores dos \cod{spin}, chama \cod{MontarFluido} (que cria o \cod{Fluido} e valida), mostra \cod{GerarRelatorioHtml(fluido)} na área de resultado com \cod{setHtml} e atualiza o painel de gráficos. O \cod{catch (const std::invalid\_argument\&)} abre um \cod{QMessageBox::warning}. \emph{Observação}: como os \cod{spinbox} já limitam as faixas, o erro raramente ocorre, mas a validação do núcleo continua sendo a \textbf{defesa final} (a regra vale mesmo que a interface mude).
+
+\textbf{Aba Amostras Padrão} (\cod{CriarAbaAmostrasPadrao}, 322--390): chama \cod{SimuladorCorrosao::AmostrasPadrao()}, tem uma lista local de nomes (\cod{nomesAmostras}) e preenche um \cod{QComboBox} com textos como ``Amostra 1 -- Sour acentuado (pH 5.50 | CO2 60.0 ppm | H2S 25.0 ppm)'' usando \cod{QString::arg}. Dois botões: ``Simular amostra selecionada'' e ``Simular todas'' ligados a \cod{OnRodarAmostraSelecionada} (392--407, valida o índice do combo) e \cod{OnRodarTodasAmostras} (409--431, mostra todas e deixa o gráfico na amostra selecionada).
+
+\textbf{Aba Modo Perguntas} (\cod{CriarAbaChat}, 433--467): \cod{areaChat} (somente leitura), campo de resposta (\cod{QLineEdit}), botão ``Enviar'' e botão ``Nova simulação''. \cod{returnPressed} (Enter) e \cod{clicked} ligam-se ao mesmo slot.
+
+\fonte{firstline=633,lastline=686,firstnumber=633}{gui/MainWindow.cpp}
+
+\textbf{\cod{OnEnviarRespostaChat}} (633--686):
+\begin{enumerate}
+\item lê o texto, \cod{trimmed()}; se vazio, retorna;
+\item troca vírgula por ponto (\cod{replace(',', '.')}) para aceitar ``6,5'' e ``6.5''; \cod{toDouble(\&ok)} converte;
+\item se não for número, mostra mensagem do ``software'' e limpa o campo;
+\item mostra a resposta como balão do usuário; guarda em \cod{respostasChat}; incrementa o índice;
+\item se ainda há perguntas, mostra a próxima; ao completar as sete, monta o \cod{Fluido} com \cod{respostasChat[0..6]}, mostra o relatório no chat, atualiza gráficos, mostra a mensagem final e \textbf{desabilita} campo e botão;
+\item se houver \cod{invalid\_argument}, avisa e recomeça (\cod{IniciarOuReiniciarChat()}).
+\end{enumerate}
+A ordem das respostas é fixa e corresponde à das perguntas: pH, CO$_2$, H$_2$S, salinidade, temperatura, pressão, vazão. \textbf{Peculiaridade}: a troca de vírgula por ponto quebra números com separador de milhar em estilo inglês (``1,000.5''); o chat espera números simples.
+
+\textbf{\cod{ExibirMensagemSoftware / ExibirMensagemUsuario}} (688--714): acrescentam à \cod{areaChat} uma tabela HTML que simula um balão (azul-claro à esquerda para o software; azul-escuro à direita para o usuário).
+
+\textbf{\cod{IniciarOuReiniciarChat}} (469--483): limpa respostas, zera o índice, limpa a área, reabilita campo/botão e mostra saudação e a primeira pergunta.
+
+\textbf{Aba Gráficos} (\cod{CriarAbaGraficos}, 494--529): um rótulo explicativo (\cod{QLabel} com texto rico) e o widget \cod{GraficoResultados}, dentro de um \cod{QScrollArea}.
+
+\textbf{Aba Material de Apoio} (\cod{CriarAbaMaterialApoio}, 531--631): um único \cod{QLabel} com HTML (fórmulas, limiares, conceitos, referências) em cartões, dentro de rolagem. É texto estático; as fórmulas escritas ali devem coincidir com as do código.
+
+\fonte{firstline=716,lastline=770,firstnumber=716}{gui/MainWindow.cpp}
+
+\textbf{\cod{MontarFluido}} (716--727): apenas devolve \cod{Fluido(\ldots)}; existe para dar um \emph{nome} e um lugar único à criação com validação (e para mostrar, em comentário, que o construtor valida).
+
+\textbf{\cod{GerarRelatorioHtml}} (729--820), estático:
+\begin{enumerate}
+\item cria a análise, o inibidor (\cod{unique\_ptr}), o fator de vazão e a dose, exatamente como o console;
+\item escolhe a cor da severidade (verde ``Baixa'', amarelo ``Média'', vermelho ``Alta'', azul padrão);
+\item define a lambda \cod{cartao} que gera uma \textbf{tabela de uma célula} com fundo e cor do texto (o comentário explica: o \cod{QTextEdit} só aplica fundo e cor de modo confiável quando ambos estão na mesma \cod{<td>}; com \cod{<div>} o fundo se perdia);
+\item concatena quatro cartões: propriedades, análise, inibidor, dosagem (este em azul-escuro com texto branco).
+\end{enumerate}
+\cod{QString::arg(valor, 0, 'f', 2)} formata um \cod{double} com 2 casas.
+
+\textbf{\cod{GerarRelatorioAmostrasHtml}} (822--838): para cada amostra, um cabeçalho ``Amostra n'', o relatório e uma linha pontilhada.
+
+\textbf{Funções do \emph{namespace} anônimo} (840--888): \cod{DescricaoTipoCorrosao(tipo)} e \cod{DescricaoTipoInibidor(tipo)} devolvem parágrafos didáticos por comparação de texto (``Corrosão Ácida (Sour)'', ``Corrosão Doce (Sweet)'', senão leve; ``H2S'', ``Orgânico'', ``Catódico'', senão geral). \emph{Peculiaridade}: dependem de \textbf{textos idênticos} aos devolvidos pelo núcleo; se um texto do núcleo mudar, cai no caso padrão.
+
+\fonte{firstline=890,lastline=910,firstnumber=890}{gui/MainWindow.cpp}
+
+\textbf{\cod{AtualizarPainelGraficos}} (890--910): \textbf{recalcula} análise, inibidor, fator de vazão e dose (a mesma sequência outra vez), chama \cod{graficoResultados->AtualizarDados(\ldots)} e escreve a explicação no rótulo. \emph{Peculiaridade}: o cálculo é feito duas vezes por simulação (uma para o relatório, outra para os gráficos); aceitável pelo custo desprezível, mas poderia ser calculado uma vez e reaproveitado.
+
+\begin{alerta}[Código morto no fim de \cod{MainWindow.cpp}]
+As linhas 912--955 definem, num \emph{namespace} anônimo, uma \cod{struct AmostrasPadrao} e uma função \cod{ObterAmostrasPadrao()} com sete cenários descritos em texto. \textbf{Nada chama} essa função (a interface usa \cod{SimuladorCorrosao::AmostrasPadrao()} e a lista \cod{nomesAmostras}). É código residual de uma versão anterior; os comentários ali explicam bem o \emph{objetivo de cada cenário}, mas o compilador pode avisar ``função não usada''. Remover ou aproveitar para as descrições é uma limpeza simples.
+\end{alerta}
+
+\section{Ligação entre interface e núcleo (sinais e slots na prática)}
+
+Clique em ``Simular'' no Formulário:
+\begin{enumerate}
+\item O Qt detecta o clique e emite o sinal \cod{QPushButton::clicked}.
+\item O \cod{connect} da construção (\cod{connect(botaoSimular, \&QPushButton::clicked, this, \&MainWindow::OnSimularFormulario)}) chama o slot.
+\item \cod{OnSimularFormulario} lê os \cod{spin}, cria o \cod{Fluido} (validação), gera o HTML e atualiza os gráficos.
+\item \cod{setHtml} e \cod{update()} agendam o redesenho; o laço de eventos redesenha.
+\end{enumerate}
+
+\Perg{Por que há tantos \cod{new} sem \cod{delete}?}{Porque o Qt usa a \textbf{hierarquia pai--filho}: ao adicionar um widget a um layout ou widget pai, ele passa a pertencer ao pai e é apagado junto com ele. A \cod{MainWindow} está na pilha do \cod{main}; ao terminar \cod{main}, ela é destruída e destrói seus filhos. Os \cod{QDoubleSpinBox*} etc. são só ponteiros de acesso.}
+\Perg{O que é o laço de eventos?}{Um \emph{loop} do Qt (\cod{app.exec()}) que espera eventos (clique, tecla, redimensionamento, pedido de redesenho), despacha para os objetos e volta a esperar. O programa fica ``vivo'' nele.}
+\Perg{O que é um slot e como difere de uma função comum?}{Um slot é uma função membro que pode ser ligada a sinais. Também pode ser chamado como função comum; a diferença é a conexão em tempo de execução gerenciada pelo Qt.}
+\Perg{Por que o \cod{connect} usa a sintaxe \cod{\&Classe::membro}?}{É a sintaxe moderna (Qt 5+), verificada em \emph{tempo de compilação}: um nome de sinal ou slot errado vira erro de compilação, ao contrário da antiga com \cod{SIGNAL()}/\cod{SLOT()} em texto.}
+\Perg{O que é MOC? Por que o projeto precisa?}{O \emph{Meta-Object Compiler} lê classes com \cod{Q\_OBJECT} e gera um \cod{moc\_*.cpp} com a infraestrutura de sinais, slots e metadados. O \cod{CMAKE\_AUTOMOC ON} roda isso automaticamente.}
+\Perg{Por que \cod{QString} e \cod{std::string} convivem?}{O núcleo usa só \cod{std::string} (sem Qt); a interface converte nas fronteiras com \cod{QString::fromStdString} e \cod{.toStdString()}. Assim o núcleo continua independente.}
+\Perg{Por que usar HTML num \cod{QTextEdit}?}{O \cod{QTextEdit} renderiza um subconjunto de HTML/CSS (tabelas, cores, negrito), o que permite relatórios formatados sem criar vários widgets. Tem limitações: por isso o truque de ``cartão de uma célula de tabela''.}
+\Perg{O que acontece se o \cod{uenf.png} não existir?}{\cod{QPixmap::isNull()} devolve verdadeiro, e a interface mostra ``UENF'' em texto numa caixa; não há erro nem falha.}
+\Perg{Como a interface sabe que o Qt 6 ou 5 foi achado?}{Quem sabe é o CMake (\cod{find\_package}); o código das classes é o mesmo para Qt 5 e 6 (usa só a API de Widgets comum às duas).}
+\Perg{A interface é testada?}{Foi usada e comparada com o console nos mesmos cenários; não há testes automatizados de interface. A regra de negócio, que é o que importa para a correção, está no núcleo testado.}
+\Perg{A interface bloqueia durante o cálculo?}{O cálculo é de microssegundos; não há processamento longo que justifique \emph{threads}.}
+
+%------------------------------------------------------------
+\section{\cod{GraficoResultados}: gráficos desenhados à mão}
+
+\fonte{firstline=1,lastline=112,firstnumber=1}{gui/GraficoResultados.h}
+
+\begin{itemize}
+\item \textbf{Herda de \cod{QWidget}} e sobrescreve \cod{paintEvent}, \cod{minimumSizeHint} e \cod{sizeHint} (com \cod{override}).
+\item \textbf{Estado guardado}: os sete valores do fluido, tipo, severidade, taxas base e final, um \cod{QVector<Barra>} com os fatores, nome e eficiência do inibidor, dose; \cod{temDados} indica se já houve simulação.
+\item \cod{struct Barra} (privada): rótulo, valor, texto do valor e cor.
+\item \textbf{Oito métodos de desenho} privados, um por gráfico/região.
+\item \textbf{Não usa Qt Charts}: só \cod{QPainter}; menos dependências.
+\end{itemize}
+
+\fonte{firstline=14,lastline=35,firstnumber=14}{gui/GraficoResultados.cpp}
+\textbf{Construtor} (14--35): zera tudo; \cod{setMinimumHeight(900)} (a aba rola, pois o conteúdo é alto); \cod{setAutoFillBackground(true)} e paleta com fundo branco.
+
+\fonte{firstline=54,lastline=98,firstnumber=54}{gui/GraficoResultados.cpp}
+\textbf{\cod{AtualizarDados}} (54--98): copia os valores do fluido e os resultados da análise; monta o vetor de \textbf{quatro barras}: $F_s$ (azul), $F_T$ (roxo), $F_c$ (laranja) e $F_q$ (verde-azulado); guarda nome e eficiência (\textbf{$\times100$}) do inibidor e a dose; \cod{temDados = true;} \cod{update();} (pede o redesenho; \textbf{não} desenha na hora).
+
+\fonte{firstline=111,lastline=174,firstnumber=111}{gui/GraficoResultados.cpp}
+\textbf{\cod{paintEvent}} (111--174): chamado pelo Qt sempre que o widget precisa ser (re)desenhado.
+\begin{enumerate}
+\item cria o \cod{QPainter pintor(this)} com antialiasing;
+\item calcula a área útil (margem de 20 px) e escreve o título ``Análise Gráfica dos Resultados'';
+\item se \cod{!temDados}, mostra a mensagem ``Rode uma simulação\ldots'' e \textbf{retorna};
+\item senão empilha, de cima para baixo, com uma variável \cod{y} que avança: resumo do fluido (100 px), barras dos fatores (210), evolução da taxa (220), comparativo base/final ao lado do \emph{gauge} (190, duas colunas) e cartão da dose (90).
+\end{enumerate}
+
+\textbf{Cada método de desenho}:
+\begin{itemize}
+\item \cod{DesenharResumoFluido} (192--246): fundo arredondado e sete mini-cartões (pH, CO$_2$, H$_2$S, salinidade, temperatura, pressão, vazão) com formatação diferente para cada (ex.: salinidade sem casas decimais).
+\item \cod{DesenharGraficoBarrasVerticais} (248--324): calcula o máximo (pelo menos 1,0, mais 25\% de folga), desenha 5 linhas de grade com valores, e para cada barra um retângulo com \textbf{gradiente} vertical, o valor no topo e o rótulo embaixo. Largura da barra: no máximo 60 px.
+\item \cod{DesenharEvolucaoTaxa} (326--406): um gráfico ``cascata'': mostra quatro barras horizontais, a taxa base e os produtos acumulados: $v_0$, $v_1=v_0F_s$, $v_2=v_1F_T$, $v_3=v_2F_c$ (taxa final). A cor passa do cinza-azulado para a cor da severidade por interpolação linear de RGB.
+\item \cod{DesenharComparativoTaxas} (408--462): duas barras horizontais, base e final; o texto mostra tipo e severidade; a lambda \cod{desenharLinha} captura o contexto por referência (\cod{[\&]}).
+\item \cod{DesenharGaugeEficiencia} (464--507): círculo de fundo (\cod{drawArc} 360$^\circ$) e arco colorido proporcional à eficiência.
+\item \cod{DesenharCartaoDose} (509--530): faixa azul com gradiente horizontal e a dose em fonte grande.
+\end{itemize}
+
+\fonte{firstline=464,lastline=507,firstnumber=464}{gui/GraficoResultados.cpp}
+
+\textbf{Gauge, em detalhe}: o \cod{QPainter::drawArc} usa ângulos em \textbf{1/16 de grau}. Por isso \cod{360 * 16} é o círculo completo e \cod{90 * 16} é o início no topo (0$^\circ$ é a direção das 3 horas; 90$^\circ$ é o topo). O \cod{anguloSpan} negativo desenha no sentido \textbf{horário}. \cod{std::clamp(percentual/100, 0, 1)} limita a fração a [0,1]. Cores: verde se $\ge85\%$, amarelo se $<75\%$, azul no meio (por isso o inibidor H$_2$S 93\% é verde; o geral 70\% é amarelo).
+
+\Perg{O que é \cod{paintEvent} e quem o chama?}{É o método virtual de \cod{QWidget} chamado pelo Qt quando o widget precisa ser desenhado (primeira exibição, redimensionamento, \cod{update()}). Nunca se chama diretamente.}
+\Perg{Por que \cod{update()} e não \cod{repaint()}?}{\cod{update()} agenda o redesenho para o próximo ciclo do laço de eventos e agrupa pedidos; \cod{repaint()} desenha imediatamente (menos eficiente).}
+\Perg{Por que desenhar com \cod{QPainter} em vez de usar Qt Charts ou QCustomPlot?}{Para evitar dependências extras: o \cod{CMakeLists.txt} só exige o módulo Widgets. Os gráficos desta aplicação são simples (barras e arco).}
+\Perg{O que é o \cod{Q\_UNUSED(evento)}?}{Macro que silencia o aviso de ``parâmetro não usado'': o método recebe o evento mas desenha o widget inteiro.}
+\Perg{Por que \cod{GraficoResultados} guarda cópias dos números em vez de guardar o \cod{Fluido} e a análise?}{Para ficar independente da vida útil desses objetos (que são locais de \cod{AtualizarPainelGraficos}) e do \cod{Inibidor} (apagado ao fim da função).}
+\Perg{Como as barras ficam proporcionais?}{Divide-se cada valor pelo máximo (com folga) e multiplica-se pela altura/largura disponível: \cod{fracao = valor / valorMax}.}
+\Perg{Por que \cod{std::max(valorMax, \ldots)} começa em 1,0?}{Para o eixo nunca ficar menor que 1 (os fatores são $\ge1$), evitando escala degenerada.}
+
+%------------------------------------------------------------
+\section{\cod{Estilo.h}: a folha de estilo}
+
+\begin{itemize}
+\item \cod{inline QString ObterFolhaDeEstilos()} devolve um \cod{QStringLiteral} com um \textbf{\emph{raw string literal}} \cod{R"( \ldots )"} (linhas 11--157): o texto QSS entra sem escapar aspas.
+\item \cod{inline}: a função é definida no \cod{.h}; sem \cod{inline}, incluir o cabeçalho em mais de um \cod{.cpp} causaria definição múltipla.
+\item \textbf{Seletores}: por tipo (\cod{QPushButton}), por nome de objeto (\cod{QFrame\#cabecalhoFrame}, \cod{QLabel\#tituloLabel}, \cod{QPushButton\#botaoReiniciarChat}), por estado (\cod{:hover}, \cod{:pressed}, \cod{:disabled}, \cod{:focus}, \cod{:selected}) e subcontroles (\cod{QScrollBar::handle:vertical}).
+\item O nome do objeto é definido no código com \cod{setObjectName("tituloLabel")} etc.
+\item Paleta: azul-marinho \cod{\#0b3d63}, azul \cod{\#14639e}, fundo \cod{\#eef3f8}, a mesma identidade dos slides.
+\end{itemize}
+
+\Perg{Por que a folha de estilo está num arquivo separado?}{Para trocar cores e identidade visual sem mexer na lógica das telas (comentário do próprio arquivo).}
+\Perg{Algum estilo está no código fora de \cod{Estilo.h}?}{Sim: vários \cod{setStyleSheet} locais em \cod{MainWindow.cpp} para componentes específicos (botão de dica, rótulos, faixa de referência). É um ponto de limpeza possível: centralizar tudo.}
+
+%------------------------------------------------------------
+\section{\cod{CGnuplot}: o que é e por que está no projeto}
+
+\begin{itemize}
+\item Classe \cod{Gnuplot} (e \cod{GnuplotException}, derivada de \cod{std::runtime\_error}) que \textbf{envia comandos ao programa externo gnuplot por um \emph{pipe}} (\cod{popen}/\cod{\_popen}); o cabeçalho lista o histórico de autores (Devillard, Guha, Chyzhdzenka, Burgis, Bueno).
+\item Requer o gnuplot instalado; no Windows, ajustar o \emph{path} (\cod{Gnuplot::set\_GNUPlotPath}).
+\item \textbf{Está no alvo de console} (\cod{CGnuplot.cpp} em \cod{SOURCES}) mas \textbf{nenhuma classe do cálculo o usa}. Veio do modelo/laboratório e fica disponível para plotar curvas no futuro.
+\item Os arquivos estão em codificação antiga (Latin-1), por isso acentos aparecem estranhos em alguns editores; não afeta a compilação.
+\item \textbf{Licença}: verificar no repositório \cod{ldsc/CGnuplot} (ver banco de perguntas, seção Licenças).
+\end{itemize}
+
+\Perg{Por que o gnuplot não é usado nos gráficos?}{Porque gráficos em Qt não exigem programa externo nem instalação extra e se integram à janela. O \cod{CGnuplot} ficou como infraestrutura herdada.}
+\Perg{O que é um \emph{pipe}?}{Um canal de comunicação entre processos: o programa escreve texto na entrada do gnuplot, como se digitasse comandos nele.}

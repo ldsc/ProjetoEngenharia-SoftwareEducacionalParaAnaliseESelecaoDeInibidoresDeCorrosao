@@ -1,0 +1,28 @@
+@startuml uc04_resultados
+' UC-04 - Apresentação dos resultados (imagens/uc04_resultados.png)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+actor "Usuário" as U
+rectangle "**UC-04 – Apresentação dos resultados**" {
+  usecase "Setar parâmetros" as A
+  usecase "Apresentar taxa de\ncorrosão" as G
+  usecase "Apresentar tipo de\ncorrosão" as F
+  usecase "Apresentar severidade" as E
+  usecase "Apresentar classe de\ninibidor recomendada" as D
+  usecase "Apresentar dosagem\nestimada" as C
+  usecase "Gerar gráfico comparativo fatores\n(severidade (<math>F_s</math>), temperatura (<math>F_T</math>),\ncorrosividade (<math>F_c</math>) e vazão (<math>F_q</math>))" as B
+}
+U --> A
+A ..> G : <<include>>
+A ..> F : <<include>>
+A ..> E : <<include>>
+A ..> D : <<include>>
+A ..> C : <<include>>
+A ..> B : <<include>>
+@enduml

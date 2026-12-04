@@ -1,0 +1,39 @@
+@startuml com_simulacao
+' Diagrama de comunicação - simulação de corrosão (imagens/com_simulacao.png)
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam object {
+  BorderColor #4A6A8F
+  FontStyle bold
+}
+title **Diagrama de Comunicação – Simulação de Corrosão**
+
+object "main" as M #DDEAF7
+object "usuario : Usuario" as U #FFFFFF
+object "simulador : SimuladorCorrosao" as S #DDEAF7
+object "CalculadoraDosagem" as C #FDF0D5
+object "SeletorInibidor" as SI #F7DFE0
+object "inibidor : Inibidor" as I #F7DFE0
+object "analise : AnaliseCorrosao" as A #EDE3F3
+object "fluido : Fluido" as F #EDE3F3
+
+U -[#333333]-> M : 1: escolherOpcao()
+M -[#333333]-> S : 2: Executar() /\nExecutarInterativo()
+S -[#333333]-> U : 2.1 [opção 2] solicitarDados()\n2.7 exibirResultado()
+U -[#333333]-> S : 2.2 [opção 2] informarDados()
+S -[#333333]-> F : 2.3 [opção 2] <<create>>\n2.3.1 Validar()
+S -[#333333]-> A : 2.4 <<create>>\n2.4.1 Analisar()
+A -[#333333]-> F : 2.4.2 consultar fluido
+S -[#333333]-> SI : 2.5 Selecionar(fluido)
+SI -[#333333]-> F : 2.5.1 H2S(), CO2(),\nPH(), Salinidade()
+SI -[#333333]-> I : 2.5.2 <<create>>
+S -[#333333]-> C : 2.6 CalcularDose()
+
+note as N
+Mensagens 2.4 a 2.6 se repetem para cada amostra de fluido (opção 1) ou ocorrem uma única vez (opção 2).
+Opção 1 (amostras padrão): os fluidos já foram criados por AmostrasPadrao(), no construtor do simulador.
+Mensagem 2.6: ver o diagrama de comunicação do cálculo da dosagem.
+SeletorInibidor e CalculadoraDosagem são classes estáticas, representadas sem instância.
+end note
+A -[hidden]down-> N
+@enduml

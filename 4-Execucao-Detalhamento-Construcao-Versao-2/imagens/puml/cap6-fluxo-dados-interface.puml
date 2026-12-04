@@ -1,0 +1,27 @@
+@startuml cap6-fluxo-dados-interface
+' Fluxo de dados da interface (imagens/cap6-fluxo-dados-interface.png)
+skinparam shadowing false
+skinparam defaultFontSize 15
+skinparam linetype polyline
+skinparam rectangle {
+  BackgroundColor #F2F2F2
+  BorderColor #666666
+}
+rectangle "Aba Formulário\n(sete campos numéricos)" as A
+rectangle "Aba Amostras Padrão\n(SimuladorCorrosao::AmostrasPadrao)" as B
+rectangle "Aba Modo Perguntas\n(uma pergunta por vez)" as C
+rectangle "MontarFluido()\ncria Fluido e valida os dados" as D
+rectangle "AnaliseCorrosao\ntaxa, tipo, severidade e fatores" as E
+rectangle "SeletorInibidor::Selecionar()\nclasse do inibidor" as F
+rectangle "CalculadoraDosagem::CalcularDose()\ndose em ppm" as G
+rectangle "GerarRelatorioHtml()\nrelatório na própria aba" as H
+rectangle "AtualizarPainelGraficos()\naba Gráficos\n(GraficoResultados)" as I
+A --> D
+B --> D
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+G --> I
+@enduml

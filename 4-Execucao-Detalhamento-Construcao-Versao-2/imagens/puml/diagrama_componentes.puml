@@ -1,0 +1,51 @@
+@startuml diagrama_componentes
+' Diagrama de componentes (imagens/diagrama_componentes.png)
+skinparam shadowing false
+skinparam defaultFontSize 15
+skinparam componentStyle uml2
+title **Diagrama de componentes – Software Educacional para Análise e Seleção de Inibidores de Corrosão**
+
+component "SoftwareDeCorrosao\n(executável de console)\nmain.cpp" as Console
+component "SoftwareCorrosaoGUI\n(executável gráfico)" as GUI
+note as N1
+CMakeLists.txt define os dois
+alvos; sem Qt, compila apenas
+o executável de console.
+end note
+
+rectangle "Interface gráfica (pasta gui)" {
+  component "main_gui.cpp" as MainGui
+  component "MainWindow" as MW
+  component "GraficoResultados" as GR
+  component "Estilo.h" as Estilo
+}
+rectangle "Núcleo de cálculo (raiz do projeto)" {
+  component "SimuladorCorrosao" as Sim
+  component "CalculadoraDosagem" as Calc
+  component "Inibidor e subclasses\nSeletorInibidor" as Inib
+  component "AnaliseCorrosao" as Ana
+  component "Fluido" as Flu
+}
+component "Qt 6 - Qt Widgets" as Qt
+folder "assets\n(logotipo da UENF)" as Assets
+
+N1 .. Console
+N1 .. GUI
+GUI --> MainGui
+MainGui --> MW
+MW --> GR
+MW --> Estilo
+MW --> Sim : usa o núcleo
+MW ..> Qt
+GR ..> Qt
+GUI ..> Assets : lê
+Console --> Sim
+Sim --> Calc
+Sim --> Inib
+Sim --> Ana
+Sim --> Flu
+Calc --> Inib
+Calc --> Ana
+Inib --> Flu
+Ana --> Flu
+@enduml

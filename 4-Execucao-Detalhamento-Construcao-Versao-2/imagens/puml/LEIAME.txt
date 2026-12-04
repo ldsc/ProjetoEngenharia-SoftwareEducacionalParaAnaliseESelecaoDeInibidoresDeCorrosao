@@ -1,0 +1,18 @@
+Fontes PlantUML dos diagramas do TCC (um .puml para cada imagem de ../).
+
+Gerar PNG (precisa de Java e plantuml.jar):
+  java -jar plantuml.jar -charset UTF-8 -tpng *.puml
+No VS Code: extensao "PlantUML" (jebbs), Alt+D para pre-visualizar.
+
+Correspondencia (.puml -> imagem original):
+  uc_geral_a, uc_geral_b, uc01_definicao_cenario, uc02_analise_selecao,
+  uc03_dosagem, uc04_resultados, diagrama_pacotes, diagrama_classes
+  (diagrama_classes_parte1-4 sao recortes do mesmo diagrama), seq_geral,
+  seq_dosagem, com_simulacao, com_dosagem, estados_simulacao,
+  atividades_dosagem, diagrama_componentes, diagrama_implantacao,
+  cap6-fluxo-dados-interface.
+Nao convertidos: fig-36..49, cap6-painel-graficos e teste-amostra* (capturas de tela).
+
+O PlantUML posiciona os elementos automaticamente: o conteudo (elementos, textos,
+cores, relacoes) segue o original, mas o layout pode diferir. Ajustes de posicao
+podem ser feitos com setas -up->/-down->/-left->/-right-> ou 'together'.

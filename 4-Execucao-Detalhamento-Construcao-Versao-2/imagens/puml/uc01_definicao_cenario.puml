@@ -1,0 +1,38 @@
+@startuml uc01_definicao_cenario
+' UC-01 - Definição do cenário (imagens/uc01_definicao_cenario.png)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+actor "Usuário" as U
+rectangle "**UC-01 – Definição do cenário**" {
+  usecase "Definir cenário" as A
+  usecase "Setar parâmetros\ndo cenário" as B
+  usecase "Informar propriedades\ndo fluido" as D
+  usecase "Informar pH" as D4
+  usecase "Informar concentração\nde CO<sub>2</sub>" as D3
+  usecase "Informar concentração\nde H<sub>2</sub>S" as D2
+  usecase "Informar salinidade" as D1
+  usecase "Informar condições\noperacionais" as C
+  usecase "Informar temperatura" as C4
+  usecase "Informar pressão" as C3
+  usecase "Informar vazão" as C2
+  usecase "Informar profundidade" as C1
+}
+U --> A
+A ..> B : <<include>>
+B ..> D : <<include>>
+B ..> C : <<include>>
+C ..> C4 : <<include>>
+C ..> C3 : <<include>>
+C ..> C2 : <<include>>
+C ..> C1 : <<include>>
+D ..> D4 : <<include>>
+D ..> D3 : <<include>>
+D ..> D2 : <<include>>
+D ..> D1 : <<include>>
+@enduml

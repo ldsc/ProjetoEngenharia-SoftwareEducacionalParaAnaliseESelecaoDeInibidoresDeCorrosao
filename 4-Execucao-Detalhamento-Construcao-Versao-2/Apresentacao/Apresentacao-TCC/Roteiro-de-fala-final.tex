@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+
+\definecolor{cvideo}{RGB}{200,235,205}
+\definecolor{cperg}{RGB}{255,240,200}
+\definecolor{ccorte}{RGB}{230,230,245}
+\definecolor{cfala}{RGB}{245,240,232}
+\definecolor{cgeo}{RGB}{0,128,128}
+
+\newcounter{acum}
+\setcounter{acum}{0}
+\newcommand{\mmss}[1]{\the\numexpr(#1-30)/60\relax:\ifnum\numexpr#1-60*((#1-30)/60)\relax<10 0\fi\the\numexpr#1-60*((#1-30)/60)\relax}
+% \slide{pagina}{titulo}{segundos}
+\newcommand{\slide}[3]{%
+  \addtocounter{acum}{\numexpr#3\relax}%
+  \vspace{8pt}\noindent\fcolorbox{black}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \textbf{Slide #1} \textbullet\ \textbf{#2}\hfill tempo: \mmss{#3} \textbullet\ acumulado: \textbf{\mmss{\value{acum}}}}}\par\nopagebreak}
+% \video{segundos}{texto}
+\newcommand{\video}[2]{\par\noindent\colorbox{cvideo}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{\,VÍDEO\,} #2}}\par}
+\newcommand{\perg}[1]{\par\noindent\colorbox{cperg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Se perguntarem:} #1}}\par}
+\newcommand{\corte}[1]{\par\noindent\colorbox{ccorte}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Se faltar tempo:} #1}}\par}
+\newcommand{\dica}[1]{\par{\small\textit{#1}}\par}
+\newcommand{\ponte}[1]{\par{\small\textbf{\color{orange!80!black}Ponte:} ``#1''}\par}
+\newcommand{\geo}{{\small\textbf{\color{cgeo}[geoquímica]}}}
+\newcommand{\prog}{{\small\textbf{\color{cgeo}[programação]}}}
+\newcommand{\qa}[2]{\par\textbf{``#1''}\\#2}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\textbf{Roteiro de fala --- Defesa de TCC}}\\[4pt]
+{\large Software Educacional para Análise e Seleção de Inibidores de Corrosão}\\[2pt]
+Versão ajustada a \texttt{Apresentacao-TCC-final.lyx} (56 páginas no PDF: 45 slides numerados, agradecimentos e 3 de apêndice). Banca: um professor da área de programação e uma professora da geoquímica.
+\end{center}
+
+\section*{Como usar este roteiro}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Estratégia:} uma pergunta por etapa, três provas de que o programa faz o que o modelo diz (no diagrama, no código e na conta à mão) e \textbf{as limitações ditas por você antes que a banca pergunte}.
+\item \textbf{Slide N = página N do PDF.} O rodapé do slide mostra ``$N-1$ / 45'' porque a capa não é numerada.
+\item \textbf{Fala} = texto corrido. Nos treinos, leia; no dia, fale com as suas palavras, mantendo números e termos técnicos. \textbf{Ponte} = a frase que liga um slide ao próximo.
+\item \geo\ e \prog\ indicam para quem olhar naquele trecho. Cada termo de C++ ganha uma analogia para a geoquímica; cada termo de corrosão, uma frase de contexto para a programação.
+\item Caixas \colorbox{cvideo}{verdes}: vídeos, com duração e o que falar em cima. \colorbox{cperg}{Amarelas}: respostas prontas. \colorbox{ccorte}{Azuis}: o que cortar se estiver atrasada.
+\item \textbf{Ritmo: 130 palavras por minuto.} O tempo de cada slide foi calculado pelo número de palavras da fala (mais o vídeo, quando há), e o \textbf{acumulado} está em cada faixa.
+\item Três cuidados em toda a fala: (1) a taxa de corrosão é \textbf{relativa}, sem unidade física, e não é mm/ano; (2) os limites das regras são \textbf{didáticos}, inspirados na literatura; (3) explique cada termo de C++ \textbf{na primeira vez que aparece}.
+\end{itemize}
+
+\subsection*{Vídeos: duração e aceleração sugerida}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Slide & Arquivo (\texttt{imagens/}) & Original & Velocidade & Fica & O que mostra \\
+\midrule
+26 & \texttt{demo-plantuml.mp4} & 1:16 & 1,5$\times$ & 0:51 & Diagrama gerado do \texttt{.pml}\\
+29 & \texttt{demo-vscode.mp4} & 0:46 & 1,25$\times$ & 0:37 & VS Code + CMake Tools\\
+40 & \texttt{calculo-manual.mp4} & 0:22 & 1$\times$ & 0:22 & Software confere o cálculo manual\\
+42 & \texttt{demo-testes.mp4} & 1:59 & 1,5$\times$ & 1:19 & Casos de teste (erros e fronteira)\\
+46 & \texttt{demo-clone.mp4} & 1:07 & 1,5$\times$ & 0:44 & \texttt{git clone} no Git Bash\\
+47 & \texttt{demo-compilar.mp4} & 0:56 & 1,5$\times$ & 0:37 & Compilar e executar (CMake)\\
+48 & \texttt{demo-ao-vivo.mp4} & 0:55 & 1$\times$ & 0:55 & Amostras 4 e 1, troca de pH, gráficos\\
+49 & \texttt{demo-aluno.mp4} & 1:17 & 1,5$\times$ & 0:51 & Percurso do aluno na interface\\
+\midrule
+ & \textbf{Total} & \textbf{8:37} & & \textbf{6:16} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\dica{Os tempos de ``Original'' foram lidos dos arquivos; as velocidades são sugestões (não consegui editar os vídeos nem rever as imagens). O roteiro já está calculado com a coluna ``Fica''. Nos slides 42, 48 e 49 a fala é dita sobre o vídeo, por isso o tempo deles é menor que fala mais vídeo. Sem acelerar, some 2 min 20 s ao total (38 min 06 s).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Abertura e contexto (slides 1 a 7)}
+
+\slide{1--2}{Capa e sumário}{65}
+Boa tarde a todos. Agradeço à banca, o Professor Irineu de Azevedo Lima Neto e a Professora Eliane de Souza; ao meu orientador, o Professor André Duarte Bueno; à minha coorientadora, a Professora Georgiana Feitosa da Cruz; e a todos que acompanham pelo Meet. Eu sou a Laysla Rocha, e vou apresentar um software que ajuda a responder uma pergunta de engenharia: \textbf{dado um fluido corrosivo, qual inibidor usar e em que dose?} O trabalho foi feito no Laboratório de Engenharia e Exploração de Petróleo da UENF.
+
+Organizei a apresentação como uma pergunta por etapa: por que fazer, como o modelo funciona, como foi construído, como sei que funciona e até onde ele vai. E prometo três provas de que o programa faz o que o modelo diz: no diagrama, no código e na conta feita à mão.
+\dica{Não leia o sumário item por item. Olhe para a banca, diga a frase acima e passe.}
+
+\slide{3--4}{Por que um software de inibidores de corrosão?}{65}
+A corrosão é a deterioração de um material por reações químicas ou eletroquímicas com o meio (Gentil, 1996; Popoola e colaboradores, 2013). Na indústria de óleo e gás, ela ataca tubos, válvulas, revestimentos e cabeças de poço, e isso significa custo de manutenção e risco de falhas.
+
+Uma das formas mais usadas de mitigar é o inibidor de corrosão: segundo Groysman (2017), um composto que reduz a velocidade da corrosão ao alterar as reações na interface entre o metal e o meio. Na prática, isso exige duas decisões: \textbf{qual inibidor usar e em que dose}.
+
+A lacuna que motivou o trabalho é que, em sala de aula, a teoria costuma ficar separada dessa decisão. A proposta é uma ferramenta única, que reúne meio corrosivo, corrosão, inibidor e dosagem, ligada à disciplina LEP01550.
+\ponte{Para isso, defini um objetivo geral e seis objetivos específicos.}
+
+\slide{5}{Objetivos}{35}
+O objetivo geral foi projetar, desenvolver e implementar um software educacional para análise e seleção de inibidores de corrosão, com aplicação ao setor de óleo e gás.
+
+Os seis específicos formam três blocos. \textbf{Entender}: reexaminar corrosão, ambientes corrosivos e inibidores. \textbf{Construir}: levantar os requisitos em UML, codificar em C++ e organizar o código com herança e polimorfismo. E \textbf{conferir e usar}: validar por cenários e cálculos independentes, e associar o programa à disciplina. No final eu retomo cada um deles.
+\dica{UML é uma linguagem padronizada de diagramas para descrever um sistema antes de programá-lo. Herança e polimorfismo aparecem no slide 21; se perguntarem agora, diga que são formas de reaproveitar código e de tratar objetos diferentes de modo uniforme.}
+
+\slide{6}{Metodologia e maturidade (TRL)}{40}
+Trata-se de uma pesquisa aplicada, de natureza tecnológica. O desenvolvimento seguiu \textbf{seis ciclos iterativos e incrementais}: cada ciclo acrescenta uma parte do sistema e só avança depois de testado. Antes de codificar, modelei o sistema em UML.
+
+Para situar a maturidade, usei a escala TRL, na versão da Petrobras (2024). O software está entre os níveis 3 e 4: \textbf{prova de conceito validada em laboratório}, sem dados de campo, com foco educacional e não preditivo. Digo isso já aqui para ajustar a expectativa: é uma ferramenta didática.
+\perg{\textbf{Por que não TRL 5 ou mais?} Isso exigiria validar em ambiente relevante, com dados reais de corrosão, que o trabalho não tem.}
+
+\slide{7}{Maturidade comercial (CRL)}{30}
+Complementei com a escala CRL, que mede a prontidão para o mercado. O trabalho está entre os níveis 2 e 3: solução e público definidos, protótipo funcional para uso acadêmico. O público são estudantes e docentes de engenharia de petróleo, e como o código é aberto, o objetivo não é vender, é disponibilizar.
+\ponte{Com o contexto claro, vamos ao modelo: o que o software representa.}
+\corte{diga só ``comercialmente é um protótipo acadêmico, CRL 2 a 3'' (10 s).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Requisitos e casos de uso (slides 8 a 10)}
+
+\slide{8--9}{Requisitos e casos de uso}{30}
+Levantei nove requisitos funcionais, sete não funcionais e quatro casos de uso. O fluxo principal é: o usuário define o cenário, o sistema valida as faixas, analisa a corrosão, seleciona o inibidor, calcula a dose e apresenta os resultados. Os quatro casos de uso são esses passos: definir o cenário, analisar e selecionar, calcular a dosagem e apresentar os resultados.
+\dica{Requisito funcional é o que o sistema faz (calcular a dose); não funcional é como ele deve ser (código aberto, multiplataforma, mensagens de erro claras).}
+
+\slide{10}{Diagrama de casos de uso geral}{20}
+O diagrama, feito no PlantUML, mostra o mesmo fluxo de forma visual: o boneco é o usuário e as elipses são os casos de uso. A validação não é opcional, ela é parte do caso de uso: vamos reencontrá-la no código.
+\corte{diga só que o ator é o usuário e que a validação precede a análise.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Modelo e regras de decisão (slides 11 a 16)}
+
+\slide{11--12}{Corrosão e inibidores: o que o modelo representa}{50}
+\geo\ O modelo considera dois mecanismos. O primeiro é a \textbf{corrosão doce}: o $CO_2$ dissolvido forma ácido carbônico, que ataca o aço. O segundo é a \textbf{corrosão sulfídrica}, ou ácida: o $H_2S$ forma sulfeto de ferro e favorece a entrada de hidrogênio no aço. Os fatores que entram no cálculo são pH, temperatura, salinidade e vazão.
+
+\prog\ Para a seleção, o programa trabalha com quatro classes de inibidor: o específico para $H_2S$; o orgânico, que forma um filme adsorvido sobre o metal; o catódico, que reduz a reação catódica e é útil em salmouras; e o geral, a opção padrão. Importante: o software escolhe uma \textbf{classe} de inibidor, e não um produto comercial.
+
+\slide{13}{Do fluido à dose: o modelo em quatro passos}{105}
+Este é o slide mais importante para entender o resto. O modelo tem quatro passos. Entram sete parâmetros do fluido: pH, $CO_2$, $H_2S$, salinidade, temperatura, pressão e vazão.
+
+\textbf{Passo um, a taxa de corrosão base:} $CR_{base}=CO_2\cdot e^{0{,}02\,T}\cdot(7-pH)$. Ela cresce com o $CO_2$ e com a temperatura, e diminui com o pH. A forma foi adaptada das tendências de De Waard e Milliams e de Fontana, e a exponencial é uma simplificação de Arrhenius. Eu não afirmo que é o modelo original deles: é uma versão didática que reproduz as mesmas tendências.
+
+\textbf{Passo dois:} determino o tipo e a severidade, que viram três fatores e dão a taxa final, $CR_{final}=CR_{base}\cdot F_s\cdot F_T\cdot F_c$. \textbf{Passo três:} escolho a classe de inibidor. \textbf{Passo quatro, a dose em ppm:} $Dose=K\cdot CR\cdot F_s\cdot F_T\cdot F_c\cdot F_q/\eta$. Aqui o $CR$ é a taxa base, que multiplicada pelos três fatores dá a taxa final.
+
+\geo\ A leitura física é direta: ambiente mais severo pede mais dose; temperatura alta acelera as reações e degrada o inibidor; vazão alta arranca o filme protetor, por isso o fator $F_q=1+Q/1000$; e inibidor mais eficiente, $\eta$ maior, pede menos dose.
+
+\textbf{Um ponto de honestidade:} a taxa é relativa, não é mm por ano; e a constante $K$ e as eficiências não foram calibradas com dados experimentais.
+\ponte{Esses fatores vêm de três tabelas de regras. Vamos às regras.}
+\dica{Este slide é a espinha da apresentação: os diagramas (22 a 25), o código (33 a 37) e a conta manual (39 e 40) repetem exatamente estes quatro passos. Diga: ``guardem estes quatro passos, porque vou reencontrá-los''.}
+
+\slide{14}{Regras de decisão: tipo, severidade e temperatura}{90}
+As regras estão nestas três tabelas. Na \textbf{Tabela 1}, o tipo de corrosão: acima de 10 ppm de $H_2S$, a corrosão é sulfídrica, com fator 2,0; acima de 20 ppm de $CO_2$, é doce, com fator 1,5; nos demais casos, é branda, com 1,0. O limite de 10 ppm corresponde ao critério de serviço ácido da ISO 15156-2, e a ordem dos fatores tem base: além da perda de massa, o $H_2S$ traz risco de pites e de trincas por hidrogênio.
+
+Na \textbf{Tabela 2}, a severidade vem da taxa base: abaixo de 10 é baixa, de 10 a 50 é média, e a partir de 50 é alta. Esses limites foram criados para a escala relativa do modelo, mantendo a proporção de cinco para um das classes qualitativas da NACE SP0775, e o professor pode alterá-los para ajustar a dificuldade.
+
+Na \textbf{Tabela 3}, o fator de temperatura, com mudanças em 40 e 80~°C. \geo\ Ele representa a \textbf{perda de desempenho do inibidor} com o aquecimento, e não a velocidade de desgaste do aço: Ding e colaboradores (2020) mediram, para um inibidor do tipo amônio quaternário contra $CO_2$, que a 80~°C não houve inibição em nenhuma dose testada.
+\perg{\textbf{Geoquímica: ``acima de 80~°C a corrosão por $CO_2$ não diminuiu?''} Sim, a taxa do aço costuma cair pela formação de $FeCO_3$ (Nešić, 2007), mas o fator está ligado ao inibidor, que se degrada, e não ao aço. Veja o banco de respostas.}
+
+\slide{15}{Regras de decisão: seleção do inibidor}{50}
+A seleção segue uma \textbf{ordem de prioridade}, e o primeiro critério atendido define a classe. Primeiro, $H_2S$ acima de 10 ppm leva ao inibidor para $H_2S$, com eficiência 0,93. Depois, $CO_2$ acima de 20 ppm com pH abaixo de 6 leva ao orgânico, com 0,85. Em seguida, salinidade acima de 15.000 ppm leva ao catódico, com 0,80. Sem condição crítica, o inibidor geral, com 0,70.
+
+Reparem na ordem: se o $H_2S$ está acima de 10 ppm, os demais critérios nem são avaliados. Guardem isso, porque a mesma ordem aparece no código.
+\ponte{Do problema e do modelo, passo para como o sistema foi especificado e organizado.}
+
+\slide{16}{Arquitetura em cinco pacotes}{35}
+\prog\ O sistema foi organizado em cinco pacotes: Aplicação, Visualização, Dosagem, Inibidores e Modelo. A decisão central é que o \textbf{núcleo de cálculo não depende da biblioteca gráfica}. Por isso o mesmo núcleo atende a versão de console e a interface Qt, e cada classe tem uma única responsabilidade. As setas tracejadas ``usa'' mostram a direção das dependências.
+
+\geo\ É como separar a bancada do laboratório da tela que mostra os resultados: se a tela mudar, a bancada não precisa ser refeita.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Análise orientada a objeto: diagramas (slides 17 a 26)}
+
+\slide{17--18}{Diagrama de classes (1/3): interface gráfica}{60}
+O diagrama de classes está em três partes, para ficar legível; o completo, em uma imagem só, está no apêndice. \prog\ Uma classe é um molde com dados e comportamentos; um objeto é algo criado a partir desse molde.
+
+Nesta primeira parte, a interface. A \texttt{MainWindow} tem os métodos que respondem aos botões: simular o formulário, enviar resposta no chat, rodar uma amostra ou todas. Ela monta o \texttt{Fluido} a partir dos campos, gera o relatório em HTML e atualiza o painel de gráficos. A \texttt{GraficoResultados} guarda os dados e desenha; o \texttt{paintEvent} é o ponto em que o Qt pede o desenho. A relação entre as duas é de \textbf{composição}: o gráfico pertence à janela. A \texttt{MainWindow} também usa as classes do núcleo, que aparecem nas próximas partes.
+
+\slide{19}{Diagrama de classes (2/3): simulador, dosagem e seleção}{35}
+A segunda parte é a camada de aplicação do console. O \texttt{SimuladorCorrosao} guarda as \textbf{amostras padrão} e tem dois modos: \texttt{Executar()}, que roda as amostras, e \texttt{ExecutarInterativo()}, que lê dados do usuário; os métodos privados cuidam da impressão. Ele usa a \texttt{CalculadoraDosagem}, que tem só dois métodos públicos, \texttt{CalcularDose} e \texttt{FatorDeVazao}, e a constante empírica. E usa o \texttt{SeletorInibidor}, com um único método, \texttt{Selecionar(fluido)}, que \textbf{devolve um objeto da hierarquia de inibidores}: o assunto da próxima parte.
+
+\slide{20}{Diagrama de classes (3/3): núcleo e hierarquia}{45}
+A terceira parte é o núcleo. O \texttt{Fluido} guarda os sete parâmetros e valida no construtor, pelo método privado \texttt{Validar()}; ele também calcula a pressão parcial de $CO_2$ e o fator de acidez. A \texttt{AnaliseCorrosao} recebe o fluido e, no construtor, chama \texttt{Analisar()}, que preenche taxa, tipo, severidade e os três fatores; depois disso o objeto só é consultado.
+
+À direita, a hierarquia: \texttt{Inibidor} é \textbf{abstrata}, com nome, descrição e eficiência protegidos e dois métodos virtuais puros, \texttt{Tipo()} e \texttt{EhAplicavel(fluido)}. As quatro classes concretas herdam dela. O diagrama completo, com todas as classes juntas, está no apêndice para quem pedir.
+\perg{\textbf{Por que validar no construtor?} Garante que um \texttt{Fluido} inválido nunca existe. \textbf{Por que atributos \texttt{protected}?} As derivadas precisam ler nome e eficiência; o acesso externo é por métodos.}
+
+\slide{21}{Herança e polimorfismo na prática}{60}
+\prog\ Aqui está o principal conceito de orientação a objetos do trabalho. \textbf{Inibidor} é uma classe abstrata: define o contrato comum, com os métodos \texttt{Tipo} e \texttt{EhAplicavel}, mas não é usada diretamente. As quatro classes derivadas herdam esse contrato, e cada uma tem a sua eficiência e a sua regra de aplicação: 0,93, 0,85, 0,80 e 0,70.
+
+O resultado é o \textbf{polimorfismo}: o resto do programa chama a eficiência sem saber qual inibidor está em uso. E para acrescentar um novo inibidor, basta criar uma nova classe derivada e incluir o critério no seletor. O resto não muda: é o princípio aberto para extensão e fechado para modificação.
+
+\geo\ Pensem numa ficha técnica: todo inibidor precisa informar o seu tipo e quando se aplica. Quem lê a ficha não precisa saber de qual inibidor se trata.
+
+\slide{22}{Diagrama de sequência: visão geral da simulação}{55}
+Este diagrama mostra a ordem das mensagens entre os objetos, lida de cima para baixo, em \textbf{quatro fases}, marcadas à esquerda. Na primeira, o usuário escolhe a opção; o \texttt{main} chama \texttt{Executar} ou \texttt{ExecutarInterativo}; e o simulador cria o \texttt{Fluido}, que valida os dados, na mensagem 3. Na segunda, o simulador cria a \texttt{AnaliseCorrosao}, que lê $CO_2$, $H_2S$, temperatura e pH. Na terceira, o \texttt{SeletorInibidor} devolve o inibidor. E na quarta, a calculadora devolve a dose e o resultado é impresso. É o mesmo caminho dos quatro passos do slide 13, agora com objetos.
+
+Reparem que o simulador \textbf{orquestra} tudo: ele é o único que conhece todos os participantes; as demais classes não se conhecem entre si.
+
+\slide{23}{Diagrama de sequência: cálculo da dosagem}{30}
+Detalhando a última fase: a calculadora pergunta a eficiência ao inibidor. Se for menor ou igual a zero, o cálculo é interrompido com uma exceção, porque a eficiência está no denominador da equação. Se for positiva, ela lê a vazão do fluido, pede à análise a taxa e os três fatores, e calcula a dose, $K\cdot CR\cdot F_s\cdot F_T\cdot F_c\cdot F_q/\eta$, em ppm.
+\dica{Exceção é um sinal de erro que interrompe o fluxo normal e é tratado em outro ponto. Para a geoquímica: um alarme de segurança que para o cálculo antes de dividir por zero.}
+
+\slide{24}{Diagrama de estados}{20}
+O diagrama de estados mostra o \textbf{ciclo de vida de uma simulação}: dados informados, validado, corrosão analisada, inibidor selecionado, dosagem calculada e resultado apresentado. Há dois caminhos de erro: dados inválidos, que voltam ao usuário para correção, e eficiência inválida, que termina em erro de dosagem.
+\corte{diga só a primeira frase e passe.}
+
+\slide{25}{Diagrama de atividades: cálculo da dosagem}{20}
+O de atividades mostra o fluxo do cálculo da dose em três raias, com a decisão sobre a eficiência: se for zero ou negativa, a exceção é capturada; se não, calcula-se o fator de vazão, depois a dose, e exibe-se a dose recomendada.
+\dica{Diferença entre os três diagramas (pergunta comum): \textbf{sequência} mostra quem fala com quem e em que ordem; \textbf{estados} mostram em que situação a simulação está; \textbf{atividades} mostram o passo a passo e quem faz cada passo.}
+\corte{diga ``é o mesmo cálculo, na forma de fluxograma''.}
+
+\slide{26}{Diagramas como código: PlantUML}{81}
+Um detalhe de método: \textbf{os diagramas são código}. Cada um é um arquivo de texto no repositório; abro no PlantUML, a figura é gerada do texto, altero uma linha e a figura é atualizada na hora, e exporto em PNG: a mesma figura vai para o TCC e para estes slides. Vou mostrar.
+\video{51}{\texttt{demo-plantuml.mp4}: 1:16 original, \textbf{1,5$\times$ $\to$ 0:51}. \emph{Durante o vídeo:} ``aqui está o texto do diagrama; mudo o nome de uma classe; e a figura muda sem eu redesenhar nada''. Ao terminar: ``texto e figura sempre coerentes com o código''.}
+\ponte{Com o projeto claro, vamos à plataforma e à implementação.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Projeto e implementação (slides 27 a 37)}
+
+\slide{27--28}{Implementação: console e interface Qt}{30}
+O software foi escrito em C++20, com CMake para a compilação e Qt 6 para a interface gráfica. São dois executáveis: um de console e outro com interface, que tem cinco abas: Formulário, Amostras Padrão, Modo Perguntas, Gráficos e Material de Apoio; a figura é o painel de gráficos para a Amostra 7. O código é aberto, com licença MIT, e foi compilado no Windows e no Linux.
+\dica{CMake organiza a compilação do projeto. Qt é uma biblioteca de janelas, botões e gráficos. Licença MIT permite usar, copiar e modificar o código, mantendo o aviso de autoria.}
+
+\slide{29}{Ambiente de desenvolvimento}{57}
+O ambiente: VS Code com a extensão CMake Tools, MinGW-w64 como compilador no Windows, CMake 3.27 ou superior e Qt 6, que geram os dois executáveis; também compilei no Fedora 44 com o g++ 16.2.1; e Git e GitHub para o versionamento.
+\video{37}{\texttt{demo-vscode.mp4}: 0:46 original, \textbf{1,25$\times$ $\to$ 0:37}. \emph{Durante o vídeo:} ``escolho o kit do compilador, \emph{configure}, depois \emph{build}: o CMake Tools faz tudo pelo VS Code''.}
+
+\slide{30--31}{Seis ciclos de desenvolvimento}{40}
+A implementação seguiu seis ciclos. Primeiro, o \texttt{Fluido}, que valida as entradas. Depois, a \texttt{AnaliseCorrosao}, com taxa, tipo e severidade. Em seguida, os inibidores e o seletor. Quarto, a \texttt{CalculadoraDosagem}, com a dose em ppm e erro para eficiência inválida. Quinto, o simulador de console. E sexto, a interface Qt. Cada ciclo só avançou depois de cumprir o seu critério de aceite, e a ordem segue as dependências: o modelo primeiro, a interface por último.
+\ponte{Vou mostrar cinco trechos de código, e em cada um quero que vocês vejam uma ideia.}
+
+\slide{32--33}{Código 1: validação dos parâmetros (\texttt{Fluido})}{50}
+\prog\ Este é o construtor da classe \texttt{Fluido}. As linhas 3 e 4 são a lista de inicialização: copiam os sete parâmetros para os atributos. Na linha 6, a validação é chamada \textbf{dentro do construtor}, e rejeita valores fisicamente impossíveis: pH fora de 0 a 14, $CO_2$ negativo ou temperatura abaixo do zero absoluto, $-273{,}15$~°C. Nesses casos, o código lança uma exceção, \texttt{invalid\_argument}, com mensagem clara; e a linha 17 indica que as demais verificações seguem o mesmo padrão.
+
+Assim, \textbf{um fluido inválido nunca chega ao cálculo}: é o estado \texttt{Inválido} do diagrama de estados. Rejeito só o impossível, para o estudante poder explorar condições fora das faixas típicas.
+\perg{\textbf{Por que exceção?} Interrompe a construção, e quem chama decide como tratar: o console imprime e pede de novo; a interface mostra mensagem. \textbf{Por que \texttt{const} em \texttt{Validar()}?} Só lê os atributos. Fonte: \texttt{Fluido.cpp}, linhas 18 a 58.}
+
+\slide{34}{Código 2: análise de corrosão (\texttt{AnaliseCorrosao})}{55}
+Este é o coração do modelo. O método \texttt{Analisar}, nas linhas 1 a 11, executa, na ordem, os passos do slide 13: taxa base, tipo, severidade, os três fatores e, na linha 9, a taxa final como o produto de todos. A ordem importa, porque a severidade depende da taxa.
+
+A taxa base, na linha 14, é a tradução direta da fórmula: $CO_2$ vezes \texttt{std::exp} de 0,02 vezes a temperatura, vezes o fator de acidez, que é $7-pH$. E na escolha do tipo, linhas 17 a 22, o \texttt{if} com \texttt{return} garante que o $H_2S$ tenha prioridade sobre o $CO_2$, como na Tabela 1: o código e a tabela são a mesma coisa, e foi assim que mantive o modelo rastreável.
+\perg{\textbf{Por que métodos pequenos?} Cada regra é testável separadamente. \textbf{E se mudar uma regra?} Mexe-se em um único método. Fonte: \texttt{AnaliseCorrosao.cpp}, linhas 19 a 46.}
+
+\slide{35}{Código 3: hierarquia de inibidores}{45}
+\prog\ Esta é a classe abstrata \texttt{Inibidor}, que vimos no slide 21. Nome, eficiência e descrição são \texttt{protected}, ou seja, acessíveis só pela classe e pelas derivadas. \texttt{Tipo} e \texttt{EhAplicavel} são métodos \textbf{virtuais puros}, marcados com igual a zero: a base não os implementa, e cada derivada é obrigada a implementá-los. O destrutor virtual, na linha 10, garante que, ao apagar um inibidor pela classe base, o destrutor correto da derivada seja chamado. Embaixo, um exemplo: o inibidor orgânico é aplicável quando o $CO_2$ passa de 20 ppm e o pH está abaixo de 6, exatamente o critério 2 da tabela de seleção.
+\perg{\textbf{Virtual e virtual puro?} Virtual pode ter implementação padrão; virtual puro não tem e torna a classe abstrata, que não pode ser instanciada. \textbf{Por que \texttt{const Fluido\&}?} Passa sem cópia e garante que o método não altera o fluido. Fonte: \texttt{Inibidor.h} e \texttt{Inibidor.cpp}.}
+
+\slide{36}{Código 4: seleção do inibidor (\texttt{SeletorInibidor})}{50}
+O seletor implementa a Tabela 4 na ordem de prioridade: testa o $H_2S$, linha 3; depois o $CO_2$ com o pH, linha 5; depois a salinidade, linha 7; e, se nenhuma condição for atendida, devolve o geral, linha 9. A ordem dos \texttt{if} é a prioridade da tabela: como o primeiro que casar já retorna, o $H_2S$ ganha de tudo.
+
+O retorno é um \textbf{ponteiro inteligente}, o \texttt{unique\_ptr}, para a classe base: ele guarda o endereço do objeto e o apaga sozinho quando não é mais usado, sem vazamento de memória. Quem chama não precisa saber qual inibidor foi escolhido: é o polimorfismo na prática.
+\perg{\textbf{Por que \texttt{unique\_ptr} e não objeto por valor?} O tipo concreto só é conhecido em tempo de execução e a base é abstrata; o objeto precisa ficar no \emph{heap}, e o \texttt{unique\_ptr} gerencia a vida dele. Fonte: \texttt{Inibidor.cpp}, linhas 95 a 107.}
+
+\slide{37}{Código 5: cálculo da dosagem (\texttt{CalculadoraDosagem})}{65}
+Por fim, a dose. Primeiro o código verifica a eficiência, linhas 5 a 7: se for menor ou igual a zero, lança uma exceção, porque ela está no denominador. Depois calcula o fator de vazão, linha 8, e aplica a equação, linhas 9 a 13: a constante empírica vezes a taxa, os três fatores e o fator de vazão, tudo dividido pela eficiência. É, termo a termo, a fórmula do slide 13. O fator de vazão, $1+Q/1000$, é um método estático, porque só depende do fluido. O método recebe os objetos por referência constante: lê, sem copiar nem alterar. E repare que a calculadora não sabe qual inibidor é: usa só a eficiência, da base.
+\perg{\textbf{Por que a taxa que entra é a base?} Multiplicada pelos três fatores, dá o mesmo que a taxa final; foi escrito assim para a conta ficar visível. \textbf{Dose de milhares de ppm?} $K$ e eficiências sem calibração: é um indicador relativo. Fonte: \texttt{CalculadoraDosagem.cpp}, linhas 5 a 25.}
+\ponte{Já vimos o modelo, o projeto e o código. Agora a prova de que tudo isso funciona: primeiro a conta feita à mão, depois o programa rodando.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Teste e validação (slides 38 a 44)}
+
+\slide{38--39}{Cálculo manual do cenário 1 (1/2): taxa de corrosão}{55}
+Para mostrar que o resultado não é uma caixa-preta, fiz o cálculo do Cenário 1 à mão. Os dados: pH 5,5; $CO_2$ 60 ppm; $H_2S$ 25 ppm; salinidade 80.000 ppm; temperatura 65~°C; vazão 5.000 metros cúbicos por dia.
+
+O fator de acidez é 7 menos 5,5, igual a 1,5. A exponencial é $e^{0{,}02\cdot65}=e^{1{,}3}=3{,}6693$. A taxa base é 60 vezes 3,6693 vezes 1,5, igual a $\mathbf{330{,}24}$. Como o $H_2S$ está acima de 10 ppm, a corrosão é sulfídrica, fator 2,0. Como a taxa passa de 50, a severidade é alta, fator 2,5. E 65~°C está entre 40 e 80, fator 1,3. A taxa final é 330,24 vezes 2,5 vezes 1,3 vezes 2,0, igual a $\mathbf{2.146{,}54}$.
+\dica{A salinidade de 80.000 ppm não entra na taxa; só seria usada na seleção se o $H_2S$ e o $CO_2$ não tivessem decidido antes. Conta exata: $e^{1{,}3}=3{,}669297$; $60\times3{,}669297\times1{,}5=330{,}2367$.}
+
+\slide{40}{Cálculo manual (2/2): inibidor e dose}{82}
+Como o $H_2S$ passa de 10 ppm, o inibidor é o específico para $H_2S$, com eficiência 0,93. O fator de vazão é 1 mais 5.000 sobre 1.000, igual a 6. A dose é 0,1 vezes 330,24 vezes 2,5 vezes 1,3 vezes 2,0 vezes 6, dividido por 0,93, o que dá $\mathbf{1.384{,}86}$ ppm. Comparando com o software, a taxa base, a taxa final, a eficiência e a dose são idênticas: diferença de 0,00\%.
+
+\geo\ E por que a dose é tão alta? Porque $K$ e as eficiências não foram calibrados: a dose é um \textbf{indicador relativo}, e o que importa é a comparação entre cenários. Neste caso, o que mais pesa é a vazão, que multiplica a dose por 6.
+\video{22}{\texttt{calculo-manual.mp4}: 0:22, velocidade normal. \emph{Durante o vídeo:} ``entrei com os mesmos valores; a dose sai 1.384,86 ppm''.}
+\ponte{O cálculo manual é um dos cenários. Como foi a validação no conjunto?}
+
+\slide{41}{Validação: testes e cenários}{50}
+A validação teve duas partes. Primeiro, \textbf{16 testes unitários}, todos aprovados. \prog\ Um teste unitário é um pequeno programa que verifica automaticamente se uma função devolve o valor esperado: a contraprova automática. Segundo, \textbf{sete cenários}, que cobrem os três tipos de corrosão, as três severidades e as quatro classes de inibidor. Em todos, o cálculo manual coincidiu com o software, com diferença de 0,00\%. Todos os ramos da árvore de seleção foram cobertos, e as entradas inválidas são rejeitadas sem travar o programa. A menor dose foi 0,58 ppm, num cenário leve, e a maior, 17.293,09 ppm, num cenário sulfídrico severo: o modelo responde de forma coerente às condições.
+
+\slide{42}{Rodando os testes}{85}
+Agora os casos de fronteira rodando. Dados inválidos: pH 15 e $CO_2$ negativo são rejeitados com mensagem clara. Na fronteira da regra do orgânico: $CO_2=21$ com pH 6,0 dá inibidor geral; com pH 5,9, passa para o orgânico. E a Amostra 1 reproduz 1.384,86 ppm, igual ao cálculo manual.
+\video{60}{\texttt{demo-testes.mp4}: 1:59 original, \textbf{1,5$\times$ $\to$ 1:19}. \emph{Narre em cima, nesta ordem:} (1) pH 15 $\to$ erro; (2) $CO_2$ negativo $\to$ erro; (3) 21/6,0 $\to$ geral; (4) 21/5,9 $\to$ orgânico; (5) Amostra 1 $\to$ 1.384,86.}
+\corte{pare o vídeo no caso 4 e diga ``a Amostra 1 já foi mostrada no slide anterior'' (economiza $\approx$25 s).}
+
+\slide{43}{O que a validação comprova (e o que não comprova)}{35}
+É importante deixar claro o alcance. A validação comprova que o \textbf{código implementa corretamente as equações propostas} e que as tendências são coerentes com a literatura: a taxa cresce com $CO_2$ e com a temperatura e cai com o pH; o $H_2S$ define a classe; a dose cresce com a severidade e a vazão. Ela \textbf{não comprova} que as equações representem a corrosão real: isso exigiria dados experimentais, e por isso o trabalho está entre TRL 3 e 4.
+\dica{Em engenharia de software: verificação (o programa faz o que o modelo diz?) e validação física (o modelo representa a realidade?). O trabalho fez a primeira por completo e a segunda só qualitativamente, pelas tendências.}
+
+\slide{44}{Limitações assumidas}{55}
+Prefiro apontar eu mesma as limitações. São seis. \textbf{Um:} $K$ e as eficiências não foram calibrados, então as doses são indicadores relativos e chegam a milhares de ppm nos casos severos. \textbf{Dois:} o $H_2S$ não tem um termo próprio na taxa; ele atua pelo fator de corrosividade e pela escolha do inibidor. \textbf{Três:} a pressão é verificada e mostrada, mas não entra no cálculo. \textbf{Quatro:} corrosão localizada, sob tensão, microbiológica e erosão-corrosão estão fora do modelo. \textbf{Cinco:} a saída mostra gráficos de um cenário por vez, sem relatórios. E \textbf{seis:} o uso em sala de aula ainda não foi avaliado; o ganho de aprendizagem é uma hipótese a testar.
+\perg{\textbf{``Por que a pressão não entra?''} O $CO_2$ já é informado como concentração; usar a pressão exigiria a fração molar do gás e a lei de Henry, que está nos trabalhos futuros. \textbf{``Pode usar em campo?''} Não: é educacional e qualitativo e não substitui modelos validados nem estudos de campo.}
+\ponte{Com o alcance e os limites claros, vou mostrar como um aluno usa o programa.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Manual do usuário e demonstração (slides 45 a 49)}
+
+\slide{45--46}{Do GitHub ao computador: clonar o projeto}{64}
+O ponto de partida de um aluno é o GitHub, porque o código é aberto. No Git Bash: entra numa pasta, faz o \texttt{git clone} do repositório, entra na pasta \texttt{codigos} e lista os arquivos. Qualquer aluno ou professor pode refazer este caminho.
+\video{44}{\texttt{demo-clone.mp4}: 1:07 original, \textbf{1,5$\times$ $\to$ 0:44}. \emph{Durante o vídeo:} ``\texttt{git clone}, entro em \texttt{codigos}: aqui estão os fontes e o \texttt{CMakeLists}''.}
+
+\slide{47}{Compilar e executar}{57}
+No Windows: apago a pasta \texttt{build}, rodo o \texttt{cmake} com o gerador MinGW apontando o Qt, compilo com \texttt{cmake --build} e executo o \texttt{SoftwareCorrosaoGUI}. No Fedora 44, que o orientador testou, bastam \texttt{cmake}, \texttt{make} e executar. São gerados dois executáveis: o de console, \texttt{SoftwareDeCorrosao}, e o da interface.
+\video{37}{\texttt{demo-compilar.mp4}: 0:56 original, \textbf{1,5$\times$ $\to$ 0:37}. \emph{Durante o vídeo:} ``configura, compila e abre a interface''.}
+
+\slide{48}{Demonstração ao vivo}{55}
+Vou fazer uma demonstração rápida. Primeiro, a \textbf{Amostra 4}, um cenário leve: o programa escolhe o inibidor geral, com dose de 0,58 ppm. Agora a \textbf{Amostra 1}, um cenário sulfídrico: o inibidor escolhido é o específico para $H_2S$, com dose de 1.384,86 ppm. Vejam o que acontece se eu alterar \textbf{só o pH}, de 5,5 para 6,5: o inibidor continua o mesmo, mas o fator de acidez cai de 1,5 para 0,5, e a dose cai para 461,62 ppm. Por fim, a aba Gráficos, com as etapas do cálculo e a eficiência do inibidor. A ideia central é que o aluno mude um parâmetro por vez e veja o impacto na dose.
+\video{5}{\texttt{demo-ao-vivo.mp4}: 0:55, velocidade normal; a fala acima pode ser dita \emph{sobre} o vídeo. Se o software não abrir, use este vídeo e a Figura 15 do slide, que é a saída real do Cenário 1.}
+\dica{Por que a dose cai para um terço: o fator $(7-pH)$ passa de 1,5 para 0,5, e a taxa base continua acima de 50 (alta), então os outros fatores não mudam: $1.384{,}86/3=461{,}62$. Abra o programa \emph{antes} da defesa e deixe a Amostra 4 pronta.}
+
+\slide{49}{O que o aluno faz}{55}
+Resumindo o uso, em cinco passos: abrir o \texttt{SoftwareCorrosaoGUI}, \textbf{sem precisar programar}; escolher a aba de entrada, Formulário, Amostras Padrão ou Perguntas; informar os parâmetros; simular e interpretar corrosão, severidade, inibidor e dose; e conferir e praticar com os Gráficos, o Material de Apoio e os exercícios.
+\video{30}{\texttt{demo-aluno.mp4}: 1:17 original, \textbf{1,5$\times$ $\to$ 0:51}. \emph{Narre em cima} seguindo os cinco passos, uma frase por passo.}
+\corte{pule o vídeo e diga os cinco passos em 20 s: a demonstração ao vivo já mostrou a interface.}
+\ponte{Com o alcance e os limites claros, retomo os objetivos.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Conclusões e encerramento (slides 50 a 57)}
+
+\slide{50--51}{Conclusões}{50}
+Retomando os objetivos específicos: os princípios de corrosão e inibidores, os requisitos e a modelagem UML e a herança e o polimorfismo foram \textbf{atingidos}. A codificação em C++ foi atingida, com as ressalvas das limitações. A validação por cenários foi atingida no nível TRL 3 a 4. E a associação à disciplina LEP01550 tem o material pronto, mas o uso em turma ainda não foi avaliado.
+
+Assim, considero o objetivo geral atingido, respeitadas as limitações de um modelo didático. \textbf{O valor do trabalho está na integração de corrosão, fluido, inibidor e dosagem em uma ferramenta aberta, modular e documentada, e não na exatidão preditiva.}
+\dica{Diga a última frase com calma e olhando para a banca: ela resume a defesa.}
+
+\slide{52}{Trabalhos futuros}{35}
+Como trabalhos futuros, proponho seis frentes. As duas principais: \textbf{calibrar} $K$ e as eficiências com dados experimentais ou de campo, e \textbf{avaliar com estudantes e docentes} o ganho de aprendizagem. Além delas: modelos mais completos, com pressão parcial de $CO_2$, filme de carbonato de ferro e regime de escoamento; corrosão localizada e inibidores verdes e biodegradáveis; um banco de dados de produtos e eficiências; e uma interface com exportação de relatórios.
+
+\slide{53--57}{Encerramento (não apresentar listas e referências)}{55}
+\dica{Passe pelos slides 53 a 55 (lista de figuras e tabelas e referências) em poucos segundos, sem ler.}
+Para terminar, volto à pergunta do começo: qual inibidor usar e em que dose? Construí uma ferramenta para que um estudante possa responder isso mudando um parâmetro por vez e vendo o que acontece. Agradeço ao meu orientador, o Professor André Duarte Bueno, e à minha coorientadora, a Professora Georgiana Feitosa da Cruz, pela orientação e pela confiança; aos membros da banca, pela disponibilidade e pela leitura do trabalho; ao LENEP e à UENF; e à minha família e aos meus amigos, pelo apoio. O código está disponível em acesso aberto, no endereço do QR code. Fico à disposição para as perguntas.
+\dica{O slide 57 (montagem de fotos) fica na tela durante as perguntas; não precisa de fala. Na arguição: ouça a pergunta até o fim, agradeça, responda em uma ou duas frases e, se for o caso, volte ao slide correspondente. Se não souber: ``Essa análise não fez parte do escopo deste trabalho, mas é uma boa sugestão para os trabalhos futuros.'' Os três slides de apêndice (58 a 60) têm os diagramas originais de classes e de sequência.}
+
+\vspace{10pt}
+\begin{center}
+\fcolorbox{black}{white}{\parbox{0.9\linewidth}{\centering\large \textbf{Tempo total da fala: \mmss{\value{acum}}} \\[2pt]
+\small (130 palavras por minuto, vídeos acelerados; sem acelerar, some 2:20)}}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Plano de contingência (se estiver atrasada)}
+Corte nesta ordem (cada corte vira uma frase): slide 7 (CRL); slides 24 e 25 (estados e atividades); slide 10 (casos de uso); vídeo do slide 49 (pular); vídeo do slide 42 (parar no caso 4); slides 22 e 23 (ler só as quatro fases). \textbf{Nunca corte:} slides 13 (modelo), 33 a 37 (código), 39 e 40 (cálculo manual), 44 (limitações) e 48 (demonstração).
+
+\textbf{Marcadores para olhar o relógio:} slide 13 (fim do modelo), slide 26 (fim dos diagramas), slide 37 (fim dos códigos) e slide 44 (fim da validação): confira o acumulado de cada faixa.
+
+\section*{Banco de respostas para a banca}
+\subsection*{Perguntas prováveis da professora de geoquímica}
+\qa{Por que a taxa não está em mm/ano?}{Porque o modelo é relativo. A expressão reproduz as tendências da literatura, mas não foi calibrada com medidas. Dar mm/ano sugeriria uma precisão que o modelo não tem.}
+\qa{É o modelo de De Waard e Milliams?}{Não. O original relaciona o logaritmo da taxa com o inverso da temperatura absoluta e com o logaritmo da pressão parcial de $CO_2$. A expressão do trabalho é simplificada e didática, e gera as mesmas tendências qualitativas.}
+\qa{De onde vêm os limites 10 e 50 da severidade?}{Foram definidos para a escala relativa do modelo, como parâmetros de controle didático. Mantêm a proporção de cinco para um das classes qualitativas da NACE SP0775, e o professor pode alterá-los sem mudar o código.}
+\qa{Por que 10 ppm de $H_2S$?}{Corresponde ao critério de serviço ácido da ISO 15156-2, que é pressão parcial de $H_2S$ acima de 0,3 kPa. Pela lei de Henry, 10 mg/L de $H_2S$ dissolvido dão cerca de 0,29 kPa.}
+\qa{Por que 20 ppm de $CO_2$?}{É um limiar conservador e didático, equivalente a uma pressão parcial em torno de 0,014 atm e, em água sem tampão, a um pH próximo de 4,8.}
+\qa{Por que o fator de temperatura sobe acima de 80~°C, se a corrosão por $CO_2$ cai?}{Porque o fator representa a perda de eficiência do inibidor, que se degrada com o calor (Ding et al., 2020; Shamsa et al., 2022). A queda da taxa do aço pela formação de $FeCO_3$ (Nešić, 2007; Li et al., 2019) é outro fenômeno.}
+\qa{Por que o $H_2S$ não está na fórmula da taxa?}{A forma funcional veio da corrosão por $CO_2$. O efeito do $H_2S$ foi representado pelo fator $F_c=2{,}0$ e pela escolha do inibidor específico.}
+\qa{Por que a salinidade acima de 15.000 ppm leva ao catódico?}{Pela classificação do USGS, água com 10.000 a 35.000 ppm de sais é altamente salina; 15.000 fica dentro dessa faixa. Em meio com cloreto, o inibidor catódico é mais seguro que o anódico, que causa pites se a dose for insuficiente.}
+\qa{E se o pH for maior que 7?}{O código limita o fator $(7-pH)$ a zero, então a taxa e a dose ficam nulas: o modelo não se aplica. É uma limitação declarada: vale para aço carbono em meios com pH abaixo de 7.}
+\qa{Por que $F_q=1+Q/1000$?}{O escoamento remove o filme protetor, então mais vazão pede mais inibidor (Nešić, 2007; Groysman, 2017). A forma linear e o divisor 1000 foram adotados por motivos didáticos; 1000 m$^3$/dia dobra a dose.}
+\qa{E se houver $H_2S$ e salinidade alta ao mesmo tempo?}{Vale a ordem de prioridade: escolhe-se o inibidor para $H_2S$. Considerar combinações de inibidores é trabalho futuro.}
+
+\subsection*{Perguntas prováveis do professor de programação}
+\qa{Por que C++ e não Python?}{C++ é a linguagem da disciplina e do laboratório, permite aplicar herança e polimorfismo de forma explícita e gera executáveis rápidos e independentes. O Qt também é nativo em C++.}
+\qa{Por que não usar o \texttt{EhAplicavel} de cada classe numa lista?}{Seria uma evolução possível, com uma lista ordenada de inibidores. Optei pela forma explícita para deixar a ordem de prioridade visível para o estudante.}
+\qa{Por que lançar exceção e não devolver um código de erro?}{A exceção impede que um fluido inválido ou uma eficiência zero sigam adiante em silêncio, e o erro é tratado em um ponto só, que mostra a mensagem ao usuário sem travar o programa.}
+\qa{Por que ponteiro inteligente?}{O \texttt{unique\_ptr} guarda o objeto criado e o apaga automaticamente quando deixa de ser usado, sem vazamento de memória, e permite devolver um objeto da classe derivada pelo tipo da base.}
+\qa{Como a interface se liga ao cálculo?}{A interface Qt só coleta os dados e mostra os resultados; o núcleo (\texttt{Fluido}, \texttt{AnaliseCorrosao}, seletor e calculadora) não depende do Qt, e o mesmo núcleo atende o console e a interface.}
+\qa{O que os testes cobrem?}{São 16 testes unitários, todos aprovados, mais sete cenários que exercitam todos os ramos da árvore de seleção e conferem a saída contra o cálculo manual, com diferença de 0,00\%. O critério de aceite de cada ciclo é que os testes da classe passem.}
+\qa{Como acrescentar um novo inibidor?}{Criar uma nova classe derivada de \texttt{Inibidor}, implementando \texttt{Tipo} e \texttt{EhAplicavel}, e incluir o critério no seletor. O restante do código não muda.}
+\qa{Para que PlantUML e Git?}{Os diagramas são texto versionado junto do código, com histórico, e a mesma figura vai para o TCC e para os slides; o Git/GitHub permite que qualquer um clone e compile o projeto.}
+
+\subsection*{Perguntas gerais}
+\qa{Qual é a contribuição do trabalho?}{A integração de corrosão, fluido, inibidor e dosagem em uma ferramenta aberta, modular e documentada, ligada a uma disciplina, e não a exatidão preditiva.}
+\qa{Como o software ajuda no ensino?}{O aluno muda um parâmetro por vez e vê o efeito em cada etapa do cálculo e na dose. As abas de perguntas e de material de apoio ligam a teoria à decisão prática. A avaliação formal com estudantes está nos trabalhos futuros.}
+\qa{Por que a dose é tão alta (1.384,86 ppm)?}{Porque $K$ e as eficiências não foram calibrados: a dose é um indicador relativo; o que importa é a comparação entre cenários. Calibrar é o primeiro trabalho futuro.}
+
+\section*{Números para ter de cabeça}
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.2cm}p{9.6cm}@{}}
+\toprule
+O quê & Valor \\
+\midrule
+Taxa base & $CO_2\cdot e^{0{,}02T}\cdot(7-pH)$ \\
+Fatores de tipo $F_c$ ($H_2S>10$; $CO_2>20$; demais) & 2,0; 1,5; 1,0 \\
+Severidade (taxa base $<10$; 10 a 50; $\ge50$) e $F_s$ & baixa 1,0; média 1,5; alta 2,5 \\
+Fator de temperatura $F_T$ ($<40$; 40 a 80; $>80$~°C) & 1,0; 1,3; 1,8 \\
+Eficiências $\eta$ ($H_2S$; orgânico; catódico; geral) & 0,93; 0,85; 0,80; 0,70 \\
+Salinidade para o catódico & $>15.000$ ppm \\
+Constante $K$ e fator de vazão & 0,1; $F_q=1+Q/1000$ \\
+Dose & $K\cdot CR\cdot F_s\cdot F_T\cdot F_c\cdot F_q/\eta$ \\
+Cenário 1 & taxa base 330,24; taxa final 2.146,54; dose 1.384,86 ppm \\
+Demonstração & 0,58 ppm (Amostra 4); 1.384,86 ppm (Amostra 1); 461,62 ppm (pH 6,5) \\
+Validação & 16 testes unitários; 7 cenários; diferença 0,00\% \\
+Menor e maior dose dos cenários & 0,58 ppm e 17.293,09 ppm \\
+Maturidade & TRL 3 a 4; CRL 2 a 3 \\
+Projeto & 9 requisitos funcionais; 7 não funcionais; 4 casos de uso; 6 ciclos; 5 pacotes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Para conferir antes da defesa}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Valores da NACE SP0775} citados nas respostas (classes de taxa de corrosão em mm/ano): confira os números na norma antes de citá-los. Se não tiver certeza, fale só da proporção de cinco para um.
+\item \textbf{Ding et al. (2020):} de 120 para cerca de 480 ppm é \textbf{quatro vezes}, não oito. Cite os números e confira se o texto do TCC não diz ``oito vezes''.
+\item \textbf{Referência de capítulo:} o slide 41 cita ``Cap. 8, Tab. 8.10''. Confira se a numeração bate com o PDF final do TCC.
+\item \textbf{Slides com marcadores a preencher:} os slides 56 (QR code do GitHub) e 57 (montagem de fotos) ainda mostram ``inserir \ldots''. Troque pelas imagens antes de apresentar.
+\item \textbf{Vídeos:} teste todos no Acrobat no computador da apresentação; leve também os \texttt{.mp4} na pasta \texttt{imagens/}. Se um vídeo não rodar, o link ``abrir a demonstração no player'' do slide abre o arquivo.
+\item \textbf{Demonstração:} abra o software antes da defesa, deixe a Amostra 4 pronta e ensaie a troca de pH de 5,5 para 6,5. Tenha a Figura 15 (slide 48) como plano B.
+\item \textbf{Cronômetro:} ensaie a apresentação inteira duas vezes, uma delas em voz alta, olhando o acumulado de cada faixa.
+\end{itemize}
+
+\section*{Glossário rápido (C++ e orientação a objetos)}
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.6cm}p{11.2cm}@{}}
+\toprule
+Termo & Em uma frase \\
+\midrule
+Classe / objeto & Molde com dados e comportamentos / algo criado a partir do molde. \\
+Atributo / método & Dado guardado pelo objeto (ex.: pH) / função que pertence à classe (ex.: \texttt{Validar()}). \\
+Construtor / destrutor & Método executado quando o objeto é criado / quando é apagado. \\
+Encapsulamento & Esconder os dados dentro da classe e permitir acesso só por métodos. \\
+\texttt{public} / \texttt{protected} / \texttt{private} & Todos / a classe e as derivadas / só a classe. \\
+Herança & Uma classe derivada recebe o que a classe base tem. \\
+Classe abstrata & Classe com método sem implementação: não se criam objetos dela. \\
+Método virtual puro (\texttt{= 0}) & Método que toda classe derivada é obrigada a implementar. \\
+Polimorfismo & A mesma chamada executa versões diferentes conforme o objeto real. \\
+Exceção (\texttt{throw}) & Sinal de erro que interrompe o fluxo e é tratado em outro ponto. \\
+Referência constante (\texttt{const \&}) & Passa um objeto sem copiar e sem permitir alteração. \\
+Ponteiro inteligente (\texttt{unique\_ptr}) & Guarda o endereço de um objeto e o apaga sozinho quando não é mais usado. \\
+\texttt{std::} / \texttt{::} & Prefixo da biblioteca padrão / indica a que classe um método pertence. \\
+Getter & Método que só devolve um atributo (ex.: \texttt{CO2()}). \\
+Teste unitário & Programa que confere automaticamente o resultado de uma função. \\
+UML & Conjunto padronizado de diagramas para modelar um sistema. \\
+CMake / Qt & Ferramenta que organiza a compilação / biblioteca de janelas, botões e gráficos. \\
+PlantUML / Git & Diagramas escritos como texto / controle de versão do código e dos diagramas. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

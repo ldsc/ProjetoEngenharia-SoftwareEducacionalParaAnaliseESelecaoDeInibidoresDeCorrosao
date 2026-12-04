@@ -1,0 +1,106 @@
+%============================================================
+\part{Console: \cod{SimuladorCorrosao} e \cod{main}}
+
+\section{\cod{SimuladorCorrosao}}
+
+\subsection{\cod{SimuladorCorrosao.h}}
+\fonte{}{SimuladorCorrosao.h}
+
+\begin{itemize}
+\item \textbf{Atributo}: \cod{std::vector<Fluido> amostras;} (as amostras padrão).
+\item \textbf{Privados}: funções de impressão (\cod{Imprimir\ldots}), \cod{AnalisarEExibirResultados}, \cod{ExecutarSimulacao}, \cod{LerDouble} (estático) e \cod{LerDadosDoUsuario}.
+\item \textbf{Públicos}: construtor, \cod{AmostrasPadrao()} (\textbf{estático}, também usado pela interface), \cod{Executar()} e \cod{ExecutarInterativo()}.
+\item Os métodos de impressão e de execução são \cod{const}: não alteram o simulador.
+\end{itemize}
+
+\subsection{\cod{SimuladorCorrosao.cpp}}
+\fonte{firstline=1,lastline=62,firstnumber=1}{SimuladorCorrosao.cpp}
+
+\textbf{Construtor} (11--14): preenche \cod{amostras} chamando \cod{AmostrasPadrao()}.
+
+\textbf{\cod{AmostrasPadrao()}} (16--27): devolve um \cod{std::vector<Fluido>} \emph{por valor} com sete fluidos criados pelo construtor completo (portanto, validados). Os comentários dizem o cenário de cada um. Como é \cod{static}, a interface chama \cod{SimuladorCorrosao::AmostrasPadrao()} sem criar um simulador.
+
+\textbf{\cod{Executar()}} (29--47): dentro de \cod{try}, imprime o cabeçalho e percorre as amostras com um laço de índice (\cod{std::size\_t i}); chama \cod{ExecutarSimulacao(amostras[i], static\_cast<int>(i + 1))}. O \cod{catch} captura \cod{std::exception}, escreve em \cod{std::cerr} e devolve 1 (código de erro); em sucesso, devolve 0.
+
+\textbf{\cod{ImprimirCabecalho}} (49--54) e \textbf{\cod{ImprimirTituloSecao}} (56--62): linhas de \cod{=} e \cod{-}.
+
+\fonte{firstline=64,lastline=142,firstnumber=64}{SimuladorCorrosao.cpp}
+
+\textbf{\cod{ImprimirResumoFluido}} (64--78): \cod{std::fixed} + \cod{std::setprecision(2)} fixam duas casas decimais para todas as linhas seguintes; imprime as sete propriedades e os três derivados.
+
+\textbf{\cod{ImprimirResumoCorrosao}} (80--91): tipo, severidade, taxa base, $F_s$, $F_T$, $F_c$, taxa final.
+
+\textbf{\cod{ImprimirResumoInibidor}} (93--101): recebe \cod{const Inibidor\&}: chama \cod{Nome()}, \cod{Tipo()} (virtual), \cod{Eficiencia()$\times$100} e \cod{Descricao()}.
+
+\textbf{\cod{ImprimirResumoDosagem}} (103--114): \emph{calcula} o fator de vazão e a dose aqui mesmo (\cod{CalculadoraDosagem::\ldots}) e imprime. Ou seja, o cálculo da dose acontece \emph{dentro da impressão} (peculiaridade: mistura cálculo e apresentação).
+
+\textbf{\cod{AnalisarEExibirResultados}} (116--137): é o coração do fluxo do console:
+\begin{enumerate}
+\item imprime o título;
+\item \cod{AnaliseCorrosao analise(fluido);} -- análise criada na pilha;
+\item \cod{std::unique\_ptr<Inibidor> inibidor = SeletorInibidor::Selecionar(fluido);}
+\item imprime as quatro seções chamando as funções anteriores; o inibidor é passado como \cod{*inibidor} (o objeto apontado) para parâmetros \cod{const Inibidor\&}.
+\end{enumerate}
+
+\textbf{\cod{ExecutarSimulacao}} (139--142): só monta o título ``AMOSTRA n'' com \cod{std::to\_string} e chama o anterior.
+
+\fonte{firstline=144,lastline=205,firstnumber=144}{SimuladorCorrosao.cpp}
+
+\textbf{\cod{LerDouble(mensagem)}} (144--166), estático: laço infinito:
+\begin{enumerate}
+\item mostra a mensagem e tenta \cod{std::cin >> valor};
+\item se leu um número, devolve;
+\item se chegou ao fim da entrada (\cod{cin.eof()}), lança \cod{std::runtime\_error} (para não repetir para sempre quando a entrada foi fechada, por exemplo por redirecionamento);
+\item senão, avisa, limpa o estado de erro (\cod{cin.clear()}) e descarta o resto da linha (\cod{cin.ignore(max, '\textbackslash n')}).
+\end{enumerate}
+
+\textbf{\cod{LerDadosDoUsuario}} (168--199): mostra instruções e faixas típicas; lê os sete valores com \cod{LerDouble}; tenta criar o \cod{Fluido} num \cod{try}; se \cod{invalid\_argument}, mostra a mensagem e \textbf{repete o laço} (pede tudo de novo). Só sai com \cod{return} de um fluido válido.
+
+\textbf{\cod{ExecutarInterativo}} (201--205): lê o fluido e chama \cod{AnalisarEExibirResultados} com o título ``SIMULAÇÃO PERSONALIZADA''.
+
+\subsection{\cod{main.cpp}}
+\fonte{}{main.cpp}
+
+\begin{itemize}
+\item \textbf{Linhas 6--8}:\cod{\#ifdef \_WIN32} inclui \cod{<windows.h>} só no Windows.
+\item \textbf{Linhas 12--17}:no Windows, \cod{SetConsoleOutputCP(CP\_UTF8)} e \cod{SetConsoleCP(CP\_UTF8)} fazem o console exibir e ler acentos corretamente.
+\item \textbf{Linha 19}:cria o \cod{SimuladorCorrosao simulador;} (que já carrega as amostras).
+\item \textbf{Laço \cod{while (opcao != 0)}} (linha 22):mostra o menu e lê a opção. Se a leitura falha (usuário digitou letra), \cod{cin.clear()}, descarta a linha, avisa e \cod{continue}.
+\item \textbf{\cod{switch}}: \cod{1} $\to$ \cod{simulador.Executar()}; \cod{2} $\to$ \cod{ExecutarInterativo()} dentro de \cod{try/catch}; \cod{0} $\to$ despedida; padrão $\to$ ``Opção inválida''.
+\item \textbf{Peculiaridade}: no caso 2, se ocorrer qualquer exceção (por exemplo, entrada encerrada), o programa imprime a mensagem e faz \cod{opcao = 0}, \textbf{encerrando} o programa em vez de voltar ao menu.
+\end{itemize}
+
+\Perg{Por que \cod{AmostrasPadrao()} devolve o vetor por valor? Não é custoso?}{São sete objetos pequenos; além disso o compilador aplica \emph{otimização de retorno} e/ou \emph{move}, então não há cópia profunda. Devolver por valor evita expor um vetor interno que alguém poderia alterar.}
+\Perg{Por que a interface chama \cod{AmostrasPadrao()} e não cria seu próprio vetor?}{Para ter \textbf{uma única fonte de verdade}: console e interface mostram exatamente as mesmas sete amostras.}
+\Perg{O que faz \cod{std::cin.ignore(std::numeric\_limits<std::streamsize>::max(), '\textbackslash n')}?}{Descarta todos os caracteres pendentes até o próximo fim de linha; é necessário depois de \cod{cin.clear()} para tirar o texto inválido do buffer, senão o mesmo erro se repetiria.}
+\Perg{Por que \cod{'\textbackslash n'} e não \cod{std::endl}?}{\cod{endl} também força a descarga do buffer (mais lento). Para saída de console interativa não faz diferença visível, mas \cod{'\textbackslash n'} é o hábito mais eficiente.}
+\Perg{O que é \cod{std::fixed} e \cod{setprecision(2)}?}{Manipuladores de formatação: \cod{fixed} mostra notação decimal (não científica); \cod{setprecision(2)} fixa 2 casas depois da vírgula. Permanecem ativos no \cod{cout} até serem alterados.}
+\Perg{O que acontece se o usuário digitar pH 20 no console?}{\cod{LerDouble} devolve 20; o construtor do \cod{Fluido} lança \cod{invalid\_argument}; o \cod{catch} em \cod{LerDadosDoUsuario} mostra ``Dados inválidos: pH deve estar entre 0 e 14.'' e pede todos os dados de novo.}
+\Perg{Por que a leitura repete todos os sete campos e não só o inválido?}{Simplicidade: a validação é feita pelo construtor, que só vê os sete valores juntos. Uma melhoria seria validar cada campo logo após a leitura.}
+\Perg{Por que \cod{Executar()} captura \cod{std::exception} e \cod{main} também captura?}{Camadas de proteção: \cod{Executar()} protege o processamento das amostras (devolvendo 1); o \cod{main} protege o modo interativo, onde a exceção pode vir da leitura (fim de entrada) ou do cálculo.}
+\Perg{Qual a diferença entre \cod{std::cerr} e \cod{std::cout}?}{\cod{cerr} é o fluxo de erro, sem buffer, que pode ser redirecionado separadamente da saída normal.}
+\Perg{Por que \cod{static\_cast<int>(i + 1)}?}{\cod{i} é \cod{size\_t} (sem sinal); \cod{ExecutarSimulacao} pede \cod{int}. A conversão explícita deixa a intenção clara e evita aviso do compilador.}
+
+%------------------------------------------------------------
+\section{Rastreio completo do cenário 1 (console, opção 1)}
+
+Fluido da amostra 1: \cod{Fluido(5.50, 60.0, 25.0, 80000.0, 65.0, 4000.0, 5000.0)}.
+
+\begin{enumerate}
+\item \cod{main} $\to$ opção 1 $\to$ \cod{simulador.Executar()}.
+\item \cod{Executar} $\to$ \cod{ImprimirCabecalho()}; laço $i=0$ $\to$ \cod{ExecutarSimulacao(amostras[0], 1)}.
+\item \cod{ExecutarSimulacao} $\to$ \cod{AnalisarEExibirResultados(fluido, "AMOSTRA 1")}.
+\item \textbf{\cod{AnaliseCorrosao analise(fluido)}}:
+ \begin{itemize}
+ \item taxa base $=60\cdot e^{0{,}02\cdot65}\cdot(7-5{,}5)=60\cdot e^{1{,}3}\cdot1{,}5=60\cdot3{,}6693\cdot1{,}5=330{,}24$;
+ \item tipo: H$_2$S $=25>10\to$ ``Corrosão Ácida (Sour)'';
+ \item severidade: $330{,}24\ge50\to$ ``Alta''; $F_s=2{,}5$;
+ \item $F_T$: $T=65\in[40,80]\to1{,}3$; $F_c$: H$_2$S $>10\to2{,}0$;
+ \item taxa final $=330{,}24\cdot2{,}5\cdot1{,}3\cdot2{,}0=2\,146{,}54$.
+ \end{itemize}
+\item \textbf{\cod{SeletorInibidor::Selecionar}}: H$_2$S $>10\to$ \cod{make\_unique<InibidorH2S>()}; $\eta=0{,}93$.
+\item \textbf{\cod{ImprimirResumoDosagem}}: $F_q=1+5000/1000=6$; dose $=0{,}1\cdot330{,}24\cdot2{,}5\cdot1{,}3\cdot2{,}0\cdot6/0{,}93=1\,384{,}86$ ppm.
+\item Fim da função: \cod{analise} (pilha) e \cod{inibidor} (\cod{unique\_ptr}) são destruídos; o \cod{InibidorH2S} é apagado pelo destrutor virtual.
+\end{enumerate}
+
+Saída esperada (trecho): \cod{Tipo de corrosão: Corrosão Ácida (Sour)}, \cod{Severidade: Alta}, \cod{Taxa final de corrosão: 2146.54}, \cod{Eficiência: 93.00 \%}, \cod{Dose recomendada: 1384.86 ppm}.

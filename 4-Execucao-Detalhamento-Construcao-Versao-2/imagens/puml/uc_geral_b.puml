@@ -1,0 +1,22 @@
+@startuml uc_geral_b
+' Diagrama de casos de uso geral - Parte 2 (imagens/uc_geral_b.png)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+rectangle "**Software Educacional para Análise e Seleção de Inibidores de Corrosão**\n**Diagrama geral – Parte 2**" {
+  usecase "Analisar corrosão" as A
+  usecase "Selecionar classe\nde inibidor" as B
+  usecase "Calcular dosagem\ndo inibidor" as C
+  usecase "Gerar resultados\ne gráficos" as D
+  usecase "Disponibilizar resultados\npara o usuário" as E
+}
+A ..> B : <<include>>
+B ..> C : <<include>>
+C ..> D : <<include>>
+D ..> E : <<include>>
+@enduml

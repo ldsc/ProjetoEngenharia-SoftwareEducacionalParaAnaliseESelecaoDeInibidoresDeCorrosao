@@ -4056,6 +4056,13 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -4099,7 +4106,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -4113,7 +4120,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -4167,7 +4174,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -4180,7 +4187,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra1-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -4901,6 +4908,13 @@ A alta salinidade não ativa o ramo do inibidor catódico,
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -4944,7 +4958,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -4958,7 +4972,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5016,7 +5030,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5029,7 +5043,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra2-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5740,6 +5754,13 @@ O cenário verifica o comportamento do modelo sob alta severidade térmica e qu�
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -5779,7 +5800,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5793,7 +5814,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5848,7 +5869,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -5861,7 +5882,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra3-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -6563,6 +6584,13 @@ Este caso é o oposto do Cenário
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -6606,7 +6634,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -6620,7 +6648,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -6675,7 +6703,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -6688,7 +6716,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra4-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -7394,6 +7422,13 @@ Ao isolar a condição de salinidade elevada como único fator de decisão,
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -7437,7 +7472,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -7451,7 +7486,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -7506,7 +7541,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -7519,7 +7554,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra5-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -8234,6 +8269,13 @@ Também ativa o ramo catódico,
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8277,7 +8319,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -8291,7 +8333,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -8346,7 +8388,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -8359,7 +8401,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra6-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -9067,6 +9109,13 @@ Constitui o teste de estresse da bateria.
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 O resultado do software para a AMOSTRA 
 \begin_inset Formula $7$
 \end_inset
@@ -9110,7 +9159,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-a.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -9124,7 +9173,7 @@ status open
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-b.png
 	lyxscale 150
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -9178,7 +9227,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-graficos-a.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 
@@ -9191,7 +9240,7 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../imagens/teste-amostra7-graficos-b.png
-	width 100text%
+	width 80text%
 	height 80theight%
 	keepAspectRatio
 

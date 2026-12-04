@@ -1,0 +1,207 @@
+@startuml diagrama_classes
+' Diagrama de classes completo (imagens/diagrama_classes.png)
+' As partes 1-4 (diagrama_classes_parte*.png) são recortes deste mesmo diagrama.
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 90
+skinparam class {
+  BorderColor #666666
+  ArrowColor #333333
+}
+hide circle
+title **Diagrama de Classes – Software Educacional de Seleção de Inibidores de Corrosão**
+
+class MainWindow #DDEAF7 {
+  -graficoResultados: GraficoResultados
+  --
+  +MainWindow()
+  -OnSimularFormulario(): void
+  -OnEnviarRespostaChat(): void
+  -OnReiniciarChat(): void
+  -OnRodarAmostraSelecionada(): void
+  -OnRodarTodasAmostras(): void
+  -MontarFluido(pH: double, co2: double, h2s: double, salinidade: double, temperatura: double, pressao: double, vazao: double): Fluido
+  {static} -GerarRelatorioHtml(fluido: Fluido): QString
+  {static} -GerarRelatorioAmostrasHtml(amostras: Fluido[*]): QString
+  -AtualizarPainelGraficos(fluido: Fluido): void
+}
+class SimuladorCorrosao #DDEAF7 {
+  -amostras: Fluido[*]
+  --
+  +SimuladorCorrosao()
+  {static} +AmostrasPadrao(): Fluido[*]
+  +Executar(): int
+  +ExecutarInterativo(): void
+  -ImprimirCabecalho(): void
+  -ImprimirTituloSecao(titulo: string): void
+  -ImprimirResumoFluido(fluido: Fluido): void
+  -ImprimirResumoCorrosao(analise: AnaliseCorrosao): void
+  -ImprimirResumoInibidor(inibidor: Inibidor): void
+  -ImprimirResumoDosagem(fluido: Fluido, analise: AnaliseCorrosao, inibidor: Inibidor): void
+  -AnalisarEExibirResultados(fluido: Fluido, titulo: string): void
+  -ExecutarSimulacao(fluido: Fluido, numeroAmostra: int): void
+  {static} -LerDouble(mensagem: string): double
+  -LerDadosDoUsuario(): Fluido
+}
+class GraficoResultados #E2F0DF {
+  -temDados: bool
+  -tipoCorrosao: QString
+  -severidade: QString
+  -taxaCorrosaoBase: double
+  -taxaCorrosaoFinal: double
+  -nomeInibidor: QString
+  -eficienciaInibidor: double
+  -doseRecomendada: double
+  --
+  +GraficoResultados()
+  +AtualizarDados(fluido: Fluido, analise: AnaliseCorrosao, inibidor: Inibidor, fatorVazao: double, dose: double): void
+  +Limpar(): void
+  #paintEvent(evento: QPaintEvent): void
+  -DesenharResumoFluido(pintor: QPainter, area: QRect): void
+  -DesenharGraficoBarrasVerticais(pintor: QPainter, area: QRect, barras: Barra[*]): void
+  -DesenharComparativoTaxas(pintor: QPainter, area: QRect, taxaBase: double, taxaFinal: double, cor: QColor): void
+  -DesenharGaugeEficiencia(pintor: QPainter, area: QRect, percentual: double, rotulo: QString): void
+  -DesenharCartaoDose(pintor: QPainter, area: QRect, dose: double): void
+}
+class CalculadoraDosagem #FDF0D5 {
+  {static} -constanteEmpirica: double
+  --
+  {static} +CalcularDose(fluido: Fluido, analise: AnaliseCorrosao, inibidor: Inibidor): double
+  {static} +FatorDeVazao(fluido: Fluido): double
+}
+class SeletorInibidor #F7DFE0 {
+  --
+  {static} +Selecionar(fluido: Fluido): Inibidor
+}
+class AnaliseCorrosao #EDE3F3 {
+  -fluido: Fluido
+  -taxaCorrosao: double
+  -taxaCorrosaoFinal: double
+  -tipoCorrosao: string
+  -severidade: string
+  -fatorSeveridade: double
+  -fatorTemperatura: double
+  -fatorCorrosivo: double
+  --
+  +AnaliseCorrosao(fluido: Fluido)
+  +TaxaCorrosao(): double
+  +TaxaCorrosaoFinal(): double
+  +TipoCorrosao(): string
+  +Severidade(): string
+  +FatorSeveridade(): double
+  +FatorCorrecaoTemperatura(): double
+  +FatorCorrosivo(): double
+  +Imprimir(): void
+  -Analisar(): void
+  -CalcularTaxaBaseCorrosao(): double
+  -DeterminarTipoCorrosao(): string
+  -DeterminarSeveridade(taxaCorrosao: double): string
+  -CalcularFatorSeveridade(severidade: string): double
+  -CalcularFatorTemperatura(): double
+  -CalcularFatorCorrosivo(): double
+}
+class Fluido #EDE3F3 {
+  -pH: double
+  -co2: double
+  -h2s: double
+  -salinidade: double
+  -temperatura: double
+  -pressao: double
+  -vazao: double
+  --
+  +Fluido()
+  +Fluido(pH: double, co2: double, h2s: double, salinidade: double, temperatura: double, pressao: double, vazao: double)
+  +PH(): double
+  +CO2(): double
+  +H2S(): double
+  +Salinidade(): double
+  +Temperatura(): double
+  +Pressao(): double
+  +Vazao(): double
+  +DefinirPH(pH: double): void
+  +DefinirCO2(co2: double): void
+  +DefinirH2S(h2s: double): void
+  +DefinirSalinidade(salinidade: double): void
+  +DefinirTemperatura(temperatura: double): void
+  +DefinirPressao(pressao: double): void
+  +DefinirVazao(vazao: double): void
+  +FatorTemperatura(): double
+  +PressaoParcialCO2(): double
+  +FatorAcidez(): double
+  +Imprimir(): void
+  -Validar(): void
+}
+abstract class Inibidor <<abstract>> #F7DFE0 {
+  #nome: string
+  #eficiencia: double
+  #descricao: string
+  --
+  +Inibidor(nome: string, eficiencia: double, descricao: string)
+  +Nome(): string
+  +Eficiencia(): double
+  +Descricao(): string
+  {abstract} +Tipo(): string
+  {abstract} +EhAplicavel(fluido: Fluido): bool
+}
+class InibidorOrganico #F7DFE0 {
+  --
+  +InibidorOrganico()
+  +Tipo(): string
+  +EhAplicavel(fluido: Fluido): bool
+}
+class InibidorH2S #F7DFE0 {
+  --
+  +InibidorH2S()
+  +Tipo(): string
+  +EhAplicavel(fluido: Fluido): bool
+}
+class InibidorCatodico #F7DFE0 {
+  --
+  +InibidorCatodico()
+  +Tipo(): string
+  +EhAplicavel(fluido: Fluido): bool
+}
+class InibidorGeral #F7DFE0 {
+  --
+  +InibidorGeral()
+  +Tipo(): string
+  +EhAplicavel(fluido: Fluido): bool
+}
+
+Inibidor <|-- InibidorOrganico
+Inibidor <|-- InibidorH2S
+Inibidor <|-- InibidorCatodico
+Inibidor <|-- InibidorGeral
+
+MainWindow *-[#3070B8]- "1" GraficoResultados
+SimuladorCorrosao *-[#C97A1E]- "*" Fluido : amostras
+
+MainWindow .[#3070B8].> SimuladorCorrosao : <<usa>>
+MainWindow .[#3070B8].> CalculadoraDosagem : <<usa>>
+MainWindow .[#3070B8].> SeletorInibidor : <<usa>>
+MainWindow .[#3070B8].> Fluido : <<usa>>
+MainWindow .[#3070B8].> AnaliseCorrosao : <<usa>>
+SimuladorCorrosao .[#C97A1E].> CalculadoraDosagem : <<usa>>
+SimuladorCorrosao .[#C97A1E].> SeletorInibidor : <<usa>>
+SimuladorCorrosao .[#C97A1E].> AnaliseCorrosao : <<usa>>
+SimuladorCorrosao .[#C97A1E].> Inibidor : <<usa>>
+GraficoResultados .[#2E8B57].> AnaliseCorrosao : <<usa>>
+GraficoResultados .[#2E8B57].> Fluido : <<usa>>
+GraficoResultados .[#2E8B57].> Inibidor : <<usa>>
+CalculadoraDosagem .[#B8960F].> AnaliseCorrosao : <<usa>>
+CalculadoraDosagem .[#B8960F].> Fluido : <<usa>>
+CalculadoraDosagem .[#B8960F].> Inibidor : <<usa>>
+SeletorInibidor .[#B83232].> Inibidor : <<retorna>>
+SeletorInibidor .[#B83232].> Fluido : <<usa>>
+AnaliseCorrosao .[#7B3F99].> Fluido : <<usa>>
+
+legend left
+  **Cor da seta = classe de origem**
+  <color:#3070B8>■</color> MainWindow  <color:#C97A1E>■</color> SimuladorCorrosao  <color:#2E8B57>■</color> GraficoResultados
+  <color:#B8960F>■</color> CalculadoraDosagem  <color:#B83232>■</color> SeletorInibidor  <color:#7B3F99>■</color> AnaliseCorrosao
+  Tracejada: dependência (<<usa>>);  ◆ cheia: composição;  triângulo vazado: herança
+end legend
+@enduml

@@ -1,0 +1,44 @@
+@startuml seq_dosagem
+' Diagrama de sequência - cálculo da dosagem (imagens/seq_dosagem.png)
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam sequenceMessageAlign center
+autonumber
+title **Diagrama de Sequência – Cálculo da Dosagem**
+participant "SimuladorCorrosao" as S #DDEAF7
+participant "CalculadoraDosagem" as C #FDF0D5
+participant "fluido : Fluido" as F #EDE3F3
+participant "analise : AnaliseCorrosao" as A #EDE3F3
+participant "inibidor : Inibidor" as I #F7DFE0
+
+S -> C : CalcularDose(fluido, analise, inibidor)
+activate C
+C -> I : Eficiencia()
+activate I
+I --> C : eficiência (<math>\eta</math>)
+deactivate I
+alt <math>\eta \leq 0</math>
+  C --> S : throw invalid_argument
+else <math>\eta > 0</math>
+  C -> C : FatorDeVazao(fluido)
+  activate C
+  C -> F : Vazao()
+  activate F
+  F --> C : vazão (Q)
+  deactivate F
+  deactivate C
+  note right of C : <latex>F_q = 1 + Q/1000</latex>
+  C -> A : TaxaCorrosao()
+  A --> C : CR
+  C -> A : FatorSeveridade()
+  A --> C : <math>F_s</math>
+  C -> A : FatorCorrecaoTemperatura()
+  A --> C : <math>F_T</math>
+  C -> A : FatorCorrosivo()
+  A --> C : <math>F_c</math>
+  C -> C : Dose = <latex>(K \cdot CR \cdot F_s \cdot F_T \cdot F_c \cdot F_q)/\eta</latex>
+  note right of C : <math>K</math> = constanteEmpirica = 0,1 (atributo estático)
+  C --> S : dose (ppm)
+end
+deactivate C
+@enduml

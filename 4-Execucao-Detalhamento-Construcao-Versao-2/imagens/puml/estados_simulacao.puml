@@ -1,0 +1,24 @@
+@startuml estados_simulacao
+' Diagrama de máquina de estados (imagens/estados_simulacao.png)
+skinparam shadowing false
+skinparam defaultFontSize 15
+skinparam state {
+  BackgroundColor #F0F5FA
+  BorderColor #4A6A8F
+}
+title **Diagrama de Máquina de Estados – Ciclo de uma Simulação**
+state Invalido #F9D9D6
+state ErroDosagem #F9D9D6
+
+[*] --> DadosInformados : usuário fornece pH, CO<sub>2</sub>, H<sub>2</sub>S,\nsalinidade, <math>T</math>, <math>P</math> e vazão
+DadosInformados -left-> Invalido : Validar()\n[parâmetro fora do intervalo]\n/ lançar exceção
+Invalido -right-> DadosInformados : usuário reinsere os dados
+DadosInformados --> Validado : Validar()\n[parâmetros válidos]
+Validado --> CorrosaoAnalisada : Analisar()\n/ calcular CR, tipo e severidade
+CorrosaoAnalisada --> InibidorSelecionado : Selecionar(fluido)\n/ criar inibidor aplicável
+InibidorSelecionado --> ErroDosagem : CalcularDose()\n[<math>\eta \leq 0</math>]\n/ lançar invalid_argument
+InibidorSelecionado --> DosagemCalculada : CalcularDose()\n[<math>\eta > 0</math>]\n/ estimar dose em ppm
+DosagemCalculada --> ResultadoApresentado : exibir tipo, severidade,\ninibidor e dose
+ErroDosagem --> [*]
+ResultadoApresentado --> [*]
+@enduml

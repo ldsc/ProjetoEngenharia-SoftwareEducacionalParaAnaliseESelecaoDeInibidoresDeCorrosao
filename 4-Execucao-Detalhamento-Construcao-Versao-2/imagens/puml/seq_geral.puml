@@ -1,0 +1,80 @@
+@startuml seq_geral
+' Diagrama de sequência geral (imagens/seq_geral.png)
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+autonumber
+title **Diagrama de Sequência Geral – Simulação de Corrosão**
+actor "Usuario" as U
+participant "main" as M #DDEAF7
+participant "SimuladorCorrosao" as S #DDEAF7
+participant "fluido : Fluido" as F #EDE3F3
+participant "analise : AnaliseCorrosao" as A #EDE3F3
+participant "SeletorInibidor" as SI #F7DFE0
+participant "inibidor : Inibidor" as I #F7DFE0
+participant "CalculadoraDosagem" as C #FDF0D5
+
+activate M
+M -> S : new SimuladorCorrosao()
+activate S
+S -> S : AmostrasPadrao()
+S --> M
+deactivate S
+U -> M : escolhe opção (1 ou 2)
+M -> S : Executar() / ExecutarInterativo()
+activate S
+alt opção 1 - amostras padrão
+  S -> S : ImprimirCabecalho()
+else opção 2 - dados informados manualmente
+  S -> S : LerDadosDoUsuario()
+  loop até os dados serem válidos
+    S -> U : solicita pH, CO<sub>2</sub>, H<sub>2</sub>S, salinidade,\ntemperatura, pressão e vazão
+    U --> S : informa dados
+    S -> F : new Fluido(pH, co2, h2s, salinidade,\ntemperatura, pressao, vazao)
+    activate F
+    F -> F : Validar()
+    alt dados inválidos
+      F --> S : throw invalid_argument
+      S -> U : informa o erro e pede os dados novamente
+    else dados válidos
+      F --> S
+    end
+    deactivate F
+  end
+end
+loop opção 1: para cada amostra de fluido / opção 2: uma única vez
+  S -> S : ExecutarSimulacao(fluido, numeroAmostra) [opção 1]
+  S -> S : AnalisarEExibirResultados(fluido, titulo)
+  S -> A : new AnaliseCorrosao(fluido)
+  activate A
+  A -> A : Analisar()
+  A -> F : CO2(), H2S(), Temperatura(), FatorAcidez()
+  activate F
+  F --> A : valores
+  deactivate F
+  A --> S
+  deactivate A
+  S -> SI : Selecionar(fluido)
+  activate SI
+  SI -> F : H2S(), CO2(), PH(), Salinidade()
+  activate F
+  F --> SI : valores
+  deactivate F
+  SI -> I : new (inibidor concreto aplicável)
+  SI --> S : inibidor
+  deactivate SI
+  S -> S : ImprimirResumoFluido(fluido)
+  S -> S : ImprimirResumoCorrosao(analise)
+  S -> S : ImprimirResumoInibidor(inibidor)
+  S -> S : ImprimirResumoDosagem(fluido, analise, inibidor)
+  S -> C : CalcularDose(fluido, analise, inibidor)
+  activate C
+  ref over C : Ver diagrama de sequência\ndo cálculo de dosagem
+  C --> S : dose (ppm)
+  deactivate C
+end
+S --> M : código de saída (int) [opção 1]
+deactivate S
+M --> U : exibe tipo, severidade, inibidor e dose
+deactivate M
+@enduml
