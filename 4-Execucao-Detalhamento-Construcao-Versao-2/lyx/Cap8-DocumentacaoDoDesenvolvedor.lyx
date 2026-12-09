@@ -126,6 +126,7 @@
 \docbook_mathml_version 0
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
+\author 1212202608 "Correcoes banca (Claude)"
 \end_header
 
 \begin_body
@@ -716,11 +717,33 @@ reference "tab:ParametrosEntrada"
 
 \end_inset
 
+\change_deleted 1212202608 1796751031
+
  podemos ver quais são as unidades e as faixas normais (estão descritas na interface).
+\change_inserted 1212202608 1796751031
+ apresentam-se as unidades e as faixas típicas de cada parâmetro, as mesmas exibidas na interface. Essas faixas diferem ligeiramente das faixas de referência da Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+, pois foram definidas como sugestões de uso em sala de aula.
+\change_unchanged
+
  Essas faixas são uma ajuda:
  O programa permite qualquer valor que exista fisicamente,
  mesmo que não esteja na faixa normal,
- o que nos permite ver o que acontece em situações ruins.
+ 
+\change_deleted 1212202608 1796751031
+o que nos permite ver o que acontece em situações ruins.
+\change_inserted 1212202608 1796751031
+o que permite observar o comportamento do modelo em situações extremas.
+\change_unchanged
+
  O que o programa não permite são valores que não existem fisicamente,
  por exemplo,
  
@@ -1479,9 +1502,18 @@ sour
 \begin_inset Formula $H_{2}S$
 \end_inset
 
- com eficiência de 
+ 
+\change_deleted 1212202608 1796751031
+com eficiência de 
 \begin_inset Formula $93$
 \end_inset
+\change_inserted 1212202608 1796751031
+com eficiência de 
+\begin_inset Formula $93\,\%$
+\end_inset
+
+\change_unchanged
+
 
  e dosagem recomendada de 
 \begin_inset Formula $1384{,}86\,\mathrm{ppm}$
@@ -5755,6 +5787,20 @@ Discussão:
 
  e que a taxa de corrosão não muda com a vazão,
  pois ela só afeta a dose.
+\change_inserted 1212202608 1796751031
+ Ao discutir o resultado, o professor deve ressaltar que essa relação é uma simplificação do modelo: como a dose já é uma concentração, a vazão é contabilizada duas vezes, e o efeito real do escoamento sobre o filme protetor depende da velocidade do fluido, e não da vazão (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:premissas-e-limitacoes-do-modelo"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard

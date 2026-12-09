@@ -124,6 +124,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1212202608 "Correcoes banca (Claude)"
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
@@ -245,10 +246,36 @@ today ele vai colocar data no material impresso
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+fancyfoot[L]{}
+\backslash
+fancyfoot[R]{}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Veremos neste Capítulo o escopo do problema,
  objetivos,
  justificativa,
  metodologia e o nível de maturidade do produto a ser desenvolvido.
+\change_inserted 1212202608 1796751031
+Este capítulo apresenta o escopo do problema,
+ os objetivos,
+ a justificativa,
+ a metodologia e o nível de maturidade do produto desenvolvido.
 
 \change_deleted 1771135964 1795967664
  
@@ -353,7 +380,13 @@ e
 \end_inset
 
 ,
- contribuem para o aumento da corrosão e fazem com que seja exigida a combinação de inibidores,
+ 
+\change_deleted 1212202608 1796751031
+contribuem para o aumento da corrosão e fazem com que seja exigida
+\change_inserted 1212202608 1796751031
+contribui para o aumento da corrosão e faz com que seja exigida
+\change_unchanged
+ a combinação de inibidores,
  revestimentos e seleção de materiais (AHMED;
  LIU;
  LIU,
@@ -381,8 +414,15 @@ e
 \end_inset
 
  dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
- denominada sweet corrosion (NEŠIC,
- 2007).
+ denominada sweet corrosion 
+\change_deleted 1212202608 1796751031
+(NEŠIC,
+ 2007)
+\change_inserted 1212202608 1796751031
+(NEŠIĆ,
+ 2007)
+\change_unchanged
+.
  O 
 \begin_inset Formula $H_{2}S$
 \end_inset
@@ -393,6 +433,30 @@ e
  Os cloretos,
  por fim,
  favorecem a corrosão localizada.
+
+\change_inserted 1212202608 1796751031
+ No modelo simplificado adotado neste trabalho,
+ entretanto,
+ o 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ não possui termo próprio na taxa de corrosão base:
+ ele atua por meio do fator de corrosividade e da seleção do inibidor,
+ simplificação discutida no Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Elaboracao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -424,21 +488,40 @@ Entre as formas de mitigação,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 No âmbito acadêmico,
  o problema se apresenta de outra maneira.
- A disciplina opcional Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550) fornece os conhecimentos básicos para entender os mecanismos de corrosão e as maneiras de preveni-la com excelência.
+ A disciplina opcional
+\change_unchanged
+No âmbito acadêmico,
+ a disciplina optativa Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550) 
+\change_deleted 1212202608 1796751031
+fornece os conhecimentos básicos para entender os mecanismos de corrosão e as maneiras de preveni-la com excelência.
  No entanto,
  ainda não há uma ferramenta computacional educativa relacionada a ela que permita que o estudante integre esses conhecimentos adquiridos na aula em um único ambiente de simulação para consolidar os conceitos teóricos adquiridos.
+\change_inserted 1212202608 1796751031
+fornece os conhecimentos básicos sobre os mecanismos de corrosão e as formas de preveni-la.
+ No entanto,
+ não há uma ferramenta computacional educativa relacionada à disciplina que permita ao estudante integrar esses conhecimentos em um único ambiente de simulação.
+
+\change_unchanged
  
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Esta necessidade de integrar conceitos também aparece no ensino.
  Sendo assim,
  falta um recurso no qual o estudante possa mudar as condições de um cenário e observar,
  de forma simulada e aplicada,
  os resultados sobre a avaliação da corrosão.
- Este trabalho propõe reunir esses temas em um software educacional,
+ Este trabalho propõe
+\change_inserted 1212202608 1796751031
+Este trabalho propõe
+\change_unchanged
+ reunir esses temas em um software educacional,
  escrito em C++ com programação orientada a objetos,
  que permita ao estudante criar um cenário de produção e observar como cada parâmetro modifica a análise de corrosão,
  a escolha do inibidor de corrosão e sua dosagem estimada.
@@ -480,7 +563,13 @@ name "sec:Objetivos"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Veremos aqui o objetivo geral e específicos.
+\change_inserted 1212202608 1796751031
+Esta seção apresenta o objetivo geral e os objetivos específicos.
+\change_unchanged
+
 \begin_inset Note Note
 status open
 
@@ -511,10 +600,16 @@ Criar um programa educacional para análise e escolha de inibidores de corrosão
  definir sua gravidade,
  sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário,
  exibindo os resultados de maneira numérica e visual ao usuário.
+
+\change_deleted 1212202608 1796751031
  O software irá utilizar o paradigma de programação orientada a objetos,
  e a linguagem de programação C++ adotados no curso,
  isto irá viabilizar o desenvolvimento de uma segunda versão com interface gráfica escrita usando a biblioteca gráfica Qt,
- seguindo o padrão de outros softwares educacionais já desenvolvidos e disponibilizados no site 
+ seguindo o padrão de outros softwares educacionais já desenvolvidos e disponibilizados no site
+\change_unchanged
+ 
+\change_deleted 1212202608 1796751031
+
 \begin_inset CommandInset href
 LatexCommand href
 target "http://github.com/ldsc"
@@ -574,10 +669,16 @@ Validar o programa através de cenários de teste,
 \begin_layout Itemize
 Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
  sugerindo cenários para aulas e exercícios.
+\change_deleted 1212202608 1796751031
+
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Testar o uso do software com alunos já no ano de 2027.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -607,7 +708,7 @@ O grande diferencial do projeto está na possibilidade de reunir,
 Como a corrosão em sistema de produção não se dá por apenas uma única variável,
  seu estudo inclui a análise simultânea do pH,
  concentração de 
-\begin_inset Formula $CO_{2}\text{}$
+\begin_inset Formula $CO_{2}$
 \end_inset
 
  e 
@@ -876,10 +977,20 @@ Commercial Readiness Level (CRL)
  O TRL é uma escala de nove pontos,
  criada inicialmente pela NASA,
  para avaliar a maturidade de uma tecnologia,
- que vai da observação dos princípios básicos (TRL 1) até a demonstração do sistema em ambiente real (TRL 9).
+ que vai da observação dos princípios básicos (TRL 1) até a demonstração do sistema em ambiente real (TRL 9)
+\change_inserted 1212202608 1796751031
+ (NATIONAL AERONAUTICS AND SPACE ADMINISTRATION,
+ 2024)
+\change_unchanged
+.
  Por outro lado,
  o CRL mede a preparação comercial e o posicionamento no mercado da solução,
- seguindo o desenvolvimento do projeto desde a identificação de oportunidades e o estabelecimento do modelo de negócios até o amadurecimento do produto e o ganho de receita (níveis 1 a 9).
+ seguindo o desenvolvimento do projeto desde a identificação de oportunidades e o estabelecimento do modelo de negócios até o amadurecimento do produto e o ganho de receita (níveis 1 a 9)
+\change_inserted 1212202608 1796751031
+ (LA MONACO,
+ 2024)
+\change_unchanged
+.
 \end_layout
 
 \begin_layout Standard
@@ -1587,7 +1698,27 @@ O nível de maturidade tecnológica (TRL) é alcançado entre o TRL 3 e o TRL 4.
  No TRL 4,
  a tecnologia é validada em um ambiente controlado,
  através de simulações que representam cenários fictícios da indústria de petróleo.
- O produto será validado em sala de aula no ano de 2027 e pretende-se produzir futuramente uma versão com interface gráfica.
+ 
+\change_deleted 1212202608 1796751031
+O produto será validado em sala de aula no ano de 2027 e pretende-se produzir futuramente uma versão com interface gráfica.
+\change_unchanged
+O software já possui versão de console e interface gráfica
+\change_inserted 1212202608 1796751031
+;
+ a avaliação do seu uso com estudantes em sala de aula é indicada como trabalho futuro (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -1596,10 +1727,14 @@ Do ponto de vista da maturidade comercial (CRL),
  Existe uma definição conceitual da solução,
  do problema e do público-alvo,
  além de um protótipo funcional que pode ser utilizado em ambiente acadêmico.
+
+\change_deleted 1212202608 1796751031
  O objetivo principal não é a comercialização,
  mas sim a validação técnica e o potencial de aplicação futura.
  De acordo com as normas da disciplina,
  o código será disponibilizado como Software Livre.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -1614,7 +1749,13 @@ name "sec:organizacao"
 \end_layout
 
 \begin_layout Standard
-Este manual do desenvolvedor está estruturado em dez capítulos e um apêndice,
+
+\change_deleted 1212202608 1796751031
+Este manual do desenvolvedor está estruturado
+\change_inserted 1212202608 1796751031
+Este trabalho está estruturado
+\change_unchanged
+ em dez capítulos e um apêndice,
  que seguem as etapas da metodologia apresentada na Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -1728,12 +1869,35 @@ nolink "false"
 
 \end_inset
 
- reúne a documentação para o desenvolvedor (dependências,
+ 
+\change_deleted 1212202608 1796751031
+reúne a documentação para o desenvolvedor (dependências,
  compilação,
  estrutura do projeto e como estender o sistema).
+\change_inserted 1212202608 1796751031
+reúne o manual do usuário (instalação,
+ uso da interface,
+ interpretação dos resultados e exercícios) e a documentação para o desenvolvedor (dependências,
+ compilação,
+ estrutura do projeto e como estender o sistema).
+
+\change_unchanged
  O Capítulo 10 apresenta as conclusões e as sugestões para trabalhos futuros.
- O Apêndice A traz o código-fonte.
+ 
+\change_deleted 1212202608 1796751031
+O Apêndice A traz o código-fonte.
  O manual do usuário é apresentado em documento separado.
+\change_inserted 1212202608 1796751031
+O Apêndice A traz o código-fonte,
+ que também está disponível no repositório público do projeto no GitHub (github.com/ldsc/ProjetoEngenharia-SoftwareEducacionalParaAnaliseESelecaoDeInibidoresDeCorrosao),
+ 
+\change_deleted 1212202608 1796751031
+acompanhado de um arquivo README.md com as instruções de compilação e uso.
+\change_inserted 1212202608 1796751031
+acompanhado de um arquivo README.md com as instruções de compilação e uso (LDSC,
+ 2026).
+\change_unchanged
+
 \end_layout
 
 \end_body

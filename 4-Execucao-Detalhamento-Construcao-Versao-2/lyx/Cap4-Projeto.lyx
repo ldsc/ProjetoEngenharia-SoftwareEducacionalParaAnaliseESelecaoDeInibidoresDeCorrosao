@@ -123,6 +123,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1212202608 "Correcoes banca (Claude)"
 \author 1771135964 "Arthur Versiani"
 \end_header
 
@@ -157,13 +158,14 @@ thechapter - Projeto}
 \end_layout
 
 \begin_layout Standard
-Neste capítulo do projeto de engenharia veremos questões associadas ao projeto do sistema,
+Este capítulo apresenta as questões associadas ao projeto do sistema,
  incluindo a definição de protocolos,
  a alocação de recursos,
  plataformas suportadas,
  implicações nos diagramas feitos anteriormente,
  e a construção dos diagramas de componentes e implantação.
- Na segunda parte revisamos os diagramas levando em conta as decisões do projeto do sistema.
+ Na segunda parte,
+ os diagramas são revisados levando em conta as decisões do projeto do sistema.
 \end_layout
 
 \begin_layout Section
@@ -198,6 +200,21 @@ name "subsec:plataforma-linguagem-e-bibliotecas"
 A plataforma escolhida está associada às disciplinas do setor de modelagem matemática computacional.
  A mesma usa o paradigma de programação orientada a objetos (POO),
  a linguagem de programação C++ e as interfaces gráficas são implementadas usando a biblioteca Qt.
+
+\change_inserted 1212202608 1796751031
+ O Qt é um conjunto de bibliotecas (
+\emph on
+framework
+\emph default
+) multiplataforma escrito em C++,
+ que fornece componentes prontos para a construção de interfaces gráficas,
+ como janelas,
+ abas,
+ botões,
+ campos de entrada e áreas de desenho (THE QT COMPANY,
+ 2026).
+
+\change_unchanged
  Estas escolhas se justificam pelo alto desempenho e por serem sistemas multiplataforma,
  funcionando em Windows,
  GNU/Linux,
@@ -293,7 +310,14 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 A divisão das funções em classes com responsabilidades .
+\change_inserted 1212202608 1796751031
+A divisão das funções em classes com responsabilidades bem definidas facilita a manutenção,
+ os testes e a extensão do software.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -337,7 +361,14 @@ name "subsec:tratamento-de-erros"
 
 \begin_layout Standard
 A validação dos parâmetros do fluido é realizada pela própria classe que armazena os dados,
- a qual lança exceções quando os valores não pertencem aos intervalos e critérios estabelecidos.
+ 
+\change_deleted 1212202608 1796751031
+a qual lança exceções quando os valores não pertencem aos intervalos e critérios estabelecidos.
+\change_inserted 1212202608 1796751031
+a qual lança exceções quando os valores são fisicamente impossíveis (por exemplo,
+ pH fora do intervalo de 0 a 14 ou concentrações negativas).
+
+\change_unchanged
  Já no cálculo da dosagem,
  a eficiência do inibidor é também verificada,
  caso 
@@ -453,7 +484,13 @@ name "sec:Projeto-orientado-a-objeto"
 \begin_layout Standard
 Depois de definidas as decisões de projeto,
  como a escolha da linguagem e bibliotecas,
- precisamos rever os diagramas,
+ 
+\change_deleted 1212202608 1796751031
+precisamos rever os diagramas,
+\change_inserted 1212202608 1796751031
+é necessário rever os diagramas,
+
+\change_unchanged
  incorporar classes associadas às bibliotecas escolhidas e montar os diagramas de componentes e implantação.
 \end_layout
 
@@ -469,9 +506,30 @@ name "subsec:efeitos-do-projeto-na-analise"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Foi necessário incorporar as bibliotecas de C++,
  como a biblioteca de containers e o uso de compiladores e linker de C++ (CMake).
  Também incorporamos as bibliotecas de Qt.
+\change_inserted 1212202608 1796751031
+Na implementação,
+ foram incorporadas a biblioteca padrão de C++ (por exemplo,
+ os contêineres std::vector e std::string e as exceções de <stdexcept>) e as bibliotecas do Qt (módulo Qt Widgets),
+ utilizadas pela interface gráfica.
+ A compilação é configurada pelo CMake,
+ que não é um compilador nem um ligador (
+\emph on
+linker
+\emph default
+),
+ mas uma ferramenta de automação da compilação:
+ a partir do arquivo CMakeLists.txt,
+ ele gera os arquivos de construção da plataforma em uso (por exemplo,
+ Makefiles),
+ que acionam o compilador g++ e o ligador (KITWARE,
+ 2026).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -521,7 +579,31 @@ SeletorInibidor
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Foram estabelecidas as associações e dependências com as novas bibliotecas.
+\change_inserted 1212202608 1796751031
+Com a incorporação dessas bibliotecas,
+ surgem novas associações e dependências no modelo.
+ As classes da interface gráfica herdam de classes do Qt:
+ MainWindow herda de QMainWindow,
+ e GraficoResultados herda de QWidget,
+ sendo responsável por desenhar os gráficos na própria janela.
+ A MainWindow depende do núcleo de cálculo,
+ pois cria os objetos Fluido e utiliza AnaliseCorrosao,
+ SeletorInibidor e CalculadoraDosagem para executar a simulação,
+ e associa-se a GraficoResultados para exibir os resultados.
+ As classes do núcleo de cálculo (Fluido,
+ AnaliseCorrosao,
+ Inibidor e suas subclasses,
+ SeletorInibidor,
+ CalculadoraDosagem e SimuladorCorrosao) dependem apenas da biblioteca padrão de C++,
+ o que permite compilá-las sem o Qt.
+ O executável de console inclui ainda a classe CGnuplot,
+ uma interface em C++ para o programa externo Gnuplot,
+ herdada do projeto original e não utilizada pelas funções de simulação.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -584,8 +666,17 @@ name "sec:Diagrama-de-componentes"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 O diagrama de componentes mostra a forma como os componentes do software se relacionam,
  suas dependências.
+\change_inserted 1212202608 1796751031
+O diagrama de componentes mostra como os componentes do software se relacionam e quais são as suas dependências (BOOCH;
+ RUMBAUGH;
+ JACOBSON,
+ 2012).
+
+\change_unchanged
  Inclui itens como:
  componentes,
  subsistemas,
@@ -756,6 +847,14 @@ name "fig:componentes"
 
 \end_layout
 
+\begin_layout Plain Layout
+\align center
+
+\change_inserted 1212202608 1796751031
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
 \end_inset
 
 
@@ -797,7 +896,13 @@ name "sec:Diagrama-de-execução"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 O software é executado localmente em um computador pessoal com Windows,
+\change_inserted 1212202608 1796751031
+O software é executado localmente em um computador pessoal com Windows ou GNU/Linux (foi testado no Fedora),
+
+\change_unchanged
  sem necessidade de servidor,
  rede ou banco de dados.
  A Figura 
@@ -809,6 +914,28 @@ nolink "false"
 \end_inset
 
  apresenta a implantação do sistema.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+O mesmo código-fonte é compilado nas duas plataformas.
+ No GNU/Linux,
+ o compilador g++ do GCC (
+\emph on
+GNU Compiler Collection
+\emph default
+) é instalado pelo gerenciador de pacotes do próprio sistema,
+ e a compilação é feita diretamente com os comandos cmake e make,
+ como registrado no arquivo ExemploCompilacaoGNU-Linux-Fedora44.txt do repositório;
+ os executáveis gerados utilizam as bibliotecas do Qt instaladas no sistema.
+ O Windows,
+ por sua vez,
+ não traz o GCC;
+ por isso,
+ utiliza-se o MinGW-w64,
+ pacote que fornece para o Windows o compilador g++,
+ o ligador e as bibliotecas necessárias para gerar executáveis nativos (.exe) a partir do mesmo código.
 \end_layout
 
 \begin_layout Standard
@@ -829,7 +956,7 @@ Visual Studio Code
 \emph on
 CMake Tools 
 \emph default
-e o compilador 
+e o compilador g++ do pacote 
 \emph on
 MinGW-w64
 \emph default
@@ -893,6 +1020,14 @@ name "fig:implantacao"
 \end_inset
 
 
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+
+\change_inserted 1212202608 1796751031
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset

@@ -126,6 +126,7 @@
 \docbook_mathml_version 0
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
+\author 1212202608 "Correcoes banca (Claude)"
 \end_header
 
 \begin_body
@@ -180,6 +181,145 @@ Sobre os objetivos
 \end_layout
 
 \begin_layout Standard
+\change_inserted 1212202608 1796751031
+O objetivo geral foi atingido: o software desenvolvido estima a taxa e a severidade da corrosão a partir das propriedades do fluido e das condições operacionais, indica a classe de inibidor adequada ao cenário e estima a dosagem, apresentando os resultados de forma numérica e gráfica, em uma ferramenta leve e de código aberto para uso em sala de aula ou em estudo individual pelos alunos da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+\end_layout
+
+\begin_layout Standard
+\change_inserted 1212202608 1796751031
+Os objetivos específicos também foram atingidos, de forma encadeada ao longo do desenvolvimento. A revisão dos fundamentos de corrosão e dos inibidores deu origem ao modelo do Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Elaboracao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, cujas premissas e limites estão explicitados na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:premissas-e-limitacoes-do-modelo"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+. Esse conteúdo foi traduzido em nove requisitos funcionais, sete requisitos não funcionais e quatro casos de uso (Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Concepção"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+) e na modelagem em UML dos Capítulos 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Elaboracao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ a 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Projeto-do-Sistema"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+, que orientou a implementação em C++ em seis ciclos (Capítulos 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Ciclos-Planejamento-Detalhamento"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ e 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Ciclos-Construcao-Implementacao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+). O resultado é um núcleo de cálculo independente da interface gráfica, usado tanto pela versão de console quanto pela versão em Qt, e uma hierarquia de inibidores baseada em herança e polimorfismo. A validação (Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Teste"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+) mostrou que o programa implementa corretamente o modelo proposto: os 16 testes de valores de fronteira foram aprovados, os sete cenários coincidiram com o cálculo manual e as tendências acompanharam a literatura. Essa concordância comprova a implementação das equações, mas não que elas representem a corrosão real, o que situa o trabalho no nível TRL 3 a 4 (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:maturidade-tecnologica-e-comercial-pretendida"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+). Por fim, o manual do usuário, os cinco exercícios propostos e o material de apoio (Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Documentacao-Desenvolvedor"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+) associam o programa à disciplina LEP01550; a avaliação do ganho de aprendizagem com estudantes, inicialmente prevista para 2027, foi transferida para os trabalhos futuros (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\change_inserted 1212202608 1796751031
+O software evidencia, ainda, o caráter multidisciplinar da formação em Engenharia de Petróleo, ao reunir em um único produto conteúdos de diferentes disciplinas do curso: a linguagem C++ e a programação orientada a objeto, da disciplina Programação Orientada a Objeto em C++ (LEP01447); o processo de engenharia de software, com especificação, modelagem em UML, projeto, testes e documentação, da disciplina Projeto de Software Aplicado à Engenharia (LEP01446); e os mecanismos de corrosão e os métodos de proteção anticorrosiva, da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+\end_layout
+
+\begin_layout Standard
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Nosso objetivo geral era 
 \begin_inset Quotes eld
 \end_inset
@@ -195,15 +335,27 @@ criar um programa educacional para análise e escolha de inibidores de corrosão
 .
  Este objetivo foi atendido,
  tem-se agora uma ferramenta computacional leve e rápida para uso em sala de aula ou em casa por alunos da disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Standard
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Os objetivos específicos são discutidos a seguir.
+\change_deleted 1212202608 1796751031
+
 \change_deleted 1771135964 1796060233
 
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Reexaminar os princípios da corrosão,
  os ambientes corrosivos da extração de petróleo e os modos de atuação dos inibidores que servem de base para o modelo computacional;
 \begin_inset Note Note
@@ -217,11 +369,14 @@ podemos considerar eliminar a tabela depois que o texto abaixo,
 \end_inset
 
 
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\begin_deeper
 \begin_layout Standard
-O primeiro objetivo foi atingido nos Capítulos 
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
+O primeiro objetivo foi atingido nos Capítulos
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Introdução"
@@ -232,7 +387,9 @@ nolink "false"
 
 \end_inset
 
- e 
+ e
+\change_deleted 1212202608 1796751031
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Elaboracao"
@@ -265,20 +422,30 @@ nolink "false"
 
 ,
  de forma que o estudante sabe o que a ferramenta representa e o que ela não representa.
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Identificar os requisitos do sistema e mapeá-lo em UML (diagramas de casos de uso,
  pacotes,
  classes,
  sequência,
  estados e atividades);
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\begin_deeper
 \begin_layout Standard
-O segundo objetivo foi cumprido com a especificação de nove requisitos funcionais,
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
+O segundo objetivo foi cumprido com a especificação
+\change_deleted 1212202608 1796751031
+ de nove requisitos funcionais,
  sete requisitos não funcionais e quatro casos de uso (Capítulo 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -326,24 +493,38 @@ nolink "false"
  a apresentação,
  o cálculo e as regras de seleção,
  e serviu de orientação para a implementação.
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Codificar em C++ os componentes de salvamento e verificação dos dados do fluido,
  avaliação de corrosão,
  escolha do inibidor,
  cálculo da dose e produção de gráficos e resultados;
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Organizar o código por herança e polimorfismo,
  de forma que novas classes de inibidores possam ser adicionadas futuramente sem reescrever o programa;
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\begin_deeper
 \begin_layout Standard
-O terceiro e o quarto objetivos foram atingidos nos Capítulos 
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
+O terceiro e o quarto objetivos foram atingidos nos Capítulos
+\change_deleted 1212202608 1796751031
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Ciclos-Planejamento-Detalhamento"
@@ -413,19 +594,29 @@ nolink "false"
 \end_inset
 
 .
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Validar o programa através de cenários de teste,
  comparando as saídas com cálculos independentes e com as tendências relatadas na literatura;
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\begin_deeper
 \begin_layout Standard
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 O quinto objetivo,
  a validação,
- foi atingido através de três tipos de verificação (Capítulo 
+ foi atingido através de três tipos de verificação
+\change_deleted 1212202608 1796751031
+ (Capítulo 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Teste"
@@ -447,9 +638,13 @@ nolink "false"
  e o tipo de corrosão,
  a severidade e o inibidor selecionado foram os esperados,
  com cobertura de todos os ramos da árvore de seleção.
- O programa também rejeitou entradas fora das faixas,
+ 
+\change_deleted 1212202608 1796751031
+O programa também rejeitou entradas fora das faixas,
  com mensagem de erro,
  sem interromper a execução.
+\change_deleted 1212202608 1796751031
+
  Além disso,
  o comportamento do modelo foi consistente com as tendências da literatura:
  a taxa de corrosão cresce com o 
@@ -481,17 +676,27 @@ nolink "false"
 \end_inset
 
 .
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
 Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
  sugerindo cenários para aulas e exercícios.
+\change_deleted 1212202608 1796751031
+\change_deleted 1212202608 1796751031
 \end_layout
 
-\begin_deeper
 \begin_layout Standard
-O sexto objetivo foi atingido pela documentação do Capítulo 
+\change_deleted 1212202608 1796751031
+
+\change_deleted 1212202608 1796751031
+O sexto objetivo foi atingido pela documentação do Capítulo
+\change_deleted 1212202608 1796751031
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Documentacao-Desenvolvedor"
@@ -522,13 +727,21 @@ nolink "false"
  porém,
  que a utilidade pedagógica do programa não foi avaliada com estudantes e docentes,
  de modo que o ganho de aprendizagem permanece uma hipótese a ser testada.
+\change_deleted 1212202608 1796751031
+
+\change_unchanged
 \end_layout
 
-\end_deeper
 \begin_layout Standard
-As limitações do estudo derivam,
+As limitações do estudo 
+\change_deleted 1212202608 1796751031
+derivam,
  essencialmente,
- da essência do modelo e devem ser tidas em conta na análise dos resultados (Seções 
+ da essência do modelo e devem ser tidas em conta na análise dos resultados
+\change_inserted 1212202608 1796751031
+decorrem, essencialmente, das simplificações do modelo e devem ser consideradas na análise dos resultados
+\change_unchanged
+ (Seções 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:premissas-e-limitacoes-do-modelo"
@@ -551,9 +764,15 @@ nolink "false"
 \end_inset
 
 ):
+\change_deleted 1212202608 1796751031
 \end_layout
 
+
+
+
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 A taxa de corrosão é relativa (adimensional) e a constante 
 \begin_inset Formula $K$
 \end_inset
@@ -568,6 +787,8 @@ A taxa de corrosão é relativa (adimensional) e a constante
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 O 
 \begin_inset Formula $H_{2}S$
 \end_inset
@@ -584,12 +805,16 @@ O
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 A pressão é verificada e mostrada,
  mas não afeta os cálculos,
  e os parâmetros estabelecidos por faixas fazem a concentração mudar de maneira repentina nos limites;
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 A corrosão local,
  a corrosão por tensão,
  a microbiológica e a erosão-corrosão não são modeladas,
@@ -598,6 +823,8 @@ A corrosão local,
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Os gráficos mostram um cenário de cada vez,
  e o perfil em relação à profundidade do poço e a exportação de relatórios não foram realizados (Seção 
 \begin_inset CommandInset ref
@@ -611,6 +838,17 @@ nolink "false"
 \end_inset
 
 ).
+\change_unchanged
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+De modo geral, a taxa de corrosão é relativa e as constantes do modelo não foram calibradas experimentalmente, de modo que as doses devem ser interpretadas como indicadores relativos entre cenários, e não como recomendação de dosagem; além disso, o 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ não possui termo próprio na taxa de corrosão, e a corrosão localizada e o perfil ao longo do poço não são tratados. Essas limitações indicam que o modelo físico-químico deve ser revisado com especialista da área antes de qualquer uso quantitativo.
 \end_layout
 
 \begin_layout Standard
@@ -623,8 +861,14 @@ Em síntese,
  modular e documentada,
  e não na exatidão preditiva,
  que não é um dos objetivos do projeto.
- A estrutura escolhida deixa o sistema pronto,
- como nas sugestões feitas na Seção 
+ 
+\change_deleted 1212202608 1796751031
+A estrutura escolhida deixa o sistema pronto,
+ como nas sugestões feitas na Seção
+\change_inserted 1212202608 1796751031
+A estrutura escolhida deixa o sistema preparado para as melhorias sugeridas na Seção
+\change_unchanged
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:sugestoes-trabalhos-futuros"
@@ -640,10 +884,14 @@ nolink "false"
 
 \begin_layout Subsection
 Sobre o processo de desenvolvimento
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Visão de Engenharia e Integração de Disciplinas
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -673,7 +921,11 @@ Diferentemente das disciplinas teóricas do curso,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 O projeto também exigiu a integração de duas áreas distintas.
+\change_unchanged
+
  Os fenômenos físico-químicos estudados na disciplina de corrosão (o efeito do 
 \begin_inset Formula $CO_{2}$
 \end_inset
@@ -692,8 +944,12 @@ O projeto também exigiu a integração de duas áreas distintas.
  da salinidade e da temperatura) e os critérios de seleção de inibidores precisaram ser traduzidos em equações,
  faixas de decisão e regras implementadas em classes C++.
  Nesse processo,
- a definição clara do escopo e das limitações do modelo (taxa de corrosão relativa,
- constantes não calibradas e nível de maturidade TRL 3 a 4) foi essencial para viabilizar a entrega dentro do prazo,
+ a definição clara do escopo e das limitações do modelo
+\change_deleted 1212202608 1796751031
+ (taxa de corrosão relativa,
+ constantes não calibradas e nível de maturidade TRL 3 a 4)
+\change_unchanged
+ foi essencial para viabilizar a entrega dentro do prazo,
  sem perder o valor didático da solução.
  O desenvolvimento foi desafiador,
  principalmente por exigir o domínio simultâneo do conteúdo de corrosão,
@@ -705,8 +961,11 @@ O projeto também exigiu a integração de duas áreas distintas.
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Modelagem,
  Arquitetura e Desenvolvimento
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -749,6 +1008,8 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 A verificação e a validação deram confiabilidade ao software dentro do seu propósito.
  Os testes de valores de fronteira,
  a comparação com cálculos manuais independentes e a análise das tendências da literatura mostraram que o programa implementa corretamente o modelo proposto,
@@ -767,11 +1028,15 @@ Na interface gráfica,
  A avaliação dessa usabilidade com estudantes e docentes,
  entretanto,
  ainda precisa ser realizada.
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Ferramentas,
  Documentação e Processo de Trabalho
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -787,17 +1052,21 @@ A documentação técnica (manual do desenvolvedor,
 \end_layout
 
 \begin_layout Standard
-Entre as maiores dificuldades enfrentadas estiveram a configuração do ambiente de desenvolvimento (compilador MinGW-w64,
+Entre as maiores dificuldades enfrentadas estiveram a configuração do ambiente de desenvolvimento (pacote MinGW-w64, com o compilador g++,
  CMake e Visual Studio Code no Windows),
  a integração da biblioteca Qt ao projeto,
  o tratamento da codificação de caracteres no terminal e o uso do LyX para a redação de um documento técnico extenso.
  O uso dessas ferramentas,
  inicialmente um desafio,
  contribuiu para a autonomia técnica e para a adaptação a um fluxo de trabalho próximo ao profissional.
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Produto final
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -805,6 +1074,8 @@ O produto final reúne o software,
  nas versões em modo terminal e com interface gráfica,
  e este documento,
  que funciona como manual técnico-científico e inclui o manual do usuário.
+\change_deleted 1212202608 1796751031
+
  O programa recebe sete parâmetros do fluido (pH,
  
 \begin_inset Formula $CO_{2}$
@@ -824,15 +1095,21 @@ O produto final reúne o software,
  classifica o tipo e a severidade,
  escolhe a classe de inibidor,
  estima a dosagem em ppm e mostra os resultados de forma numérica e gráfica.
+\change_unchanged
+
  O manual do usuário apresenta as instruções de instalação e de uso,
  de modo que pessoas sem experiência em programação consigam executar o software.
  O resultado é considerado satisfatório e pode ser apresentado como exemplo de um projeto completo de engenharia,
  inclusive em processos seletivos.
+\change_deleted 1212202608 1796751031
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Competências,
  Habilidades e Formação Profissional
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -992,6 +1269,55 @@ Modelagem do regime de escoamento:
  o número de Reynolds,
  a tensão de cisalhamento na parede (regimes laminar e turbulento) e a velocidade erosional (API RP 14E).
 \end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+\series bold
+Revisão do cálculo da dosagem:
+\series default
+ substituir a dose linear e sem limite superior por um cálculo baseado em uma taxa de corrosão admissível (
+\begin_inset Formula $\eta_{req}=1-CR_{alvo}/CR$
+\end_inset
+), com a dose obtida pela inversão da isoterma de Langmuir, e eliminar a dupla contagem da vazão, da temperatura e da severidade, aplicando o fator de temperatura apenas à dose.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+\series bold
+Revisão da classificação dos inibidores:
+\series default
+ rever, com especialista da área, a taxonomia de quatro classes adotada (orgânico, para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+, catódico e geral), que combina natureza química, meio de aplicação e mecanismo de atuação, e fundamentar em fontes experimentais o limiar de salinidade e as eficiências atribuídas a cada classe.
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+\series bold
+Ajustes de rótulos e faixas na interface:
+\series default
+ substituir a unidade “mm/ano” exibida junto à taxa de corrosão pela indicação de índice relativo (adimensional), remover ou renomear o valor “Pressão parcial CO2” impresso no console (que é apenas o produto 
+\begin_inset Formula $CO_{2}\times pressão$
+\end_inset
+) e unificar as faixas típicas exibidas na interface com as da Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:3.1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+.
+\end_layout
+
+
+
 
 \begin_layout Itemize
 
@@ -1369,7 +1695,11 @@ Avaliação pedagógica em sala de aula:
 Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550)
 \shape default
 ,
- realizando avaliações diagnósticas antes e depois do uso para mensurar quantitativamente o ganho de aprendizagem e coletar retorno de usabilidade de alunos e docentes.
+ realizando avaliações diagnósticas antes e depois do uso para mensurar quantitativamente o ganho de aprendizagem e coletar retorno de usabilidade de alunos e docentes
+\change_inserted 1212202608 1796751031
+, atividade inicialmente prevista como objetivo do trabalho para o ano de 2027
+\change_unchanged
+.
 \end_layout
 
 \end_body

@@ -136,6 +136,7 @@
 \docbook_mathml_version 0
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
+\author 1212202608 "Correcoes banca (Claude)"
 \end_header
 
 \begin_body
@@ -349,6 +350,20 @@ InibidorOrganico,
 \emph default
  Estas subclasses são responsáveis por implementar os métodos específicos de identificação do tipo e avaliação da aplicabilidade do inibidor.
  Isso mostra o uso de herança e polimorfismo.
+\change_inserted 1212202608 1796751031
+ Conforme discutido na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:inibidores-de-corrosao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+, essas quatro classes constituem uma simplificação didática, que combina critérios distintos de classificação (natureza química, meio de aplicação e mecanismo de atuação).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -362,8 +377,14 @@ GraficoResultados
 \emph default
  é responsável por uma apresentação gráfica dos dados.
  Ela oferece métodos para gerar gráficos comparativos.
- Assim,
+ 
+\change_deleted 1212202608 1796751031
+Assim,
  toda a estrutura que sugerimos ajuda a separar as responsabilidades de cada classe.
+\change_inserted 1212202608 1796751031
+Assim, a estrutura proposta separa as responsabilidades de cada classe.
+\change_unchanged
+
 \begin_inset Note Note
 status collapsed
 
@@ -413,7 +434,6 @@ name "fig:classes"
 	filename ../imagens/diagrama_classes.png
 	lyxscale 50
 	width 100text%
-	height 80theight%
 	scaleBeforeRotation
 	rotateAngle 360
 
@@ -1286,7 +1306,10 @@ Análise Classe
 SimuladorCorrosao
 \family typewriter
 \emph default
+
+\change_deleted 1212202608 1796751031
 o
+\change_unchanged
 \family default
 
 \begin_inset CommandInset label
@@ -1421,7 +1444,13 @@ Métodos complementares
 \begin_layout Plain Layout
 
 \emph on
+
+\change_deleted 1212202608 1796751031
 CarregarAmostrasPadrao( ),
+\change_inserted 1212202608 1796751031
+AmostrasPadrao( ),
+\change_unchanged
+
  ExecutarSimulacao( ),
  ExecutarInterativo( )
 \emph default
@@ -1649,11 +1678,20 @@ Métodos complementares
 FatorTemperatura( ),
  PressaoParcialCO2( ),
  FatorAcidez( ),
- FatorCorrosivo( ),
+ 
+\change_deleted 1212202608 1796751031
+FatorCorrosivo( ),
  FatorSeveridade( ),
- Imprimir( ) 
+ Imprimir( )
+\change_inserted 1212202608 1796751031
+Imprimir( )
+\change_unchanged
+ 
 \emph default
 e
+\change_inserted 1212202608 1796751031
+ o método privado
+\change_unchanged
 \emph on
  Validar( ).
 \end_layout
@@ -3655,7 +3693,13 @@ Métodos públicos
 \begin_layout Plain Layout
 
 \emph on
-AtualizarResultados(fluido,
+
+\change_deleted 1212202608 1796751031
+AtualizarResultados(
+\change_inserted 1212202608 1796751031
+AtualizarDados(
+\change_unchanged
+fluido,
  analise,
  inibidor,
  fatorVazao,
@@ -3815,8 +3859,18 @@ usado para mostrar as interações entre os objetos de um sistema no tempo.
  
 \change_unchanged
  mostrar os métodos chamados,
- os dados passados e os valores retornados na execução de uma função.
- Com o diagrama de sequência é possível ver a ordem das coisas e como os componentes trabalham juntos para processar os dados.
+ os dados passados e os valores retornados na execução de uma função
+\change_inserted 1212202608 1796751031
+ (BOOCH; RUMBAUGH; JACOBSON, 2012)
+\change_unchanged
+.
+ 
+\change_deleted 1212202608 1796751031
+Com o diagrama de sequência é possível ver a ordem das coisas e como os componentes trabalham juntos para processar os dados.
+\change_inserted 1212202608 1796751031
+O diagrama de sequência permite, assim, visualizar a ordem das interações e a colaboração entre os componentes no processamento dos dados.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -3843,27 +3897,52 @@ nolink "false"
 \end_inset
 
  é mostrado o diagrama de sequência geral do software educacional para análise e escolha de inibidores de corrosão,
- que vai desde a entrada de dados até o retorno dos resultados ao usuário.
- A primeira coisa que acontece é que a função principal (main) cria um objeto da classe 
+ 
+\change_deleted 1212202608 1796751031
+que vai desde a entrada de dados até o retorno dos resultados ao usuário.
+ A primeira coisa que acontece é que a função principal (main) cria
+\change_inserted 1212202608 1796751031
+que abrange desde a entrada de dados até o retorno dos resultados ao usuário.
+ Inicialmente, a função principal (main) cria
+\change_unchanged
+ um objeto da classe 
 \emph on
 SimuladorCorrosao
 \emph default
 ,
- que vai preparar as amostras padrão por meio do método 
+ 
+\change_deleted 1212202608 1796751031
+que vai preparar as amostras padrão por meio do método
+\change_inserted 1212202608 1796751031
+que prepara as amostras padrão por meio do método
+\change_unchanged
+ 
 \emph on
 AmostrasPadrao( )
 \emph default
 .
- Depois,
+ 
+\change_deleted 1212202608 1796751031
+Depois,
  o usuário vai escolher uma das duas opções de execução,
  que são:
  usar as amostras que já foram criadas antes,
  ou colocar os parâmetros do cenário manualmente.
+\change_inserted 1212202608 1796751031
+Em seguida, o usuário escolhe uma das duas opções de execução: utilizar as amostras padrão ou informar manualmente os parâmetros do cenário.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Se o usuário escolher a opção entrada manual,
- o simulador vai pedir os valores de 
+ o simulador vai pedir os valores de
+\change_inserted 1212202608 1796751031
+Na opção de entrada manual, o simulador solicita os valores de
+\change_unchanged
+ 
 \begin_inset Formula $pH$
 \end_inset
 
@@ -3881,29 +3960,53 @@ Se o usuário escolher a opção entrada manual,
  a temperatura,
  a pressão e a vazão.
  Com esses dados,
- um objeto da classe Fluido vai ser criado,
- e os parâmetros vão ser passados para o método 
+ 
+\change_deleted 1212202608 1796751031
+um objeto da classe Fluido vai ser criado,
+ e os parâmetros vão ser passados para o método
+\change_inserted 1212202608 1796751031
+é criado um objeto da classe Fluido, cujo construtor chama o método privado
+\change_unchanged
+ 
 \emph on
 Validar( )
 \emph default
 .
- Se o software achar algum valor inválido,
+ 
+\change_deleted 1212202608 1796751031
+Se o software achar algum valor inválido,
  uma exceção vai ser lançada,
  o problema vai ser mostrado e os dados vão ser pedidos novamente,
  até que a validação seja feita.
+\change_inserted 1212202608 1796751031
+Se algum valor for fisicamente inválido, uma exceção é lançada, o problema é informado ao usuário e os dados são solicitados novamente, até que a validação seja concluída.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Depois que a validação for feita,
  o simulador vai processar as amostras uma a uma e vai fazer uma única simulação,
  dependendo da opção que o usuário escolheu.
+\change_inserted 1212202608 1796751031
+Concluída a validação, o simulador processa as amostras uma a uma ou executa uma única simulação, conforme a opção escolhida pelo usuário.
+\change_unchanged
+
  Para cada cenário,
  uma instância de 
 \emph on
 AnaliseCorrosao
 \emph default
+\change_deleted 1212202608 1796751031
+
  vai ser criada,
  e o método
+\change_inserted 1212202608 1796751031
+ é criada, e o método
+\change_unchanged
+
 \emph on
  Analisar(
 \change_inserted 1771135964 1796070802
@@ -3911,18 +4014,36 @@ AnaliseCorrosao
 \change_unchanged
 )
 \emph default
+\change_deleted 1212202608 1796751031
+
  vai determinar os indicadores que vão ser usados para avaliar as condições corrosivas.
+\change_inserted 1212202608 1796751031
+ determina os indicadores usados para avaliar as condições corrosivas.
+\change_unchanged
+
  Depois,
  a classe 
 \emph on
 SeletorInibidor
 \emph default
+\change_deleted 1212202608 1796751031
+
  vai receber as propriedades do fluido e vai escolher uma instância da categoria de inibidor que melhor se encaixe nos critérios que foram implementados.
+\change_inserted 1212202608 1796751031
+ recebe as propriedades do fluido e escolhe uma instância da classe de inibidor que melhor atende aos critérios implementados.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Depois que a análise e o inibidor estiverem definidos,
- o simulador vai usar a classe 
+ o simulador vai usar a classe
+\change_inserted 1212202608 1796751031
+Definidos a análise e o inibidor, o simulador utiliza a classe
+\change_unchanged
+ 
 \emph on
 CalculadoraDosagem
 \emph default
@@ -3931,16 +4052,29 @@ CalculadoraDosagem
 CalcularDose( )
 \emph default
 .
- A calculadora vai retornar a dosagem que foi estimada em partes por milhão 
+ 
+\change_deleted 1212202608 1796751031
+A calculadora vai retornar a dosagem que foi estimada em partes por milhão
+\change_inserted 1212202608 1796751031
+A calculadora retorna a dosagem estimada em partes por milhão
+\change_unchanged
+ 
 \begin_inset Formula $(\mathrm{ppm})$
 \end_inset
 
 ,
- e com isso o simulador vai poder juntar todas as informações que obteve e mostrar para o usuário o tipo e a severidade da corrosão,
+ 
+\change_deleted 1212202608 1796751031
+e com isso o simulador vai poder juntar todas as informações que obteve e mostrar para o usuário o tipo e a severidade da corrosão,
  o inibidor que foi escolhido para ser usado e a dose que foi calculada.
  Com tudo isso,
  esse diagrama serve para mostrar tanto o caminho principal de execução do software,
  quanto os mecanismos que são usados para validar e tratar as entradas que não são válidas.
+\change_inserted 1212202608 1796751031
+e o simulador reúne as informações obtidas e apresenta ao usuário o tipo e a severidade da corrosão, o inibidor selecionado e a dose calculada.
+ Dessa forma, o diagrama mostra tanto o caminho principal de execução do software quanto os mecanismos usados para validar e tratar entradas inválidas.
+\change_unchanged
+
 \begin_inset Note Note
 status collapsed
 
@@ -4106,17 +4240,18 @@ invalid_argument
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula 
-\begin{equation}
-F_{q}=1+\frac{Q}{1000}
+
+\begin_inset Formula \begin{equation}
+F_{q}=1+\frac{Q}{1000},
 \end{equation}
 
 \end_inset
 
-
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
+\noindent
 e utiliza o objeto 
 \emph on
 AnaliseCorrosao
@@ -4145,19 +4280,21 @@ AnaliseCorrosao
 \begin_inset Formula $K$
 \end_inset
 
-,
- aplica-se a equação de dosagem.
+, aplica-se a equação de dosagem
+\change_deleted 1212202608 1796751031
+.
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula 
-\begin{equation}
-\mathrm{Dose}=\frac{K\cdot CR\cdot F_{s}\cdot F_{T}\cdot F_{c}\cdot F_{q}}{\eta}
+
+\begin_inset Formula \begin{equation}
+\mathrm{Dose}=\frac{K\cdot CR\cdot F_{s}\cdot F_{T}\cdot F_{c}\cdot F_{q}}{\eta}.
 \end{equation}
 
 \end_inset
 
-
+\change_unchanged
 \end_layout
 
 \begin_layout Standard
@@ -4293,7 +4430,11 @@ name "par:Diagrama-de-colaboração:"
 \begin_layout Standard
 O diagrama de comunicação é um diagrama de comportamento da Linguagem de Modelagem Unificada (UML),
  que mostra as interações entre os objetos de um sistema,
- evidenciando as relações entre eles e as mensagens trocadas para realizar uma funcionalidade específica.
+ evidenciando as relações entre eles e as mensagens trocadas para realizar uma funcionalidade específica
+\change_inserted 1212202608 1796751031
+ (BOOCH; RUMBAUGH; JACOBSON, 2012)
+\change_unchanged
+.
  Diferente do diagrama de sequência,
  que dá mais importância à ordem temporal das interações,
  o diagrama de comunicação se concentra na estrutura dos objetos e usa números para identificar a ordem das mensagens.
@@ -4303,12 +4444,24 @@ O diagrama de comunicação é um diagrama de comportamento da Linguagem de Mode
 
 \begin_layout Standard
 Para diferenciar os dois considere um diagrama de sequência que mostra a ordem temporal em que o professor prepara e ministra uma aula;
- irão aparecer vários objetos se relacionando,
+ 
+\change_deleted 1212202608 1796751031
+irão aparecer vários objetos se relacionando,
+\change_inserted 1212202608 1796751031
+aparecem vários objetos que se relacionam,
+\change_unchanged
+
  entre eles a apostila,
  o aluno,
  etc.
  Um segundo diagrama de sequência pode mostrar a ordem temporal de atendimento a um aluno.
- No diagrama de comunicação construímos e analisamos o relacionamento de pares de objetos,
+ 
+\change_deleted 1212202608 1796751031
+No diagrama de comunicação construímos e analisamos o relacionamento de pares de objetos,
+\change_inserted 1212202608 1796751031
+No diagrama de comunicação, constrói-se e analisa-se o relacionamento entre pares de objetos,
+\change_unchanged
+
  por exemplo professor-aluno,
  todas as possíveis relações entre os dois.
 \end_layout
@@ -4500,8 +4653,14 @@ nolink "false"
 
 \end_inset
 
+\change_deleted 1212202608 1796751031
+
  mostra o diagrama de comunicação que faz o cálculo da dosagem.
- Esse diagrama explica as informações que vão e vêm entre a classe 
+ Esse diagrama explica as informações que vão e vêm entre a classe
+\change_inserted 1212202608 1796751031
+ mostra o diagrama de comunicação do cálculo da dosagem, que descreve as mensagens trocadas entre a classe
+\change_unchanged
+ 
 \emph on
 CalculadoraDosagem
 \emph default
@@ -4522,49 +4681,92 @@ CalcularDose (fluido,
  inibidor)
 \emph default
 .
- Depois,
- a calculadora diz quanto o inibidor funciona usando 
+ 
+\change_deleted 1212202608 1796751031
+Depois,
+ a calculadora diz quanto o inibidor funciona usando
+\change_inserted 1212202608 1796751031
+Em seguida, a calculadora obtém a eficiência do inibidor por meio do método
+\change_unchanged
+ 
 \emph on
 Eficiencia( )
 \emph default
 .
- Se o número for zero ou menos que zero,
- a execução é parada por um problema chamado 
+ 
+\change_deleted 1212202608 1796751031
+Se o número for zero ou menos que zero,
+ a execução é parada por um problema chamado
+\change_inserted 1212202608 1796751031
+Se a eficiência for menor ou igual a zero, o cálculo é interrompido pelo lançamento da exceção
+\change_unchanged
+ 
 \emph on
 invalid_argument
 \emph default
 .
- Isso significa que as outras perguntas que são necessárias para fazer o cálculo não são feitas.
+ 
+\change_deleted 1212202608 1796751031
+Isso significa que as outras perguntas que são necessárias para fazer o cálculo não são feitas.
  Quando o número do inibidor é aceito,
- a calculadora faz 
+ a calculadora faz
+\change_inserted 1212202608 1796751031
+Nesse caso, as demais consultas necessárias ao cálculo não são realizadas.
+ Quando a eficiência é válida, a calculadora executa
+\change_unchanged
+ 
 \emph on
 FatorDeVazao(fluido)
 \emph default
- e vê quanto é a vazão usando 
+\change_deleted 1212202608 1796751031
+
+ e vê quanto é a vazão usando
+\change_inserted 1212202608 1796751031
+ e obtém a vazão por meio de
+\change_unchanged
+ 
 \family typewriter
 \emph on
 Vazao( )
 \family default
 \emph default
 .
- Assim,
- ela encontra o número 
+ 
+\change_deleted 1212202608 1796751031
+Assim,
+ ela encontra o número
+\change_inserted 1212202608 1796751031
+Assim, obtém-se o fator
+\change_unchanged
+ 
 \begin_inset Formula $F_{q}$
 \end_inset
 
 .
- Depois disso,
- ela pede para a classe 
+ 
+\change_deleted 1212202608 1796751031
+Depois disso,
+ ela pede para a classe
+\change_inserted 1212202608 1796751031
+Em seguida, a calculadora solicita à classe
+\change_unchanged
+ 
 \emph on
 AnaliseCorrosao
 \family typewriter
 \emph default
  
 \family default
+
+\change_deleted 1212202608 1796751031
 a taxa que o material corrói,
  o número de severidade,
  o número de temperatura que corrige e o número de corrosividade.
- Ela usa esses números na Equação 
+ Ela usa esses números na Equação
+\change_inserted 1212202608 1796751031
+a taxa de corrosão, o fator de severidade, o fator de correção de temperatura e o fator de corrosividade, que são aplicados na Equação
+\change_unchanged
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "eq:dose"
@@ -4575,16 +4777,34 @@ nolink "false"
 
 \end_inset
 
- junto com o número empírico 
+\change_deleted 1212202608 1796751031
+
+ junto com o número empírico
+\change_inserted 1212202608 1796751031
+ juntamente com a constante empírica
+\change_unchanged
+ 
 \begin_inset Formula $K=0{,}1$
 \end_inset
 
+\change_deleted 1212202608 1796751031
+
  e o número do inibidor.
+\change_inserted 1212202608 1796751031
+ e a eficiência do inibidor.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Quando a calculadora termina o cálculo,
  ela mostra para o simulador o número da dosagem do inibidor em ppm.
+\change_inserted 1212202608 1796751031
+Ao final, a calculadora retorna ao simulador a dosagem do inibidor, em ppm.
+\change_unchanged
+
  Como a 
 \emph on
 CalculadoraDosagem
@@ -4593,8 +4813,14 @@ CalculadoraDosagem
 \emph default
  
 \change_unchanged
+
+\change_deleted 1212202608 1796751031
 é uma classe que tem várias funções de cálculo e não precisa de um objeto próprio na história que ela conta,
  ela aparece no diagrama sem nenhum objeto criado.
+\change_inserted 1212202608 1796751031
+reúne apenas métodos estáticos de cálculo e não precisa de uma instância própria, ela aparece no diagrama sem objeto criado.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -4688,7 +4914,11 @@ name "sec:diagrama-de-estado"
 \begin_layout Standard
 O diagrama de máquina de estados é um diagrama comportamental da UML que mostra os possíveis estados de um objeto ou processo ao longo do seu ciclo de vida,
  juntamente com as transições que ocorrem devido a eventos,
- condições ou operações.
+ condições ou operações
+\change_inserted 1212202608 1796751031
+ (BOOCH; RUMBAUGH; JACOBSON, 2012)
+\change_unchanged
+.
  Isso possibilita determinar quais são as condições necessárias para progredir de um estado para o próximo e quais são as opções disponíveis caso ocorram situações fora do comum.
  O estado de um objeto esta relacionado aos valores quantitativos de suas propriedades,
  mas é mais descritivo.
@@ -4718,9 +4948,15 @@ DadosInformados
 \emph default
 ,
  que é quando o usuário informa os parâmetros.
- A validação desses valores,
+ 
+\change_deleted 1212202608 1796751031
+A validação desses valores,
  de acordo com as faixas de valores permitidas pelo software,
- é feita por meio da operação 
+ é feita por meio da operação
+\change_inserted 1212202608 1796751031
+A validação física desses valores, que rejeita apenas valores fisicamente impossíveis, é feita por meio da operação
+\change_unchanged
+ 
 \emph on
 Validar( )
 \emph default
@@ -4760,8 +4996,14 @@ Selecionar(fluido)
 InibidorSelecionado
 \emph default
 .
- Em seguida,
- o caminho que o fluxo vai tomar depende do resultado da operação 
+ 
+\change_deleted 1212202608 1796751031
+Em seguida,
+ o caminho que o fluxo vai tomar depende do resultado da operação
+\change_inserted 1212202608 1796751031
+Em seguida, o caminho seguido pelo fluxo depende do resultado da operação
+\change_unchanged
+ 
 \emph on
 CalcularDose( )
 \emph default
@@ -4876,8 +5118,18 @@ name "sec: Diagrama de atividades"
 O diagrama de atividades é um diagrama comportamental da UML que mostra o fluxo de execução de um processo,
  mostrando a ordem das ações,
  as decisões condicionais,
- as possíveis ramificações e o término do processamento.
- Quando organizado em raias onde cada raia tem um objeto(diferentes cores na Figura),
+ as possíveis ramificações e o término do processamento
+\change_inserted 1212202608 1796751031
+ (BOOCH; RUMBAUGH; JACOBSON, 2012)
+\change_unchanged
+.
+ 
+\change_deleted 1212202608 1796751031
+Quando organizado em raias onde cada raia tem um objeto(diferentes cores na Figura),
+\change_inserted 1212202608 1796751031
+Quando organizado em raias, em que cada raia corresponde a um objeto (cores diferentes na Figura),
+\change_unchanged
+
  permite
 \change_deleted 1771135964 1795978969
  
@@ -4926,11 +5178,19 @@ AnaliseCorrosao
 
 ,
  uma exceção é lançada pelo sistema e o cálculo é interrompido.
- Se não for menor ou igual a zero 
+ 
+\change_deleted 1212202608 1796751031
+Se não for menor ou igual a zero 
 \begin_inset Formula $\eta\leq0$
 \end_inset
 
 ,
+\change_inserted 1212202608 1796751031
+Caso contrário,
+\change_unchanged
+
+\change_deleted 1212202608 1796751031
+
  a calculadora calcula o fator de vazão 
 \begin_inset Formula ${(F}_{q}),$
 \end_inset
@@ -4938,6 +5198,23 @@ AnaliseCorrosao
  pela expressão 
 \begin_inset Formula $F_{q}=1+\frac{Q}{1000}$
 \end_inset
+\change_inserted 1212202608 1796751031
+ a calculadora calcula o fator de vazão (
+\begin_inset Formula $F_{q}$
+\end_inset
+) pela Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:fq"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+\change_unchanged
+
 
 ,
  e obtém os parâmetros para aplicar a equação de dosagem.

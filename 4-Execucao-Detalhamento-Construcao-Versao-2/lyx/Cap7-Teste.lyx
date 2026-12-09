@@ -126,6 +126,7 @@
 \docbook_mathml_version 0
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
+\author 1212202608 "Correcoes banca (Claude)"
 \end_header
 
 \begin_body
@@ -317,11 +318,20 @@ boundary values
 ),
  nos quais geralmente se manifestam erros de comparação (< versus ≤).
  Os testes foram realizados no software produzido,
- que foi compilado com o compilador 
+ 
+\change_deleted 1212202608 1796751031
+que foi compilado com o compilador
+\change_inserted 1212202608 1796751031
+que foi compilado com o compilador GNU
+\change_unchanged
+ 
 \family typewriter
 g++
 \family default
- da gnu 
+\change_deleted 1212202608 1796751031
+ da gnu
+\change_unchanged
+ 
 \begin_inset Note Note
 status collapsed
 
@@ -4056,6 +4066,32 @@ nolink "false"
 \end_layout
 
 \begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+Ressalta-se que a substituição do cenário não elimina essa limitação: o modelo continua sem um termo próprio para o 
+\begin_inset Formula $H_{2}S$
+\end_inset
+ na taxa de corrosão, de modo que fluidos com 
+\begin_inset Formula $H_{2}S$
+\end_inset
+ elevado e 
+\begin_inset Formula $pH\geq7$
+\end_inset
+ resultam em taxa e dose nulas. A correção do modelo, com a inclusão desse termo, deve ser feita com o apoio de especialista da área e é indicada como trabalho futuro (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\end_layout
+
+
+\begin_layout Standard
 \begin_inset Newpage newpage
 \end_inset
 
@@ -4852,9 +4888,15 @@ Dose
 \begin_inset Text
 
 \begin_layout Plain Layout
+\change_deleted 1212202608 1796751031
 \begin_inset Formula $e^{(0{,}02\cdot65)}=e^{1{,}3000}$
 \end_inset
 
+\change_inserted 1212202608 1796751031
+\begin_inset Formula $(0{,}1\cdot322{,}6816\cdot2{,}50\cdot1{,}30\cdot1{,}50\cdot9{,}00)/0{,}85$
+\end_inset
+
+\change_unchanged
 
 \end_layout
 
@@ -6773,7 +6815,13 @@ name "subsec:cenario-5-leve-catodico-baixa"
 
 \begin_layout Standard
 Neste caso,
- a corrosão continua branda e dominada por mecanismos de reação catódica:
+ 
+\change_deleted 1212202608 1796751031
+a corrosão continua branda e dominada por mecanismos de reação catódica:
+\change_inserted 1212202608 1796751031
+a corrosão continua branda, e o inibidor catódico é selecionado pelo critério de salinidade elevada (a classe do inibidor não indica um mecanismo de corrosão catódico):
+\change_unchanged
+
  o pH está próximo da neutralidade,
  há pouca quantidade de 
 \begin_inset Formula $CO_{2}$
@@ -10572,6 +10620,23 @@ Influência da vazão:
 
 ,
  o que reflete a maior remoção do filme protetor em escoamentos intensos.
+\change_inserted 1212202608 1796751031
+ Ressalta-se, porém, que esse efeito é superestimado: como a dose já é uma concentração, multiplicá-la por 
+\begin_inset Formula $F_{q}$
+\end_inset
+ contabiliza a vazão duas vezes, e o cisalhamento sobre o filme depende da velocidade do escoamento, e não da vazão (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:premissas-e-limitacoes-do-modelo"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -10613,6 +10678,10 @@ nolink "false"
  portanto,
  ser lidos como indicadores relativos entre cenários,
  e não como recomendação de dosagem
+\change_inserted 1212202608 1796751031
+. Contribuem também para esses valores a forma linear e sem limite superior da equação de dosagem e a dupla contagem da vazão, discutidas na mesma seção
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -10732,6 +10801,8 @@ Pressão sem efeito nos resultados:
 \end_layout
 
 \begin_layout Itemize
+
+\change_deleted 1212202608 1796751031
 Escala relativa e constante 
 \begin_inset Formula $K$
 \end_inset

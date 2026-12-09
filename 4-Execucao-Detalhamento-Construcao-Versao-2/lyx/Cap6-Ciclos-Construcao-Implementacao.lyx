@@ -124,6 +124,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1212202608 "Correcoes banca (Claude)"
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
@@ -244,13 +245,339 @@ name "sec:ambiente-de-desenvolvimento-e-organizaca"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 O código foi desenvolvido em C++,
  com configurações de compilação para o padrão C++20,
  e é construído usando o CMake (versão mínima 3.27).
+\change_inserted 1212202608 1796751031
+As ferramentas de desenvolvimento,
+ cuja escolha foi justificada na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:plataforma-linguagem-e-bibliotecas"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ estão reunidas,
+ com suas versões e funções,
+ na Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ferramentas"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
 
 \change_deleted 1771135964 1796074093
  
 \change_unchanged
+
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Ferramentas de desenvolvimento utilizadas
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:ferramentas"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="8" columns="3">
+<features tabularvalignment="middle">
+<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="4.2cm">
+<column alignment="left" valignment="top" width="6.2cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Ferramenta
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Versão
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Função no projeto
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Linguagem C++
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Padrão C++20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Implementação do núcleo de cálculo e da interface
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+CMake
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3.27 ou superior
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Configuração e automação da compilação (arquivo CMakeLists.txt)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Qt (módulo Qt Widgets)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Qt 6 (alternativa:
+ Qt 5)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Interface gráfica e painel de gráficos
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Compilador g++ (GCC)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pacote MinGW-w64 (Windows) ou GCC do sistema (GNU/Linux)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Compilação e ligação dos executáveis
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Visual Studio Code e extensão CMake Tools
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+–
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Edição do código,
+ compilação e depuração
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PlantUML
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+–
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Geração dos diagramas UML
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Git e GitHub
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+–
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Controle de versões e repositório público do projeto
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+Fonte:
+ Autoria própria (2026).
+\end_layout
+
+\end_inset
+
 
 \end_layout
 
@@ -292,7 +619,7 @@ com a extensão
 CMake Tools
 \emph default
 ,
- no ambiente Windows com o compilador MinGW-w64,
+ no ambiente Windows com o compilador g++ do pacote MinGW-w64,
  e o diretório de compilação agrupa os dois executáveis (
 \emph on
 SoftwareDeCorrosao,
@@ -1652,9 +1979,27 @@ verifique se esta lá em trabalhos futuros
 \begin_inset Formula $CO_{2}\times pressão$
 \end_inset
 
+
+\change_deleted 1212202608 1796751031
 não tem significado físico direto como pressão parcial,
  que precisaria da fração molar do gás;
  por isso foi mantido apenas como informação complementar.
+\change_inserted 1212202608 1796751031
+não tem significado físico como pressão parcial,
+ que precisaria da fração molar do gás.
+ Esse valor não é utilizado em nenhum cálculo;
+ ele aparece apenas na impressão do fluido no console,
+ com o rótulo “Pressão parcial CO2”,
+ que deve ser entendido somente como o produto 
+\begin_inset Formula $CO_{2}\times pressão$
+\end_inset
+
+.
+ A remoção desse valor,
+ ou a troca do rótulo no código,
+ é indicada como melhoria futura.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -1989,6 +2334,45 @@ nolink "false"
  estão descritas as regras implementadas,
  onde os operadores de comparação são os mesmos que os usados no código,
  pois eles definem como os valores de fronteira devem ser tratados.
+
+\change_inserted 1212202608 1796751031
+ As limitações do modelo discutidas na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:premissas-e-limitacoes-do-modelo"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ permanecem na implementação:
+ o 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ não entra na taxa base,
+ apenas no fator 
+\begin_inset Formula $F_{c}$
+\end_inset
+
+ e na seleção do inibidor,
+ e há dupla contagem da temperatura (no termo exponencial e em 
+\begin_inset Formula $F_{T}$
+\end_inset
+
+) e da severidade (
+\begin_inset Formula $F_{s}$
+\end_inset
+
+ é obtido a partir de 
+\begin_inset Formula $CR_{base}$
+\end_inset
+
+ e volta a multiplicá-la).
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -2545,6 +2929,38 @@ nolink "false"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+Como discutido na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:inibidores-de-corrosao"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ essas quatro classes são uma simplificação didática que combina critérios distintos (natureza química,
+ meio de aplicação e mecanismo),
+ e as eficiências programadas são valores de referência,
+ sem fonte experimental específica (Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:criterios-de-selecao-do-inibidor"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -3410,10 +3826,33 @@ Considerando ainda o caso da Amostra
 \begin_inset Formula $5.000\,\mathrm{m^{3}/dia}$
 \end_inset
 
- resulta em
+ 
+\change_deleted 1212202608 1796751031
+resulta em
 \begin_inset Formula $Fq=1+5000/1000=6{,}0$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+resulta,
+ pela Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:fq"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ em 
+\begin_inset Formula $F_{q}=6{,}0$
+\end_inset
+
+
+\change_unchanged
 ,
  e o inibidor escolhido é o de 
 \begin_inset Formula $H_{2}S$
@@ -3425,12 +3864,35 @@ Considerando ainda o caso da Amostra
 \end_inset
 
 .
+
+\change_deleted 1212202608 1796751031
  A dose será então
 \begin_inset Formula $\text{Dose}=(0{,}1\times330{,}24\times2{,}5\times1{,}3\times2{,}0\times6{,}0)/0{,}93\approx1.384{,}86\,\mathrm{ppm}$
 \end_inset
 
 ,
- exatamente como se calcula manualmente na Seção 
+ exatamente como se calcula manualmente na Seção
+\change_inserted 1212202608 1796751031
+ Aplicando-se a Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:dose"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ obtém-se a dose de aproximadamente 
+\begin_inset Formula $1.384{,}86\,\mathrm{ppm}$
+\end_inset
+
+,
+ valor igual ao do cálculo manual apresentado na Seção
+\change_unchanged
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:cenario-1-sour-acentuado"
@@ -3459,9 +3921,32 @@ nolink "false"
 
 ,
  condição extrema),
- demonstrando que o programa responde em proporção à severidade do ambiente.
+ 
+\change_deleted 1212202608 1796751031
+demonstrando que o programa responde em proporção à severidade do ambiente.
  Os ppm da condição extrema são muito maiores do que o que se usa normalmente no campo,
  o que confirma o caráter instrucional e não prognóstico do modelo,
+\change_inserted 1212202608 1796751031
+o que mostra que o programa responde à severidade do ambiente,
+ mas também evidencia a limitação da Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:dose"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ que é linear na taxa de corrosão e não possui limite superior.
+ A dose da condição extrema é muito maior do que as usadas normalmente no campo,
+ o que confirma o caráter didático,
+ e não preditivo,
+ do modelo,
+
+\change_unchanged
  já abordado na Seção 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -3541,7 +4026,13 @@ SimuladorCorrosao
 \emph on
 AmostrasPadrao( )
 \emph default
- devolve um array com as sete amostras de referência,
+ 
+\change_deleted 1212202608 1796751031
+devolve um array com as sete amostras de referência,
+\change_inserted 1212202608 1796751031
+devolve um std::vector<Fluido> com as sete amostras de referência,
+
+\change_unchanged
  e esse conjunto é a única fonte de dados de amostras:
  tanto o menu de console quanto a interface gráfica o usam,
  o que evita que os dois executáveis tenham dados diferentes.
@@ -3673,22 +4164,43 @@ coloque como ciclo 6;
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 A interface gráfica foi feita em cima do Qt Widgets,
+\change_inserted 1212202608 1796751031
+A interface gráfica foi construída com o módulo Qt Widgets,
+
+\change_unchanged
  tendo como centro a classe
 \family typewriter
  
 \family default
 \emph on
 MainWindow
+\change_deleted 1212202608 1796751031
+
 \emph default
  que junta cinco abas:
+
+\change_inserted 1212202608 1796751031
+ que reúne cinco abas:
+
+\change_unchanged
  Formulário,
  Amostras Padrão,
  Modo Perguntas,
  Gráficos e Material de Apoio.
- As três primeiras abas são maneiras diferentes de falar qual é o cenário,
+ 
+\change_deleted 1212202608 1796751031
+As três primeiras abas são maneiras diferentes de falar qual é o cenário,
  e todas elas vão dar no mesmo caminho de conta,
- como podemos ver na Figura 
+ como podemos ver na Figura
+\change_inserted 1212202608 1796751031
+As três primeiras abas são formas diferentes de definir o cenário,
+ e todas conduzem ao mesmo fluxo de cálculo,
+ como mostra a Figura
+\change_unchanged
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:7.1"
@@ -3700,16 +4212,37 @@ nolink "false"
 \end_inset
 
 .
- Esta igualdade foi pensada desde o começo do projeto:
+ 
+\change_deleted 1212202608 1796751031
+Esta igualdade foi pensada desde o começo do projeto:
+\change_inserted 1212202608 1796751031
+Essa unicidade foi prevista desde o início do projeto:
+
+\change_unchanged
  o 
 \emph on
 MontarFluido( ) 
+\change_deleted 1212202608 1796751031
+
 \emph default
-faz o objeto 
+faz o objeto
+\change_inserted 1212202608 1796751031
+cria o objeto
+\change_unchanged
+ 
 \emph on
 Fluido
+\change_deleted 1212202608 1796751031
+
 \emph default
  e portanto faz a mesma validação que o console,
+
+\change_inserted 1212202608 1796751031
+ e,
+ portanto,
+ executa a mesma validação do console,
+
+\change_unchanged
  e o 
 \emph on
 GerarRelatorioHtml( ) 
@@ -3717,12 +4250,24 @@ GerarRelatorioHtml( )
 e o 
 \emph on
 AtualizarPainelGraficos( ) 
+\change_deleted 1212202608 1796751031
+
 \emph default
 fazem a análise,
  a escolha e a dosagem um depois do outro.
  Então,
  se uma regra mudar numa classe do núcleo,
  ela vai valer para todas as maneiras de entrar com dados
+\change_inserted 1212202608 1796751031
+executam,
+ em sequência,
+ a análise,
+ a seleção do inibidor e o cálculo da dosagem.
+ Assim,
+ se uma regra for alterada em uma classe do núcleo,
+ a alteração vale para todas as formas de entrada de dados
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -4369,12 +4914,29 @@ nolink "false"
 \end_inset
 
 ).
+
+\change_deleted 1212202608 1796751031
  A biblioteca CGnuplot,
  que faz parte do projeto original e é compilada no executável de console,
  não é utilizada pelas funções de simulação.
  Também deve-se dizer que o relatório é mostrado na interface mesmo,
  sem poder salvar em arquivo,
  o que fica para trabalhos futuros.
+
+\change_inserted 1212202608 1796751031
+ A classe CGnuplot,
+ herdada do projeto original e compilada no executável de console,
+ não é uma biblioteca:
+ trata-se de uma classe em C++ que envia comandos ao Gnuplot,
+ programa independente de geração de gráficos;
+ ela não é utilizada pelas funções de simulação.
+ Ressalta-se,
+ ainda,
+ que o relatório é exibido apenas na própria interface,
+ sem a opção de salvá-lo em arquivo,
+ funcionalidade indicada como trabalho futuro.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section

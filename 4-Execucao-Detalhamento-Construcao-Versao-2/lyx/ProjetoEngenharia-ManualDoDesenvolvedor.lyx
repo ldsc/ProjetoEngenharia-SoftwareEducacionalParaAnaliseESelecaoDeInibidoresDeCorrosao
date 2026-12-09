@@ -20,6 +20,9 @@
 % na aba de configuração do lyx, mude a classe de documento para abnt.
 %\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
 \usepackage[alf, abnt-etal-cite=2, abnt-etal-list=0, abnt-missing-year=sd]{abntex2cite}
+% Titulo da lista de referencias conforme ABNT NBR 14724 (pedido da banca)
+\AtBeginDocument{\renewcommand{\bibname}{Refer\^{e}ncias}}
+\addto\captionsbrazil{\renewcommand{\bibname}{Refer\^{e}ncias}}
 %\usepackage {helvet}
 %\renewcommand {\familydefault}{\sfdefault}
 
@@ -84,10 +87,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Projeto Engenharia: Desenvolvimento Software Aplicado XXXXX"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Software Educacional para Análise e Seleção de Inibidores de Corrosão"
+\pdf_author "Laysla Nicoli Pereira da Rocha"
+\pdf_subject "Trabalho de Conclusão de Curso - Engenharia de Exploração e Produção de Petróleo - LENEP/UENF"
+\pdf_keywords "Corrosão, Inibidores de corrosão, Software educacional, Programação orientada a objetos, C++"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true
@@ -478,8 +481,14 @@ status open
 \begin_layout Plain Layout
 
 \backslash
+renewcommand{
+\backslash
+bibname}{Refer
+\backslash
+^{e}ncias}
+\backslash
 nocite{adb-prog-livroCpp,engpet-API-RP14E-1991,engpet-Brasil-MME-PreSal2020,engpet-CamarilloStringfellow2018,engpet-Emam2014,corrosao-Ahmed2025,corrosao-Bahadori2014,corrosao-DeWaardMilliams1975,corrosao-Ding2020,corrosao-FinsgarJackson2014,corrosao-Fontana1986,corrosao-Gentil1996,corrosao-Groysman2017,corrosao-ISO15156-1,corrosao-ISO15156-2,corrosao-Kumar2026,corrosao-Li2019,corrosao-Nesic2007,corrosao-Nunes2007,corrosao-Popoola2013,corrosao-RevieUhlig2008,corrosao-Sander2023,corrosao-Schmitt1984,corrosao-Shamsa2022,co
-rrosao-Smith1999,corrosao-Svedeman1995,corrosao-Telles2003,corrosao-Wang2019,corrosao-OdeyemiAlaba2025,corrosao-Hakimian2024a,corrosao-Ji2023,corrosao-MujionoMubarok2024,corrosao-Sotoodeh2019,prog-UML-blaha,projetos-NASA-TRL2024,projetos-LaMonaco-CRL2024,projetos-Petrobras-EncomendasTecnologicas,projetos-LDSC-SoftwareInibidoresCorrosao}
+rrosao-Smith1999,corrosao-Svedeman1995,corrosao-Telles2003,corrosao-Wang2019,corrosao-OdeyemiAlaba2025,corrosao-Hakimian2024a,corrosao-Ji2023,corrosao-MujionoMubarok2024,corrosao-Sotoodeh2019,prog-UML-blaha,projetos-NASA-TRL2024,projetos-LaMonaco-CRL2024,projetos-Petrobras-EncomendasTecnologicas,projetos-LDSC-SoftwareInibidoresCorrosao,prog-Sommerville2011,prog-PressmanMaxim2016,prog-UML-Booch2012,prog-Kitware-CMake2026,prog-QtCompany-Qt2026}
 \end_layout
 
 \end_inset

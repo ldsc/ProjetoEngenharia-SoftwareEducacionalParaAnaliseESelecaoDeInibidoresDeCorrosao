@@ -124,6 +124,8 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 266452765 "lroch"
+\author 1212202608 "Correcoes banca (Claude)"
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
@@ -202,8 +204,15 @@ name "sec:Análise-de-domínio"
 
 \begin_layout Standard
 A análise de domínio inclui todos os conceitos e os fundamentos teóricos de engenharia de corrosão e de petróleo envolvidos no software,
- servindo como base para determinar as variáveis que o usuário irá fornecer,
+ 
+\change_deleted 1212202608 1796751031
+servindo como base para determinar as variáveis que o usuário irá fornecer,
  as regras que o software irá implementar e as classes que vão aparecer na modelagem.
+\change_inserted 1212202608 1796751031
+servindo como base para determinar as variáveis fornecidas pelo usuário,
+ as regras implementadas pelo software e as classes que aparecem na modelagem.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -380,6 +389,8 @@ coloque nota de rodapé explicando o que é um pites
 
 \end_inset
 
+
+\change_deleted 1212202608 1796751031
 .
 
 \change_deleted 1771135964 1795973414
@@ -391,6 +402,8 @@ coloque nota de rodapé explicando o que é um pites
 \begin_layout Standard
 Essa diferença é relevante para o software educacional desenvolvido,
  uma vez que o modelo adotado estima uma taxa de corrosão generalizada e não o mecanismo localizado.
+
+\change_deleted 1212202608 1796751031
  Como continuidade deste trabalho,
  sugere-se,
  em primeiro lugar,
@@ -437,6 +450,19 @@ Essa diferença é relevante para o software educacional desenvolvido,
  recomenda-se aplicar o software em turmas da disciplina LEP01550,
  com avaliações antes e depois do uso,
  para medir o ganho de aprendizagem proporcionado pela ferramenta
+\change_inserted 1212202608 1796751031
+ As sugestões de continuidade relacionadas a essa limitação estão reunidas na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+
 \change_inserted 1771135964 1795976518
 .
 \change_inserted 2029516212 1795871639
@@ -783,7 +809,14 @@ Fonte:
  (2023 apud HAKIMIAN;
  BOUZID;
  HOF,
+
+\change_deleted 1212202608 1796751031
  2024a);
+
+\change_inserted 1212202608 1796751031
+ 2024);
+
+\change_unchanged
  (c) Sotoodeh (2019 apud ODEYEMI;
  ALABA,
  2025).
@@ -795,8 +828,16 @@ Fonte:
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Para facilitar,
  o software educacional não diferenciará os equipamentos e a análise será baseada no aço carbono em contato com o fluido do cenário informado.
+\change_inserted 1212202608 1796751031
+Por simplificação,
+ o software educacional não diferencia os equipamentos,
+ e a análise é baseada no aço carbono em contato com o fluido do cenário informado.
+\change_unchanged
+
 \begin_inset Note Note
 status collapsed
 
@@ -1065,6 +1106,39 @@ nolink "false"
 \end_inset
 
  resume a classificação dos inibidores quanto à reação afetada e à natureza química.
+
+\change_inserted 1212202608 1796751031
+ Essa classificação da literatura difere das quatro classes adotadas pelo software (orgânico,
+ para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+,
+ catódico e geral),
+ que combinam critérios distintos:
+ a natureza química (orgânico),
+ o meio de aplicação (
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+) e o mecanismo de atuação (catódico).
+ Na prática,
+ os inibidores empregados em meio ácido (
+\emph on
+sour
+\emph default
+) costumam ser também orgânicos fílmicos,
+ como as aminas e as imidazolinas.
+ As classes do software constituem,
+ portanto,
+ uma simplificação didática,
+ e a classe para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ deve ser entendida como um inibidor orgânico fílmico formulado para serviço ácido.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -1181,8 +1255,16 @@ Dentre as principais restrições práticas avaliadas nestas condições,
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Nesta primeira versão o software não avaliará produtos comerciais,
  e trabalhará com as classes de inibidores que representam o mecanismo de atuação predominante.
+\change_inserted 1212202608 1796751031
+O software desenvolvido não avalia produtos comerciais:
+ ele trabalha com as quatro classes de inibidores descritas acima,
+ que representam a atuação predominante em cada cenário.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Section
@@ -1197,7 +1279,13 @@ name "sec:formulacao-teorica"
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Esta seção fornece as bases teóricas e as equações matemáticas que serão utilizadas no software.
+\change_inserted 1212202608 1796751031
+Esta seção apresenta as bases teóricas e as equações matemáticas utilizadas no software.
+
+\change_unchanged
  Na Tabela 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -1212,7 +1300,14 @@ nolink "false"
 ,
  estão as variáveis de entrada,
  suas respectivas unidades e as faixas de valores mais comuns.
- Essas faixas serão utilizadas como referência para a validação dos dados (RF02).
+ 
+\change_deleted 1212202608 1796751031
+Essas faixas serão utilizadas como referência para a validação dos dados (RF02).
+\change_inserted 1212202608 1796751031
+Essas faixas servem apenas como referência para o usuário;
+ a validação dos dados (RF02) rejeita somente valores fisicamente impossíveis.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -1813,12 +1908,90 @@ offshore
 
  (SMITH,
  1999),
- sem pretender cobrir os poços de alta pressão e alta temperatura,
+ 
+\change_deleted 1212202608 1796751031
+sem pretender cobrir os poços de alta pressão e alta temperatura,
  definidos acima de 
 \begin_inset Formula $500\,\mathrm{bar}$
 \end_inset
 
 .
+\change_inserted 1212202608 1796751031
+sem pretender cobrir os poços de alta pressão e alta temperatura (HPHT),
+ em geral definidos como aqueles com pressão acima de 
+\begin_inset Formula $10.000\,\mathrm{psi}$
+\end_inset
+
+ e temperatura acima de 
+\begin_inset Formula $150\,^{\circ}\mathrm{C}$
+\end_inset
+
+.
+ As faixas exibidas na interface gráfica e reproduzidas na Tabela 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ParametrosEntrada"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ (Capítulo 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Documentacao-Desenvolvedor"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+) diferem ligeiramente das desta tabela porque foram definidas como sugestões de uso em sala de aula;
+ em ambos os casos,
+ trata-se apenas de referência,
+ e não de limites de validação.
+ Ressalta-se ainda que o 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ e o 
+\begin_inset Formula $pH$
+\end_inset
+
+ não são variáveis independentes:
+ a dissolução do 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ forma ácido carbônico e reduz o 
+\begin_inset Formula $pH$
+\end_inset
+
+.
+ Assim,
+ um cenário com 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ elevado e 
+\begin_inset Formula $pH$
+\end_inset
+
+ próximo da neutralidade (por exemplo,
+ 
+\begin_inset Formula $6{,}9$
+\end_inset
+
+) só é fisicamente coerente se a água estiver tamponada,
+ por exemplo,
+ por bicarbonato.
+ O software trata as duas grandezas como entradas independentes,
+ e cabe ao usuário informar combinações coerentes.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -1995,9 +2168,19 @@ Onde:
 \end_inset
 
  é a variação de energia livre de Gibbs 
+\change_deleted 1212202608 1796751031
+
 \begin_inset Formula $[(Jmol^{-1}]$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+
+\begin_inset Formula $[J\,mol^{-1}]$
+\end_inset
+
+
+\change_unchanged
 ;
 \begin_inset Note Note
 status collapsed
@@ -2034,10 +2217,20 @@ unidades dentro de [unidade]
 \begin_inset Formula $E$
 \end_inset
 
- é o potencial da célula de corrosão 
+ 
+\change_deleted 1212202608 1796751031
+é o potencial da célula de corrosão 
 \begin_inset Formula $[(V]$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+é o potencial da célula de corrosão 
+\begin_inset Formula $[V]$
+\end_inset
+
+
+\change_unchanged
 .
 \end_layout
 
@@ -2071,10 +2264,20 @@ Onde:
 \begin_inset Formula $E^{\circ}$
 \end_inset
 
- é o potencial padrão 
+ 
+\change_deleted 1212202608 1796751031
+é o potencial padrão 
 \begin_inset Formula $[(V]$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+é o potencial padrão 
+\begin_inset Formula $[V]$
+\end_inset
+
+
+\change_unchanged
 ;
 \end_layout
 
@@ -2082,10 +2285,21 @@ Onde:
 \begin_inset Formula $R$
 \end_inset
 
- é a constante universal dos gases,8,314 J 
+ 
+\change_deleted 1212202608 1796751031
+é a constante universal dos gases,8,314 J 
 \begin_inset Formula $[mol^{-1}K^{-1}]$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+é a constante universal dos gases,
+ aproximadamente 8,314 
+\begin_inset Formula $[J\,mol^{-1}\,K^{-1}]$
+\end_inset
+
+
+\change_unchanged
 ;
 \end_layout
 
@@ -2093,10 +2307,20 @@ Onde:
 \begin_inset Formula $T$
 \end_inset
 
- é a temperatura absoluta
+ 
+\change_deleted 1212202608 1796751031
+é a temperatura absoluta
 \begin_inset Formula $[(K]$
 \end_inset
 
+
+\change_inserted 1212202608 1796751031
+é a temperatura absoluta 
+\begin_inset Formula $[K]$
+\end_inset
+
+
+\change_unchanged
 ;
 \end_layout
 
@@ -2500,7 +2724,15 @@ Em sua versão atual,
 
  em ppm,
  diretamente,
- e utiliza a pressão total apenas para fins de seleção do inibidor.
+ 
+\change_deleted 1212202608 1796751031
+e utiliza a pressão total apenas para fins de seleção do inibidor.
+\change_inserted 1212202608 1796751031
+e a pressão total,
+ embora informada pelo usuário,
+ não é utilizada no cálculo da taxa de corrosão nem na seleção do inibidor.
+
+\change_unchanged
  Quando a fração molar não é conhecida,
  adota-se a simplificação de usar o valor de 
 \begin_inset Formula $CO_{2}$
@@ -2557,18 +2789,32 @@ Onde:
 \begin_inset Formula $[\,^{\circ}\mathrm{C}^{-1}]$
 \end_inset
 
-;;
+;
+\change_deleted 1212202608 1796751031
+;
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
 \begin_inset Formula $T$
 \end_inset
 
- é a temperatura ([
+ 
+\change_deleted 1212202608 1796751031
+é a temperatura ([
 \begin_inset Formula $^{\circ}\text{C}$
 \end_inset
 
 ].
+\change_inserted 1212202608 1796751031
+é a temperatura 
+\begin_inset Formula $[^{\circ}\mathrm{C}]$
+\end_inset
+
+.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -2637,7 +2883,15 @@ Onde:
 \begin_inset Formula $CO_{2}$
 \end_inset
 
- é a concentração de dióxido de carbono[ppm];
+ é a concentração de dióxido de carbono
+\change_inserted 1212202608 1796751031
+ 
+\begin_inset Formula $[\mathrm{ppm}]$
+\end_inset
+
+;
+\change_unchanged
+
 \end_layout
 
 \begin_layout Itemize
@@ -3147,28 +3401,35 @@ Fonte:
 
 \begin_layout Standard
 Os limites (
-\change_deleted 2029516212 1795874790
-10
-\change_inserted 2029516212 1795874790
-
 \begin_inset Formula $10$
 \end_inset
 
-
-\change_unchanged
  e 
-\change_deleted 2029516212 1795874793
-50
-\change_inserted 2029516212 1795874793
-
 \begin_inset Formula $50$
 \end_inset
 
+) são parâmetros do modelo,
+ definidos no código-fonte,
+ e foram utilizados como parâmetros de controle para o contexto escolar;
+ alterá-los exige recompilar o software.
+ Ressalta-se que esses limites são pouco discriminantes:
+ como a taxa base é proporcional à concentração de 
+\begin_inset Formula $CO_{2}$
+\end_inset
 
-\change_unchanged
-) são parâmetros do modelo que podem ser modificados pelo usuário;
- eles foram utilizados como parâmetros de controle para o contexto escolar.
- O professor poderá alterá-los para ajustar o nível de dificuldade dos problemas.
+,
+ quase todo cenário com 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ acima de cerca de 
+\begin_inset Formula $20\,\mathrm{ppm}$
+\end_inset
+
+ resulta em severidade alta.
+ A recalibração desses limiares,
+ e a possibilidade de o professor ajustá-los sem recompilar,
+ são indicadas como trabalhos futuros.
 \end_layout
 
 \begin_layout Standard
@@ -3227,8 +3488,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976000
 \begin_inset Formula $CR_{final}$
 \end_inset
 
@@ -3236,8 +3495,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976035
 \begin_inset Formula $CR_{base}$
 \end_inset
 
@@ -3257,8 +3514,6 @@ tuple "list"
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976000
 \begin_inset Formula $F_{s}$
 \end_inset
 
@@ -3266,8 +3521,6 @@ tuple "list"
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976000
 \begin_inset Formula $F_{T}$
 \end_inset
 
@@ -3275,14 +3528,10 @@ tuple "list"
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976000
 \begin_inset Formula $F_{c}$
 \end_inset
 
  é o fator de corrosividade [adimensional].
-\change_unchanged
-
 \end_layout
 
 \begin_layout Standard
@@ -3691,6 +3940,11 @@ reference "tab:3.5"
  2007;
  LI et al.,
  2019).
+
+\change_inserted 1212202608 1796751031
+ 
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -3748,6 +4002,41 @@ nolink "false"
  que diminui a reação catódica.
  Se não houver nenhuma condição crítica,
  o inibidor geral é utilizado como opção padrão.
+
+\change_inserted 1212202608 1796751031
+ O limiar de salinidade (
+\begin_inset Formula $15.000\,\mathrm{ppm}$
+\end_inset
+
+) para a indicação do inibidor catódico e as eficiências atribuídas a cada classe (
+\begin_inset Formula $0{,}93$
+\end_inset
+
+ para o inibidor para 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+,
+ 
+\begin_inset Formula $0{,}85$
+\end_inset
+
+ para o orgânico,
+ 
+\begin_inset Formula $0{,}80$
+\end_inset
+
+ para o catódico e 
+\begin_inset Formula $0{,}70$
+\end_inset
+
+ para o geral) são valores de referência adotados para fins didáticos,
+ mas sem fonte experimental específica;
+ devem,
+ portanto,
+ ser calibrados com dados de laboratório ou de campo.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -4063,8 +4352,14 @@ Onde:
 \begin_inset Formula $CR_{sem}$
 \end_inset
 
- é a taxa de corrosão sem inibidor 
-\begin_inset Formula $[mm/ano]$
+ é a taxa de corrosão sem inibidor (em 
+\begin_inset Formula $\mathrm{mm/ano}$
+\end_inset
+
+ na prática;
+ no software,
+ em unidade relativa) 
+\begin_inset Formula $[adimensional]$
 \end_inset
 
 ;
@@ -4112,16 +4407,26 @@ coloque unidades dentro de [] se não tem coloque [admensional]
 \uwave default
 \noun default
 \color inherit
+(em 
+\begin_inset Formula $\mathrm{mm/ano}$
+\end_inset
 
-\begin_inset Formula $[mm/ano]$
+ na prática;
+ no software,
+ em unidade relativa) 
+\begin_inset Formula $[adimensional]$
 \end_inset
 
 .
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 Na prática,
  as amplitudes de variação dos valores geralmente se encontram entre 0,70 e 0,95.
+\change_unchanged
+
  O processo de formação do filme dos inibidores orgânicos pode ser modelado através da isoterma de adsorção de Langmuir,
  onde a área da superfície coberta θ aumenta conforme a concentração do inibidor:
 \end_layout
@@ -4179,11 +4484,24 @@ Onde:
 \end_layout
 
 \begin_layout Standard
+
+\change_deleted 1212202608 1796751031
 No software não se calcula a eficiência pela isoterma,
  mas a cada categoria de inibidor é dado um valor de eficiência como propriedade do objeto.
  No entanto,
  a isoterma é usada para explicar que a eficiência aumenta com a quantidade de dose até atingir um máximo,
  fenômeno que pode ser visto nos gráficos de eficiência em relação à quantidade de dose.
+\change_inserted 1212202608 1796751031
+No software,
+ a eficiência não é calculada pela isoterma:
+ a cada classe de inibidor é atribuído um valor fixo de eficiência,
+ como propriedade do objeto.
+ A isoterma é apresentada apenas para explicar,
+ conceitualmente,
+ que a eficiência aumenta com a dose até atingir um máximo;
+ o uso da isoterma no cálculo da dose é indicado como trabalho futuro.
+\change_unchanged
+
 \begin_inset Note Note
 status open
 
@@ -4233,8 +4551,6 @@ Onde:
 \end_layout
 
 \begin_layout Itemize
-
-\change_inserted 1771135964 1795976239
 \begin_inset Formula $\mathrm{Dose}$
 \end_inset
 
@@ -4262,23 +4578,15 @@ Onde:
 \begin_inset Formula $0{,}2$
 \end_inset
 
-)
-\change_inserted 1771135964 1795976229
- 
+) 
 \begin_inset Formula $[\mathrm{ppm}]$
 \end_inset
 
-
-\change_unchanged
 ;
 \end_layout
 
 \begin_layout Itemize
-CR é a taxa de corrosão estimada
-\change_inserted 1771135964 1795976181
- [adimensional]
-\change_unchanged
-;
+CR é a taxa de corrosão estimada [adimensional];
 \end_layout
 
 \begin_layout Itemize
@@ -4296,11 +4604,7 @@ nolink "false"
 
 \end_inset
 
-)
-\change_inserted 1771135964 1795976178
-[adimensional]
-\change_unchanged
-;
+)[adimensional];
 \end_layout
 
 \begin_layout Itemize
@@ -4318,11 +4622,7 @@ nolink "false"
 
 \end_inset
 
-)
-\change_inserted 1771135964 1795976184
- [adimensional]
-\change_unchanged
-;
+) [adimensional];
 \end_layout
 
 \begin_layout Itemize
@@ -4387,8 +4687,8 @@ Onde:
 \begin_inset Formula $Q$
 \end_inset
 
- é a vazão
-\begin_inset Formula $[(m^{3}/dia])$
+ é a vazão 
+\begin_inset Formula $[m^{3}/dia]$
 \end_inset
 
 .
@@ -4402,6 +4702,29 @@ A equação descreve quatro conceitos físicos:
  e inibidores melhores permitem usar menos dose.
  O valor de K e os fatores são calibrações de natureza empírica de caráter didático,
  que não se baseiam em experimentos.
+
+\change_inserted 1212202608 1796751031
+ Como a dose é proporcional à taxa de corrosão e não possui limite superior,
+ cenários muito severos podem resultar em valores irreais (por exemplo,
+ acima de 
+\begin_inset Formula $17.000\,\mathrm{ppm}$
+\end_inset
+
+).
+ Uma alternativa,
+ indicada como trabalho futuro,
+ é definir uma taxa de corrosão admissível 
+\begin_inset Formula $CR_{alvo}$
+\end_inset
+
+,
+ calcular a eficiência requerida 
+\begin_inset Formula $\eta_{req}=1-CR_{alvo}/CR$
+\end_inset
+
+ e inverter a isoterma de Langmuir para obter a dose correspondente.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Standard
@@ -4462,6 +4785,30 @@ trabalhos futuros;
 \end_inset
 
 .
+
+\change_inserted 1212202608 1796751031
+ Ressalta-se que essa abordagem é uma simplificação:
+ como a dose é expressa em ppm,
+ isto é,
+ como concentração,
+ a vazão já é considerada quando a concentração é convertida no volume de produto a injetar,
+ de modo que multiplicar a dose por 
+\begin_inset Formula $F_{q}$
+\end_inset
+
+ contabiliza a vazão duas vezes.
+ Além disso,
+ o efeito do cisalhamento sobre o filme protetor depende da velocidade do escoamento (vazão dividida pela área da seção da tubulação),
+ e não da vazão em si.
+ O fator 
+\begin_inset Formula $F_{q}$
+\end_inset
+
+ deve,
+ portanto,
+ ser entendido como um índice didático.
+\change_unchanged
+
 \end_layout
 
 \begin_layout Subsection
@@ -4519,7 +4866,98 @@ O software escolhe uma
 classe
 \series default
  de inibidor,
- e não um produto comercial.
+ 
+\change_deleted 1212202608 1796751031
+e não um produto comercial.
+\change_inserted 1212202608 1796751031
+e não um produto comercial;
+\change_unchanged
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+O 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ não possui termo próprio na taxa de corrosão base (Equação 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:cr-base"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+):
+ ele influencia apenas o fator de corrosividade 
+\begin_inset Formula $F_{c}$
+\end_inset
+
+ e a seleção da classe de inibidor.
+ Assim,
+ um fluido com 
+\begin_inset Formula $H_{2}S$
+\end_inset
+
+ elevado,
+ mas sem 
+\begin_inset Formula $CO_{2}$
+\end_inset
+
+ ou com 
+\begin_inset Formula $pH\geq7$
+\end_inset
+
+,
+ resulta em taxa e dose nulas,
+ o que constitui uma limitação do modelo;
+\change_deleted 266452765 1796754947
+);
+\change_inserted 1212202608 1796751031
+
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+A dose é linear na taxa de corrosão e não possui limite superior,
+ e o fator de vazão 
+\begin_inset Formula $F_{q}$
+\end_inset
+
+ contabiliza a vazão duas vezes,
+ pois a dose já é uma concentração;
+\end_layout
+
+\begin_layout Itemize
+
+\change_inserted 1212202608 1796751031
+As classes de inibidores adotadas combinam critérios distintos (natureza química,
+ meio de aplicação e mecanismo) e constituem uma simplificação da taxonomia da literatura.
+\end_layout
+
+\begin_layout Standard
+
+\change_inserted 1212202608 1796751031
+Essas limitações não comprometem o objetivo didático do software,
+ mas indicam que o modelo físico-químico deve ser revisado com especialista da área antes de seu uso quantitativo;
+ as melhorias correspondentes estão reunidas na Seção 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:sugestoes-trabalhos-futuros"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -4849,9 +5287,21 @@ Inibidores
 ,
  por sua vez,
  possui dependência com o pacote 
+\change_deleted 266452765 1796755021
+
 \family typewriter
 Modelo
+\change_inserted 266452765 1796755049
+
 \family default
+
+\backslash
+
+\emph on
+Modelo
+\change_unchanged
+
+\emph default
 ,
  visto que os critérios de seleção consideram propriedades do fluido.
  Dessa forma,

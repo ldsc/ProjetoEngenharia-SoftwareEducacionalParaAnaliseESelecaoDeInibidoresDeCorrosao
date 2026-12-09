@@ -124,6 +124,7 @@
 \docbook_table_output 0
 \docbook_mathml_prefix 1
 \docbook_mathml_version 0
+\author 1212202608 "Correcoes banca (Claude)"
 \author 1771135964 "Arthur Versiani"
 \author 2029516212 "Andr'e Duarte Bueno"
 \end_header
@@ -557,9 +558,22 @@ Os dados de
  que rejeita valores de pH fora do intervalo de 0 a 14,
  concentrações,
  pressão e vazão negativas e temperaturas abaixo do zero absoluto (−273,15 °C).
- Quando um valor é inválido,
+ 
+\change_deleted 1212202608 1796751031
+Quando um valor é inválido,
  o programa prossegue com a simulação do cenário proposto e aguarda uma nova entrada,
  sem interromper a execução.
+\change_inserted 1212202608 1796751031
+Quando um valor é fisicamente inválido,
+ o software bloqueia a entrada
+\change_unchanged
+ 
+\change_inserted 1212202608 1796751031
+e solicita um novo valor,
+ sem encerrar o programa;
+ a simulação só é executada depois que todos os dados forem válidos.
+
+\change_unchanged
  As faixas típicas da indústria são apresentadas apenas como orientação,
  de modo que o estudante possa explorar cenários fora delas.
 \begin_inset Note Note
@@ -642,6 +656,12 @@ Apresentam-se nesta seção os requisitos funcionais e não funcionais do sistem
  Em suma,
  os requisitos funcionais definem as funções do programa,
  e os não funcionais definem as condições de qualidade com que essas funções devem ser cumpridas
+\change_inserted 1212202608 1796751031
+ (SOMMERVILLE,
+ 2011;
+ PRESSMAN;
+ MAXIM,
+ 2016)
 \change_inserted 1771135964 1795971134
 .
 \change_inserted 2029516212 1795863326
@@ -846,7 +866,17 @@ RF02
 
 \begin_layout Plain Layout
 Validar os dados de entrada,
- rejeitando aqueles que estiverem fora das faixas operacionais definidas e justificando o porquê.
+ 
+\change_deleted 1212202608 1796751031
+rejeitando aqueles que estiverem fora das faixas operacionais definidas e justificando o porquê.
+\change_inserted 1212202608 1796751031
+rejeitando apenas valores fisicamente impossíveis (pH fora do intervalo de 0 a 14,
+ concentrações,
+ pressão e vazão negativas e temperaturas abaixo do zero absoluto) e justificando o porquê;
+ valores fora das faixas típicas de operação são aceitos,
+ pois essas faixas servem apenas como orientação.
+\change_unchanged
+
 \end_layout
 
 \end_inset
@@ -1970,11 +2000,6 @@ A primeira consiste nas condições de operação:
  profundidade,
  vazão,
  pressão e temperatura.
-
-\change_deleted 1771135964 1795971177
- 
-\change_unchanged
-
 \end_layout
 
 \begin_layout Itemize
@@ -2225,7 +2250,8 @@ Fluxo principal
 \begin_layout Plain Layout
 \align left
 3.
- O usuário informa a profundidade,
+ 
+O usuário informa a profundidade,
  a vazão,
  a pressão e a temperatura de operação.
 \end_layout
@@ -2640,8 +2666,14 @@ Fluxos alternativos
 \begin_layout Plain Layout
 2a.
  Dados inválidos:
- caso a validação identifique dados ausentes,
+ 
+\change_deleted 1212202608 1796751031
+caso a validação identifique dados ausentes,
  inconsistentes ou fora dos critérios estabelecidos,
+\change_inserted 1212202608 1796751031
+caso a validação identifique dados ausentes ou fisicamente impossíveis,
+
+\change_unchanged
  o sistema não segue com o processamento.
  Após a correção,
  o sistema retoma o processamento a partir da etapa de validação.
