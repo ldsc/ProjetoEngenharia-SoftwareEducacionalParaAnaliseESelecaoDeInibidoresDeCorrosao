@@ -28,11 +28,13 @@ class Inibidor;
 // Os resultados de qualquer uma delas tambem atualizam a aba "Graficos".
 class MainWindow : public QMainWindow
 {
+    // Necessário para usar signals e slots do Qt.
     Q_OBJECT
 
 public:
     explicit MainWindow(QWidget* parent = nullptr);
 
+// Slots: funções executadas quando o usuário clica em um botão.
 private slots:
     void OnSimularFormulario();
     void OnEnviarRespostaChat();
@@ -42,6 +44,7 @@ private slots:
 
 private:
     // ---------- Construcao da interface ----------
+    // Cada função monta e devolve uma parte da janela (uma aba).
     QWidget* CriarCabecalho();
     QWidget* CriarAbaFormulario();
     QWidget* CriarAbaAmostrasPadrao();

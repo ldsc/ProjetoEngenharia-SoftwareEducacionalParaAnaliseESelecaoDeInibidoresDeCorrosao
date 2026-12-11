@@ -8,11 +8,13 @@
 
 #include "CalculadoraDosagem.h"
 
+// Construtor: carrega as amostras padrão.
 SimuladorCorrosao::SimuladorCorrosao()
 {
     amostras = AmostrasPadrao();
 }
 
+// Ordem: pH, CO2, H2S, salinidade, temperatura, pressão, vazão.
 std::vector<Fluido> SimuladorCorrosao::AmostrasPadrao()
 {
     return {
@@ -26,12 +28,14 @@ std::vector<Fluido> SimuladorCorrosao::AmostrasPadrao()
     };
 }
 
+// Opção 1: simula todas as amostras, uma por vez.
 int SimuladorCorrosao::Executar()
 {
     try
     {
         ImprimirCabecalho();
 
+        // Percorre a lista. O i + 1 é para numerar a partir de 1.
         for (std::size_t i = 0; i < amostras.size(); ++i)
         {
             ExecutarSimulacao(amostras[i], static_cast<int>(i + 1));
@@ -46,6 +50,7 @@ int SimuladorCorrosao::Executar()
     return 0;
 }
 
+// Daqui até ImprimirResumoDosagem: métodos que só mostram dados na tela.
 void SimuladorCorrosao::ImprimirCabecalho() const
 {
     std::cout << "============================================================" << '\n';
@@ -63,6 +68,7 @@ void SimuladorCorrosao::ImprimirTituloSecao(const std::string& titulo) const
 
 void SimuladorCorrosao::ImprimirResumoFluido(const Fluido& fluido) const
 {
+    // fixed + setprecision(2): mostra sempre 2 casas decimais.
     std::cout << std::fixed << std::setprecision(2);
 
     std::cout << "pH:                   " << fluido.PH() << '\n';
@@ -113,6 +119,7 @@ void SimuladorCorrosao::ImprimirResumoDosagem(const Fluido& fluido,
     std::cout << "Dose recomendada:    " << dose << " ppm" << '\n';
 }
 
+// Método principal: analisa, escolhe o inibidor e mostra tudo.
 void SimuladorCorrosao::AnalisarEExibirResultados(const Fluido& fluido, const std::string& titulo) const
 {
     std::cout << '\n';
@@ -120,9 +127,12 @@ void SimuladorCorrosao::AnalisarEExibirResultados(const Fluido& fluido, const st
     std::cout << titulo << '\n';
     std::cout << "============================================================" << '\n';
 
+    // 1) Analisa a corrosão do fluido.
     AnaliseCorrosao analise(fluido);
+    // 2) Escolhe o inibidor.
     std::unique_ptr<Inibidor> inibidor = SeletorInibidor::Selecionar(fluido);
 
+    // 3) Mostra os resultados. O *inibidor acessa o objeto apontado.
     ImprimirTituloSecao("1. Propriedades do fluido");
     ImprimirResumoFluido(fluido);
 
@@ -141,6 +151,7 @@ void SimuladorCorrosao::ExecutarSimulacao(const Fluido& fluido, int numeroAmostr
     AnalisarEExibirResultados(fluido, "AMOSTRA " + std::to_string(numeroAmostra));
 }
 
+// Lê um número e insiste até o usuário digitar um valor válido.
 double SimuladorCorrosao::LerDouble(const std::string& mensagem)
 {
     double valor;
@@ -149,6 +160,7 @@ double SimuladorCorrosao::LerDouble(const std::string& mensagem)
     {
         std::cout << mensagem;
 
+        // Se conseguiu ler o número, devolve e sai do laço.
         if (std::cin >> valor)
         {
             return valor;
@@ -160,11 +172,13 @@ double SimuladorCorrosao::LerDouble(const std::string& mensagem)
         }
 
         std::cout << "Entrada inválida. Digite um número." << '\n';
+        // Limpa o erro e descarta o que foi digitado errado.
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     }
 }
 
+// Pergunta as 7 propriedades e monta o Fluido.
 Fluido SimuladorCorrosao::LerDadosDoUsuario() const
 {
     std::cout << '\n';
@@ -186,6 +200,7 @@ Fluido SimuladorCorrosao::LerDadosDoUsuario() const
 
         try
         {
+            // O construtor valida. Se lançar erro, o catch avisa e pergunta de novo.
             return Fluido(pH, co2, h2s, salinidade, temperatura, pressao, vazao);
         }
         catch (const std::invalid_argument& erro)
@@ -198,6 +213,7 @@ Fluido SimuladorCorrosao::LerDadosDoUsuario() const
     }
 }
 
+// Opção 2: lê os dados do usuário e simula.
 void SimuladorCorrosao::ExecutarInterativo() const
 {
     const Fluido fluido = LerDadosDoUsuario();

@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 
+// Construtor: guarda o fluido, inicia os valores e já faz a análise.
 AnaliseCorrosao::AnaliseCorrosao(const Fluido& fluido)
     : fluido(fluido),
       taxaCorrosao(0.0),
@@ -16,6 +17,7 @@ AnaliseCorrosao::AnaliseCorrosao(const Fluido& fluido)
     Analisar();
 }
 
+// Sequência: taxa base -> tipo -> severidade -> fatores -> taxa final.
 void AnaliseCorrosao::Analisar()
 {
     taxaCorrosao = CalcularTaxaBaseCorrosao();
@@ -26,14 +28,17 @@ void AnaliseCorrosao::Analisar()
     fatorTemperatura = CalcularFatorTemperatura();
     fatorCorrosivo = CalcularFatorCorrosivo();
 
+    // Taxa final = taxa base x Fs x Ft x Fc
     taxaCorrosaoFinal = taxaCorrosao * fatorSeveridade * fatorTemperatura * fatorCorrosivo;
 }
 
+// Taxa base = CO2 x e^(0,02 x T) x acidez (modelo didático, é um índice).
 double AnaliseCorrosao::CalcularTaxaBaseCorrosao() const
 {
     return fluido.CO2() * std::exp(0.02 * fluido.Temperatura()) * fluido.FatorAcidez();
 }
 
+// O primeiro if verdadeiro encerra. O H2S vem antes: tem prioridade sobre o CO2.
 std::string AnaliseCorrosao::DeterminarTipoCorrosao() const
 {
     if (fluido.H2S() > 10.0)
@@ -45,6 +50,7 @@ std::string AnaliseCorrosao::DeterminarTipoCorrosao() const
     return "Leve";
 }
 
+// Classifica a taxa em faixas: abaixo de 10, abaixo de 50 e acima.
 std::string AnaliseCorrosao::DeterminarSeveridade(double taxaCorrosao) const
 {
     if (taxaCorrosao < 10.0)
@@ -56,6 +62,7 @@ std::string AnaliseCorrosao::DeterminarSeveridade(double taxaCorrosao) const
     return "Alta";
 }
 
+// Fs: quanto mais severa a corrosão, maior o fator.
 double AnaliseCorrosao::CalcularFatorSeveridade(const std::string& severidade) const
 {
     if (severidade == "Baixa")
@@ -67,6 +74,7 @@ double AnaliseCorrosao::CalcularFatorSeveridade(const std::string& severidade) c
     return 2.5;
 }
 
+// Ft: temperatura mais alta agrava a corrosão.
 double AnaliseCorrosao::CalcularFatorTemperatura() const
 {
     if (fluido.Temperatura() < 40.0)
@@ -78,6 +86,7 @@ double AnaliseCorrosao::CalcularFatorTemperatura() const
     return 1.8;
 }
 
+// Fc: peso dos gases (H2S pesa mais que CO2).
 double AnaliseCorrosao::CalcularFatorCorrosivo() const
 {
     if (fluido.H2S() > 10.0)
@@ -89,6 +98,7 @@ double AnaliseCorrosao::CalcularFatorCorrosivo() const
     return 1.0;
 }
 
+// Getters: devolvem os resultados já calculados.
 double AnaliseCorrosao::TaxaCorrosao() const
 {
     return taxaCorrosao;

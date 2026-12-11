@@ -8,11 +8,14 @@
 #include "AnaliseCorrosao.h"
 #include "Inibidor.h"
 
+// Classe SimuladorCorrosao: coordena as outras classes e mostra os resultados.
 class SimuladorCorrosao
 {
 private:
+    // Lista com vários fluidos prontos.
     std::vector<Fluido> amostras;
 
+    // Métodos que só imprimem na tela.
     void ImprimirCabecalho() const;
     void ImprimirTituloSecao(const std::string& titulo) const;
 
@@ -23,10 +26,12 @@ private:
                             const AnaliseCorrosao& analise,
                             const Inibidor& inibidor) const;
 
+    // Faz a simulação completa de um fluido.
     void AnalisarEExibirResultados(const Fluido& fluido, const std::string& titulo) const;
 
     void ExecutarSimulacao(const Fluido& fluido, int numeroAmostra) const;
 
+    // Leitura dos dados digitados pelo usuário.
     static double LerDouble(const std::string& mensagem);
     Fluido LerDadosDoUsuario() const;
 
@@ -37,6 +42,7 @@ public:
     // usado tanto pelo menu de console quanto pela interface grafica.
     static std::vector<Fluido> AmostrasPadrao();
 
+    // Opção 1 do menu (amostras) e opção 2 (dados do usuário).
     int Executar();
     void ExecutarInterativo() const;
 };

@@ -1,9 +1,10 @@
+// Implementação da classe Fluido: aqui fica COMO cada método funciona.
 #include "Fluido.h"
 
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
-
+//construtor padrão
 Fluido::Fluido()
     : pH(7.0),
       co2(0.0),
@@ -14,7 +15,8 @@ Fluido::Fluido()
       vazao(0.0)
 {
 }
-
+// construtor completo
+// Construtor com dados: recebe os 7 valores e já valida.
 Fluido::Fluido(double pH,
                                  double co2,
                                  double h2s,
@@ -22,6 +24,7 @@ Fluido::Fluido(double pH,
                                  double temperatura,
                                  double pressao,
                                  double vazao)
+    // Lista de inicialização: atributo(parâmetro).
     : pH(pH),
       co2(co2),
       h2s(h2s),
@@ -33,6 +36,7 @@ Fluido::Fluido(double pH,
     Validar();
 }
 
+// Validação: o throw interrompe e avisa; quem chamou trata com catch.
 void Fluido::Validar() const
 {
     if (pH < 0.0 || pH > 14.0)
@@ -56,7 +60,7 @@ void Fluido::Validar() const
     if (vazao < 0.0)
         throw std::invalid_argument("Vazão não pode ser negativa.");
 }
-
+//getters- devolvem atributo
 double Fluido::PH() const
 {
     return pH;
@@ -91,7 +95,7 @@ double Fluido::Vazao() const
 {
     return vazao;
 }
-
+//setters- recebem o valor
 void Fluido::DefinirPH(double valor)
 {
     pH = valor;
@@ -133,27 +137,31 @@ void Fluido::DefinirVazao(double valor)
     vazao = valor;
     Validar();
 }
-
+//métodos derivados
+// e^(0,02 x T): cresce exponencialmente com a temperatura.
 double Fluido::FatorTemperatura() const
 {
     return std::exp(0.02 * temperatura);
 }
 
+// Indicador simplificado, só informativo (não entra na taxa de corrosão).
 double Fluido::PressaoParcialCO2() const
 {
     return co2 * pressao;
 }
 
+// Distância até o pH neutro (7). Quanto menor o pH, mais ácido.
 double Fluido::FatorAcidez() const
 {
     const double acidez = 7.0 - pH;
 
+    // pH acima de 7 não é ácido, então o fator é zero.
     if (acidez < 0.0)
         return 0.0;
 
     return acidez;
 }
-
+//Imprimir
 void Fluido::Imprimir() const
 {
     std::cout << "========== Propriedades do Fluido ==========" << '\n';

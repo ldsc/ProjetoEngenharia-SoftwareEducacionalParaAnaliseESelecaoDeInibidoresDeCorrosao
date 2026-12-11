@@ -237,7 +237,13 @@ Concepção
 \end_layout
 
 \begin_layout Standard
-Apresenta-se neste capítulo do projeto de engenharia a concepção do software educacional: o problema abordado, os objetivos, a metodologia de desenvolvimento, a maturidade tecnológica pretendida, a especificação do sistema, os requisitos e os casos de uso.
+Apresenta-se neste capítulo do projeto de engenharia a concepção do software educacional:
+ o problema abordado,
+ os objetivos,
+ a metodologia de desenvolvimento,
+ a maturidade tecnológica pretendida,
+ a especificação do sistema,
+ os requisitos e os casos de uso.
 \end_layout
 
 \begin_layout Section
@@ -245,19 +251,84 @@ Introdução
 \end_layout
 
 \begin_layout Standard
-A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas, eletroquímicas ou mecânicas entre o material e o meio onde se encontra (GENTIL, 1996). Popoola et al. a definem como "o ataque destrutivo de um material por reação com o seu meio". No setor de petróleo e gás, o fenômeno ocorre em tubulações, válvulas, revestimentos, colunas de produção e estruturas metálicas em todos os pontos da cadeia, desde a exploração e produção até o transporte e o refino (BAHADORI, 2014). Além de diminuir a vida útil dos equipamentos, a corrosão pode levar a falhas catastróficas, prejuízos financeiros, danos ao meio ambiente e riscos à segurança das operações (UHLIG; REVIE, 2008).
+A corrosão é um processo contínuo e natural de deterioração de um material devido a reações químicas,
+ eletroquímicas ou mecânicas entre o material e o meio onde se encontra (GENTIL,
+ 1996).
+ Popoola et al.
+ a definem como "o ataque destrutivo de um material por reação com o seu meio".
+ No setor de petróleo e gás,
+ o fenômeno ocorre em tubulações,
+ válvulas,
+ revestimentos,
+ colunas de produção e estruturas metálicas em todos os pontos da cadeia,
+ desde a exploração e produção até o transporte e o refino (BAHADORI,
+ 2014).
+ Além de diminuir a vida útil dos equipamentos,
+ a corrosão pode levar a falhas catastróficas,
+ prejuízos financeiros,
+ danos ao meio ambiente e riscos à segurança das operações (UHLIG;
+ REVIE,
+ 2008).
 \end_layout
 
 \begin_layout Standard
-Nos sistemas de produção, o problema é agravado pelas condições do meio, como nos casos de poços profundos, onde a combinação de altas pressões e temperaturas com gases ácidos, como CO₂ e H₂S, auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores, revestimentos e seleção de materiais (AHMED; LIU; LIU, 2025). Altas pressões e temperaturas se associam com a presença de espécies agressivas, tais como o dióxido de carbono (CO₂), o sulfeto de hidrogênio (H₂S) e os íons cloreto (Cl⁻) (POPOOLA et al, 2013), em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI, 2014). O CO₂ dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce, denominada sweet corrosion (NEŠIC, 2007). O H₂S, por sua vez, está relacionado à corrosão sulfídrica e à fragilização do aço por hidrogênio. Os cloretos, por fim, favorecem a corrosão localizada.
+Nos sistemas de produção,
+ o problema é agravado pelas condições do meio,
+ como nos casos de poços profundos,
+ onde a combinação de altas pressões e temperaturas com gases ácidos,
+ como CO₂ e H₂S,
+ auxiliam para o aumento da corrosão e fazem com que seja exigido a combinação de inibidores,
+ revestimentos e seleção de materiais (AHMED;
+ LIU;
+ LIU,
+ 2025).
+ Altas pressões e temperaturas se associam com a presença de espécies agressivas,
+ tais como o dióxido de carbono (CO₂),
+ o sulfeto de hidrogênio (H₂S) e os íons cloreto (Cl⁻) (POPOOLA et al,
+ 2013),
+ em fluidos que geralmente possuem água de formação com alta salinidade (BAHADORI,
+ 2014).
+ O CO₂ dissolvido em água forma ácido carbônico e dá origem à chamada corrosão doce,
+ denominada sweet corrosion (NEŠIC,
+ 2007).
+ O H₂S,
+ por sua vez,
+ está relacionado à corrosão sulfídrica e à fragilização do aço por hidrogênio.
+ Os cloretos,
+ por fim,
+ favorecem a corrosão localizada.
 \end_layout
 
 \begin_layout Standard
-Entre as formas de mitigação, a injeção de inibidores de corrosão é uma das mais utilizadas, pois diminui a velocidade do ataque com pequenas concentrações de produto. Esse efeito ocorre pela formação de um filme adsorvido sobre a superfície metálica ou pela modificação das reações que causam a degradação (FINŠGAR; JACKSON, 2014). A seleção do inibidor, entretanto, não é tão simples, pois a escolha depende do mecanismo de corrosão dominante, da composição do fluido e das condições operacionais, e requer a interpretação de várias variáveis ao mesmo tempo. Revisões mais recentes mostram que a pesquisa em inibidores avança atualmente também para compostos orgânicos de origem natural, os quais são menos tóxicos, e seu desempenho depende de mecanismos de adsorção na superfície metálica e das condições do meio observado, como a presença de CO₂ e H₂S (KUMAR et al., 2026).
+Entre as formas de mitigação,
+ a injeção de inibidores de corrosão é uma das mais utilizadas,
+ pois diminui a velocidade do ataque com pequenas concentrações de produto.
+ Esse efeito ocorre pela formação de um filme adsorvido sobre a superfície metálica ou pela modificação das reações que causam a degradação (FINŠGAR;
+ JACKSON,
+ 2014).
+ A seleção do inibidor,
+ entretanto,
+ não é tão simples,
+ pois a escolha depende do mecanismo de corrosão dominante,
+ da composição do fluido e das condições operacionais,
+ e requer a interpretação de várias variáveis ao mesmo tempo.
+ Revisões mais recentes mostram que a pesquisa em inibidores avança atualmente também para compostos orgânicos de origem natural,
+ os quais são menos tóxicos,
+ e seu desempenho depende de mecanismos de adsorção na superfície metálica e das condições do meio observado,
+ como a presença de CO₂ e H₂S (KUMAR et al.,
+ 2026).
 \end_layout
 
 \begin_layout Standard
-Esta necessidade de integrar conceitos também aparece no ensino. Mecanismos de corrosão, propriedades dos fluidos, efeito da temperatura e do pH, presença de CO₂ e H₂S e critérios de seleção e dosagem de inibidores costumam ser estudados em separado durante a disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550). Este trabalho propõe reunir esses temas em um software educacional, escrito em C++ com programação orientada a objetos, que permita ao estudante criar um cenário de produção e observar como cada parâmetro modifica a análise de corrosão, a escolha do inibidor de corrosão e sua dosagem estimada.
+Esta necessidade de integrar conceitos também aparece no ensino.
+ Mecanismos de corrosão,
+ propriedades dos fluidos,
+ efeito da temperatura e do pH,
+ presença de CO₂ e H₂S e critérios de seleção e dosagem de inibidores costumam ser estudados em separado durante a disciplina de Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+ Este trabalho propõe reunir esses temas em um software educacional,
+ escrito em C++ com programação orientada a objetos,
+ que permita ao estudante criar um cenário de produção e observar como cada parâmetro modifica a análise de corrosão,
+ a escolha do inibidor de corrosão e sua dosagem estimada.
 \end_layout
 
 \begin_layout Section
@@ -265,15 +336,46 @@ Escopo do problema
 \end_layout
 
 \begin_layout Standard
-A integridade, segurança e confiabilidade dos sistemas de produção de petróleo são prejudicadas pela corrosão. As partes que compõem os poços, como os tubos, válvulas, revestimentos e cabeças de poço, estão expostas a um ambiente corrosivo, o que leva a altos gastos com manutenção, aumento do risco de falhas estruturais e possíveis acidentes ambientais (BAHADORI, 2014). Apesar dos avanços no monitoramento e nas técnicas de prevenção, a gestão da corrosão continua sendo um dos principais problemas enfrentados pela engenharia de poços.
+A integridade,
+ segurança e confiabilidade dos sistemas de produção de petróleo são prejudicadas pela corrosão.
+ As partes que compõem os poços,
+ como os tubos,
+ válvulas,
+ revestimentos e cabeças de poço,
+ estão expostas a um ambiente corrosivo,
+ o que leva a altos gastos com manutenção,
+ aumento do risco de falhas estruturais e possíveis acidentes ambientais (BAHADORI,
+ 2014).
+ Apesar dos avanços no monitoramento e nas técnicas de prevenção,
+ a gestão da corrosão continua sendo um dos principais problemas enfrentados pela engenharia de poços.
 \end_layout
 
 \begin_layout Standard
-No âmbito acadêmico, o problema se apresenta de outra maneira. A disciplina opcional Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550) fornece os conhecimentos básicos para entender os mecanismos de corrosão e as maneiras de preveni-la com excelência. No entanto, ainda não há uma ferramenta computacional educativa relacionada a ela que permita que o estudante integre esses conhecimentos adquiridos na aula em um único ambiente de simulação para consolidar os conceitos teóricos adquiridos. Sendo assim, falta um recurso no qual o estudante possa mudar as condições de um cenário e observar, de forma simulada e aplicada, os resultados sobre a avaliação da corrosão.
+No âmbito acadêmico,
+ o problema se apresenta de outra maneira.
+ A disciplina opcional Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550) fornece os conhecimentos básicos para entender os mecanismos de corrosão e as maneiras de preveni-la com excelência.
+ No entanto,
+ ainda não há uma ferramenta computacional educativa relacionada a ela que permita que o estudante integre esses conhecimentos adquiridos na aula em um único ambiente de simulação para consolidar os conceitos teóricos adquiridos.
+ Sendo assim,
+ falta um recurso no qual o estudante possa mudar as condições de um cenário e observar,
+ de forma simulada e aplicada,
+ os resultados sobre a avaliação da corrosão.
 \end_layout
 
 \begin_layout Standard
-O desafio tecnológico deste projeto é transformar os conhecimentos teóricos da engenharia de corrosão em um modelo computacional organizado para a sala de aula. Com os dados fornecidos pelo usuário, o programa deve verificar as informações, calcular a taxa de corrosão, identificar o tipo e a intensidade da corrosão, escolher uma categoria de inibidor baseado nos critérios estabelecidos e, em seguida, estimar a quantidade necessária, mostrando os resultados de forma numérica e gráfica para o usuário. A ferramenta não substitui os livros, as aulas, os ensaios de laboratório ou os programas industriais. Os resultados obtidos são apenas estimativas educacionais e não devem ser utilizados como sugestão para aplicação no campo.
+O desafio tecnológico deste projeto é transformar os conhecimentos teóricos da engenharia de corrosão em um modelo computacional organizado para a sala de aula.
+ Com os dados fornecidos pelo usuário,
+ o programa deve verificar as informações,
+ calcular a taxa de corrosão,
+ identificar o tipo e a intensidade da corrosão,
+ escolher uma categoria de inibidor baseado nos critérios estabelecidos e,
+ em seguida,
+ estimar a quantidade necessária,
+ mostrando os resultados de forma numérica e gráfica para o usuário.
+ A ferramenta não substitui os livros,
+ as aulas,
+ os ensaios de laboratório ou os programas industriais.
+ Os resultados obtidos são apenas estimativas educacionais e não devem ser utilizados como sugestão para aplicação no campo.
 \end_layout
 
 \begin_layout Section
@@ -285,7 +387,12 @@ Objetivo geral
 \end_layout
 
 \begin_layout Standard
-Criar um programa educacional para análise e escolha de inibidores de corrosão, empregando C++ e o modelo de programação orientado a objetos, que possa incorporar propriedades físico-químicas dos fluidos e condições operacionais de sistemas de extração de petróleo para avaliar a velocidade de corrosão do ambiente, definir sua gravidade, sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário, exibindo os resultados de maneira numérica e visual ao usuário.
+Criar um programa educacional para análise e escolha de inibidores de corrosão,
+ empregando C++ e o modelo de programação orientado a objetos,
+ que possa incorporar propriedades físico-químicas dos fluidos e condições operacionais de sistemas de extração de petróleo para avaliar a velocidade de corrosão do ambiente,
+ definir sua gravidade,
+ sugerir uma categoria de inibidor apropriada ao contexto e prever uma dose caso necessário,
+ exibindo os resultados de maneira numérica e visual ao usuário.
 \end_layout
 
 \begin_layout Subsection
@@ -293,27 +400,38 @@ Objetivos específicos
 \end_layout
 
 \begin_layout Itemize
-Reexaminar os princípios da corrosão, os ambientes corrosivos da extração de petróleo e os modos de atuação dos inibidores que servem de base para o modelo computacional;
+Reexaminar os princípios da corrosão,
+ os ambientes corrosivos da extração de petróleo e os modos de atuação dos inibidores que servem de base para o modelo computacional;
 \end_layout
 
 \begin_layout Itemize
-Identificar os requisitos do sistema e mapeá-lo em UML (casos de uso, pacotes, classes, sequência, estados e atividades);
+Identificar os requisitos do sistema e mapeá-lo em UML (casos de uso,
+ pacotes,
+ classes,
+ sequência,
+ estados e atividades);
 \end_layout
 
 \begin_layout Itemize
-Codificar em C++ os componentes de salvamento e verificação dos dados do fluido, avaliação de corrosão, escolha do inibidor, cálculo da dose e produção de gráficos e resultados;
+Codificar em C++ os componentes de salvamento e verificação dos dados do fluido,
+ avaliação de corrosão,
+ escolha do inibidor,
+ cálculo da dose e produção de gráficos e resultados;
 \end_layout
 
 \begin_layout Itemize
-Organizar o código por herança e polimorfismo, de forma que novas classes de inibidores possam ser adicionadas futuramente sem reescrever o programa;
+Organizar o código por herança e polimorfismo,
+ de forma que novas classes de inibidores possam ser adicionadas futuramente sem reescrever o programa;
 \end_layout
 
 \begin_layout Itemize
-Validar o programa através de cenários de teste, comparando as saídas com cálculos independentes e com as tendências relatadas na literatura;
+Validar o programa através de cenários de teste,
+ comparando as saídas com cálculos independentes e com as tendências relatadas na literatura;
 \end_layout
 
 \begin_layout Itemize
-Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550), sugerindo cenários para aulas e exercícios.
+Associar o uso do programa ao conteúdo da disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550),
+ sugerindo cenários para aulas e exercícios.
 \end_layout
 
 \begin_layout Section
@@ -321,11 +439,28 @@ Justificativa e público-alvo
 \end_layout
 
 \begin_layout Standard
-O grande diferencial do projeto está na possibilidade de reunir, em um único meio de ensino aplicado, os conteúdos de Engenharia de Petróleo, Engenharia de Corrosão e Computação. Como a corrosão não se dá por apenas uma única variável em sistema de produção, então a análise da corrosão em um meio de ensino se dá pela análise simultânea do pH, concentração de CO₂ e H₂S, temperatura, pressão, salinidade e vazão. Por exemplo, na análise, o estudante pode comparar um caso de baixa concentração de CO₂ com um de alta concentração, observar o efeito de uma queda de pH ou até mesmo analisar e estudar a influência da temperatura na dosagem de inibidor de corrosão sugerida.
+O grande diferencial do projeto está na possibilidade de reunir,
+ em um único meio de ensino aplicado,
+ os conteúdos de Engenharia de Petróleo,
+ Engenharia de Corrosão e Computação.
+ Como a corrosão não se dá por apenas uma única variável em sistema de produção,
+ então a análise da corrosão em um meio de ensino se dá pela análise simultânea do pH,
+ concentração de CO₂ e H₂S,
+ temperatura,
+ pressão,
+ salinidade e vazão.
+ Por exemplo,
+ na análise,
+ o estudante pode comparar um caso de baixa concentração de CO₂ com um de alta concentração,
+ observar o efeito de uma queda de pH ou até mesmo analisar e estudar a influência da temperatura na dosagem de inibidor de corrosão sugerida.
 \end_layout
 
 \begin_layout Standard
-O público-alvo principal são os estudantes do curso de Engenharia de Exploração e Produção de Petróleo, especialmente aqueles que cursam a disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550). O professor também pode utilizar casos já preparados em sala de aula para demonstrar como a alteração de um parâmetro altera a severidade da corrosão ou a recomendação de inibidor. A arquitetura orientada a objetos também possibilita a futura expansão com novos modelos de corrosão, novas classes de inibidores e bancos de dados de produtos.
+O público-alvo principal são os estudantes do curso de Engenharia de Exploração e Produção de Petróleo,
+ especialmente aqueles que cursam a disciplina Fundamentos de Corrosão Aplicada à Indústria do Petróleo (LEP01550).
+ O professor também pode utilizar casos já preparados em sala de aula para demonstrar como a alteração de um parâmetro altera a severidade da corrosão ou a recomendação de inibidor.
+ A arquitetura orientada a objetos também possibilita a futura expansão com novos modelos de corrosão,
+ novas classes de inibidores e bancos de dados de produtos.
 \end_layout
 
 \begin_layout Section
@@ -333,13 +468,25 @@ Metodologia
 \end_layout
 
 \begin_layout Standard
-O trabalho é classificado como uma pesquisa aplicada, de natureza tecnológica, que visa o desenvolvimento de um produto de software. O desenvolvimento segue o modelo de projeto de engenharia utilizado no curso, com ciclos iterativos e incrementais, sendo estruturado nas sete etapas apresentadas na Figura 
+O trabalho é classificado como uma pesquisa aplicada,
+ de natureza tecnológica,
+ que visa o desenvolvimento de um produto de software.
+ O desenvolvimento segue o modelo de projeto de engenharia utilizado no curso,
+ com ciclos iterativos e incrementais,
+ sendo estruturado nas sete etapas apresentadas na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b218"
 
 \end_inset
-: definição do problema, fundamentação teórica, especificação, modelagem, desenvolvimento, testes e validação e produto final.
+
+:
+ definição do problema,
+ fundamentação teórica,
+ especificação,
+ modelagem,
+ desenvolvimento,
+ testes e validação e produto final.
 \end_layout
 
 \begin_layout Standard
@@ -383,7 +530,8 @@ name "fig:b218"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026) – Criado no Software PlantUML.
+Fonte:
+ Autoria própria (2026) – Criado no Software PlantUML.
 \end_layout
 
 \end_inset
@@ -392,11 +540,28 @@ Fonte: Autoria própria (2026) – Criado no Software PlantUML.
 \end_layout
 
 \begin_layout Standard
-Na definição do problema foram identificados o problema de engenharia, o escopo, o público-alvo e os objetivos. A fundamentação teórica reuniu os conceitos de corrosão, o papel do CO₂ e do H₂S, as classes de inibidores, os critérios de seleção e os modelos de taxa de corrosão e de dosagem, que serão apresentados no Capítulo 2. A especificação definiu requisitos, entradas, saídas e casos de uso (este capítulo), e a modelagem produziu os diagramas UML dos Capítulos 3 e 4. O desenvolvimento e os testes ocorrem nos ciclos descritos nos Capítulos 5 a 7.
+Na definição do problema foram identificados o problema de engenharia,
+ o escopo,
+ o público-alvo e os objetivos.
+ A fundamentação teórica reuniu os conceitos de corrosão,
+ o papel do CO₂ e do H₂S,
+ as classes de inibidores,
+ os critérios de seleção e os modelos de taxa de corrosão e de dosagem,
+ que serão apresentados no Capítulo 2.
+ A especificação definiu requisitos,
+ entradas,
+ saídas e casos de uso (este capítulo),
+ e a modelagem produziu os diagramas UML dos Capítulos 3 e 4.
+ O desenvolvimento e os testes ocorrem nos ciclos descritos nos Capítulos 5 a 7.
 \end_layout
 
 \begin_layout Standard
-Para a criação dos diagramas de linguagem de modelagem unificada (UML), foi-se utilizado a ferramenta PlantUML. Por adotar o paradigma Diagrams as Code (diagramas como código), a ferramenta viabiliza a construção de artefatos gráficos a partir de descrições textuais estruturadas. Essa abordagem garantiu a padronização visual das representações conforme as especificações da UML, facilitou o controle dos modelos junto ao código-fonte e conferiu uma maior agilidade nas atualizações e manutenções dos diagramas ao longo dos ciclos do projeto.
+Para a criação dos diagramas de linguagem de modelagem unificada (UML),
+ foi-se utilizado a ferramenta PlantUML.
+ Por adotar o paradigma Diagrams as Code (diagramas como código),
+ a ferramenta viabiliza a construção de artefatos gráficos a partir de descrições textuais estruturadas.
+ Essa abordagem garantiu a padronização visual das representações conforme as especificações da UML,
+ facilitou o controle dos modelos junto ao código-fonte e conferiu uma maior agilidade nas atualizações e manutenções dos diagramas ao longo dos ciclos do projeto.
 \end_layout
 
 \begin_layout Section
@@ -404,7 +569,16 @@ Maturidade tecnológica e comercial pretendida
 \end_layout
 
 \begin_layout Standard
-Para avaliar o nível de desenvolvimento e a possibilidade de comercialização de uma inovação, são aplicadas medidas padronizadas de maturidade técnica e de mercado, com especial atenção ao Technology Readiness Level (TRL) e ao Commercial Readiness Level (CRL). O TRL é uma escala de nove pontos, criada inicialmente pela NASA, para avaliar a maturidade de uma tecnologia, que vai da observação dos princípios básicos (TRL 1) até a demonstração do sistema em ambiente real (TRL 9). Por outro lado, o CRL mede a preparação comercial e o posicionamento no mercado da solução, seguindo o desenvolvimento do projeto desde a identificação de oportunidades e o estabelecimento do modelo de negócios até o amadurecimento do produto e o ganho de receita (níveis 1 a 9).
+Para avaliar o nível de desenvolvimento e a possibilidade de comercialização de uma inovação,
+ são aplicadas medidas padronizadas de maturidade técnica e de mercado,
+ com especial atenção ao Technology Readiness Level (TRL) e ao Commercial Readiness Level (CRL).
+ O TRL é uma escala de nove pontos,
+ criada inicialmente pela NASA,
+ para avaliar a maturidade de uma tecnologia,
+ que vai da observação dos princípios básicos (TRL 1) até a demonstração do sistema em ambiente real (TRL 9).
+ Por outro lado,
+ o CRL mede a preparação comercial e o posicionamento no mercado da solução,
+ seguindo o desenvolvimento do projeto desde a identificação de oportunidades e o estabelecimento do modelo de negócios até o amadurecimento do produto e o ganho de receita (níveis 1 a 9).
 \end_layout
 
 \begin_layout Standard
@@ -438,7 +612,7 @@ name "fig:b225"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-02-trl.jpeg
+	filename imagens/fig-02-trl.jpeg
 	width 50col%
 
 \end_inset
@@ -448,7 +622,8 @@ name "fig:b225"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Petrobras (2024).
+Fonte:
+ Petrobras (2024).
 \end_layout
 
 \end_inset
@@ -496,13 +671,9 @@ name "tab:b228"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Nível
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -511,13 +682,9 @@ Nível
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Estágio da Maturidade Tecnológica
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -577,7 +744,8 @@ TRL 3
 \begin_inset Text
 
 \begin_layout Plain Layout
-Criação inicial e análise experimental ou analítica do conceito, com o objetivo de provar que ele é possível.
+Criação inicial e análise experimental ou analítica do conceito,
+ com o objetivo de provar que ele é possível.
 \end_layout
 
 \end_inset
@@ -597,7 +765,8 @@ TRL 4
 \begin_inset Text
 
 \begin_layout Plain Layout
-Teste dos componentes ou modelos no laboratório, através de ensaios controlados.
+Teste dos componentes ou modelos no laboratório,
+ através de ensaios controlados.
 \end_layout
 
 \end_inset
@@ -657,7 +826,8 @@ TRL 7
 \begin_inset Text
 
 \begin_layout Plain Layout
-Exibição da tecnologia em condições de trabalho, com análise de como ela funciona em um caso real.
+Exibição da tecnologia em condições de trabalho,
+ com análise de como ela funciona em um caso real.
 \end_layout
 
 \end_inset
@@ -677,7 +847,8 @@ TRL 8
 \begin_inset Text
 
 \begin_layout Plain Layout
-Tecnologia terminada, testada e pronta para ser vendida.
+Tecnologia terminada,
+ testada e pronta para ser vendida.
 \end_layout
 
 \end_inset
@@ -697,7 +868,8 @@ TRL 9
 \begin_inset Text
 
 \begin_layout Plain Layout
-Tecnologia totalmente funcionando, provado pelo fato de que ela já foi usada com sucesso em situações reais.
+Tecnologia totalmente funcionando,
+ provado pelo fato de que ela já foi usada com sucesso em situações reais.
 \end_layout
 
 \end_inset
@@ -707,11 +879,13 @@ Tecnologia totalmente funcionando, provado pelo fato de que ela já foi usada co
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -750,7 +924,7 @@ name "fig:b231"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-03-crl.png
+	filename imagens/fig-03-crl.png
 	width 100col%
 
 \end_inset
@@ -760,7 +934,8 @@ name "fig:b231"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria no CANVA (2026)
+Fonte:
+ Autoria própria no CANVA (2026)
 \end_layout
 
 \end_inset
@@ -808,13 +983,9 @@ name "tab:b234"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Nível
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -823,13 +994,9 @@ Nível
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Estágio da Maturidade Tecnológica
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -849,7 +1016,8 @@ CRL 1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Entendimento de mercado, identificação de clientes-alvo e de suas necessidades
+Entendimento de mercado,
+ identificação de clientes-alvo e de suas necessidades
 \end_layout
 
 \end_inset
@@ -869,7 +1037,8 @@ CRL 2
 \begin_inset Text
 
 \begin_layout Plain Layout
-Correlação de clientes-alvo com suas necessidades, concorrência e proposta de valor
+Correlação de clientes-alvo com suas necessidades,
+ concorrência e proposta de valor
 \end_layout
 
 \end_inset
@@ -909,7 +1078,9 @@ CRL 4
 \begin_inset Text
 
 \begin_layout Plain Layout
-Definição da atuação na cadeia de valor, das parcerias, dos custos e das receitas
+Definição da atuação na cadeia de valor,
+ das parcerias,
+ dos custos e das receitas
 \end_layout
 
 \end_inset
@@ -929,7 +1100,8 @@ CRL 5
 \begin_inset Text
 
 \begin_layout Plain Layout
-Definição de canais de marketing, de preços e das ações de promoção
+Definição de canais de marketing,
+ de preços e das ações de promoção
 \end_layout
 
 \end_inset
@@ -949,7 +1121,11 @@ CRL 6
 \begin_inset Text
 
 \begin_layout Plain Layout
-Estrutura de processos de marketing, vendas, entrega, treinamento, suporte e pagamentos
+Estrutura de processos de marketing,
+ vendas,
+ entrega,
+ treinamento,
+ suporte e pagamentos
 \end_layout
 
 \end_inset
@@ -969,7 +1145,8 @@ CRL 7
 \begin_inset Text
 
 \begin_layout Plain Layout
-Acesso ao mercado, geração de demanda e desenvolvimento de funil de vendas CRL
+Acesso ao mercado,
+ geração de demanda e desenvolvimento de funil de vendas CRL
 \end_layout
 
 \end_inset
@@ -989,7 +1166,8 @@ CRL 8
 \begin_inset Text
 
 \begin_layout Plain Layout
-Demonstrações de produto, provas de conceito e projetos piloto com clientes-alvo
+Demonstrações de produto,
+ provas de conceito e projetos piloto com clientes-alvo
 \end_layout
 
 \end_inset
@@ -1019,11 +1197,13 @@ Conversão das primeiras vendas e geração de receitas com clientes
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1032,11 +1212,31 @@ Fonte: Autoria própria (2026).
 \end_layout
 
 \begin_layout Standard
-O nível de maturidade tecnológica (TRL, do inglês Technology Readiness Level) é alcançado entre o TRL 3 e o TRL 4. No TRL 3, os princípios da solução são demonstrados por meio de modelos computacionais e da primeira implementação dos algoritmos de análise de corrosão, classificação de severidade e seleção de inibidores. No TRL 4, a tecnologia é validada em um ambiente controlado, através de simulações que representam cenários fictícios da indústria de petróleo. Não se espera validar a tecnologia em campo real, uma vez que a aplicação é focada na aplicação educacional. No entanto, a arquitetura permite a evolução futura através da integração com dados reais e validação experimental.
+O nível de maturidade tecnológica (TRL,
+ do inglês Technology Readiness Level) é alcançado entre o TRL 3 e o TRL 4.
+ No TRL 3,
+ os princípios da solução são demonstrados por meio de modelos computacionais e da primeira implementação dos algoritmos de análise de corrosão,
+ classificação de severidade e seleção de inibidores.
+ No TRL 4,
+ a tecnologia é validada em um ambiente controlado,
+ através de simulações que representam cenários fictícios da indústria de petróleo.
+ Não se espera validar a tecnologia em campo real,
+ uma vez que a aplicação é focada na aplicação educacional.
+ No entanto,
+ a arquitetura permite a evolução futura através da integração com dados reais e validação experimental.
 \end_layout
 
 \begin_layout Standard
-Do ponto de vista da maturidade comercial (CRL, Commercial Readiness Level), o projeto situa-se entre o CRL 2 e o CRL 3. Existe uma definição conceitual da solução, do problema e do público-alvo, além de um protótipo funcional que pode ser utilizado em ambiente acadêmico. O objetivo principal não é a comercialização, mas sim a validação técnica e o potencial de aplicação futura. De acordo com as normas da disciplina, o código será disponibilizado como Software Livre.
+Do ponto de vista da maturidade comercial (CRL,
+ Commercial Readiness Level),
+ o projeto situa-se entre o CRL 2 e o CRL 3.
+ Existe uma definição conceitual da solução,
+ do problema e do público-alvo,
+ além de um protótipo funcional que pode ser utilizado em ambiente acadêmico.
+ O objetivo principal não é a comercialização,
+ mas sim a validação técnica e o potencial de aplicação futura.
+ De acordo com as normas da disciplina,
+ o código será disponibilizado como Software Livre.
 \end_layout
 
 \begin_layout Section
@@ -1044,7 +1244,12 @@ Nome do Sistema/Produto
 \end_layout
 
 \begin_layout Standard
-O sistema foi denominado Software Educacional para Análise e Seleção de Inibidores de Corrosão. Ele foi construído com base em módulos de simulação e interface, dados do fluido, análise de corrosão, seleção de inibidores e cálculo de dosagem, retornando ao usuário.
+O sistema foi denominado Software Educacional para Análise e Seleção de Inibidores de Corrosão.
+ Ele foi construído com base em módulos de simulação e interface,
+ dados do fluido,
+ análise de corrosão,
+ seleção de inibidores e cálculo de dosagem,
+ retornando ao usuário.
 \end_layout
 
 \begin_layout Standard
@@ -1087,9 +1292,9 @@ name "tab:caracteristicas-basicas"
 \begin_inset Text
 
 \begin_layout Plain Layout
+
 \series bold
 Característica
-\series default
 \end_layout
 
 \end_inset
@@ -1098,9 +1303,9 @@ Característica
 \begin_inset Text
 
 \begin_layout Plain Layout
+
 \series bold
 Descrição
-\series default
 \end_layout
 
 \end_inset
@@ -1160,7 +1365,10 @@ Componentes principais
 \begin_inset Text
 
 \begin_layout Plain Layout
-Módulos de simulação e interface, dados do fluido, análise de corrosão, seleção de inibidores e cálculo da dosagem.
+Módulos de simulação e interface,
+ dados do fluido,
+ análise de corrosão,
+ seleção de inibidores e cálculo da dosagem.
 \end_layout
 
 \end_inset
@@ -1180,7 +1388,12 @@ Entrada de dados
 \begin_inset Text
 
 \begin_layout Plain Layout
-pH, concentração de CO₂ (ppm), concentração de H₂S (ppm), temperatura (°C), pressão (psi), salinidade (ppm) e vazão (m³/dia).
+pH,
+ concentração de CO₂ (ppm),
+ concentração de H₂S (ppm),
+ temperatura (°C),
+ pressão (psi),
+ salinidade (ppm) e vazão (m³/dia).
 \end_layout
 
 \end_inset
@@ -1200,7 +1413,11 @@ Saída de dados
 \begin_inset Text
 
 \begin_layout Plain Layout
-Tipo de corrosão, severidade, taxa de corrosão estimada, classe de inibidor recomendada, dosagem estimada (ppm) e gráficos.
+Tipo de corrosão,
+ severidade,
+ taxa de corrosão estimada,
+ classe de inibidor recomendada,
+ dosagem estimada (ppm) e gráficos.
 \end_layout
 
 \end_inset
@@ -1240,7 +1457,8 @@ Missão
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fornecer uma ferramenta educacional que auxilie estudantes na compreensão dos fenômenos de corrosão em sistemas petrolíferos, permitindo a aplicação prática de conceitos teóricos e contribuindo para a formação de profissionais mais preparados para a indústria de óleo e gás.
+Fornecer uma ferramenta educacional que auxilie estudantes na compreensão dos fenômenos de corrosão em sistemas petrolíferos,
+ permitindo a aplicação prática de conceitos teóricos e contribuindo para a formação de profissionais mais preparados para a indústria de óleo e gás.
 \end_layout
 
 \end_inset
@@ -1250,11 +1468,13 @@ Fornecer uma ferramenta educacional que auxilie estudantes na compreensão dos f
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1267,7 +1487,24 @@ Especificação
 \end_layout
 
 \begin_layout Standard
-Os dados de pH, concentração de CO₂ (ppm), concentração de H₂S (ppm), temperatura (°C), pressão (psi), salinidade (ppm) e vazão (m³/dia) são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluído e ao poço. Os dados são validados pelo software que executa, logo em seguida, a análise das condições de corrosão, a seleção da classe de inibidor, o cálculo da dosagem em ppm e a apresentação dos resultados. Os resultados são compostos pelo tipo de corrosão, severidade, taxa de corrosão, classe de inibidor recomendada e dosagem estimada, além de gráficos para a análise. A cadeia de processamento que foi adotada pode ser resumida em: condições do sistema → análise da corrosividade → classificação da severidade → seleção do inibidor → estimativa da dosagem → visualização dos resultados.
+Os dados de pH,
+ concentração de CO₂ (ppm),
+ concentração de H₂S (ppm),
+ temperatura (°C),
+ pressão (psi),
+ salinidade (ppm) e vazão (m³/dia) são fornecidos pelo usuário como parâmetros referentes ao cenário de produção do fluído e ao poço.
+ Os dados são validados pelo software que executa,
+ logo em seguida,
+ a análise das condições de corrosão,
+ a seleção da classe de inibidor,
+ o cálculo da dosagem em ppm e a apresentação dos resultados.
+ Os resultados são compostos pelo tipo de corrosão,
+ severidade,
+ taxa de corrosão,
+ classe de inibidor recomendada e dosagem estimada,
+ além de gráficos para a análise.
+ A cadeia de processamento que foi adotada pode ser resumida em:
+ condições do sistema → análise da corrosividade → classificação da severidade → seleção do inibidor → estimativa da dosagem → visualização dos resultados.
 \end_layout
 
 \begin_layout Section
@@ -1275,7 +1512,8 @@ Requisitos
 \end_layout
 
 \begin_layout Standard
-Apresentam-se nesta seção os requisitos funcionais e não funcionais do sistema, identificados por códigos que permitem rastrear cada requisito até os casos de uso e aos testes.
+Apresentam-se nesta seção os requisitos funcionais e não funcionais do sistema,
+ identificados por códigos que permitem rastrear cada requisito até os casos de uso e aos testes.
 \end_layout
 
 \begin_layout Subsection
@@ -1289,7 +1527,10 @@ LatexCommand ref
 reference "tab:b246"
 
 \end_inset
- apresenta os requisitos funcionais (RF). Cada requisito é identificado por um código que permite estabelecer uma relação de rastreabilidade entre ele, os casos de uso e os testes do Capítulo 7.
+
+ apresenta os requisitos funcionais (RF).
+ Cada requisito é identificado por um código que permite estabelecer uma relação de rastreabilidade entre ele,
+ os casos de uso e os testes do Capítulo 7.
 \end_layout
 
 \begin_layout Standard
@@ -1326,7 +1567,7 @@ name "tab:b246"
 <lyxtabular version="3" rows="10" columns="4">
 <features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="1.6cm">
-<column alignment="left" valignment="top" width="10.0cm">
+<column alignment="left" valignment="top" width="10cm">
 <column alignment="left" valignment="top" width="2.2cm">
 <column alignment="left" valignment="top" width="2.1cm">
 <row>
@@ -1334,13 +1575,9 @@ name "tab:b246"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Código
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1349,13 +1586,9 @@ Código
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1364,13 +1597,9 @@ Descrição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Caso de uso
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1379,13 +1608,9 @@ Caso de uso
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Prioridade
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1405,7 +1630,13 @@ RF01
 \begin_inset Text
 
 \begin_layout Plain Layout
-Permitir que os parâmetros do cenário sejam fornecidos como dados de entrada: pH, CO₂, H₂S, salinidade, temperatura, pressão e vazão.
+Permitir que os parâmetros do cenário sejam fornecidos como dados de entrada:
+ pH,
+ CO₂,
+ H₂S,
+ salinidade,
+ temperatura,
+ pressão e vazão.
 \end_layout
 
 \end_inset
@@ -1443,7 +1674,8 @@ RF02
 \begin_inset Text
 
 \begin_layout Plain Layout
-Validar os dados de entrada, rejeitando aqueles que estiverem fora das faixas operacionais definidas e justificando o porquê.
+Validar os dados de entrada,
+ rejeitando aqueles que estiverem fora das faixas operacionais definidas e justificando o porquê.
 \end_layout
 
 \end_inset
@@ -1481,7 +1713,8 @@ RF03
 \begin_inset Text
 
 \begin_layout Plain Layout
-Calcular a taxa de corrosão estimada (CR) a partir de CO₂, temperatura e pH.
+Calcular a taxa de corrosão estimada (CR) a partir de CO₂,
+ temperatura e pH.
 \end_layout
 
 \end_inset
@@ -1519,7 +1752,8 @@ RF04
 \begin_inset Text
 
 \begin_layout Plain Layout
-Identificar o tipo de corrosão predominante (sulfídrica, doce ou branda).
+Identificar o tipo de corrosão predominante (sulfídrica,
+ doce ou branda).
 \end_layout
 
 \end_inset
@@ -1557,7 +1791,8 @@ RF05
 \begin_inset Text
 
 \begin_layout Plain Layout
-Identificar a severidade da corrosão (baixa, média ou alta) com base na taxa de corrosão.
+Identificar a severidade da corrosão (baixa,
+ média ou alta) com base na taxa de corrosão.
 \end_layout
 
 \end_inset
@@ -1595,7 +1830,9 @@ RF06
 \begin_inset Text
 
 \begin_layout Plain Layout
-Escolher a classe de inibidor (H₂S, orgânico, catódico ou geral) conforme a lógica de escolha.
+Escolher a classe de inibidor (H₂S,
+ orgânico,
+ catódico ou geral) conforme a lógica de escolha.
 \end_layout
 
 \end_inset
@@ -1633,7 +1870,12 @@ RF07
 \begin_inset Text
 
 \begin_layout Plain Layout
-Estimar a dosagem do inibidor, em ppm, considerando severidade, temperatura, composição, vazão e eficiência.
+Estimar a dosagem do inibidor,
+ em ppm,
+ considerando severidade,
+ temperatura,
+ composição,
+ vazão e eficiência.
 \end_layout
 
 \end_inset
@@ -1671,7 +1913,10 @@ RF08
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mostrar ao usuário tipo, severidade, taxa de corrosão, inibidor recomendado e dosagem.
+Mostrar ao usuário tipo,
+ severidade,
+ taxa de corrosão,
+ inibidor recomendado e dosagem.
 \end_layout
 
 \end_inset
@@ -1709,7 +1954,9 @@ RF09
 \begin_inset Text
 
 \begin_layout Plain Layout
-Criar gráfico comparativo dos fatores (severidade (Fs), temperatura (FT), corrosividade (Fc) e vazão (Fq).
+Criar gráfico comparativo dos fatores (severidade (Fs),
+ temperatura (FT),
+ corrosividade (Fc) e vazão (Fq).
 \end_layout
 
 \end_inset
@@ -1737,11 +1984,13 @@ Média
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1794,13 +2043,9 @@ name "tab:b250"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Código
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1809,13 +2054,9 @@ Código
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1824,13 +2065,9 @@ Descrição
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Categoria
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1850,7 +2087,8 @@ RNF01
 \begin_inset Text
 
 \begin_layout Plain Layout
-Implementação em C++ com programação orientada a objetos, utilizando herança e polimorfismo na hierarquia de inibidores.
+Implementação em C++ com programação orientada a objetos,
+ utilizando herança e polimorfismo na hierarquia de inibidores.
 \end_layout
 
 \end_inset
@@ -1879,7 +2117,9 @@ RNF02
 \begin_inset Text
 
 \begin_layout Plain Layout
-Arquitetura modular, estruturada em pacotes de baixo acoplamento, que permita adicionar novos inibidores e modelos sem reconstruir a aplicação.
+Arquitetura modular,
+ estruturada em pacotes de baixo acoplamento,
+ que permita adicionar novos inibidores e modelos sem reconstruir a aplicação.
 \end_layout
 
 \end_inset
@@ -1908,7 +2148,8 @@ RNF03
 \begin_inset Text
 
 \begin_layout Plain Layout
-Código portável entre sistemas operacionais, compilável com compilador C++ padrão e sem dependência de software proprietário.
+Código portável entre sistemas operacionais,
+ compilável com compilador C++ padrão e sem dependência de software proprietário.
 \end_layout
 
 \end_inset
@@ -1937,7 +2178,8 @@ RNF04
 \begin_inset Text
 
 \begin_layout Plain Layout
-Código distribuído como software livre e documentado, com comentários e documentação gerada a partir do código.
+Código distribuído como software livre e documentado,
+ com comentários e documentação gerada a partir do código.
 \end_layout
 
 \end_inset
@@ -1966,7 +2208,8 @@ RNF05
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mensagens de erro claras para entradas inválidas, sem interromper abruptamente a execução.
+Mensagens de erro claras para entradas inválidas,
+ sem interromper abruptamente a execução.
 \end_layout
 
 \end_inset
@@ -2024,7 +2267,8 @@ RNF07
 \begin_inset Text
 
 \begin_layout Plain Layout
-Cálculos em ponto flutuante de precisão dupla, com constantes empíricas isoladas e identificadas no código.
+Cálculos em ponto flutuante de precisão dupla,
+ com constantes empíricas isoladas e identificadas no código.
 \end_layout
 
 \end_inset
@@ -2043,11 +2287,13 @@ Precisão e rastreabilidade
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2060,7 +2306,11 @@ Delimitação
 \end_layout
 
 \begin_layout Standard
-Não fazem parte do âmbito deste projeto, a previsão de corrosão localizada (por exemplo, fendas e fendas devido a tensão) e a pesquisa em arquivos de dados comerciais de inibidores. O modelo mostra a corrosão de maneira simples e experimental, ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
+Não fazem parte do âmbito deste projeto,
+ a previsão de corrosão localizada (por exemplo,
+ fendas e fendas devido a tensão) e a pesquisa em arquivos de dados comerciais de inibidores.
+ O modelo mostra a corrosão de maneira simples e experimental,
+ ideal para o uso educacional na sala de aula para entendimento de cenários práticos baseados na literatura.
 \end_layout
 
 \begin_layout Section
@@ -2072,13 +2322,21 @@ Diagrama de caso de uso geral
 \end_layout
 
 \begin_layout Standard
-Os casos de uso representam a maneira como o usuário interage com o sistema. O diagrama geral está mostrado na Figura 
+Os casos de uso representam a maneira como o usuário interage com o sistema.
+ O diagrama geral está mostrado na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b257"
 
 \end_inset
-. O ator é o Usuário (aluno da disciplina ou professor) e as principais interações são a definição do cenário e o preenchimento dos parâmetros, que resultam na validação, na análise de corrosão, na seleção da classe de inibidor, no cálculo da dosagem, na produção de resultados e gráficos e na exibição dos resultados.
+
+.
+ O ator é o Usuário (aluno da disciplina ou professor) e as principais interações são a definição do cenário e o preenchimento dos parâmetros,
+ que resultam na validação,
+ na análise de corrosão,
+ na seleção da classe de inibidor,
+ no cálculo da dosagem,
+ na produção de resultados e gráficos e na exibição dos resultados.
 \end_layout
 
 \begin_layout Standard
@@ -2094,7 +2352,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de casos de uso geral do sistema (em duas faixas: a segunda continua a primeira)
+Diagrama de casos de uso geral do sistema (em duas faixas:
+ a segunda continua a primeira)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b257"
@@ -2112,7 +2371,7 @@ name "fig:b257"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-04-uc-geral-1.png
+	filename imagens/fig-04-uc-geral-1.png
 	width 100col%
 
 \end_inset
@@ -2123,7 +2382,7 @@ name "fig:b257"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-05-uc-geral-2.png
+	filename imagens/fig-05-uc-geral-2.png
 	width 100col%
 
 \end_inset
@@ -2133,7 +2392,8 @@ name "fig:b257"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria no PlantUML (Agosto 2026).
+Fonte:
+ Autoria própria no PlantUML (Agosto 2026).
 \end_layout
 
 \end_inset
@@ -2181,13 +2441,9 @@ name "tab:b261"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Campo
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2196,13 +2452,9 @@ Campo
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2282,35 +2534,43 @@ Fluxo principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-1. O usuário define o cenário de análise.
+1.
+ O usuário define o cenário de análise.
 \begin_inset Newline newline
 \end_inset
 
-2. O usuário informa os parâmetros do cenário.
+2.
+ O usuário informa os parâmetros do cenário.
 \begin_inset Newline newline
 \end_inset
 
-3. O sistema valida os parâmetros informados.
+3.
+ O sistema valida os parâmetros informados.
 \begin_inset Newline newline
 \end_inset
 
-4. O sistema realiza a análise de corrosão.
+4.
+ O sistema realiza a análise de corrosão.
 \begin_inset Newline newline
 \end_inset
 
-5. O sistema seleciona a classe de inibidor recomendada.
+5.
+ O sistema seleciona a classe de inibidor recomendada.
 \begin_inset Newline newline
 \end_inset
 
-6. O sistema calcula a dosagem do inibidor.
+6.
+ O sistema calcula a dosagem do inibidor.
 \begin_inset Newline newline
 \end_inset
 
-7. O sistema gera os resultados e os gráficos.
+7.
+ O sistema gera os resultados e os gráficos.
 \begin_inset Newline newline
 \end_inset
 
-8. O sistema disponibiliza os resultados ao usuário.
+8.
+ O sistema disponibiliza os resultados ao usuário.
 \end_layout
 
 \end_inset
@@ -2330,11 +2590,15 @@ Fluxos alternativos
 \begin_inset Text
 
 \begin_layout Plain Layout
-1a. Caso os parâmetros informados sejam inválidos, o sistema não permite prosseguimento e exige a correção dos dados antes de prosseguir com a análise.
+1a.
+ Caso os parâmetros informados sejam inválidos,
+ o sistema não permite prosseguimento e exige a correção dos dados antes de prosseguir com a análise.
 \begin_inset Newline newline
 \end_inset
 
-1b. Caso não seja possível concluir alguma etapa por insuficiência de dados ou falha no processamento, o sistema não prossegue e00 impede a disponibilização de resultados incompletos como se fossem válidos.
+1b.
+ Caso não seja possível concluir alguma etapa por insuficiência de dados ou falha no processamento,
+ o sistema não prossegue e00 impede a disponibilização de resultados incompletos como se fossem válidos.
 \end_layout
 
 \end_inset
@@ -2354,7 +2618,10 @@ Pós-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-Os resultados da análise de corrosão, a classe de inibidor recomendada, a dosagem estimada e os gráficos são disponibilizados ao usuário, desde que o processamento seja concluído com sucesso.
+Os resultados da análise de corrosão,
+ a classe de inibidor recomendada,
+ a dosagem estimada e os gráficos são disponibilizados ao usuário,
+ desde que o processamento seja concluído com sucesso.
 \end_layout
 
 \end_inset
@@ -2364,11 +2631,13 @@ Os resultados da análise de corrosão, a classe de inibidor recomendada, a dosa
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2381,7 +2650,11 @@ Diagrama de caso de uso específico
 \end_layout
 
 \begin_layout Standard
-O caso de uso geral foi detalhado em quatro casos de uso específicos, correspondentes às etapas principais de funcionamento do software: definição do cenário, análise de corrosão e seleção do inibidor, cálculo da dosagem e apresentação dos resultados.
+O caso de uso geral foi detalhado em quatro casos de uso específicos,
+ correspondentes às etapas principais de funcionamento do software:
+ definição do cenário,
+ análise de corrosão e seleção do inibidor,
+ cálculo da dosagem e apresentação dos resultados.
 \end_layout
 
 \begin_layout Subsubsection
@@ -2389,7 +2662,15 @@ UC-01 – Definição do cenário
 \end_layout
 
 \begin_layout Standard
-O usuário estabelece o cenário especificando duas séries de dados (Figura 1.3). A primeira consiste nas condições de operação: profundidade, vazão, pressão e temperatura. A segunda é composta pelas propriedades do fluido: salinidade, quantidade de H₂S, quantidade de pH do CO₂ e PH.
+O usuário estabelece o cenário especificando duas séries de dados (Figura 1.3).
+ A primeira consiste nas condições de operação:
+ profundidade,
+ vazão,
+ pressão e temperatura.
+ A segunda é composta pelas propriedades do fluido:
+ salinidade,
+ quantidade de H₂S,
+ quantidade de pH do CO₂ e PH.
 \end_layout
 
 \begin_layout Standard
@@ -2423,7 +2704,7 @@ name "fig:b266"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-06-uc01-definicao-cenario.png
+	filename imagens/fig-06-uc01-definicao-cenario.png
 	width 100col%
 
 \end_inset
@@ -2433,7 +2714,8 @@ name "fig:b266"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2481,13 +2763,9 @@ name "tab:b269"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Campo
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2496,13 +2774,9 @@ Campo
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2582,23 +2856,33 @@ Fluxo principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-1. O usuário inicia a definição do cenário.
+1.
+ O usuário inicia a definição do cenário.
 \begin_inset Newline newline
 \end_inset
 
-2. O usuário seleciona a opção de configuração dos parâmetros.
+2.
+ O usuário seleciona a opção de configuração dos parâmetros.
 \begin_inset Newline newline
 \end_inset
 
-3. O usuário informa a profundidade, a vazão, a pressão e a temperatura de operação.
+3.
+ O usuário informa a profundidade,
+ a vazão,
+ a pressão e a temperatura de operação.
 \begin_inset Newline newline
 \end_inset
 
-4. O usuário informa as propriedades do fluido: salinidade, concentração de H₂S, concentração de CO₂ e pH.
+4.
+ O usuário informa as propriedades do fluido:
+ salinidade,
+ concentração de H₂S,
+ concentração de CO₂ e pH.
 \begin_inset Newline newline
 \end_inset
 
-5. O sistema reúne os dados informados para a análise de corrosão.
+5.
+ O sistema reúne os dados informados para a análise de corrosão.
 \end_layout
 
 \end_inset
@@ -2618,11 +2902,15 @@ Fluxos alternativos
 \begin_inset Text
 
 \begin_layout Plain Layout
-1a. Caso algum parâmetro obrigatório não seja informado, o sistema apenas prosseguirá após o preenchimento.
+1a.
+ Caso algum parâmetro obrigatório não seja informado,
+ o sistema apenas prosseguirá após o preenchimento.
 \begin_inset Newline newline
 \end_inset
 
-1b. Caso sejam identificados valores inconsistentes, o sistema aguarda a correção dos dados e não prossegue.
+1b.
+ Caso sejam identificados valores inconsistentes,
+ o sistema aguarda a correção dos dados e não prossegue.
 \end_layout
 
 \end_inset
@@ -2642,7 +2930,8 @@ Pós-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-O cenário fica definido com os parâmetros operacionais e as propriedades do fluido informados, ficando disponível para validação e análise.
+O cenário fica definido com os parâmetros operacionais e as propriedades do fluido informados,
+ ficando disponível para validação e análise.
 \end_layout
 
 \end_inset
@@ -2652,11 +2941,13 @@ O cenário fica definido com os parâmetros operacionais e as propriedades do fl
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2669,7 +2960,14 @@ UC-02 – Análise de corrosão e seleção do inibidor
 \end_layout
 
 \begin_layout Standard
-Com base nesses parâmetros, o sistema faz a validação dos dados, calcula a taxa de corrosão (CR), classifica o tipo e a severidade, escolhe a classe do inibidor, avalia as condições do cenário, compara os critérios de aplicabilidade, e decide qual classe de inibidor deve ser utilizada (Figura 1.4).
+Com base nesses parâmetros,
+ o sistema faz a validação dos dados,
+ calcula a taxa de corrosão (CR),
+ classifica o tipo e a severidade,
+ escolhe a classe do inibidor,
+ avalia as condições do cenário,
+ compara os critérios de aplicabilidade,
+ e decide qual classe de inibidor deve ser utilizada (Figura 1.4).
 \end_layout
 
 \begin_layout Standard
@@ -2703,7 +3001,7 @@ name "fig:b274"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-07-uc02-analise-selecao.png
+	filename imagens/fig-07-uc02-analise-selecao.png
 	special height=0.62\textheight
 
 \end_inset
@@ -2713,7 +3011,8 @@ name "fig:b274"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2761,13 +3060,9 @@ name "tab:b277"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Campo
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2776,13 +3071,9 @@ Campo
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -2862,43 +3153,53 @@ Fluxo principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-1. O sistema recebe os parâmetros do cenário.
+1.
+ O sistema recebe os parâmetros do cenário.
 \begin_inset Newline newline
 \end_inset
 
-2. O sistema valida os dados informados.
+2.
+ O sistema valida os dados informados.
 \begin_inset Newline newline
 \end_inset
 
-3. O sistema analisa as condições de corrosão.
+3.
+ O sistema analisa as condições de corrosão.
 \begin_inset Newline newline
 \end_inset
 
-4. O sistema calcula a taxa de corrosão (CR).
+4.
+ O sistema calcula a taxa de corrosão (CR).
 \begin_inset Newline newline
 \end_inset
 
-5. O sistema classifica o tipo de corrosão.
+5.
+ O sistema classifica o tipo de corrosão.
 \begin_inset Newline newline
 \end_inset
 
-6. O sistema determina a severidade da corrosão.
+6.
+ O sistema determina a severidade da corrosão.
 \begin_inset Newline newline
 \end_inset
 
-7. O sistema identifica as classes de inibidores potencialmente aplicáveis.
+7.
+ O sistema identifica as classes de inibidores potencialmente aplicáveis.
 \begin_inset Newline newline
 \end_inset
 
-8. O sistema avalia as condições do cenário.
+8.
+ O sistema avalia as condições do cenário.
 \begin_inset Newline newline
 \end_inset
 
-9. O sistema compara os critérios de aplicabilidade dos inibidores.
+9.
+ O sistema compara os critérios de aplicabilidade dos inibidores.
 \begin_inset Newline newline
 \end_inset
 
-10. O sistema determina a classe de inibidor recomendada.
+10.
+ O sistema determina a classe de inibidor recomendada.
 \end_layout
 
 \end_inset
@@ -2918,7 +3219,13 @@ Fluxos alternativos
 \begin_inset Text
 
 \begin_layout Plain Layout
-2a. Dados inválidos: caso a validação identifique dados ausentes, inconsistentes ou fora dos critérios estabelecidos, o sistema não segue com o processamento. Após a correção, o sistema retoma o processamento a partir da etapa de validação.
+2a.
+ Dados inválidos:
+ caso a validação identifique dados ausentes,
+ inconsistentes ou fora dos critérios estabelecidos,
+ o sistema não segue com o processamento.
+ Após a correção,
+ o sistema retoma o processamento a partir da etapa de validação.
 \end_layout
 
 \end_inset
@@ -2938,7 +3245,12 @@ Pós-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-Com dados válidos, a taxa, o tipo e a severidade da corrosão são determinados, e a classe de inibidor recomendada é definida. Caso os dados sejam inválidos, o sistema permanece no estado correspondente até que ocorra a correção.
+Com dados válidos,
+ a taxa,
+ o tipo e a severidade da corrosão são determinados,
+ e a classe de inibidor recomendada é definida.
+ Caso os dados sejam inválidos,
+ o sistema permanece no estado correspondente até que ocorra a correção.
 \end_layout
 
 \end_inset
@@ -2948,11 +3260,13 @@ Com dados válidos, a taxa, o tipo e a severidade da corrosão são determinados
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2965,7 +3279,11 @@ UC-03 – Cálculo da dosagem do inibidor
 \end_layout
 
 \begin_layout Standard
-O sistema obtém a taxa de corrosão e a eficiência do inibidor, calcula os fatores de severidade (Fs), temperatura (FT), corrosividade (Fc) e vazão (Fq), aplica a equação de dosagem e determina a dosagem final em ppm (Figura 1.5).
+O sistema obtém a taxa de corrosão e a eficiência do inibidor,
+ calcula os fatores de severidade (Fs),
+ temperatura (FT),
+ corrosividade (Fc) e vazão (Fq),
+ aplica a equação de dosagem e determina a dosagem final em ppm (Figura 1.5).
 \end_layout
 
 \begin_layout Standard
@@ -2999,7 +3317,7 @@ name "fig:b282"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-08-uc03-calculo-dosagem.png
+	filename imagens/fig-08-uc03-calculo-dosagem.png
 	width 100col%
 
 \end_inset
@@ -3009,7 +3327,8 @@ name "fig:b282"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -3057,13 +3376,9 @@ name "tab:b285"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Campo
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -3072,13 +3387,9 @@ Campo
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -3138,7 +3449,8 @@ Pré-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-O cenário deve estar definido, os parâmetros devem ter sido validados e a taxa de corrosão deve estar disponível.
+O cenário deve estar definido,
+ os parâmetros devem ter sido validados e a taxa de corrosão deve estar disponível.
 \end_layout
 
 \end_inset
@@ -3158,39 +3470,49 @@ Fluxo principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-1. O usuário inicia o cálculo da dosagem.
+1.
+ O usuário inicia o cálculo da dosagem.
 \begin_inset Newline newline
 \end_inset
 
-2. O sistema recupera os parâmetros necessários ao cálculo.
+2.
+ O sistema recupera os parâmetros necessários ao cálculo.
 \begin_inset Newline newline
 \end_inset
 
-3. O sistema determina ou obtém o fator de vazão (Fq).
+3.
+ O sistema determina ou obtém o fator de vazão (Fq).
 \begin_inset Newline newline
 \end_inset
 
-4. O sistema determina ou obtém o fator de corrosividade (Fc).
+4.
+ O sistema determina ou obtém o fator de corrosividade (Fc).
 \begin_inset Newline newline
 \end_inset
 
-5. O sistema determina ou obtém o fator de temperatura (FT).
+5.
+ O sistema determina ou obtém o fator de temperatura (FT).
 \begin_inset Newline newline
 \end_inset
 
-6. O sistema determina ou obtém o fator de severidade (Fs).
+6.
+ O sistema determina ou obtém o fator de severidade (Fs).
 \begin_inset Newline newline
 \end_inset
 
-7. O sistema obtém a eficiência do inibidor (η).
+7.
+ O sistema obtém a eficiência do inibidor (η).
 \begin_inset Newline newline
 \end_inset
 
-8. O sistema aplica a equação de dosagem definida no projeto.
+8.
+ O sistema aplica a equação de dosagem definida no projeto.
 \begin_inset Newline newline
 \end_inset
 
-9. O sistema determina a dosagem final estimada, expressa em ppm.
+9.
+ O sistema determina a dosagem final estimada,
+ expressa em ppm.
 \end_layout
 
 \end_inset
@@ -3210,11 +3532,15 @@ Fluxos alternativos
 \begin_inset Text
 
 \begin_layout Plain Layout
-1a. Caso algum parâmetro necessário esteja ausente ou inválido, o sistema não prossegue até o preenchimento correto dos dados.
+1a.
+ Caso algum parâmetro necessário esteja ausente ou inválido,
+ o sistema não prossegue até o preenchimento correto dos dados.
 \begin_inset Newline newline
 \end_inset
 
-1b. Caso não seja possível determinar algum fator ou a eficiência do inibidor, o sistema informa a impossibilidade de concluir o cálculo.
+1b.
+ Caso não seja possível determinar algum fator ou a eficiência do inibidor,
+ o sistema informa a impossibilidade de concluir o cálculo.
 \end_layout
 
 \end_inset
@@ -3234,7 +3560,8 @@ Pós-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-A dosagem estimada do inibidor é calculada e disponibilizada para apresentação dos resultados, desde que todos os dados necessários sejam válidos.
+A dosagem estimada do inibidor é calculada e disponibilizada para apresentação dos resultados,
+ desde que todos os dados necessários sejam válidos.
 \end_layout
 
 \end_inset
@@ -3244,11 +3571,13 @@ A dosagem estimada do inibidor é calculada e disponibilizada para apresentaçã
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -3261,7 +3590,14 @@ UC-04 – Apresentação dos resultados
 \end_layout
 
 \begin_layout Standard
-Os resultados são apresentados ao usuário: taxa de corrosão, tipo, severidade, classe de inibidor recomendada e dosagem estimada. O sistema também gera os de comparativos dos fatores (severidade (Fs), temperatura (FT), corrosividade (Fc) e vazão (Fq)) (Figura 1.6).
+Os resultados são apresentados ao usuário:
+ taxa de corrosão,
+ tipo,
+ severidade,
+ classe de inibidor recomendada e dosagem estimada.
+ O sistema também gera os de comparativos dos fatores (severidade (Fs),
+ temperatura (FT),
+ corrosividade (Fc) e vazão (Fq)) (Figura 1.6).
 \end_layout
 
 \begin_layout Standard
@@ -3295,7 +3631,7 @@ name "fig:b290"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-09-uc04-apresentacao-resultados.png
+	filename imagens/fig-09-uc04-apresentacao-resultados.png
 	width 100col%
 
 \end_inset
@@ -3305,7 +3641,8 @@ name "fig:b290"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -3353,13 +3690,9 @@ name "tab:b293"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Campo
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -3368,13 +3701,9 @@ Campo
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Descrição
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -3434,7 +3763,8 @@ Pré-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-A análise de corrosão e a seleção do inibidor devem ter sido concluídas, e os resultados necessários à apresentação devem estar disponíveis.
+A análise de corrosão e a seleção do inibidor devem ter sido concluídas,
+ e os resultados necessários à apresentação devem estar disponíveis.
 \end_layout
 
 \end_inset
@@ -3454,35 +3784,45 @@ Fluxo principal
 \begin_inset Text
 
 \begin_layout Plain Layout
-1. O usuário solicita a apresentação dos resultados.
+1.
+ O usuário solicita a apresentação dos resultados.
 \begin_inset Newline newline
 \end_inset
 
-2. O sistema recupera os resultados da análise e do cálculo de dosagem.
+2.
+ O sistema recupera os resultados da análise e do cálculo de dosagem.
 \begin_inset Newline newline
 \end_inset
 
-3. O sistema apresenta a taxa de corrosão calculada.
+3.
+ O sistema apresenta a taxa de corrosão calculada.
 \begin_inset Newline newline
 \end_inset
 
-4. O sistema apresenta o tipo de corrosão identificado.
+4.
+ O sistema apresenta o tipo de corrosão identificado.
 \begin_inset Newline newline
 \end_inset
 
-5. O sistema apresenta a severidade da corrosão.
+5.
+ O sistema apresenta a severidade da corrosão.
 \begin_inset Newline newline
 \end_inset
 
-6. O sistema apresenta a classe de inibidor recomendada.
+6.
+ O sistema apresenta a classe de inibidor recomendada.
 \begin_inset Newline newline
 \end_inset
 
-7. O sistema apresenta a dosagem estimada.
+7.
+ O sistema apresenta a dosagem estimada.
 \begin_inset Newline newline
 \end_inset
 
-8. O sistema gera e apresenta o gráfico comparativo dos fatores de severidade (Fs), temperatura (FT), corrosividade (Fc) e vazão (Fq).
+8.
+ O sistema gera e apresenta o gráfico comparativo dos fatores de severidade (Fs),
+ temperatura (FT),
+ corrosividade (Fc) e vazão (Fq).
 \end_layout
 
 \end_inset
@@ -3502,11 +3842,16 @@ Fluxos alternativos
 \begin_inset Text
 
 \begin_layout Plain Layout
-1a. Caso os resultados necessários não estejam disponíveis, o sistema não prossegue até completar as etapas anteriores.
+1a.
+ Caso os resultados necessários não estejam disponíveis,
+ o sistema não prossegue até completar as etapas anteriores.
 \begin_inset Newline newline
 \end_inset
 
-1b. Caso ocorra uma falha na geração do gráfico, o sistema informa a indisponibilidade da representação gráfica, preservando os demais resultados que puderem ser apresentados.
+1b.
+ Caso ocorra uma falha na geração do gráfico,
+ o sistema informa a indisponibilidade da representação gráfica,
+ preservando os demais resultados que puderem ser apresentados.
 \end_layout
 
 \end_inset
@@ -3526,7 +3871,9 @@ Pós-condições
 \begin_inset Text
 
 \begin_layout Plain Layout
-Os resultados da análise e da seleção do inibidor são apresentados ao usuário, incluindo a dosagem estimada e o gráfico comparativo, quando sua geração for concluída com sucesso.
+Os resultados da análise e da seleção do inibidor são apresentados ao usuário,
+ incluindo a dosagem estimada e o gráfico comparativo,
+ quando sua geração for concluída com sucesso.
 \end_layout
 
 \end_inset
@@ -3536,18 +3883,19 @@ Os resultados da análise e da seleção do inibidor são apresentados ao usuár
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
 
 
 \end_layout
-
 
 \end_body
 \end_document

@@ -6,8 +6,10 @@
 
 #include "Fluido.h"
 
+// Classe abstrata: modelo comum a todos os inibidores. Não pode virar objeto.
 class Inibidor
 {
+// protected: a classe e as filhas acessam.
 protected:
     std::string nome;
     double eficiencia;
@@ -18,21 +20,25 @@ public:
               double eficiencia,
               const std::string& descricao);
 
+    // Destrutor virtual: destrói corretamente os objetos das classes filhas.
     virtual ~Inibidor() = default;
 
     std::string Nome() const;
     double Eficiencia() const;
     std::string Descricao() const;
 
+    // Virtuais puros (= 0): toda classe filha é obrigada a implementar.
     virtual std::string Tipo() const = 0;
     virtual bool EhAplicavel(const Fluido& fluido) const = 0;
 };
 
+// Classes filhas (herança): cada uma define seu tipo e quando se aplica.
 class InibidorOrganico : public Inibidor
 {
 public:
     InibidorOrganico();
 
+    // override: substitui o método da classe mãe.
     std::string Tipo() const override;
     bool EhAplicavel(const Fluido& fluido) const override;
 };
@@ -64,9 +70,11 @@ public:
     bool EhAplicavel(const Fluido& fluido) const override;
 };
 
+// Escolhe o inibidor adequado para o fluido.
 class SeletorInibidor
 {
 public:
+    // unique_ptr: ponteiro inteligente, libera a memória sozinho.
     static std::unique_ptr<Inibidor> Selecionar(const Fluido& fluido);
 };
 

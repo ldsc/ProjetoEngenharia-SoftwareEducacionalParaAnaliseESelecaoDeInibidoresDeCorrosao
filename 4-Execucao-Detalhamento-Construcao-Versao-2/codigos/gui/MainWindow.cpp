@@ -31,6 +31,7 @@
 // Construcao da janela
 // ============================================================================
 
+// Construtor: monta a janela inteira.
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent),
       indicePerguntaAtual(0),
@@ -47,6 +48,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     layoutPrincipal->addWidget(CriarCabecalho());
 
+    // Cria as abas. Cada addTab adiciona uma aba: (conteúdo, título).
     QTabWidget* abas = new QTabWidget(this);
     abas->addTab(CriarAbaFormulario(), "Formulário");
     abas->addTab(CriarAbaAmostrasPadrao(), "Amostras Padrão");
@@ -70,6 +72,7 @@ MainWindow::MainWindow(QWidget* parent)
     IniciarOuReiniciarChat();
 }
 
+// Topo da janela: logo da UENF e título.
 QWidget* MainWindow::CriarCabecalho()
 {
     QFrame* container = new QFrame();
@@ -110,6 +113,7 @@ QWidget* MainWindow::CriarCabecalho()
     return container;
 }
 
+// Carrega a imagem; se não achar, mostra um texto no lugar.
 QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& textoAlternativo) const
 {
     QLabel* label = new QLabel();
@@ -143,6 +147,7 @@ QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& t
 // Aba "Formulario"
 // ============================================================================
 
+// Aba com os campos à esquerda e o resultado à direita.
 QWidget* MainWindow::CriarAbaFormulario()
 {
     QWidget* aba = new QWidget();
@@ -260,6 +265,7 @@ QWidget* MainWindow::CriarAbaFormulario()
     botaoSimular->setCursor(Qt::PointingHandCursor);
     botaoSimular->setMinimumHeight(36);
     botaoSimular->setStyleSheet("font-weight: 600;");
+    // connect: ao clicar no botão (signal), chama OnSimularFormulario (slot).
     connect(botaoSimular, &QPushButton::clicked, this, &MainWindow::OnSimularFormulario);
     layoutPainel->addWidget(botaoSimular);
 
@@ -293,6 +299,7 @@ QWidget* MainWindow::CriarAbaFormulario()
     return aba;
 }
 
+// Lê os campos, monta o Fluido e mostra o relatório e os gráficos.
 void MainWindow::OnSimularFormulario()
 {
     try
@@ -311,6 +318,7 @@ void MainWindow::OnSimularFormulario()
     }
     catch (const std::invalid_argument& erro)
     {
+        // Dado inválido: mostra uma janela de aviso.
         QMessageBox::warning(this, "Dados inválidos", QString::fromStdString(erro.what()));
     }
 }
@@ -319,6 +327,7 @@ void MainWindow::OnSimularFormulario()
 // Aba "Amostras Padrao"
 // ============================================================================
 
+// Aba para simular fluidos prontos, sem digitar.
 QWidget* MainWindow::CriarAbaAmostrasPadrao()
 {
     QWidget* aba = new QWidget();
@@ -430,6 +439,7 @@ void MainWindow::OnRodarTodasAmostras()
 // Aba "Modo Perguntas" (chat)
 // ============================================================================
 
+// Aba que faz uma pergunta por vez, como em um chat.
 QWidget* MainWindow::CriarAbaChat()
 {
     QWidget* aba = new QWidget();
@@ -491,6 +501,7 @@ void MainWindow::OnReiniciarChat()
 // Aba "Graficos"
 // ============================================================================
 
+// Aba que mostra os gráficos da última simulação.
 QWidget* MainWindow::CriarAbaGraficos()
 {
     QWidget* conteudo = new QWidget();
@@ -528,6 +539,7 @@ QWidget* MainWindow::CriarAbaGraficos()
 // Aba "Material de Apoio"
 // ============================================================================
 
+// Aba com a teoria, para o aluno consultar.
 QWidget* MainWindow::CriarAbaMaterialApoio()
 {
     const QString estiloCartaoClaro =
@@ -630,6 +642,7 @@ QWidget* MainWindow::CriarAbaMaterialApoio()
     return areaRolagem;
 }
 
+// Guarda cada resposta; depois da sétima, faz a simulação.
 void MainWindow::OnEnviarRespostaChat()
 {
     const QString textoDigitado = campoRespostaChat->text().trimmed();
@@ -713,6 +726,7 @@ void MainWindow::ExibirMensagemUsuario(const QString& texto)
 // Logica compartilhada (formulario, amostras padrao e chat levam ao mesmo lugar)
 // ============================================================================
 
+// Cria o Fluido com os valores da tela.
 Fluido MainWindow::MontarFluido(double pH,
                                  double co2,
                                  double h2s,
@@ -726,6 +740,7 @@ Fluido MainWindow::MontarFluido(double pH,
     return Fluido(pH, co2, h2s, salinidade, temperatura, pressao, vazao);
 }
 
+// Usa as mesmas classes do console e monta o relatório em HTML.
 QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 {
     const AnaliseCorrosao analise(fluido);
@@ -887,6 +902,7 @@ QString DescricaoTipoInibidor(const QString& tipo)
 
 } // namespace
 
+// Refaz os cálculos e envia os resultados para os gráficos.
 void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
 {
     const AnaliseCorrosao analise(fluido);

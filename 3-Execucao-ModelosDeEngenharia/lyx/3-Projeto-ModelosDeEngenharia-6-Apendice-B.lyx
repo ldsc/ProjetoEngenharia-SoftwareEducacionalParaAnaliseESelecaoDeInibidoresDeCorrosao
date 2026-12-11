@@ -1,5 +1,5 @@
-#LyX 2.3 created this file. For more info see http://www.lyx.org/
-\lyxformat 544
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -10,29 +10,27 @@
 \usepackage {longtable}
 \usepackage {indentfirst}
 \renewenvironment{center}{\par\centering}{\par}
-
 % Comentar linhas abaixo se não estiver usando pacote abntex
 % ou se o pacote ainda não foi instalado.
 % neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
 %\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
 %\usepackage {helvet}
 %\renewcommand {\familydefault}{\sfdefault}
-
 % Para uso de listagens de código
 \usepackage{color}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
-% Informa que vai usar o pacote listings, 
+% Informa que vai usar o pacote listings,
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
 \end_preamble
 \options normaltoc, sumarioincompleto
 \use_default_options false
 \master 3-Projeto-ModelosDeEngenharia-Master.lyx
-\maintain_unincluded_children false
+\maintain_unincluded_children no
 \language brazilian
 \language_package auto
 \inputencoding utf8
-\fontencoding global
+\fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
 \font_typewriter "default" "default"
@@ -40,7 +38,9 @@
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
-\font_osf false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
 \font_sf_scale 100 100
 \font_tt_scale 100 100
 \use_microtype false
@@ -66,7 +66,7 @@
 \pdf_colorlinks false
 \pdf_backref page
 \pdf_pdfusetitle true
-\papersize a4paper
+\papersize a4
 \use_geometry true
 \use_package amsmath 1
 \use_package amssymb 1
@@ -85,9 +85,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -109,17 +119,24 @@
 \papercolumns 1
 \papersides 1
 \paperpagestyle fancy
+\tablestyle default
 \tracking_changes false
 \output_changes false
+\change_bars false
+\postpone_fragile_content false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
 
 \begin_layout Chapter
-Interface gráfica: telas e código-fonte
+Interface gráfica:
+ telas e código-fonte
 \end_layout
 
 \begin_layout Standard
@@ -128,10 +145,11 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
-lhead{Apêndice \backslash
-thechapter: Interface gráfica}
+lhead{Apêndice 
+\backslash
+thechapter:
+ Interface gráfica}
 \backslash
 rhead{
 \backslash
@@ -144,7 +162,11 @@ thepage}
 \end_layout
 
 \begin_layout Standard
-Descreve-se neste apêndice a interface gráfica do software, desenvolvida com Qt 6: primeiro as telas e o modo de uso de cada aba e, em seguida, o código-fonte das classes da interface.
+Descreve-se neste apêndice a interface gráfica do software,
+ desenvolvida com Qt 6:
+ primeiro as telas e o modo de uso de cada aba e,
+ em seguida,
+ o código-fonte das classes da interface.
 \end_layout
 
 \begin_layout Section
@@ -152,13 +174,29 @@ Conhecendo a interface
 \end_layout
 
 \begin_layout Standard
-A janela principal é dividida em duas regiões, como mostra a Figura 
+A janela principal é dividida em duas regiões,
+ como mostra a Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b781"
+nolink "false"
 
 \end_inset
-. Na parte superior fica o cabeçalho, com a logotipo da UENF, o título do software e a identificação do curso e da disciplina. Logo abaixo ficam as cinco abas, que são os modos de uso do programa. A aba aberta aparece em azul escuro, e o restante das janelas exibe o conteúdo dessa aba. Cada aba tem uma função e finalidade, e a escolha delas depende do que o usuário quer fazer (Tabela 8.1). Para quem está começando, o caminho ideal é primeiro experimentar a aba das Amostras Padrão para entender o funcionamento, e posteriormente, usar o Formulário com os próprios valores.
+
+.
+ Na parte superior fica o cabeçalho,
+ com a logotipo da UENF,
+ o título do software e a identificação do curso e da disciplina.
+ Logo abaixo ficam as cinco abas,
+ que são os modos de uso do programa.
+ A aba aberta aparece em azul escuro,
+ e o restante das janelas exibe o conteúdo dessa aba.
+ Cada aba tem uma função e finalidade,
+ e a escolha delas depende do que o usuário quer fazer (Tabela 8.1).
+ Para quem está começando,
+ o caminho ideal é primeiro experimentar a aba das Amostras Padrão para entender o funcionamento,
+ e posteriormente,
+ usar o Formulário com os próprios valores.
 \end_layout
 
 \begin_layout Standard
@@ -174,7 +212,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Janela principal do software, com a aba Formulário aberta
+Janela principal do software,
+ com a aba Formulário aberta
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b781"
@@ -192,7 +231,7 @@ name "fig:b781"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-36.png
+	filename imagens/fig-36.png
 	width 100col%
 
 \end_inset
@@ -202,7 +241,8 @@ name "fig:b781"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
+Fonte:
+ Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
 \end_layout
 
 \end_inset
@@ -251,13 +291,9 @@ name "tab:b784"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Aba
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -266,13 +302,9 @@ Aba
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Para que serve
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -281,13 +313,9 @@ Para que serve
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Quando usar
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -336,7 +364,8 @@ Amostras Padrão
 \begin_inset Text
 
 \begin_layout Plain Layout
-Simular fluidos já cadastrados, sem digitar nada.
+Simular fluidos já cadastrados,
+ sem digitar nada.
 \end_layout
 
 \end_inset
@@ -403,7 +432,8 @@ Ver o resultado da última simulação em forma de gráficos.
 \begin_inset Text
 
 \begin_layout Plain Layout
-Depois de qualquer simulação, para interpretar os números.
+Depois de qualquer simulação,
+ para interpretar os números.
 \end_layout
 
 \end_inset
@@ -423,7 +453,8 @@ Material de Apoio
 \begin_inset Text
 
 \begin_layout Plain Layout
-Consultar fórmulas, tipos de corrosão e de inibidor.
+Consultar fórmulas,
+ tipos de corrosão e de inibidor.
 \end_layout
 
 \end_inset
@@ -442,11 +473,13 @@ Sempre que surgir uma dúvida sobre como o resultado foi obtido.
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -459,7 +492,16 @@ Parâmetros de entrada
 \end_layout
 
 \begin_layout Standard
-Antes de começarmos a simular, devemos saber o que significa cada parâmetro. Na tabela 8.2 podemos ver quais são as unidades e as faixas normais que estão escritas na própria interface. Essas faixas são uma ajuda: O programa permite qualquer valor que exista fisicamente, mesmo que não esteja na faixa normal, o que nos permite ver o que acontece em situações ruins. O que o programa não permite são valores que não existem fisicamente, por exemplo, pH menor que 0 ou maior que 14 ou quantidades negativas de H₂S e CO₂.
+Antes de começarmos a simular,
+ devemos saber o que significa cada parâmetro.
+ Na tabela 8.2 podemos ver quais são as unidades e as faixas normais que estão escritas na própria interface.
+ Essas faixas são uma ajuda:
+ O programa permite qualquer valor que exista fisicamente,
+ mesmo que não esteja na faixa normal,
+ o que nos permite ver o que acontece em situações ruins.
+ O que o programa não permite são valores que não existem fisicamente,
+ por exemplo,
+ pH menor que 0 ou maior que 14 ou quantidades negativas de H₂S e CO₂.
 \end_layout
 
 \begin_layout Standard
@@ -475,7 +517,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Parâmetros de entrada, unidades e faixas indicadas na interface
+Parâmetros de entrada,
+ unidades e faixas indicadas na interface
 \begin_inset CommandInset label
 LatexCommand label
 name "tab:b789"
@@ -504,13 +547,9 @@ name "tab:b789"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Parâmetro
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -519,13 +558,9 @@ Parâmetro
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Unidade
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -534,13 +569,9 @@ Unidade
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Faixa típica
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -549,13 +580,9 @@ Faixa típica
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 O que significa
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -593,7 +620,9 @@ pH
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mede a acidez da água. Quanto menor o pH, mais ácido e mais agressivo é o meio.
+Mede a acidez da água.
+ Quanto menor o pH,
+ mais ácido e mais agressivo é o meio.
 \end_layout
 
 \end_inset
@@ -631,7 +660,9 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Dióxido de carbono dissolvido. Acima de 20 ppm, o modelo considera corrosão doce (sweet).
+Dióxido de carbono dissolvido.
+ Acima de 20 ppm,
+ o modelo considera corrosão doce (sweet).
 \end_layout
 
 \end_inset
@@ -669,7 +700,9 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sulfeto de hidrogênio dissolvido. Acima de 10 ppm, o modelo considera corrosão ácida (sour).
+Sulfeto de hidrogênio dissolvido.
+ Acima de 10 ppm,
+ o modelo considera corrosão ácida (sour).
 \end_layout
 
 \end_inset
@@ -707,7 +740,8 @@ ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Quantidade de sais dissolvidos. A água do mar tem cerca de 35.000 ppm.
+Quantidade de sais dissolvidos.
+ A água do mar tem cerca de 35.000 ppm.
 \end_layout
 
 \end_inset
@@ -745,7 +779,8 @@ Temperatura
 \begin_inset Text
 
 \begin_layout Plain Layout
-Quanto mais quente, mais rápidas são as reações de corrosão.
+Quanto mais quente,
+ mais rápidas são as reações de corrosão.
 \end_layout
 
 \end_inset
@@ -821,7 +856,8 @@ m³/dia
 \begin_inset Text
 
 \begin_layout Plain Layout
-Volume de fluido produzido por dia. Vazões altas aumentam a dose necessária.
+Volume de fluido produzido por dia.
+ Vazões altas aumentam a dose necessária.
 \end_layout
 
 \end_inset
@@ -831,11 +867,14 @@ Volume de fluido produzido por dia. Vazões altas aumentam a dose necessária.
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026), com base nas faixas indicadas na interface do software.
+Fonte:
+ Autoria própria (2026),
+ com base nas faixas indicadas na interface do software.
 \end_layout
 
 \end_inset
@@ -848,7 +887,25 @@ Aba Formulário
 \end_layout
 
 \begin_layout Standard
-O Formulário consiste na forma mais simples de utilizar o programa. À esquerda, se encontram sete campos para entrada de dados, e à direita, a área onde é apresentado o resultado. Em cada campo de dados, estão presentes: o nome do parâmetro, uma caixa numérica com a unidade, e um botão "+ Ver faixa de referência". Quando o usuário clica neste botão, aparece um quadro de cor azul que mostra a unidade, a faixa normal de valores e uma sugestão (por exemplo, em qual valor o CO₂ começa a valer o regime doce). Se o usuário clicar novamente, o quadro desaparece. A imagem 8.2 ilustra a aba formulário, onde os parâmetros são inseridos, e a imagem 8.3 mostra os sete campos e suas respectivas faixas de referência abertas.
+O Formulário consiste na forma mais simples de utilizar o programa.
+ À esquerda,
+ se encontram sete campos para entrada de dados,
+ e à direita,
+ a área onde é apresentado o resultado.
+ Em cada campo de dados,
+ estão presentes:
+ o nome do parâmetro,
+ uma caixa numérica com a unidade,
+ e um botão "+ Ver faixa de referência".
+ Quando o usuário clica neste botão,
+ aparece um quadro de cor azul que mostra a unidade,
+ a faixa normal de valores e uma sugestão (por exemplo,
+ em qual valor o CO₂ começa a valer o regime doce).
+ Se o usuário clicar novamente,
+ o quadro desaparece.
+ A imagem 8.2 ilustra a aba formulário,
+ onde os parâmetros são inseridos,
+ e a imagem 8.3 mostra os sete campos e suas respectivas faixas de referência abertas.
 \end_layout
 
 \begin_layout Standard
@@ -882,7 +939,7 @@ name "fig:b794"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-36.png
+	filename imagens/fig-36.png
 	width 100col%
 
 \end_inset
@@ -892,7 +949,8 @@ name "fig:b794"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
+Fonte:
+ Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
 \end_layout
 
 \end_inset
@@ -931,7 +989,7 @@ name "fig:b797"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-37.png
+	filename imagens/fig-37.png
 	width 100col%
 
 \end_inset
@@ -941,7 +999,8 @@ name "fig:b797"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
+Fonte:
+ Software Educacional- Análise e Seleção de Inibidores de Corrosão (2026).
 \end_layout
 
 \end_inset
@@ -950,23 +1009,42 @@ Fonte: Software Educacional- Análise e Seleção de Inibidores de Corrosão (20
 \end_layout
 
 \begin_layout Standard
-Os campos são preenchidos por valores iniciais (pH 7,00; temperatura 25ºC; pressão 101,33psi; os demais em zero). Os valores de pH, temperatura, pressão e demais campos formam um fluido neutro sem gases, o qual não é passível de corrosão quando calculado. Por essa razão, antes de efetuar a primeira simulação, deve-se alterar os valores. Para simular:
+Os campos são preenchidos por valores iniciais (pH 7,00;
+ temperatura 25ºC;
+ pressão 101,33psi;
+ os demais em zero).
+ Os valores de pH,
+ temperatura,
+ pressão e demais campos formam um fluido neutro sem gases,
+ o qual não é passível de corrosão quando calculado.
+ Por essa razão,
+ antes de efetuar a primeira simulação,
+ deve-se alterar os valores.
+ Para simular:
 \end_layout
 
 \begin_layout Enumerate
-Clique no campo desejado e digite o valor, ou use as setas da caixa numérica para aumentar e diminuir. É possível usar a vírgula como separador decimal.
+Clique no campo desejado e digite o valor,
+ ou use as setas da caixa numérica para aumentar e diminuir.
+ É possível usar a vírgula como separador decimal.
 \end_layout
 
 \begin_layout Enumerate
-Preencha os sete campos. Se a janela for pequena, use a barra de rolagem, à esquerda para alcançar os campos finais.
+Preencha os sete campos.
+ Se a janela for pequena,
+ use a barra de rolagem,
+ à esquerda para alcançar os campos finais.
 \end_layout
 
 \begin_layout Enumerate
-Clique em Simular, que fica no rodapé do painel de entrada e sempre permanece visível.
+Clique em Simular,
+ que fica no rodapé do painel de entrada e sempre permanece visível.
 \end_layout
 
 \begin_layout Enumerate
-Leia o resultado no painel da direita e, se desejar, abra a aba Gráficos para ver a análise visual.
+Leia o resultado no painel da direita e,
+ se desejar,
+ abra a aba Gráficos para ver a análise visual.
 \end_layout
 
 \begin_layout Standard
@@ -974,7 +1052,20 @@ Exemplo guiado
 \end_layout
 
 \begin_layout Standard
-Para reproduzir a Amostra 1 do software no formulário, digite pH= 5,5; CO₂= 60 ppm; H₂S= 25 ppm; salinidade= 80000 ppm; temperatura= 65ºC; pressão= 4000 psi; vazão= 5000 m³/dia, e clique em Simular. O relatório deve mostrar corrosão ácida (sour), severidade alta, inibidor para H₂S com eficiência de 93 e dosagem recomendada de 1384,86 ppm. Se o resultado for esse, o formulário está funcionando como esperado.
+Para reproduzir a Amostra 1 do software no formulário,
+ digite pH= 5,5;
+ CO₂= 60 ppm;
+ H₂S= 25 ppm;
+ salinidade= 80000 ppm;
+ temperatura= 65ºC;
+ pressão= 4000 psi;
+ vazão= 5000 m³/dia,
+ e clique em Simular.
+ O relatório deve mostrar corrosão ácida (sour),
+ severidade alta,
+ inibidor para H₂S com eficiência de 93 e dosagem recomendada de 1384,86 ppm.
+ Se o resultado for esse,
+ o formulário está funcionando como esperado.
 \end_layout
 
 \begin_layout Section
@@ -982,7 +1073,14 @@ Aba Amostras Padrão
 \end_layout
 
 \begin_layout Standard
-Esta aba reúne sete fluidos típicos da indústria de óleo e gás, pré definidos e prontos para uso. É a melhor forma de conhecer o software, pois não exige digitar nenhum dado. No alto da aba há uma lista para escolher uma amostra e dois botões ao lado direito: Simular amostra selecionada e Simular todas as amostras padrão. Abaixo fica a área de resultados, que está vazia até a primeira simulação iniciada (Figura 8.3)
+Esta aba reúne sete fluidos típicos da indústria de óleo e gás,
+ pré definidos e prontos para uso.
+ É a melhor forma de conhecer o software,
+ pois não exige digitar nenhum dado.
+ No alto da aba há uma lista para escolher uma amostra e dois botões ao lado direito:
+ Simular amostra selecionada e Simular todas as amostras padrão.
+ Abaixo fica a área de resultados,
+ que está vazia até a primeira simulação iniciada (Figura 8.3)
 \end_layout
 
 \begin_layout Standard
@@ -1016,7 +1114,7 @@ name "fig:b806"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-38.png
+	filename imagens/fig-38.png
 	width 100col%
 
 \end_inset
@@ -1026,7 +1124,8 @@ name "fig:b806"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1035,12 +1134,24 @@ Fonte: Autoria própria (2026).
 \end_layout
 
 \begin_layout Standard
-Ao abrir a lista, aparecem sete opções de amostras padrões para escolher, cada uma com seu número, nome e os valores de pH, CO₂, H₂S, salinidade, pressão, temperatura e vazão. Cada amostra foi escolhida para exercitar uma situação diferente do modelo, como mostrado na Tabela 
+Ao abrir a lista,
+ aparecem sete opções de amostras padrões para escolher,
+ cada uma com seu número,
+ nome e os valores de pH,
+ CO₂,
+ H₂S,
+ salinidade,
+ pressão,
+ temperatura e vazão.
+ Cada amostra foi escolhida para exercitar uma situação diferente do modelo,
+ como mostrado na Tabela 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:b810"
+nolink "false"
 
 \end_inset
+
 .
 \end_layout
 
@@ -1086,13 +1197,9 @@ name "tab:b810"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Nº
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1101,13 +1208,9 @@ Nº
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Amostra
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1116,13 +1219,9 @@ Amostra
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Resultado esperado
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1131,13 +1230,9 @@ Resultado esperado
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 O que ilustra
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1166,7 +1261,10 @@ Sour acentuado
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sour, Alta; inibidor H₂S; 1.384,86 ppm
+Sour,
+ Alta;
+ inibidor H₂S;
+ 1.384,86 ppm
 \end_layout
 
 \end_inset
@@ -1204,7 +1302,10 @@ Sweet severa
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet, Alta; inibidor orgânico; 1.665,61 ppm
+Sweet,
+ Alta;
+ inibidor orgânico;
+ 1.665,61 ppm
 \end_layout
 
 \end_inset
@@ -1213,7 +1314,8 @@ Sweet, Alta; inibidor orgânico; 1.665,61 ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mesmo com salinidade alta, CO₂ e pH são avaliados antes.
+Mesmo com salinidade alta,
+ CO₂ e pH são avaliados antes.
 \end_layout
 
 \end_inset
@@ -1242,7 +1344,10 @@ Sweet intensa / T alta
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sweet, Alta; inibidor orgânico; 3.822,76 ppm
+Sweet,
+ Alta;
+ inibidor orgânico;
+ 3.822,76 ppm
 \end_layout
 
 \end_inset
@@ -1280,7 +1385,10 @@ Leve / baixo risco
 \begin_inset Text
 
 \begin_layout Plain Layout
-Leve, Baixa; inibidor geral; 0,58 ppm
+Leve,
+ Baixa;
+ inibidor geral;
+ 0,58 ppm
 \end_layout
 
 \end_inset
@@ -1289,7 +1397,8 @@ Leve, Baixa; inibidor geral; 0,58 ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fluido brando: a dose é a menor de todas.
+Fluido brando:
+ a dose é a menor de todas.
 \end_layout
 
 \end_inset
@@ -1318,7 +1427,10 @@ Leve / catódico (baixa)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Leve, Baixa; inibidor catódico; 1,56 ppm
+Leve,
+ Baixa;
+ inibidor catódico;
+ 1,56 ppm
 \end_layout
 
 \end_inset
@@ -1356,7 +1468,10 @@ Leve / catódico (média)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Leve, Média; inibidor catódico; 10,49 ppm
+Leve,
+ Média;
+ inibidor catódico;
+ 10,49 ppm
 \end_layout
 
 \end_inset
@@ -1394,7 +1509,10 @@ Extremo combinado
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sour, Alta; inibidor H₂S; 17.293,09 ppm
+Sour,
+ Alta;
+ inibidor H₂S;
+ 17.293,09 ppm
 \end_layout
 
 \end_inset
@@ -1403,7 +1521,8 @@ Sour, Alta; inibidor H₂S; 17.293,09 ppm
 \begin_inset Text
 
 \begin_layout Plain Layout
-Teste de estresse: todos os critérios ao mesmo tempo.
+Teste de estresse:
+ todos os critérios ao mesmo tempo.
 \end_layout
 
 \end_inset
@@ -1413,11 +1532,13 @@ Teste de estresse: todos os critérios ao mesmo tempo.
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1456,7 +1577,7 @@ name "fig:b813"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-39.png
+	filename imagens/fig-39.png
 	width 100col%
 
 \end_inset
@@ -1466,7 +1587,8 @@ name "fig:b813"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1475,18 +1597,30 @@ Fonte: Autoria própria (2026).
 \end_layout
 
 \begin_layout Standard
-Para simular uma única amostra, selecione-a na lista de opções e clique em Simular amostra selecionada. O relatório aparece na área abaixo, como na Figura 
+Para simular uma única amostra,
+ selecione-a na lista de opções e clique em Simular amostra selecionada.
+ O relatório aparece na área abaixo,
+ como na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b817"
+nolink "false"
 
 \end_inset
-. Para comparar todos os cenários de uma vez, clique no botão Simular todas as amostras padão, que os relatórios das sete amostras serão exibidos um após o outro, cada um iniciando com uma faixa azul com o número da amostra, como na Figura 
+
+.
+ Para comparar todos os cenários de uma vez,
+ clique no botão Simular todas as amostras padão,
+ que os relatórios das sete amostras serão exibidos um após o outro,
+ cada um iniciando com uma faixa azul com o número da amostra,
+ como na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b820"
+nolink "false"
 
 \end_inset
+
 .
 \end_layout
 
@@ -1503,7 +1637,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Resultado da simulação de uma amostra (Amostra 7, extremo combinado)
+Resultado da simulação de uma amostra (Amostra 7,
+ extremo combinado)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b817"
@@ -1521,7 +1656,7 @@ name "fig:b817"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-40.png
+	filename imagens/fig-40.png
 	width 100col%
 
 \end_inset
@@ -1531,7 +1666,8 @@ name "fig:b817"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1570,7 +1706,7 @@ name "fig:b820"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-41.png
+	filename imagens/fig-41.png
 	width 100col%
 
 \end_inset
@@ -1580,7 +1716,8 @@ name "fig:b820"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1593,13 +1730,21 @@ Aba Modo Perguntas
 \end_layout
 
 \begin_layout Standard
-Esta aba Modo Perguntas funciona como uma conversa. O software faz uma pergunta por vez, e o usuário responde digitando um número. É uma forma útil da utilização do software para quem ainda não está familiarizado com os parâmetros, pois cada pergunta já informa a unidade e faixa típica. A Figura 
+Esta aba Modo Perguntas funciona como uma conversa.
+ O software faz uma pergunta por vez,
+ e o usuário responde digitando um número.
+ É uma forma útil da utilização do software para quem ainda não está familiarizado com os parâmetros,
+ pois cada pergunta já informa a unidade e faixa típica.
+ A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b825"
+nolink "false"
 
 \end_inset
- mostra a tela inicial, com a saudação e a primeira pergunta.
+
+ mostra a tela inicial,
+ com a saudação e a primeira pergunta.
 \end_layout
 
 \begin_layout Standard
@@ -1633,7 +1778,7 @@ name "fig:b825"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-42.png
+	filename imagens/fig-42.png
 	width 100col%
 
 \end_inset
@@ -1643,7 +1788,8 @@ name "fig:b825"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1652,27 +1798,49 @@ Fonte: Autoria própria (2026).
 \end_layout
 
 \begin_layout Enumerate
-Leia a pergunta exibida na área de conversa, por exemplo: “Qual o pH do fluido? (0 a 14; típico 4 a 8)”.
+Leia a pergunta exibida na área de conversa,
+ por exemplo:
+ “Qual o pH do fluido?
+ (0 a 14;
+ típico 4 a 8)”.
 \end_layout
 
 \begin_layout Enumerate
-Digite o valor no campo inferior e pressione Enter ou clique em Enviar. A resposta aparece na conversa e a pergunta seguinte é exibida. Podem ser usados o ponto ou a vírgula como separador decimal.
+Digite o valor no campo inferior e pressione Enter ou clique em Enviar.
+ A resposta aparece na conversa e a pergunta seguinte é exibida.
+ Podem ser usados o ponto ou a vírgula como separador decimal.
 \end_layout
 
 \begin_layout Enumerate
-Responda às sete perguntas, que seguem a ordem: pH, CO₂, H₂S, salinidade, temperatura, pressão e vazão.
+Responda às sete perguntas,
+ que seguem a ordem:
+ pH,
+ CO₂,
+ H₂S,
+ salinidade,
+ temperatura,
+ pressão e vazão.
 \end_layout
 
 \begin_layout Enumerate
-Após a última resposta, o software apresenta o relatório completo na própria conversa e a mensagem “Simulação concluída!”. A aba Gráficos é atualizada com o resultado.
+Após a última resposta,
+ o software apresenta o relatório completo na própria conversa e a mensagem “Simulação concluída!”.
+ A aba Gráficos é atualizada com o resultado.
 \end_layout
 
 \begin_layout Enumerate
-Para fazer outra simulação, clique em Nova simulação, que reinicia a conversa.
+Para fazer outra simulação,
+ clique em Nova simulação,
+ que reinicia a conversa.
 \end_layout
 
 \begin_layout Standard
-Se alguma resposta não for um número, o software avisa (“Isso não parece um número válido. Tente novamente”) e repete a pergunta. Se o conjunto das respostas for fisicamente inválido (por exemplo, um pH de 15), o software explica o motivo e recomeça a conversa do início.
+Se alguma resposta não for um número,
+ o software avisa (“Isso não parece um número válido.
+ Tente novamente”) e repete a pergunta.
+ Se o conjunto das respostas for fisicamente inválido (por exemplo,
+ um pH de 15),
+ o software explica o motivo e recomeça a conversa do início.
 \end_layout
 
 \begin_layout Section
@@ -1680,13 +1848,26 @@ Aba Gráfico
 \end_layout
 
 \begin_layout Standard
-A aba Gráficos transforma o resultado da última simulação, feito em qualquer de uma das abas anteriores, em uma análise visual extra. Se nenhuma simulação ainda houver sido realizada, o painel solicitará que o usuário simule um cenário. No topo, uma caixa azul explica em linguagem simples o tipo de corrosão identificado e o inibidor selecionado, com a justificativa técnica, como apresentado na Figura 
+A aba Gráficos transforma o resultado da última simulação,
+ feito em qualquer de uma das abas anteriores,
+ em uma análise visual extra.
+ Se nenhuma simulação ainda houver sido realizada,
+ o painel solicitará que o usuário simule um cenário.
+ No topo,
+ uma caixa azul explica em linguagem simples o tipo de corrosão identificado e o inibidor selecionado,
+ com a justificativa técnica,
+ como apresentado na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:b832"
+nolink "false"
 
 \end_inset
- e 8.10. Abaixo dela, aparecem os gráficos, que podem ser vistos rolando a aba.
+
+ e 8.10.
+ Abaixo dela,
+ aparecem os gráficos,
+ que podem ser vistos rolando a aba.
 \end_layout
 
 \begin_layout Standard
@@ -1702,7 +1883,9 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Aba Gráficos: explicação didática, perfil do fluido e fatores de correção (Amostra 7)
+Aba Gráficos:
+ explicação didática,
+ perfil do fluido e fatores de correção (Amostra 7)
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b832"
@@ -1720,7 +1903,7 @@ name "fig:b832"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-43.png
+	filename imagens/fig-43.png
 	width 100col%
 
 \end_inset
@@ -1730,7 +1913,8 @@ name "fig:b832"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1751,7 +1935,10 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Aba Gráficos: evolução da taxa, comparativo base e final, eficiência do inibidor e dose
+Aba Gráficos:
+ evolução da taxa,
+ comparativo base e final,
+ eficiência do inibidor e dose
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b835"
@@ -1769,7 +1956,7 @@ name "fig:b835"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-44.png
+	filename imagens/fig-44.png
 	width 100col%
 
 \end_inset
@@ -1779,7 +1966,8 @@ name "fig:b835"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1827,13 +2015,9 @@ name "tab:b838"
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Bloco
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1842,13 +2026,9 @@ Bloco
 \begin_inset Text
 
 \begin_layout Plain Layout
-\series bold
 
 \series bold
 Como interpretar
-\series default
-
-\series default
 \end_layout
 
 \end_inset
@@ -1868,7 +2048,8 @@ Perfil do fluido simulado
 \begin_inset Text
 
 \begin_layout Plain Layout
-Resumo dos sete parâmetros usados. Serve para conferir se a simulação corresponde ao cenário pretendido.
+Resumo dos sete parâmetros usados.
+ Serve para conferir se a simulação corresponde ao cenário pretendido.
 \end_layout
 
 \end_inset
@@ -1888,7 +2069,11 @@ Fatores de correção da taxa de corrosão
 \begin_inset Text
 
 \begin_layout Plain Layout
-Barras com Fs (severidade), FT (temperatura), Fc (corrosivo) e Fq (vazão). Barras mais altas indicam fatores que mais ampliam a taxa e a dose. É o gráfico que mostra “o que pesa mais” no cenário.
+Barras com Fs (severidade),
+ FT (temperatura),
+ Fc (corrosivo) e Fq (vazão).
+ Barras mais altas indicam fatores que mais ampliam a taxa e a dose.
+ É o gráfico que mostra “o que pesa mais” no cenário.
 \end_layout
 
 \end_inset
@@ -1908,7 +2093,8 @@ Evolução da taxa de corrosão por etapa
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mostra como a taxa base vai crescendo ao ser multiplicada por Fs, FT e Fc até chegar à taxa final.
+Mostra como a taxa base vai crescendo ao ser multiplicada por Fs,
+ FT e Fc até chegar à taxa final.
 \end_layout
 
 \end_inset
@@ -1919,7 +2105,8 @@ Mostra como a taxa base vai crescendo ao ser multiplicada por Fs, FT e Fc até c
 \begin_inset Text
 
 \begin_layout Plain Layout
-Taxa de corrosão: base versus final
+Taxa de corrosão:
+ base versus final
 \end_layout
 
 \end_inset
@@ -1928,7 +2115,8 @@ Taxa de corrosão: base versus final
 \begin_inset Text
 
 \begin_layout Plain Layout
-Compara os dois valores. A barra da taxa final muda de cor conforme a severidade.
+Compara os dois valores.
+ A barra da taxa final muda de cor conforme a severidade.
 \end_layout
 
 \end_inset
@@ -1948,7 +2136,8 @@ Eficiência do inibidor selecionado
 \begin_inset Text
 
 \begin_layout Plain Layout
-Medidor circular com a eficiência do inibidor (por exemplo, 93 % para o inibidor de H₂S).
+Medidor circular com a eficiência do inibidor (por exemplo,
+ 93 % para o inibidor de H₂S).
 \end_layout
 
 \end_inset
@@ -1968,7 +2157,9 @@ Dosagem recomendada
 \begin_inset Text
 
 \begin_layout Plain Layout
-Cartão em destaque, na parte inferior, com a dose final em ppm.
+Cartão em destaque,
+ na parte inferior,
+ com a dose final em ppm.
 \end_layout
 
 \end_inset
@@ -1978,11 +2169,13 @@ Cartão em destaque, na parte inferior, com a dose final em ppm.
 
 \end_inset
 
+
 \end_layout
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -1995,19 +2188,28 @@ Aba Material de Apoio
 \end_layout
 
 \begin_layout Standard
-Esta aba funciona como uma consulta rápida, para esclarecer dúvidas teóricas sem sair do software. Ela traz quatro seções:
+Esta aba funciona como uma consulta rápida,
+ para esclarecer dúvidas teóricas sem sair do software.
+ Ela traz quatro seções:
 \end_layout
 
 \begin_layout Enumerate
-As fórmulas do modelo, com a taxa base, os fatores Fs, FT, Fc e Fq, e a equação da dose.
+As fórmulas do modelo,
+ com a taxa base,
+ os fatores Fs,
+ FT,
+ Fc e Fq,
+ e a equação da dose.
 \end_layout
 
 \begin_layout Enumerate
-Os tipos de corrosão considerados (ácida, doce e leve).
+Os tipos de corrosão considerados (ácida,
+ doce e leve).
 \end_layout
 
 \begin_layout Enumerate
-Os tipos de inibidores de corrosão, com a eficiência e o critério de seleção de cada um.
+Os tipos de inibidores de corrosão,
+ com a eficiência e o critério de seleção de cada um.
 \end_layout
 
 \begin_layout Enumerate
@@ -2015,7 +2217,8 @@ As principais referências de apoio.
 \end_layout
 
 \begin_layout Itemize
-Esta aba reforça que, as fórmulas do software são uma simplificação didática.
+Esta aba reforça que,
+ as fórmulas do software são uma simplificação didática.
 \end_layout
 
 \begin_layout Standard
@@ -2031,7 +2234,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Aba Material de Apoio: fórmulas do modelo parte 1
+Aba Material de Apoio:
+ fórmulas do modelo parte 1
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b845"
@@ -2049,7 +2253,7 @@ name "fig:b845"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-45.png
+	filename imagens/fig-45.png
 	width 100col%
 
 \end_inset
@@ -2059,7 +2263,8 @@ name "fig:b845"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2080,7 +2285,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Aba Material de Apoio: fórmulas do modelo parte 2
+Aba Material de Apoio:
+ fórmulas do modelo parte 2
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b848"
@@ -2098,7 +2304,7 @@ name "fig:b848"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-46.png
+	filename imagens/fig-46.png
 	width 100col%
 
 \end_inset
@@ -2108,7 +2314,8 @@ name "fig:b848"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2129,7 +2336,8 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Aba Material de Apoio: fórmulas do modelo parte 3
+Aba Material de Apoio:
+ fórmulas do modelo parte 3
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:b851"
@@ -2147,7 +2355,7 @@ name "fig:b851"
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename figuras/fig-47.png
+	filename imagens/fig-47.png
 	width 100col%
 
 \end_inset
@@ -2157,7 +2365,8 @@ name "fig:b851"
 
 \begin_layout Plain Layout
 \align center
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2171,7 +2380,7 @@ Listagem B.1 – gui/Estilo.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -2196,7 +2405,8 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-// Folha de estilos (QSS) com tema azul, usada em toda a aplicacao.
+// Folha de estilos (QSS) com tema azul,
+ usada em toda a aplicacao.
 \end_layout
 
 \begin_layout Plain Layout
@@ -2224,15 +2434,21 @@ QWidget {
 \end_layout
 
 \begin_layout Plain Layout
-    color: #1c2b39;
+    color:
+ #1c2b39;
 \end_layout
 
 \begin_layout Plain Layout
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family:
+ "Segoe UI",
+ "Helvetica Neue",
+ Arial,
+ sans-serif;
 \end_layout
 
 \begin_layout Plain Layout
-    font-size: 10.5pt;
+    font-size:
+ 10.5pt;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2248,7 +2464,8 @@ QMainWindow {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #eef3f8;
+    background-color:
+ #eef3f8;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2272,15 +2489,21 @@ QFrame#cabecalhoFrame {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+    background-color:
+ qlineargradient(x1:0,
+ y1:0,
+ x2:1,
+ y2:0,
 \end_layout
 
 \begin_layout Plain Layout
-                                       stop:0 #0b3d63, stop:1 #14639e);
+                                       stop:0 #0b3d63,
+ stop:1 #14639e);
 \end_layout
 
 \begin_layout Plain Layout
-    border-radius: 12px;
+    border-radius:
+ 12px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2296,15 +2519,18 @@ QLabel#tituloLabel {
 \end_layout
 
 \begin_layout Plain Layout
-    color: #ffffff;
+    color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
-    font-size: 17pt;
+    font-size:
+ 17pt;
 \end_layout
 
 \begin_layout Plain Layout
-    font-weight: 700;
+    font-weight:
+ 700;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2320,11 +2546,13 @@ QLabel#subtituloLabel {
 \end_layout
 
 \begin_layout Plain Layout
-    color: #cfe3f5;
+    color:
+ #cfe3f5;
 \end_layout
 
 \begin_layout Plain Layout
-    font-size: 9.5pt;
+    font-size:
+ 9.5pt;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2340,15 +2568,18 @@ QLabel#legendaLogoLabel {
 \end_layout
 
 \begin_layout Plain Layout
-    color: #eaf3fb;
+    color:
+ #eaf3fb;
 \end_layout
 
 \begin_layout Plain Layout
-    font-size: 8pt;
+    font-size:
+ 8pt;
 \end_layout
 
 \begin_layout Plain Layout
-    font-weight: 600;
+    font-weight:
+ 600;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2372,19 +2603,23 @@ QTabWidget::pane {
 \end_layout
 
 \begin_layout Plain Layout
-    border: 1px solid #cddceb;
+    border:
+ 1px solid #cddceb;
 \end_layout
 
 \begin_layout Plain Layout
-    border-radius: 10px;
+    border-radius:
+ 10px;
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #ffffff;
+    background-color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
-    top: -1px;
+    top:
+ -1px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2400,31 +2635,38 @@ QTabBar::tab {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #dce8f5;
+    background:
+ #dce8f5;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #0b3d63;
+    color:
+ #0b3d63;
 \end_layout
 
 \begin_layout Plain Layout
-    padding: 9px 20px;
+    padding:
+ 9px 20px;
 \end_layout
 
 \begin_layout Plain Layout
-    margin-right: 3px;
+    margin-right:
+ 3px;
 \end_layout
 
 \begin_layout Plain Layout
-    border-top-left-radius: 8px;
+    border-top-left-radius:
+ 8px;
 \end_layout
 
 \begin_layout Plain Layout
-    border-top-right-radius: 8px;
+    border-top-right-radius:
+ 8px;
 \end_layout
 
 \begin_layout Plain Layout
-    font-weight: 600;
+    font-weight:
+ 600;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2440,11 +2682,13 @@ QTabBar::tab:selected {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #0b3d63;
+    background:
+ #0b3d63;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #ffffff;
+    color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2460,11 +2704,13 @@ QTabBar::tab:hover {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #14639e;
+    background:
+ #14639e;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #ffffff;
+    color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2488,51 +2734,18 @@ QLabel#rotuloFormulario {
 \end_layout
 
 \begin_layout Plain Layout
-    font-weight: 600;
+    font-weight:
+ 600;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #0b3d63;
+    color:
+ #0b3d63;
 \end_layout
 
 \begin_layout Plain Layout
-    padding-top: 4px;
-\end_layout
-
-\begin_layout Plain Layout
-}
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-QDoubleSpinBox, QLineEdit {
-\end_layout
-
-\begin_layout Plain Layout
-    background-color: #ffffff;
-\end_layout
-
-\begin_layout Plain Layout
-    border: 1px solid #c3d3e3;
-\end_layout
-
-\begin_layout Plain Layout
-    border-radius: 6px;
-\end_layout
-
-\begin_layout Plain Layout
-    padding: 5px 8px;
-\end_layout
-
-\begin_layout Plain Layout
-    min-height: 22px;
-\end_layout
-
-\begin_layout Plain Layout
-    selection-background-color: #14639e;
+    padding-top:
+ 4px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2544,11 +2757,56 @@ QDoubleSpinBox, QLineEdit {
 \end_layout
 
 \begin_layout Plain Layout
-QDoubleSpinBox:focus, QLineEdit:focus {
+QDoubleSpinBox,
+ QLineEdit {
 \end_layout
 
 \begin_layout Plain Layout
-    border: 1px solid #14639e;
+    background-color:
+ #ffffff;
+\end_layout
+
+\begin_layout Plain Layout
+    border:
+ 1px solid #c3d3e3;
+\end_layout
+
+\begin_layout Plain Layout
+    border-radius:
+ 6px;
+\end_layout
+
+\begin_layout Plain Layout
+    padding:
+ 5px 8px;
+\end_layout
+
+\begin_layout Plain Layout
+    min-height:
+ 22px;
+\end_layout
+
+\begin_layout Plain Layout
+    selection-background-color:
+ #14639e;
+\end_layout
+
+\begin_layout Plain Layout
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+QDoubleSpinBox:focus,
+ QLineEdit:focus {
+\end_layout
+
+\begin_layout Plain Layout
+    border:
+ 1px solid #14639e;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2572,27 +2830,33 @@ QPushButton {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #14639e;
+    background-color:
+ #14639e;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #ffffff;
+    color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
-    border: none;
+    border:
+ none;
 \end_layout
 
 \begin_layout Plain Layout
-    border-radius: 8px;
+    border-radius:
+ 8px;
 \end_layout
 
 \begin_layout Plain Layout
-    padding: 9px 20px;
+    padding:
+ 9px 20px;
 \end_layout
 
 \begin_layout Plain Layout
-    font-weight: 600;
+    font-weight:
+ 600;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2608,7 +2872,8 @@ QPushButton:hover {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #1a78bf;
+    background-color:
+ #1a78bf;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2624,7 +2889,8 @@ QPushButton:pressed {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #0b3d63;
+    background-color:
+ #0b3d63;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2640,11 +2906,13 @@ QPushButton:disabled {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #a9bccf;
+    background-color:
+ #a9bccf;
 \end_layout
 
 \begin_layout Plain Layout
-    color: #eef3f8;
+    color:
+ #eef3f8;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2660,7 +2928,8 @@ QPushButton#botaoReiniciarChat {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #4a7fa8;
+    background-color:
+ #4a7fa8;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2676,7 +2945,8 @@ QPushButton#botaoReiniciarChat:hover {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #5c94c0;
+    background-color:
+ #5c94c0;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2700,19 +2970,23 @@ QTextEdit {
 \end_layout
 
 \begin_layout Plain Layout
-    background-color: #ffffff;
+    background-color:
+ #ffffff;
 \end_layout
 
 \begin_layout Plain Layout
-    border: 1px solid #c3d3e3;
+    border:
+ 1px solid #c3d3e3;
 \end_layout
 
 \begin_layout Plain Layout
-    border-radius: 10px;
+    border-radius:
+ 10px;
 \end_layout
 
 \begin_layout Plain Layout
-    padding: 10px;
+    padding:
+ 10px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2728,15 +3002,18 @@ QScrollBar:vertical {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #eef3f8;
+    background:
+ #eef3f8;
 \end_layout
 
 \begin_layout Plain Layout
-    width: 10px;
+    width:
+ 10px;
 \end_layout
 
 \begin_layout Plain Layout
-    margin: 0px;
+    margin:
+ 0px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2752,15 +3029,18 @@ QScrollBar::handle:vertical {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #a9c2d9;
+    background:
+ #a9c2d9;
 \end_layout
 
 \begin_layout Plain Layout
-    border-radius: 5px;
+    border-radius:
+ 5px;
 \end_layout
 
 \begin_layout Plain Layout
-    min-height: 24px;
+    min-height:
+ 24px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2776,7 +3056,8 @@ QScrollBar::handle:vertical:hover {
 \end_layout
 
 \begin_layout Plain Layout
-    background: #7fa7c9;
+    background:
+ #7fa7c9;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2788,11 +3069,13 @@ QScrollBar::handle:vertical:hover {
 \end_layout
 
 \begin_layout Plain Layout
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+QScrollBar::add-line:vertical,
+ QScrollBar::sub-line:vertical {
 \end_layout
 
 \begin_layout Plain Layout
-    height: 0px;
+    height:
+ 0px;
 \end_layout
 
 \begin_layout Plain Layout
@@ -2816,7 +3099,8 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
 \end_layout
 
 \begin_layout Plain Layout
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -2830,7 +3114,7 @@ Listagem B.2 – gui/MainWindow.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -2927,19 +3211,24 @@ class Inibidor;
 \end_layout
 
 \begin_layout Plain Layout
-// Possui tres formas de entrada de dados, que levam ao mesmo calculo:
+// Possui tres formas de entrada de dados,
+ que levam ao mesmo calculo:
 \end_layout
 
 \begin_layout Plain Layout
-//  - Aba "Formulario": caixinhas (QDoubleSpinBox) para cada propriedade do fluido.
+//  - Aba "Formulario":
+ caixinhas (QDoubleSpinBox) para cada propriedade do fluido.
 \end_layout
 
 \begin_layout Plain Layout
-//  - Aba "Amostras Padrao": conjunto de fluidos pre-definidos (como no console).
+//  - Aba "Amostras Padrao":
+ conjunto de fluidos pre-definidos (como no console).
 \end_layout
 
 \begin_layout Plain Layout
-//  - Aba "Modo Perguntas": um fluxo estilo chat, uma pergunta por vez.
+//  - Aba "Modo Perguntas":
+ um fluxo estilo chat,
+ uma pergunta por vez.
 \end_layout
 
 \begin_layout Plain Layout
@@ -2947,7 +3236,8 @@ class Inibidor;
 \end_layout
 
 \begin_layout Plain Layout
-class MainWindow : public QMainWindow
+class MainWindow :
+ public QMainWindow
 \end_layout
 
 \begin_layout Plain Layout
@@ -3039,7 +3329,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    QLabel* CarregarLogo(const QString& caminhoArquivo, const QString& textoAlternativo) const;
+    QLabel* CarregarLogo(const QString& caminhoArquivo,
+ const QString& textoAlternativo) const;
 \end_layout
 
 \begin_layout Plain Layout
@@ -3095,7 +3386,9 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    // (com estilo visual: cartoes, cores por severidade etc).
+    // (com estilo visual:
+ cartoes,
+ cores por severidade etc).
 \end_layout
 
 \begin_layout Plain Layout
@@ -3107,7 +3400,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    // Concatena o relatorio HTML de varias amostras, uma apos a outra (usado na aba
+    // Concatena o relatorio HTML de varias amostras,
+ uma apos a outra (usado na aba
 \end_layout
 
 \begin_layout Plain Layout
@@ -3287,7 +3581,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -3301,7 +3596,7 @@ Listagem B.3 – gui/MainWindow.cpp (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -3442,7 +3737,8 @@ MainWindow::MainWindow(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    : QMainWindow(parent),
+    :
+ QMainWindow(parent),
 \end_layout
 
 \begin_layout Plain Layout
@@ -3462,11 +3758,13 @@ MainWindow::MainWindow(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    resize(1180, 780);
+    resize(1180,
+ 780);
 \end_layout
 
 \begin_layout Plain Layout
-    setMinimumSize(980, 640);
+    setMinimumSize(980,
+ 640);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3482,7 +3780,10 @@ MainWindow::MainWindow(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    layoutPrincipal->setContentsMargins(0, 0, 0, 0);
+    layoutPrincipal->setContentsMargins(0,
+ 0,
+ 0,
+ 0);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3506,27 +3807,33 @@ MainWindow::MainWindow(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    abas->addTab(CriarAbaFormulario(), "Formulário");
+    abas->addTab(CriarAbaFormulario(),
+ "Formulário");
 \end_layout
 
 \begin_layout Plain Layout
-    abas->addTab(CriarAbaAmostrasPadrao(), "Amostras Padrão");
+    abas->addTab(CriarAbaAmostrasPadrao(),
+ "Amostras Padrão");
 \end_layout
 
 \begin_layout Plain Layout
-    abas->addTab(CriarAbaChat(), "Modo Perguntas");
+    abas->addTab(CriarAbaChat(),
+ "Modo Perguntas");
 \end_layout
 
 \begin_layout Plain Layout
-    abas->addTab(CriarAbaGraficos(), "Gráficos");
+    abas->addTab(CriarAbaGraficos(),
+ "Gráficos");
 \end_layout
 
 \begin_layout Plain Layout
-    abas->addTab(CriarAbaMaterialApoio(), "Material de Apoio");
+    abas->addTab(CriarAbaMaterialApoio(),
+ "Material de Apoio");
 \end_layout
 
 \begin_layout Plain Layout
-    layoutPrincipal->addWidget(abas, 1);
+    layoutPrincipal->addWidget(abas,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3546,31 +3853,45 @@ MainWindow::MainWindow(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual o pH do fluido? (0 a 14; típico 4 a 8)",
+        "Qual o pH do fluido?
+ (0 a 14;
+ típico 4 a 8)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a concentração de CO2? (ppm; típico 0 a 1000)",
+        "Qual a concentração de CO2?
+ (ppm;
+ típico 0 a 1000)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a concentração de H2S? (ppm; típico 0 a 200)",
+        "Qual a concentração de H2S?
+ (ppm;
+ típico 0 a 200)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a salinidade do fluido? (ppm; típico 1.000 a 250.000)",
+        "Qual a salinidade do fluido?
+ (ppm;
+ típico 1.000 a 250.000)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a temperatura do fluido? (°C; típico 20 a 150)",
+        "Qual a temperatura do fluido?
+ (°C;
+ típico 20 a 150)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a pressão do sistema? (psi; típico 500 a 5.000)",
+        "Qual a pressão do sistema?
+ (psi;
+ típico 500 a 5.000)",
 \end_layout
 
 \begin_layout Plain Layout
-        "Qual a vazão do fluido? (m³/dia; típico 100 a 10.000)"
+        "Qual a vazão do fluido?
+ (m³/dia;
+ típico 100 a 10.000)"
 \end_layout
 
 \begin_layout Plain Layout
@@ -3618,7 +3939,10 @@ QWidget* MainWindow::CriarCabecalho()
 \end_layout
 
 \begin_layout Plain Layout
-    layout->setContentsMargins(22, 16, 22, 16);
+    layout->setContentsMargins(22,
+ 16,
+ 22,
+ 16);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3634,7 +3958,8 @@ QWidget* MainWindow::CriarCabecalho()
 \end_layout
 
 \begin_layout Plain Layout
-    QLabel* logoUenf = CarregarLogo("assets/uenf.png", "UENF");
+    QLabel* logoUenf = CarregarLogo("assets/uenf.png",
+ "UENF");
 \end_layout
 
 \begin_layout Plain Layout
@@ -3646,7 +3971,8 @@ QWidget* MainWindow::CriarCabecalho()
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Titulo e subtitulo, centralizados ----------
+    // ---------- Titulo e subtitulo,
+ centralizados ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -3744,7 +4070,8 @@ u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo");
 \end_layout
 
 \begin_layout Plain Layout
-    layout->addLayout(colunaTitulo, 1);
+    layout->addLayout(colunaTitulo,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3764,7 +4091,8 @@ u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo");
 \end_layout
 
 \begin_layout Plain Layout
-QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& textoAlternativo) const
+QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo,
+ const QString& textoAlternativo) const
 \end_layout
 
 \begin_layout Plain Layout
@@ -3796,7 +4124,8 @@ QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& t
 \end_layout
 
 \begin_layout Plain Layout
-        label->setPixmap(pixmap.scaledToHeight(84, Qt::SmoothTransformation));
+        label->setPixmap(pixmap.scaledToHeight(84,
+ Qt::SmoothTransformation));
 \end_layout
 
 \begin_layout Plain Layout
@@ -3812,11 +4141,13 @@ QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& t
 \end_layout
 
 \begin_layout Plain Layout
-        // Se a imagem ainda nao foi colocada em assets/, mostra um texto no lugar
+        // Se a imagem ainda nao foi colocada em assets/,
+ mostra um texto no lugar
 \end_layout
 
 \begin_layout Plain Layout
-        // para nao quebrar a interface. Basta colocar o arquivo .png/.jpg no caminho
+        // para nao quebrar a interface.
+ Basta colocar o arquivo .png/.jpg no caminho
 \end_layout
 
 \begin_layout Plain Layout
@@ -3832,7 +4163,8 @@ QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& t
 \end_layout
 
 \begin_layout Plain Layout
-        label->setMinimumSize(110, 70);
+        label->setMinimumSize(110,
+ 70);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3840,23 +4172,28 @@ QLabel* MainWindow::CarregarLogo(const QString& caminhoArquivo, const QString& t
 \end_layout
 
 \begin_layout Plain Layout
-            "border: 1px solid rgba(255,255,255,120);"
+            "border:
+ 1px solid rgba(255,255,255,120);"
 \end_layout
 
 \begin_layout Plain Layout
-            "border-radius: 8px;"
+            "border-radius:
+ 8px;"
 \end_layout
 
 \begin_layout Plain Layout
-            "background-color: rgba(255,255,255,30);"
+            "background-color:
+ rgba(255,255,255,30);"
 \end_layout
 
 \begin_layout Plain Layout
-            "color: #ffffff;"
+            "color:
+ #ffffff;"
 \end_layout
 
 \begin_layout Plain Layout
-            "font-weight: bold;");
+            "font-weight:
+ bold;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -3912,7 +4249,10 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    layoutAba->setContentsMargins(0, 0, 0, 0);
+    layoutAba->setContentsMargins(0,
+ 0,
+ 0,
+ 0);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3936,7 +4276,8 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        // ---------- Painel esquerdo: dados de entrada ----------
+        // ---------- Painel esquerdo:
+ dados de entrada ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -3948,7 +4289,10 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    layoutPainel->setContentsMargins(16, 16, 8, 16);
+    layoutPainel->setContentsMargins(16,
+ 16,
+ 8,
+ 16);
 \end_layout
 
 \begin_layout Plain Layout
@@ -3964,7 +4308,12 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    instrucao->setStyleSheet("font-weight: 700; color: #0b3d63; font-size: 13px;");
+    instrucao->setStyleSheet("font-weight:
+ 700;
+ color:
+ #0b3d63;
+ font-size:
+ 13px;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -3976,11 +4325,13 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    // Os campos ficam dentro de uma area de rolagem: se a janela for baixa,
+    // Os campos ficam dentro de uma area de rolagem:
+ se a janela for baixa,
 \end_layout
 
 \begin_layout Plain Layout
-    // nada e espremido nem cortado, apenas aparece a barra de rolagem.
+    // nada e espremido nem cortado,
+ apenas aparece a barra de rolagem.
 \end_layout
 
 \begin_layout Plain Layout
@@ -3992,7 +4343,9 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    conteudoCampos->setStyleSheet("#conteudoCampos { background: transparent; }");
+    conteudoCampos->setStyleSheet("#conteudoCampos { background:
+ transparent;
+ }");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4004,7 +4357,10 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    layoutEntrada->setContentsMargins(0, 0, 8, 0);
+    layoutEntrada->setContentsMargins(0,
+ 0,
+ 8,
+ 0);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4016,7 +4372,9 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-    // Cria um campo: rotulo, spinbox e um botao "+" que abre/fecha a orientacao
+    // Cria um campo:
+ rotulo,
+ spinbox e um botao "+" que abre/fecha a orientacao
 \end_layout
 
 \begin_layout Plain Layout
@@ -4052,7 +4410,12 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        rotulo->setStyleSheet("font-weight: 600; color: #0b3d63; font-size: 12px;");
+        rotulo->setStyleSheet("font-weight:
+ 600;
+ color:
+ #0b3d63;
+ font-size:
+ 12px;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4064,7 +4427,8 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        spin->setRange(minimo, maximo);
+        spin->setRange(minimo,
+ maximo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4120,15 +4484,30 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-            "QToolButton { border: none; background: transparent; color: #14639e;"
+            "QToolButton { border:
+ none;
+ background:
+ transparent;
+ color:
+ #14639e;"
 \end_layout
 
 \begin_layout Plain Layout
-            "              font-size: 11px; font-weight: 600; padding: 3px 0px; }"
+            "              font-size:
+ 11px;
+ font-weight:
+ 600;
+ padding:
+ 3px 0px;
+ }"
 \end_layout
 
 \begin_layout Plain Layout
-            "QToolButton:hover { color: #0b3d63; text-decoration: underline; }");
+            "QToolButton:hover { color:
+ #0b3d63;
+ text-decoration:
+ underline;
+ }");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4144,7 +4523,8 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        faixa->setVisible(false);   // comeca recolhida
+        faixa->setVisible(false);
+   // comeca recolhida
 \end_layout
 
 \begin_layout Plain Layout
@@ -4152,27 +4532,33 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-            "background-color: #e6f1fb;"
+            "background-color:
+ #e6f1fb;"
 \end_layout
 
 \begin_layout Plain Layout
-            "color: #14497a;"
+            "color:
+ #14497a;"
 \end_layout
 
 \begin_layout Plain Layout
-            "font-size: 11px;"
+            "font-size:
+ 11px;"
 \end_layout
 
 \begin_layout Plain Layout
-            "padding: 6px 8px;"
+            "padding:
+ 6px 8px;"
 \end_layout
 
 \begin_layout Plain Layout
-            "border-radius: 6px;"
+            "border-radius:
+ 6px;"
 \end_layout
 
 \begin_layout Plain Layout
-            "border: 1px solid #cfe0ee;");
+            "border:
+ 1px solid #cfe0ee;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4180,11 +4566,14 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        QObject::connect(botaoDica, &QToolButton::toggled, faixa,
+        QObject::connect(botaoDica,
+ &QToolButton::toggled,
+ faixa,
 \end_layout
 
 \begin_layout Plain Layout
-                         [botaoDica, faixa](bool aberto) {
+                         [botaoDica,
+ faixa](bool aberto) {
 \end_layout
 
 \begin_layout Plain Layout
@@ -4192,13 +4581,15 @@ QWidget* MainWindow::CriarAbaFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-            botaoDica->setText(aberto ? QString::fromUtf8("
+            botaoDica->setText(aberto ?
+ QString::fromUtf8("
 \backslash
 u2212  Ocultar faixa de referência")
 \end_layout
 
 \begin_layout Plain Layout
-                                      : QString::fromUtf8("+  Ver faixa de referência"));
+                                      :
+ QString::fromUtf8("+  Ver faixa de referência"));
 \end_layout
 
 \begin_layout Plain Layout
@@ -4218,7 +4609,9 @@ u2212  Ocultar faixa de referência")
 \end_layout
 
 \begin_layout Plain Layout
-        layoutEntrada->addWidget(botaoDica, 0, Qt::AlignLeft);
+        layoutEntrada->addWidget(botaoDica,
+ 0,
+ Qt::AlignLeft);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4246,61 +4639,105 @@ u2212  Ocultar faixa de referência")
 \end_layout
 
 \begin_layout Plain Layout
-    spinPH = criarCampo("pH", "", 0.0, 14.0, 7.0,
+    spinPH = criarCampo("pH",
+ "",
+ 0.0,
+ 14.0,
+ 7.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Faixa válida: 0 – 14  |  Típico em água de produção: 4 – 8");
+                         "Faixa válida:
+ 0 - 14  |  Típico em água de produção:
+ 4 - 8");
 \end_layout
 
 \begin_layout Plain Layout
-    spinCO2 = criarCampo("CO2", " ppm", 0.0, 1000000.0, 0.0,
+    spinCO2 = criarCampo("CO2",
+ " ppm",
+ 0.0,
+ 1000000.0,
+ 0.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: ppm  |  Típico: 0 – 1.000 (regime doce/sweet se > 20 ppm)");
+                         "Unidade:
+ ppm  |  Típico:
+ 0 - 1.000 (regime doce/sweet se > 20 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    spinH2S = criarCampo("H2S", " ppm", 0.0, 1000000.0, 0.0,
+    spinH2S = criarCampo("H2S",
+ " ppm",
+ 0.0,
+ 1000000.0,
+ 0.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: ppm  |  Típico: 0 – 200 (regime ácido/sour se > 10 ppm, ref. NACE MR0175)");
+                         "Unidade:
+ ppm  |  Típico:
+ 0 - 200 (regime ácido/sour se > 10 ppm,
+ ref.
+ NACE MR0175)");
 \end_layout
 
 \begin_layout Plain Layout
-    spinSalinidade = criarCampo("Salinidade", " ppm", 0.0, 1000000.0, 0.0,
+    spinSalinidade = criarCampo("Salinidade",
+ " ppm",
+ 0.0,
+ 1000000.0,
+ 0.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: ppm  |  Típico: 1.000 – 250.000 (água do mar 
+                         "Unidade:
+ ppm  |  Típico:
+ 1.000 - 250.000 (água do mar 
 \backslash
 u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    spinTemperatura = criarCampo("Temperatura", " °C", -273.15, 1000.0, 25.0,
+    spinTemperatura = criarCampo("Temperatura",
+ " °C",
+ -273.15,
+ 1000.0,
+ 25.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: °C  |  Típico em reservatórios de petróleo: 20 – 150 °C");
+                         "Unidade:
+ °C  |  Típico em reservatórios de petróleo:
+ 20 - 150 °C");
 \end_layout
 
 \begin_layout Plain Layout
-    spinPressao = criarCampo("Pressão", " psi", 0.0, 1000000.0, 101.325,
+    spinPressao = criarCampo("Pressão",
+ " psi",
+ 0.0,
+ 1000000.0,
+ 101.325,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: psi  |  Típico em sistemas de produção: 500 – 5.000 psi");
+                         "Unidade:
+ psi  |  Típico em sistemas de produção:
+ 500 - 5.000 psi");
 \end_layout
 
 \begin_layout Plain Layout
-    spinVazao = criarCampo("Vazão", " m³/dia", 0.0, 1000000.0, 0.0,
+    spinVazao = criarCampo("Vazão",
+ " m³/dia",
+ 0.0,
+ 1000000.0,
+ 0.0,
 \end_layout
 
 \begin_layout Plain Layout
-                         "Unidade: m³/dia  |  Típico em poços de produção: 100 – 10.000 m³/dia");
+                         "Unidade:
+ m³/dia  |  Típico em poços de produção:
+ 100 - 10.000 m³/dia");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4332,7 +4769,9 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    rolagemCampos->setStyleSheet("QScrollArea { background: transparent; }");
+    rolagemCampos->setStyleSheet("QScrollArea { background:
+ transparent;
+ }");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4340,7 +4779,8 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    layoutPainel->addWidget(rolagemCampos, 1);
+    layoutPainel->addWidget(rolagemCampos,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4348,7 +4788,8 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    // Botao Simular fica FORA da rolagem: sempre visivel embaixo
+    // Botao Simular fica FORA da rolagem:
+ sempre visivel embaixo
 \end_layout
 
 \begin_layout Plain Layout
@@ -4364,11 +4805,15 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    botaoSimular->setStyleSheet("font-weight: 600;");
+    botaoSimular->setStyleSheet("font-weight:
+ 600;");
 \end_layout
 
 \begin_layout Plain Layout
-    connect(botaoSimular, &QPushButton::clicked, this, &MainWindow::OnSimularFormulario);
+    connect(botaoSimular,
+ &QPushButton::clicked,
+ this,
+ &MainWindow::OnSimularFormulario);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4392,7 +4837,8 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Painel direito: resultados (bem maior/legivel) ----------
+    // ---------- Painel direito:
+ resultados (bem maior/legivel) ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -4404,7 +4850,10 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    layoutResultado->setContentsMargins(14, 16, 16, 16);
+    layoutResultado->setContentsMargins(14,
+ 16,
+ 16,
+ 16);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4420,7 +4869,12 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    rotuloResultado->setStyleSheet("font-weight: 700; color: #0b3d63; font-size: 14px;");
+    rotuloResultado->setStyleSheet("font-weight:
+ 700;
+ color:
+ #0b3d63;
+ font-size:
+ 14px;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4444,11 +4898,14 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    areaResultadoFormulario->setStyleSheet("QTextEdit { font-size: 13px; }");
+    areaResultadoFormulario->setStyleSheet("QTextEdit { font-size:
+ 13px;
+ }");
 \end_layout
 
 \begin_layout Plain Layout
-    layoutResultado->addWidget(areaResultadoFormulario, 1);
+    layoutResultado->addWidget(areaResultadoFormulario,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4464,15 +4921,18 @@ u2248 35.000 ppm)");
 \end_layout
 
 \begin_layout Plain Layout
-    splitter->setStretchFactor(0, 0);
+    splitter->setStretchFactor(0,
+ 0);
 \end_layout
 
 \begin_layout Plain Layout
-    splitter->setStretchFactor(1, 1);
+    splitter->setStretchFactor(1,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
-    splitter->setSizes({290, 880});
+    splitter->setSizes({290,
+ 880});
 \end_layout
 
 \begin_layout Plain Layout
@@ -4572,7 +5032,9 @@ void MainWindow::OnSimularFormulario()
 \end_layout
 
 \begin_layout Plain Layout
-        QMessageBox::warning(this, "Dados inválidos", QString::fromStdString(erro.what()));
+        QMessageBox::warning(this,
+ "Dados inválidos",
+ QString::fromStdString(erro.what()));
 \end_layout
 
 \begin_layout Plain Layout
@@ -4620,7 +5082,10 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    layout->setContentsMargins(18, 18, 18, 18);
+    layout->setContentsMargins(18,
+ 18,
+ 18,
+ 18);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4636,7 +5101,9 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        "Amostras padrão, típicas da indústria de óleo e gás, prontas para simular sem "
+        "Amostras padrão,
+ típicas da indústria de óleo e gás,
+ prontas para simular sem "
 \end_layout
 
 \begin_layout Plain Layout
@@ -4648,7 +5115,10 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    instrucao->setStyleSheet("font-weight: 600; color: #0b3d63;");
+    instrucao->setStyleSheet("font-weight:
+ 600;
+ color:
+ #0b3d63;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -4736,7 +5206,9 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    for (std::size_t i = 0; i < amostras.size(); ++i)
+    for (std::size_t i = 0;
+ i < amostras.size();
+ ++i)
 \end_layout
 
 \begin_layout Plain Layout
@@ -4744,7 +5216,9 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        QString nome = (i < nomesAmostras.size()) ? nomesAmostras[i] : "";
+        QString nome = (i < nomesAmostras.size()) ?
+ nomesAmostras[i] :
+ "";
 \end_layout
 
 \begin_layout Plain Layout
@@ -4768,15 +5242,24 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-                .arg(amostras[i].PH(), 0, 'f', 2)
+                .arg(amostras[i].PH(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                .arg(amostras[i].CO2(), 0, 'f', 1)
+                .arg(amostras[i].CO2(),
+ 0,
+ 'f',
+ 1)
 \end_layout
 
 \begin_layout Plain Layout
-                .arg(amostras[i].H2S(), 0, 'f', 1));
+                .arg(amostras[i].H2S(),
+ 0,
+ 'f',
+ 1));
 \end_layout
 
 \begin_layout Plain Layout
@@ -4800,7 +5283,10 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    connect(botaoSimularUma, &QPushButton::clicked, this, &MainWindow::OnRodarAmostraSelecionada);
+    connect(botaoSimularUma,
+ &QPushButton::clicked,
+ this,
+ &MainWindow::OnRodarAmostraSelecionada);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4820,7 +5306,10 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    connect(botaoSimularTodas, &QPushButton::clicked, this, &MainWindow::OnRodarTodasAmostras);
+    connect(botaoSimularTodas,
+ &QPushButton::clicked,
+ this,
+ &MainWindow::OnRodarTodasAmostras);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4828,7 +5317,8 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    linhaSelecao->addWidget(comboAmostras, 1);
+    linhaSelecao->addWidget(comboAmostras,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4860,11 +5350,14 @@ QWidget* MainWindow::CriarAbaAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-    areaResultadoAmostras->setStyleSheet("QTextEdit { font-size: 13px; }");
+    areaResultadoAmostras->setStyleSheet("QTextEdit { font-size:
+ 13px;
+ }");
 \end_layout
 
 \begin_layout Plain Layout
-    layout->addWidget(areaResultadoAmostras, 1);
+    layout->addWidget(areaResultadoAmostras,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -4996,11 +5489,13 @@ void MainWindow::OnRodarTodasAmostras()
 \end_layout
 
 \begin_layout Plain Layout
-                ? static_cast<std::size_t>(indice)
+                ?
+ static_cast<std::size_t>(indice)
 \end_layout
 
 \begin_layout Plain Layout
-                : 0;
+                :
+ 0;
 \end_layout
 
 \begin_layout Plain Layout
@@ -5008,11 +5503,13 @@ void MainWindow::OnRodarTodasAmostras()
 \end_layout
 
 \begin_layout Plain Layout
-        // O painel de graficos mostra sempre um fluido por vez: ao rodar todas as
+        // O painel de graficos mostra sempre um fluido por vez:
+ ao rodar todas as
 \end_layout
 
 \begin_layout Plain Layout
-        // amostras, ele reflete a amostra atualmente selecionada no combo acima.
+        // amostras,
+ ele reflete a amostra atualmente selecionada no combo acima.
 \end_layout
 
 \begin_layout Plain Layout
@@ -5064,7 +5561,10 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    layout->setContentsMargins(18, 18, 18, 18);
+    layout->setContentsMargins(18,
+ 18,
+ 18,
+ 18);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5084,7 +5584,8 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    layout->addWidget(areaChat, 1);
+    layout->addWidget(areaChat,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5112,7 +5613,10 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    connect(campoRespostaChat, &QLineEdit::returnPressed, this, &MainWindow::OnEnviarRespostaChat);
+    connect(campoRespostaChat,
+ &QLineEdit::returnPressed,
+ this,
+ &MainWindow::OnEnviarRespostaChat);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5132,7 +5636,10 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    connect(botaoEnviarChat, &QPushButton::clicked, this, &MainWindow::OnEnviarRespostaChat);
+    connect(botaoEnviarChat,
+ &QPushButton::clicked,
+ this,
+ &MainWindow::OnEnviarRespostaChat);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5140,7 +5647,8 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    linhaEntrada->addWidget(campoRespostaChat, 1);
+    linhaEntrada->addWidget(campoRespostaChat,
+ 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5168,7 +5676,10 @@ QWidget* MainWindow::CriarAbaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    connect(botaoReiniciarChat, &QPushButton::clicked, this, &MainWindow::OnReiniciarChat);
+    connect(botaoReiniciarChat,
+ &QPushButton::clicked,
+ this,
+ &MainWindow::OnReiniciarChat);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5236,7 +5747,8 @@ void MainWindow::IniciarOuReiniciarChat()
 \end_layout
 
 \begin_layout Plain Layout
-        "Olá! Vou te fazer algumas perguntas sobre o fluido para simular a corrosão "
+        "Olá!
+ Vou te fazer algumas perguntas sobre o fluido para simular a corrosão "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5308,7 +5820,10 @@ QWidget* MainWindow::CriarAbaGraficos()
 \end_layout
 
 \begin_layout Plain Layout
-    layout->setContentsMargins(20, 18, 20, 18);
+    layout->setContentsMargins(20,
+ 18,
+ 20,
+ 18);
 \end_layout
 
 \begin_layout Plain Layout
@@ -5336,23 +5851,28 @@ QWidget* MainWindow::CriarAbaGraficos()
 \end_layout
 
 \begin_layout Plain Layout
-        "background-color: #e6f1fb;"
+        "background-color:
+ #e6f1fb;"
 \end_layout
 
 \begin_layout Plain Layout
-        "color: #16324f;"
+        "color:
+ #16324f;"
 \end_layout
 
 \begin_layout Plain Layout
-        "padding: 12px 16px;"
+        "padding:
+ 12px 16px;"
 \end_layout
 
 \begin_layout Plain Layout
-        "border-radius: 10px;"
+        "border-radius:
+ 10px;"
 \end_layout
 
 \begin_layout Plain Layout
-        "font-size: 12px;");
+        "font-size:
+ 12px;");
 \end_layout
 
 \begin_layout Plain Layout
@@ -5364,7 +5884,8 @@ QWidget* MainWindow::CriarAbaGraficos()
 \end_layout
 
 \begin_layout Plain Layout
-        "Rode uma simulação (Formulário, Amostras Padrão ou Modo Perguntas) para ver aqui "
+        "Rode uma simulação (Formulário,
+ Amostras Padrão ou Modo Perguntas) para ver aqui "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5456,7 +5977,9 @@ QWidget* MainWindow::CriarAbaMaterialApoio()
 \end_layout
 
 \begin_layout Plain Layout
-        "<tr><td style='background-color:#f4f8fc; color:#1c2b39; border-radius:10px;'>%1</td></tr>"
+        "<tr><td style='background-color:#f4f8fc;
+ color:#1c2b39;
+ border-radius:10px;'>%1</td></tr>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5482,7 +6005,8 @@ u2014 Fundamentos Teóricos</h2>";
 \end_layout
 
 \begin_layout Plain Layout
-    html += "<p style='color:#3c4f61;'>Resumo das fórmulas e dos conceitos usados pelo simulador, "
+    html += "<p style='color:#3c4f61;'>Resumo das fórmulas e dos conceitos usados pelo simulador,
+ "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5500,7 +6024,8 @@ u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo</b>.</p>";
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- 1. Formulas do modelo ----------
+    // ---------- 1.
+ Formulas do modelo ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -5508,11 +6033,14 @@ u2013 Fundamentos de Corrosão aplicada à Indústria do Petróleo</b>.</p>";
 \end_layout
 
 \begin_layout Plain Layout
-        "<b style='color:#0b3d63; font-size:14px;'>1. Fórmulas do modelo</b><br><br>"
+        "<b style='color:#0b3d63;
+ font-size:14px;'>1.
+ Fórmulas do modelo</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<b>Fator de acidez:</b> FatorAcidez = máx(0; 7 
+        "<b>Fator de acidez:</b> FatorAcidez = máx(0;
+ 7 
 \backslash
 u2212 pH)<br><br>"
 \end_layout
@@ -5532,13 +6060,17 @@ u00d7 FatorAcidez<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<span style='font-size:11px; color:#5c7387;'>"
+        "<span style='font-size:11px;
+ color:#5c7387;'>"
 \end_layout
 
 \begin_layout Plain Layout
-        "(CO2 em ppm; T = temperatura em °C. Se pH 
+        "(CO2 em ppm;
+ T = temperatura em °C.
+ Se pH 
 \backslash
-u2265 7, FatorAcidez = 0 e a taxa base "
+u2265 7,
+ FatorAcidez = 0 e a taxa base "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5556,7 +6088,8 @@ u2014 conforme a taxa base:<br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 Taxa &lt; 10 
+u2022 Taxa &lt;
+ 10 
 \backslash
 u2192 Severidade Baixa 
 \backslash
@@ -5568,7 +6101,8 @@ u2192 Fs = 1,0<br>"
 \backslash
 u2022 10 
 \backslash
-u2264 Taxa &lt; 50 
+u2264 Taxa &lt;
+ 50 
 \backslash
 u2192 Severidade Média 
 \backslash
@@ -5596,7 +6130,8 @@ u2014 conforme a temperatura:<br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 T &lt; 40 °C 
+u2022 T &lt;
+ 40 °C 
 \backslash
 u2192 Ft = 1,0<br>"
 \end_layout
@@ -5616,7 +6151,8 @@ u2192 Ft = 1,3<br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 T &gt; 80 °C 
+u2022 T &gt;
+ 80 °C 
 \backslash
 u2192 Ft = 1,8<br><br>"
 \end_layout
@@ -5628,7 +6164,8 @@ u2192 Ft = 1,8<br><br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 H2S &gt; 10 ppm (sour) 
+u2022 H2S &gt;
+ 10 ppm (sour) 
 \backslash
 u2192 Fc = 2,0<br>"
 \end_layout
@@ -5636,7 +6173,9 @@ u2192 Fc = 2,0<br>"
 \begin_layout Plain Layout
         "&nbsp;&nbsp;
 \backslash
-u2022 CO2 &gt; 20 ppm, sem H2S relevante (sweet) 
+u2022 CO2 &gt;
+ 20 ppm,
+ sem H2S relevante (sweet) 
 \backslash
 u2192 Fc = 1,5<br>"
 \end_layout
@@ -5690,11 +6229,14 @@ u00d7 Fq) / Eficiência<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<span style='font-size:11px; color:#5c7387;'>"
+        "<span style='font-size:11px;
+ color:#5c7387;'>"
 \end_layout
 
 \begin_layout Plain Layout
-        "(K = 0,1 é a constante empírica do modelo; Eficiência é a eficiência do inibidor, entre 0 e 1.)"
+        "(K = 0,1 é a constante empírica do modelo;
+ Eficiência é a eficiência do inibidor,
+ entre 0 e 1.)"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5706,7 +6248,8 @@ u00d7 Fq) / Eficiência<br>"
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- 2. Tipos de corrosao ----------
+    // ---------- 2.
+ Tipos de corrosao ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -5714,7 +6257,9 @@ u00d7 Fq) / Eficiência<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<b style='color:#0b3d63; font-size:14px;'>2. Tipos de corrosão considerados</b><br><br>"
+        "<b style='color:#0b3d63;
+ font-size:14px;'>2.
+ Tipos de corrosão considerados</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5728,7 +6273,9 @@ u2014 H2S acima de 10 ppm.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "do aço, além de favorecer a fragilização por hidrogênio (HIC/SSC) em aços mais duros. "
+        "do aço,
+ além de favorecer a fragilização por hidrogênio (HIC/SSC) em aços mais duros.
+ "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5738,11 +6285,13 @@ u2014 H2S acima de 10 ppm.<br>"
 \begin_layout Plain Layout
         "<b>Corrosão Doce (Sweet)</b> 
 \backslash
-u2014 CO2 acima de 20 ppm, sem H2S relevante.<br>"
+u2014 CO2 acima de 20 ppm,
+ sem H2S relevante.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "O CO2 dissolvido forma ácido carbônico (H2CO3), que ataca o aço-carbono e pode causar "
+        "O CO2 dissolvido forma ácido carbônico (H2CO3),
+ que ataca o aço-carbono e pode causar "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5750,11 +6299,13 @@ u2014 CO2 acima de 20 ppm, sem H2S relevante.<br>"
 \backslash
 "mesa corrosion
 \backslash
-"). É o mecanismo descrito "
+").
+ É o mecanismo descrito "
 \end_layout
 
 \begin_layout Plain Layout
-        "pelos modelos clássicos de De Waard &amp; Milliams e pela norma NORSOK M-506.<br><br>"
+        "pelos modelos clássicos de De Waard &amp;
+ Milliams e pela norma NORSOK M-506.<br><br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5764,7 +6315,10 @@ u2014 CO2 e H2S abaixo dos limiares acima.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "A corrosão tende a ser mais branda, dominada por fatores gerais (salinidade, temperatura, "
+        "A corrosão tende a ser mais branda,
+ dominada por fatores gerais (salinidade,
+ temperatura,
+ "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5776,7 +6330,8 @@ u2014 CO2 e H2S abaixo dos limiares acima.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- 3. Tipos de inibidor ----------
+    // ---------- 3.
+ Tipos de inibidor ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -5784,17 +6339,21 @@ u2014 CO2 e H2S abaixo dos limiares acima.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<b style='color:#0b3d63; font-size:14px;'>3. Tipos de inibidor e critério de seleção</b><br><br>"
+        "<b style='color:#0b3d63;
+ font-size:14px;'>3.
+ Tipos de inibidor e critério de seleção</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
         "<b>Inibidor para H2S</b> (eficiência 93%) 
 \backslash
-u2014 selecionado quando H2S &gt; 10 ppm.<br>"
+u2014 selecionado quando H2S &gt;
+ 10 ppm.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "Combina ação filmogênica com sequestro de H2S, reduzindo a disponibilidade de H2S livre "
+        "Combina ação filmogênica com sequestro de H2S,
+ reduzindo a disponibilidade de H2S livre "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5804,7 +6363,9 @@ u2014 selecionado quando H2S &gt; 10 ppm.<br>"
 \begin_layout Plain Layout
         "<b>Inibidor Orgânico</b> (eficiência 85%) 
 \backslash
-u2014 selecionado quando CO2 &gt; 20 ppm e pH &lt; 6.<br>"
+u2014 selecionado quando CO2 &gt;
+ 20 ppm e pH &lt;
+ 6.<br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5812,7 +6373,8 @@ u2014 selecionado quando CO2 &gt; 20 ppm e pH &lt; 6.<br>"
 \backslash
 "film-forming
 \backslash
-"): se adsorve na superfície metálica formando uma película "
+"):
+ se adsorve na superfície metálica formando uma película "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5822,11 +6384,13 @@ u2014 selecionado quando CO2 &gt; 20 ppm e pH &lt; 6.<br>"
 \begin_layout Plain Layout
         "<b>Inibidor Catódico</b> (eficiência 80%) 
 \backslash
-u2014 selecionado quando salinidade &gt; 15.000 ppm.<br>"
+u2014 selecionado quando salinidade &gt;
+ 15.000 ppm.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "Atua sobre a reação catódica, formando precipitados/filmes que bloqueiam os sítios "
+        "Atua sobre a reação catódica,
+ formando precipitados/filmes que bloqueiam os sítios "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5842,7 +6406,8 @@ u2014 usado quando nenhum critério acima se aplica.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "Proteção básica de amplo espectro, com eficiência menor que os inibidores especializados.");
+        "Proteção básica de amplo espectro,
+ com eficiência menor que os inibidores especializados.");
 \end_layout
 
 \begin_layout Plain Layout
@@ -5850,7 +6415,8 @@ u2014 usado quando nenhum critério acima se aplica.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- 4. Referencias ----------
+    // ---------- 4.
+ Referencias ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -5858,7 +6424,9 @@ u2014 usado quando nenhum critério acima se aplica.<br>"
 \end_layout
 
 \begin_layout Plain Layout
-        "<b style='color:#0b3d63; font-size:14px;'>4. Referências de apoio</b><br><br>"
+        "<b style='color:#0b3d63;
+ font-size:14px;'>4.
+ Referências de apoio</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -5884,7 +6452,8 @@ u2014 modelo de predição de taxa de corrosão por CO2.<br>"
 \begin_layout Plain Layout
         "
 \backslash
-u2022 Modelo de De Waard &amp; Milliams 
+u2022 Modelo de De Waard &amp;
+ Milliams 
 \backslash
 u2014 modelo semi-empírico clássico de corrosão "
 \end_layout
@@ -5894,17 +6463,20 @@ u2014 modelo semi-empírico clássico de corrosão "
 \end_layout
 
 \begin_layout Plain Layout
-        "<span style='font-size:11px; color:#5c7387;'>As fórmulas deste software são uma "
+        "<span style='font-size:11px;
+ color:#5c7387;'>As fórmulas deste software são uma "
 \end_layout
 
 \begin_layout Plain Layout
-        "simplificação didática para fins de ensino, inspirada nesses conceitos 
+        "simplificação didática para fins de ensino,
+ inspirada nesses conceitos 
 \backslash
 u2014 não "
 \end_layout
 
 \begin_layout Plain Layout
-        "substituem os modelos completos das normas para uso em projeto real. Consulte o "
+        "substituem os modelos completos das normas para uso em projeto real.
+ Consulte o "
 \end_layout
 
 \begin_layout Plain Layout
@@ -5928,7 +6500,10 @@ u2014 não "
 \end_layout
 
 \begin_layout Plain Layout
-    label->setContentsMargins(20, 18, 20, 18);
+    label->setContentsMargins(20,
+ 18,
+ 20,
+ 18);
 \end_layout
 
 \begin_layout Plain Layout
@@ -6008,7 +6583,8 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    textoNormalizado.replace(',', '.');
+    textoNormalizado.replace(',',
+ '.');
 \end_layout
 
 \begin_layout Plain Layout
@@ -6036,7 +6612,9 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-        ExibirMensagemSoftware("Isso não parece um número válido. Tente novamente (ex: 6.5).");
+        ExibirMensagemSoftware("Isso não parece um número válido.
+ Tente novamente (ex:
+ 6.5).");
 \end_layout
 
 \begin_layout Plain Layout
@@ -6104,7 +6682,14 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-    // Todas as 7 respostas foram coletadas: pH, CO2, H2S, salinidade, temperatura, pressao, vazao.
+    // Todas as 7 respostas foram coletadas:
+ pH,
+ CO2,
+ H2S,
+ salinidade,
+ temperatura,
+ pressao,
+ vazao.
 \end_layout
 
 \begin_layout Plain Layout
@@ -6120,11 +6705,16 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-            respostasChat[0], respostasChat[1], respostasChat[2],
+            respostasChat[0],
+ respostasChat[1],
+ respostasChat[2],
 \end_layout
 
 \begin_layout Plain Layout
-            respostasChat[3], respostasChat[4], respostasChat[5], respostasChat[6]);
+            respostasChat[3],
+ respostasChat[4],
+ respostasChat[5],
+ respostasChat[6]);
 \end_layout
 
 \begin_layout Plain Layout
@@ -6140,7 +6730,8 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-        ExibirMensagemSoftware("Simulação concluída! Clique em 'Nova simulação' para testar outro fluido.");
+        ExibirMensagemSoftware("Simulação concluída!
+ Clique em 'Nova simulação' para testar outro fluido.");
 \end_layout
 
 \begin_layout Plain Layout
@@ -6172,7 +6763,8 @@ void MainWindow::OnEnviarRespostaChat()
 \end_layout
 
 \begin_layout Plain Layout
-            QString("Dados inválidos: %1<br>Vamos recomeçar do zero.").arg(QString::fromStdString(erro.what())));
+            QString("Dados inválidos:
+ %1<br>Vamos recomeçar do zero.").arg(QString::fromStdString(erro.what())));
 \end_layout
 
 \begin_layout Plain Layout
@@ -6212,7 +6804,8 @@ void MainWindow::ExibirMensagemSoftware(const QString& texto)
 \end_layout
 
 \begin_layout Plain Layout
-        "<table cellpadding='8' style='background-color:#e6f1fb; border-radius:10px;'>"
+        "<table cellpadding='8' style='background-color:#e6f1fb;
+ border-radius:10px;'>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -6264,7 +6857,8 @@ void MainWindow::ExibirMensagemUsuario(const QString& texto)
 \end_layout
 
 \begin_layout Plain Layout
-        "<table cellpadding='8' align='right' style='background-color:#14639e; border-radius:10px;'>"
+        "<table cellpadding='8' align='right' style='background-color:#14639e;
+ border-radius:10px;'>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -6292,7 +6886,8 @@ void MainWindow::ExibirMensagemUsuario(const QString& texto)
 \end_layout
 
 \begin_layout Plain Layout
-// Logica compartilhada (formulario, amostras padrao e chat levam ao mesmo lugar)
+// Logica compartilhada (formulario,
+ amostras padrao e chat levam ao mesmo lugar)
 \end_layout
 
 \begin_layout Plain Layout
@@ -6344,7 +6939,13 @@ Fluido MainWindow::MontarFluido(double pH,
 \end_layout
 
 \begin_layout Plain Layout
-    return Fluido(pH, co2, h2s, salinidade, temperatura, pressao, vazao);
+    return Fluido(pH,
+ co2,
+ h2s,
+ salinidade,
+ temperatura,
+ pressao,
+ vazao);
 \end_layout
 
 \begin_layout Plain Layout
@@ -6376,7 +6977,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    const double dose = CalculadoraDosagem::CalcularDose(fluido, analise, *inibidor);
+    const double dose = CalculadoraDosagem::CalcularDose(fluido,
+ analise,
+ *inibidor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -6420,7 +7023,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    // Monta um "cartao" usando uma <table>, nao uma <div>: o QTextEdit (motor de
+    // Monta um "cartao" usando uma <table>,
+ nao uma <div>:
+ o QTextEdit (motor de
 \end_layout
 
 \begin_layout Plain Layout
@@ -6428,7 +7033,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    // quando ambas estao no MESMO elemento (uma <td>). Com <div>, o texto que vem
+    // quando ambas estao no MESMO elemento (uma <td>).
+ Com <div>,
+ o texto que vem
 \end_layout
 
 \begin_layout Plain Layout
@@ -6440,7 +7047,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    auto cartao = [](const QString& corFundo, const QString& corTexto, const QString& conteudoHtml) {
+    auto cartao = [](const QString& corFundo,
+ const QString& corTexto,
+ const QString& conteudoHtml) {
 \end_layout
 
 \begin_layout Plain Layout
@@ -6456,7 +7065,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                   "<tr><td style='background-color:%1; color:%2; border-radius:10px;'>"
+                   "<tr><td style='background-color:%1;
+ color:%2;
+ border-radius:10px;'>"
 \end_layout
 
 \begin_layout Plain Layout
@@ -6468,7 +7079,9 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-            .arg(corFundo, corTexto, conteudoHtml);
+            .arg(corFundo,
+ corTexto,
+ conteudoHtml);
 \end_layout
 
 \begin_layout Plain Layout
@@ -6488,7 +7101,8 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    html += cartao("#f4f8fc", "#1c2b39",
+    html += cartao("#f4f8fc",
+ "#1c2b39",
 \end_layout
 
 \begin_layout Plain Layout
@@ -6496,63 +7110,93 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    "<b style='color:#0b3d63; font-size:13px;'>1. Propriedades do fluido</b><br><br>"
+                    "<b style='color:#0b3d63;
+ font-size:13px;'>1.
+ Propriedades do fluido</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "pH: <b>%1</b><br>"
+                    "pH:
+ <b>%1</b><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "CO2: <b>%2</b> ppm<br>"
+                    "CO2:
+ <b>%2</b> ppm<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "H2S: <b>%3</b> ppm<br>"
+                    "H2S:
+ <b>%3</b> ppm<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Salinidade: <b>%4</b> ppm<br>"
+                    "Salinidade:
+ <b>%4</b> ppm<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Temperatura: <b>%5</b> °C<br>"
+                    "Temperatura:
+ <b>%5</b> °C<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Pressão: <b>%6</b> psi<br>"
+                    "Pressão:
+ <b>%6</b> psi<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Vazão: <b>%7</b> m³/dia")
+                    "Vazão:
+ <b>%7</b> m³/dia")
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.PH(), 0, 'f', 2)
+                    .arg(fluido.PH(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.CO2(), 0, 'f', 2)
+                    .arg(fluido.CO2(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.H2S(), 0, 'f', 2)
+                    .arg(fluido.H2S(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.Salinidade(), 0, 'f', 2)
+                    .arg(fluido.Salinidade(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.Temperatura(), 0, 'f', 2)
+                    .arg(fluido.Temperatura(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.Pressao(), 0, 'f', 2)
+                    .arg(fluido.Pressao(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fluido.Vazao(), 0, 'f', 2));
+                    .arg(fluido.Vazao(),
+ 0,
+ 'f',
+ 2));
 \end_layout
 
 \begin_layout Plain Layout
@@ -6560,7 +7204,8 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    html += cartao("#f4f8fc", "#1c2b39",
+    html += cartao("#f4f8fc",
+ "#1c2b39",
 \end_layout
 
 \begin_layout Plain Layout
@@ -6568,35 +7213,45 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    "<b style='color:#0b3d63; font-size:13px;'>2. Análise de corrosão</b><br><br>"
+                    "<b style='color:#0b3d63;
+ font-size:13px;'>2.
+ Análise de corrosão</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Tipo de corrosão: <b>%1</b><br>"
+                    "Tipo de corrosão:
+ <b>%1</b><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Severidade: <span style='color:%2; font-weight:700;'>%3</span><br>"
+                    "Severidade:
+ <span style='color:%2;
+ font-weight:700;'>%3</span><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Taxa base de corrosão: %4<br>"
+                    "Taxa base de corrosão:
+ %4<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Fator de severidade (Fs): %5<br>"
+                    "Fator de severidade (Fs):
+ %5<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Fator térmico (Ft): %6<br>"
+                    "Fator térmico (Ft):
+ %6<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Fator corrosivo (Fc): %7<br>"
+                    "Fator corrosivo (Fc):
+ %7<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "<b>Taxa final de corrosão: %8 mm/ano</b>")
+                    "<b>Taxa final de corrosão:
+ %8 mm/ano</b>")
 \end_layout
 
 \begin_layout Plain Layout
@@ -6612,23 +7267,38 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(analise.TaxaCorrosao(), 0, 'f', 2)
+                    .arg(analise.TaxaCorrosao(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(analise.FatorSeveridade(), 0, 'f', 2)
+                    .arg(analise.FatorSeveridade(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(analise.FatorCorrecaoTemperatura(), 0, 'f', 2)
+                    .arg(analise.FatorCorrecaoTemperatura(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(analise.FatorCorrosivo(), 0, 'f', 2)
+                    .arg(analise.FatorCorrosivo(),
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(analise.TaxaCorrosaoFinal(), 0, 'f', 2));
+                    .arg(analise.TaxaCorrosaoFinal(),
+ 0,
+ 'f',
+ 2));
 \end_layout
 
 \begin_layout Plain Layout
@@ -6636,7 +7306,8 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    html += cartao("#f4f8fc", "#1c2b39",
+    html += cartao("#f4f8fc",
+ "#1c2b39",
 \end_layout
 
 \begin_layout Plain Layout
@@ -6644,23 +7315,29 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    "<b style='color:#0b3d63; font-size:13px;'>3. Inibidor selecionado</b><br><br>"
+                    "<b style='color:#0b3d63;
+ font-size:13px;'>3.
+ Inibidor selecionado</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Nome: <b>%1</b><br>"
+                    "Nome:
+ <b>%1</b><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Tipo: %2<br>"
+                    "Tipo:
+ %2<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Eficiência: <b>%3 %</b><br>"
+                    "Eficiência:
+ <b>%3 %</b><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Descrição: %4")
+                    "Descrição:
+ %4")
 \end_layout
 
 \begin_layout Plain Layout
@@ -6672,7 +7349,10 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(inibidor->Eficiencia() * 100.0, 0, 'f', 2)
+                    .arg(inibidor->Eficiencia() * 100.0,
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
@@ -6684,7 +7364,8 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    html += cartao("#0b3d63", "#ffffff",
+    html += cartao("#0b3d63",
+ "#ffffff",
 \end_layout
 
 \begin_layout Plain Layout
@@ -6692,23 +7373,33 @@ QString MainWindow::GerarRelatorioHtml(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-                    "<b style='font-size:13px;'>4. Dosagem recomendada</b><br><br>"
+                    "<b style='font-size:13px;'>4.
+ Dosagem recomendada</b><br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "Fator de vazão (Fq): %1<br>"
+                    "Fator de vazão (Fq):
+ %1<br>"
 \end_layout
 
 \begin_layout Plain Layout
-                    "<span style='font-size:18px; font-weight:700;'>Dose recomendada: %2 ppm</span>")
+                    "<span style='font-size:18px;
+ font-weight:700;'>Dose recomendada:
+ %2 ppm</span>")
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(fatorVazao, 0, 'f', 2)
+                    .arg(fatorVazao,
+ 0,
+ 'f',
+ 2)
 \end_layout
 
 \begin_layout Plain Layout
-                    .arg(dose, 0, 'f', 2));
+                    .arg(dose,
+ 0,
+ 'f',
+ 2));
 \end_layout
 
 \begin_layout Plain Layout
@@ -6744,7 +7435,9 @@ QString MainWindow::GerarRelatorioAmostrasHtml(const std::vector<Fluido>& amostr
 \end_layout
 
 \begin_layout Plain Layout
-    for (std::size_t i = 0; i < amostras.size(); ++i)
+    for (std::size_t i = 0;
+ i < amostras.size();
+ ++i)
 \end_layout
 
 \begin_layout Plain Layout
@@ -6760,11 +7453,15 @@ QString MainWindow::GerarRelatorioAmostrasHtml(const std::vector<Fluido>& amostr
 \end_layout
 
 \begin_layout Plain Layout
-                    "<tr><td style='background-color:#14639e; color:#ffffff; border-radius:8px; "
+                    "<tr><td style='background-color:#14639e;
+ color:#ffffff;
+ border-radius:8px;
+ "
 \end_layout
 
 \begin_layout Plain Layout
-                    "font-size:14px; font-weight:700;'>Amostra %1</td></tr></table>")
+                    "font-size:14px;
+ font-weight:700;'>Amostra %1</td></tr></table>")
 \end_layout
 
 \begin_layout Plain Layout
@@ -6776,7 +7473,9 @@ QString MainWindow::GerarRelatorioAmostrasHtml(const std::vector<Fluido>& amostr
 \end_layout
 
 \begin_layout Plain Layout
-        html += "<hr style='border:none; border-top:1px dashed #cddceb; margin:18px 0;'>";
+        html += "<hr style='border:none;
+ border-top:1px dashed #cddceb;
+ margin:18px 0;'>";
 \end_layout
 
 \begin_layout Plain Layout
@@ -6812,7 +7511,8 @@ namespace
 \end_layout
 
 \begin_layout Plain Layout
-// Pequenas explicacoes didaticas, usadas na aba "Graficos" para contextualizar
+// Pequenas explicacoes didaticas,
+ usadas na aba "Graficos" para contextualizar
 \end_layout
 
 \begin_layout Plain Layout
@@ -6836,7 +7536,9 @@ QString DescricaoTipoCorrosao(const QString& tipo)
 \end_layout
 
 \begin_layout Plain Layout
-        return "Ocorre quando o H2S dissolvido é significativo (acima de 10 ppm, neste modelo). "
+        return "Ocorre quando o H2S dissolvido é significativo (acima de 10 ppm,
+ neste modelo).
+ "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6844,7 +7546,8 @@ QString DescricaoTipoCorrosao(const QString& tipo)
 \end_layout
 
 \begin_layout Plain Layout
-               "superfície do aço, além de favorecer a fragilização por hidrogênio (HIC/SSC) em "
+               "superfície do aço,
+ além de favorecer a fragilização por hidrogênio (HIC/SSC) em "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6866,11 +7569,14 @@ u2014 por isso ambientes sour costumam seguir critérios da norma "
 \end_layout
 
 \begin_layout Plain Layout
-        return "Ocorre quando há CO2 dissolvido em quantidade relevante (acima de 20 ppm, neste "
+        return "Ocorre quando há CO2 dissolvido em quantidade relevante (acima de 20 ppm,
+ neste "
 \end_layout
 
 \begin_layout Plain Layout
-               "modelo) sem H2S significativo. O CO2 forma ácido carbônico (H2CO3), que ataca o "
+               "modelo) sem H2S significativo.
+ O CO2 forma ácido carbônico (H2CO3),
+ que ataca o "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6878,11 +7584,13 @@ u2014 por isso ambientes sour costumam seguir critérios da norma "
 \backslash
 "mesa corrosion
 \backslash
-"). "
+").
+ "
 \end_layout
 
 \begin_layout Plain Layout
-               "É o mecanismo descrito pelos modelos clássicos de De Waard &amp; Milliams e pela "
+               "É o mecanismo descrito pelos modelos clássicos de De Waard &amp;
+ Milliams e pela "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6898,11 +7606,15 @@ u2014 por isso ambientes sour costumam seguir critérios da norma "
 \end_layout
 
 \begin_layout Plain Layout
-           "modelo. A corrosão tende a ser mais branda, dominada por fatores gerais (salinidade, "
+           "modelo.
+ A corrosão tende a ser mais branda,
+ dominada por fatores gerais (salinidade,
+ "
 \end_layout
 
 \begin_layout Plain Layout
-           "temperatura, oxigênio dissolvido) em vez de um mecanismo ácido específico.";
+           "temperatura,
+ oxigênio dissolvido) em vez de um mecanismo ácido específico.";
 \end_layout
 
 \begin_layout Plain Layout
@@ -6930,7 +7642,8 @@ QString DescricaoTipoInibidor(const QString& tipo)
 \end_layout
 
 \begin_layout Plain Layout
-               "de H2S, reduzindo a disponibilidade de H2S livre em solução e o risco de "
+               "de H2S,
+ reduzindo a disponibilidade de H2S livre em solução e o risco de "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6966,7 +7679,8 @@ QString DescricaoTipoInibidor(const QString& tipo)
 \end_layout
 
 \begin_layout Plain Layout
-        return "Atuam principalmente sobre a reação catódica, formando precipitados/filmes que "
+        return "Atuam principalmente sobre a reação catódica,
+ formando precipitados/filmes que "
 \end_layout
 
 \begin_layout Plain Layout
@@ -6976,7 +7690,8 @@ u2014 abordagem comum em ambientes de "
 \end_layout
 
 \begin_layout Plain Layout
-               "alta salinidade, onde a condutividade do eletrólito favorece a corrosão.";
+               "alta salinidade,
+ onde a condutividade do eletrólito favorece a corrosão.";
 \end_layout
 
 \begin_layout Plain Layout
@@ -6984,11 +7699,14 @@ u2014 abordagem comum em ambientes de "
 \end_layout
 
 \begin_layout Plain Layout
-    return "Inibidor de uso geral, indicado quando nenhum mecanismo corrosivo específico "
+    return "Inibidor de uso geral,
+ indicado quando nenhum mecanismo corrosivo específico "
 \end_layout
 
 \begin_layout Plain Layout
-           "predomina; oferece proteção básica de amplo espectro, com eficiência tipicamente "
+           "predomina;
+ oferece proteção básica de amplo espectro,
+ com eficiência tipicamente "
 \end_layout
 
 \begin_layout Plain Layout
@@ -7032,7 +7750,9 @@ void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    const double dose = CalculadoraDosagem::CalcularDose(fluido, analise, *inibidor);
+    const double dose = CalculadoraDosagem::CalcularDose(fluido,
+ analise,
+ *inibidor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -7040,7 +7760,11 @@ void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-    graficoResultados->AtualizarDados(fluido, analise, *inibidor, fatorVazao, dose);
+    graficoResultados->AtualizarDados(fluido,
+ analise,
+ *inibidor,
+ fatorVazao,
+ dose);
 \end_layout
 
 \begin_layout Plain Layout
@@ -7068,11 +7792,13 @@ void MainWindow::AtualizarPainelGraficos(const Fluido& fluido)
 \end_layout
 
 \begin_layout Plain Layout
-            "<b>Tipo de corrosão identificado: %1</b><br>%2<br><br>"
+            "<b>Tipo de corrosão identificado:
+ %1</b><br>%2<br><br>"
 \end_layout
 
 \begin_layout Plain Layout
-            "<b>Inibidor selecionado: %3 (tipo %4)</b><br>%5")
+            "<b>Inibidor selecionado:
+ %3 (tipo %4)</b><br>%5")
 \end_layout
 
 \begin_layout Plain Layout
@@ -7120,7 +7846,13 @@ struct AmostrasPadrao
 \end_layout
 
 \begin_layout Plain Layout
-    double pH, co2, h2s, salinidade, temperatura, pressao, vazao;
+    double pH,
+ co2,
+ h2s,
+ salinidade,
+ temperatura,
+ pressao,
+ vazao;
 \end_layout
 
 \begin_layout Plain Layout
@@ -7148,15 +7880,25 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "1 - Sour acentuado", 5.50, 60.0, 25.0, 80000.0, 65.0, 4000.0, 5000.0,
+        { "1 - Sour acentuado",
+ 5.50,
+ 60.0,
+ 25.0,
+ 80000.0,
+ 65.0,
+ 4000.0,
+ 5000.0,
 \end_layout
 
 \begin_layout Plain Layout
-          "Testa o ramo do Inibidor para H2S (H2S > 10 ppm). Ambiente acido e sour, "
+          "Testa o ramo do Inibidor para H2S (H2S > 10 ppm).
+ Ambiente acido e sour,
+ "
 \end_layout
 
 \begin_layout Plain Layout
-          "severidade Alta, dose de inibidor significativa." },
+          "severidade Alta,
+ dose de inibidor significativa." },
 \end_layout
 
 \begin_layout Plain Layout
@@ -7164,11 +7906,20 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "2 - Sweet severa", 5.20, 40.0, 5.0, 120000.0, 75.0, 3800.0, 8000.0,
+        { "2 - Sweet severa",
+ 5.20,
+ 40.0,
+ 5.0,
+ 120000.0,
+ 75.0,
+ 3800.0,
+ 8000.0,
 \end_layout
 
 \begin_layout Plain Layout
-          "Testa o Inibidor Organico (CO2 > 20 ppm e pH < 6). Mesmo com salinidade alta, "
+          "Testa o Inibidor Organico (CO2 > 20 ppm e pH < 6).
+ Mesmo com salinidade alta,
+ "
 \end_layout
 
 \begin_layout Plain Layout
@@ -7180,31 +7931,25 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "3 - Sweet intensa, T alta", 5.80, 120.0, 3.0, 20000.0, 95.0, 5000.0, 4000.0,
+        { "3 - Sweet intensa,
+ T alta",
+ 5.80,
+ 120.0,
+ 3.0,
+ 20000.0,
+ 95.0,
+ 5000.0,
+ 4000.0,
 \end_layout
 
 \begin_layout Plain Layout
-          "Testa o limite superior de temperatura (T > 80C, Ft = 1.8) combinado com CO2 "
+          "Testa o limite superior de temperatura (T > 80C,
+ Ft = 1.8) combinado com CO2 "
 \end_layout
 
 \begin_layout Plain Layout
-          "no topo da faixa tipica. Gera a maior dose entre os cenarios nao extremos." },
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-        { "4 - Leve, baixo risco", 6.80, 5.0, 2.0, 5000.0, 35.0, 2000.0, 1000.0,
-\end_layout
-
-\begin_layout Plain Layout
-          "Caso trivial: todos os parametros brandos. Deve cair no Inibidor Geral com a "
-\end_layout
-
-\begin_layout Plain Layout
-          "menor dose calculada, comprovando que o software nao superdimensiona." },
+          "no topo da faixa tipica.
+ Gera a maior dose entre os cenarios nao extremos." },
 \end_layout
 
 \begin_layout Plain Layout
@@ -7212,7 +7957,42 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "5 - Leve, catodico (baixa)", 6.90, 8.0, 1.0, 180000.0, 55.0, 3000.0, 3000.0,
+        { "4 - Leve,
+ baixo risco",
+ 6.80,
+ 5.0,
+ 2.0,
+ 5000.0,
+ 35.0,
+ 2000.0,
+ 1000.0,
+\end_layout
+
+\begin_layout Plain Layout
+          "Caso trivial:
+ todos os parametros brandos.
+ Deve cair no Inibidor Geral com a "
+\end_layout
+
+\begin_layout Plain Layout
+          "menor dose calculada,
+ comprovando que o software nao superdimensiona." },
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+        { "5 - Leve,
+ catodico (baixa)",
+ 6.90,
+ 8.0,
+ 1.0,
+ 180000.0,
+ 55.0,
+ 3000.0,
+ 3000.0,
 \end_layout
 
 \begin_layout Plain Layout
@@ -7220,7 +8000,8 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-          "Inibidor Catodico, com severidade Baixa." },
+          "Inibidor Catodico,
+ com severidade Baixa." },
 \end_layout
 
 \begin_layout Plain Layout
@@ -7228,11 +8009,21 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "6 - Leve, catodico (media)", 6.50, 10.0, 2.0, 50000.0, 45.0, 2500.0, 2500.0,
+        { "6 - Leve,
+ catodico (media)",
+ 6.50,
+ 10.0,
+ 2.0,
+ 50000.0,
+ 45.0,
+ 2500.0,
+ 2500.0,
 \end_layout
 
 \begin_layout Plain Layout
-          "Mesmo ramo do cenario 5 (Inibidor Catodico), mas com severidade Media, para "
+          "Mesmo ramo do cenario 5 (Inibidor Catodico),
+ mas com severidade Media,
+ para "
 \end_layout
 
 \begin_layout Plain Layout
@@ -7244,15 +8035,25 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-        { "7 - Extremo combinado", 4.80, 90.0, 40.0, 150000.0, 110.0, 8000.0, 9000.0,
+        { "7 - Extremo combinado",
+ 4.80,
+ 90.0,
+ 40.0,
+ 150000.0,
+ 110.0,
+ 8000.0,
+ 9000.0,
 \end_layout
 
 \begin_layout Plain Layout
-          "Teste de estresse: satisfaz as tres condicoes de selecao de inibidor ao mesmo "
+          "Teste de estresse:
+ satisfaz as tres condicoes de selecao de inibidor ao mesmo "
 \end_layout
 
 \begin_layout Plain Layout
-          "tempo e usa os limites superiores de T, P e vazao. Deve prevalecer o Inibidor "
+          "tempo e usa os limites superiores de T,
+ P e vazao.
+ Deve prevalecer o Inibidor "
 \end_layout
 
 \begin_layout Plain Layout
@@ -7280,7 +8081,8 @@ const QVector<AmostrasPadrao>& ObterAmostrasPadrao()
 \end_layout
 
 \begin_layout Plain Layout
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -7294,7 +8096,7 @@ Listagem B.4 – gui/GraficoResultados.h (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -7363,7 +8165,8 @@ class QPaintEvent;
 \end_layout
 
 \begin_layout Plain Layout
-// Widget que desenha, via QPainter (sem depender do modulo Qt Charts),
+// Widget que desenha,
+ via QPainter (sem depender do modulo Qt Charts),
 \end_layout
 
 \begin_layout Plain Layout
@@ -7375,7 +8178,10 @@ class QPaintEvent;
 \end_layout
 
 \begin_layout Plain Layout
-//  - Barras com os fatores de correcao da taxa de corrosao (Fs, Ft, Fc, Fq);
+//  - Barras com os fatores de correcao da taxa de corrosao (Fs,
+ Ft,
+ Fc,
+ Fq);
 \end_layout
 
 \begin_layout Plain Layout
@@ -7391,7 +8197,8 @@ class QPaintEvent;
 \end_layout
 
 \begin_layout Plain Layout
-class GraficoResultados : public QWidget
+class GraficoResultados :
+ public QWidget
 \end_layout
 
 \begin_layout Plain Layout
@@ -7631,7 +8438,9 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    void DesenharTituloSecao(QPainter& pintor, const QRect& area, const QString& texto) const;
+    void DesenharTituloSecao(QPainter& pintor,
+ const QRect& area,
+ const QString& texto) const;
 \end_layout
 
 \begin_layout Plain Layout
@@ -7639,7 +8448,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    void DesenharResumoFluido(QPainter& pintor, const QRect& area) const;
+    void DesenharResumoFluido(QPainter& pintor,
+ const QRect& area) const;
 \end_layout
 
 \begin_layout Plain Layout
@@ -7663,7 +8473,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-    void DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area) const;
+    void DesenharEvolucaoTaxa(QPainter& pintor,
+ const QRect& area) const;
 \end_layout
 
 \begin_layout Plain Layout
@@ -7747,7 +8558,8 @@ private:
 \end_layout
 
 \begin_layout Plain Layout
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
@@ -7761,7 +8573,7 @@ Listagem B.5 – gui/GraficoResultados.cpp (Interface gráfica (Qt))
 
 \begin_layout Standard
 \begin_inset listings
-lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1 {–}{{--}}1}"
+lstparams "language={C++},basicstyle={\\footnotesize\\ttfamily},breaklines=true,frame=tb,showstringspaces=false,tabsize=4,literate={{°}{{\\textdegree{}}}1 {³}{{$^3$}}1 {Á}{{\\'A}}1 {Ã}{{\\~A}}1 {Ç}{{\\c C}}1 {É}{{\\'E}}1 {Ó}{{\\'O}}1 {Ú}{{\\'U}}1 {à}{{\\`a}}1 {á}{{\\'a}}1 {â}{{\\^a}}1 {ã}{{\\~a}}1 {ç}{{\\c c}}1 {é}{{\\'e}}1 {ê}{{\\^e}}1 {í}{{\\'i}}1 {ó}{{\\'o}}1 {ô}{{\\^o}}1 {õ}{{\\~o}}1 {ú}{{\\'u}}1}"
 inline false
 status open
 
@@ -7822,7 +8634,8 @@ GraficoResultados::GraficoResultados(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    : QWidget(parent),
+    :
+ QWidget(parent),
 \end_layout
 
 \begin_layout Plain Layout
@@ -7894,7 +8707,8 @@ GraficoResultados::GraficoResultados(QWidget* parent)
 \end_layout
 
 \begin_layout Plain Layout
-    paleta.setColor(QPalette::Window, QColor("#ffffff"));
+    paleta.setColor(QPalette::Window,
+ QColor("#ffffff"));
 \end_layout
 
 \begin_layout Plain Layout
@@ -7918,7 +8732,8 @@ QSize GraficoResultados::minimumSizeHint() const
 \end_layout
 
 \begin_layout Plain Layout
-    return QSize(640, 900);
+    return QSize(640,
+ 900);
 \end_layout
 
 \begin_layout Plain Layout
@@ -7938,7 +8753,8 @@ QSize GraficoResultados::sizeHint() const
 \end_layout
 
 \begin_layout Plain Layout
-    return QSize(760, 980);
+    return QSize(760,
+ 980);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8068,7 +8884,9 @@ n(Fs)",
 \end_layout
 
 \begin_layout Plain Layout
-                             QString::number(analise.FatorSeveridade(), 'f', 2),
+                             QString::number(analise.FatorSeveridade(),
+ 'f',
+ 2),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8086,7 +8904,9 @@ n(Ft)",
 \end_layout
 
 \begin_layout Plain Layout
-                             QString::number(analise.FatorCorrecaoTemperatura(), 'f', 2),
+                             QString::number(analise.FatorCorrecaoTemperatura(),
+ 'f',
+ 2),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8104,7 +8924,9 @@ n(Fc)",
 \end_layout
 
 \begin_layout Plain Layout
-                             QString::number(analise.FatorCorrosivo(), 'f', 2),
+                             QString::number(analise.FatorCorrosivo(),
+ 'f',
+ 2),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8122,7 +8944,9 @@ n(Fq)",
 \end_layout
 
 \begin_layout Plain Layout
-                             QString::number(fatorVazao, 'f', 2),
+                             QString::number(fatorVazao,
+ 'f',
+ 2),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8234,11 +9058,13 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setRenderHint(QPainter::Antialiasing, true);
+    pintor.setRenderHint(QPainter::Antialiasing,
+ true);
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setRenderHint(QPainter::TextAntialiasing, true);
+    pintor.setRenderHint(QPainter::TextAntialiasing,
+ true);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8250,7 +9076,10 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect area = rect().adjusted(margem, margem, -margem, -margem);
+    const QRect area = rect().adjusted(margem,
+ margem,
+ -margem,
+ -margem);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8258,7 +9087,9 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    QFont fonteTitulo("Segoe UI", 13, QFont::Bold);
+    QFont fonteTitulo("Segoe UI",
+ 13,
+ QFont::Bold);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8274,11 +9105,15 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaTituloGeral(area.left(), area.top(), area.width(), 30);
+    const QRect areaTituloGeral(area.left(),
+ area.top(),
+ area.width(),
+ 30);
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(areaTituloGeral, Qt::AlignLeft | Qt::AlignVCenter,
+    pintor.drawText(areaTituloGeral,
+ Qt::AlignLeft | Qt::AlignVCenter,
 \end_layout
 
 \begin_layout Plain Layout
@@ -8322,7 +9157,8 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Secao 0: perfil do fluido simulado (parametros de entrada) ----------
+    // ---------- Secao 0:
+ perfil do fluido simulado (parametros de entrada) ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -8330,11 +9166,15 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaResumo(area.left(), y, area.width(), alturaResumo);
+    const QRect areaResumo(area.left(),
+ y,
+ area.width(),
+ alturaResumo);
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharResumoFluido(pintor, areaResumo);
+    DesenharResumoFluido(pintor,
+ areaResumo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8346,7 +9186,8 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Secao 1: fatores de correcao da taxa de corrosao ----------
+    // ---------- Secao 1:
+ fatores de correcao da taxa de corrosao ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -8354,11 +9195,16 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaBarras(area.left(), y, area.width(), alturaBarras);
+    const QRect areaBarras(area.left(),
+ y,
+ area.width(),
+ alturaBarras);
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharGraficoBarrasVerticais(pintor, areaBarras, fatoresCorrecao);
+    DesenharGraficoBarrasVerticais(pintor,
+ areaBarras,
+ fatoresCorrecao);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8370,7 +9216,8 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Secao 1.5: evolucao da taxa por etapa (novo grafico) ----------
+    // ---------- Secao 1.5:
+ evolucao da taxa por etapa (novo grafico) ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -8378,11 +9225,15 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaEvolucao(area.left(), y, area.width(), alturaEvolucao);
+    const QRect areaEvolucao(area.left(),
+ y,
+ area.width(),
+ alturaEvolucao);
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharEvolucaoTaxa(pintor, areaEvolucao);
+    DesenharEvolucaoTaxa(pintor,
+ areaEvolucao);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8394,7 +9245,8 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Secao 2: comparativo de taxas + gauge de eficiencia ----------
+    // ---------- Secao 2:
+ comparativo de taxas + gauge de eficiencia ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -8414,11 +9266,17 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaTaxas(area.left(), y, larguraColuna, alturaSecao2);
+    const QRect areaTaxas(area.left(),
+ y,
+ larguraColuna,
+ alturaSecao2);
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaGauge(areaTaxas.right() + espacoEntreColunas, y, larguraColuna, alturaSecao2);
+    const QRect areaGauge(areaTaxas.right() + espacoEntreColunas,
+ y,
+ larguraColuna,
+ alturaSecao2);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8426,7 +9284,10 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharComparativoTaxas(pintor, areaTaxas, taxaCorrosaoBase, taxaCorrosaoFinal,
+    DesenharComparativoTaxas(pintor,
+ areaTaxas,
+ taxaCorrosaoBase,
+ taxaCorrosaoFinal,
 \end_layout
 
 \begin_layout Plain Layout
@@ -8434,7 +9295,10 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharGaugeEficiencia(pintor, areaGauge, eficienciaInibidor, nomeInibidor);
+    DesenharGaugeEficiencia(pintor,
+ areaGauge,
+ eficienciaInibidor,
+ nomeInibidor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8450,7 +9314,8 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    // ---------- Secao 3: dose recomendada ----------
+    // ---------- Secao 3:
+ dose recomendada ----------
 \end_layout
 
 \begin_layout Plain Layout
@@ -8458,11 +9323,16 @@ void GraficoResultados::paintEvent(QPaintEvent* evento)
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaDose(area.left(), y, area.width(), alturaDose);
+    const QRect areaDose(area.left(),
+ y,
+ area.width(),
+ alturaDose);
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharCartaoDose(pintor, areaDose, doseRecomendada);
+    DesenharCartaoDose(pintor,
+ areaDose,
+ doseRecomendada);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8486,11 +9356,16 @@ void GraficoResultados::DesenharMensagemVazia(QPainter& pintor) const
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 11));
+    pintor.setFont(QFont("Segoe UI",
+ 11));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(rect().adjusted(20, 60, -20, -20), Qt::AlignHCenter | Qt::AlignTop,
+    pintor.drawText(rect().adjusted(20,
+ 60,
+ -20,
+ -20),
+ Qt::AlignHCenter | Qt::AlignTop,
 \end_layout
 
 \begin_layout Plain Layout
@@ -8498,7 +9373,8 @@ void GraficoResultados::DesenharMensagemVazia(QPainter& pintor) const
 \backslash
 "Formulário
 \backslash
-", 
+",
+ 
 \backslash
 "Amostras Padrão
 \backslash
@@ -8524,7 +9400,9 @@ n"
 \end_layout
 
 \begin_layout Plain Layout
-void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area, const QString& texto) const
+void GraficoResultados::DesenharTituloSecao(QPainter& pintor,
+ const QRect& area,
+ const QString& texto) const
 \end_layout
 
 \begin_layout Plain Layout
@@ -8532,7 +9410,9 @@ void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 10, QFont::DemiBold));
+    pintor.setFont(QFont("Segoe UI",
+ 10,
+ QFont::DemiBold));
 \end_layout
 
 \begin_layout Plain Layout
@@ -8540,7 +9420,9 @@ void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(area, Qt::AlignLeft | Qt::AlignVCenter, texto);
+    pintor.drawText(area,
+ Qt::AlignLeft | Qt::AlignVCenter,
+ texto);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8552,7 +9434,8 @@ void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area,
 \end_layout
 
 \begin_layout Plain Layout
-void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area) const
+void GraficoResultados::DesenharResumoFluido(QPainter& pintor,
+ const QRect& area) const
 \end_layout
 
 \begin_layout Plain Layout
@@ -8568,7 +9451,9 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8576,7 +9461,11 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+    DesenharTituloSecao(pintor,
+ QRect(area.left() + 14,
+ area.top() + 8,
+ area.width() - 28,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8616,31 +9505,52 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        {"pH", QString::number(valorPH, 'f', 2)},
+        {"pH",
+ QString::number(valorPH,
+ 'f',
+ 2)},
 \end_layout
 
 \begin_layout Plain Layout
-        {"CO2", QString("%1 ppm").arg(QString::number(valorCO2, 'f', 1))},
+        {"CO2",
+ QString("%1 ppm").arg(QString::number(valorCO2,
+ 'f',
+ 1))},
 \end_layout
 
 \begin_layout Plain Layout
-        {"H2S", QString("%1 ppm").arg(QString::number(valorH2S, 'f', 1))},
+        {"H2S",
+ QString("%1 ppm").arg(QString::number(valorH2S,
+ 'f',
+ 1))},
 \end_layout
 
 \begin_layout Plain Layout
-        {"Salinidade", QString("%1 ppm").arg(QString::number(valorSalinidade, 'f', 0))},
+        {"Salinidade",
+ QString("%1 ppm").arg(QString::number(valorSalinidade,
+ 'f',
+ 0))},
 \end_layout
 
 \begin_layout Plain Layout
-        {"Temperatura", QString("%1 °C").arg(QString::number(valorTemperatura, 'f', 1))},
+        {"Temperatura",
+ QString("%1 °C").arg(QString::number(valorTemperatura,
+ 'f',
+ 1))},
 \end_layout
 
 \begin_layout Plain Layout
-        {"Pressão", QString("%1 psi").arg(QString::number(valorPressao, 'f', 0))},
+        {"Pressão",
+ QString("%1 psi").arg(QString::number(valorPressao,
+ 'f',
+ 0))},
 \end_layout
 
 \begin_layout Plain Layout
-        {"Vazão", QString("%1 m³/dia").arg(QString::number(valorVazao, 'f', 0))}
+        {"Vazão",
+ QString("%1 m³/dia").arg(QString::number(valorVazao,
+ 'f',
+ 0))}
 \end_layout
 
 \begin_layout Plain Layout
@@ -8676,11 +9586,13 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaCartoes(area.left() + margemInterna, area.top() + 34,
+    const QRect areaCartoes(area.left() + margemInterna,
+ area.top() + 34,
 \end_layout
 
 \begin_layout Plain Layout
-                             area.width() - margemInterna * 2, area.height() - 44);
+                             area.width() - margemInterna * 2,
+ area.height() - 44);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8692,7 +9604,8 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    for (const Item& item : itens)
+    for (const Item& item :
+ itens)
 \end_layout
 
 \begin_layout Plain Layout
@@ -8700,7 +9613,10 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        const QRect cartao(x, areaCartoes.top(), larguraCartao, areaCartoes.height());
+        const QRect cartao(x,
+ areaCartoes.top(),
+ larguraCartao,
+ areaCartoes.height());
 \end_layout
 
 \begin_layout Plain Layout
@@ -8716,7 +9632,9 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawRoundedRect(cartao, 8, 8);
+        pintor.drawRoundedRect(cartao,
+ 8,
+ 8);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8728,15 +9646,21 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 8, QFont::DemiBold));
+        pintor.setFont(QFont("Segoe UI",
+ 8,
+ QFont::DemiBold));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(cartao.left(), cartao.top() + 6, cartao.width(), 16),
+        pintor.drawText(QRect(cartao.left(),
+ cartao.top() + 6,
+ cartao.width(),
+ 16),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignHCenter | Qt::AlignVCenter, item.rotulo);
+                         Qt::AlignHCenter | Qt::AlignVCenter,
+ item.rotulo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8748,11 +9672,18 @@ void GraficoResultados::DesenharResumoFluido(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 10, QFont::Bold));
+        pintor.setFont(QFont("Segoe UI",
+ 10,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(cartao.adjusted(2, 22, -2, -6), Qt::AlignHCenter | Qt::AlignVCenter, item.valor);
+        pintor.drawText(cartao.adjusted(2,
+ 22,
+ -2,
+ -6),
+ Qt::AlignHCenter | Qt::AlignVCenter,
+ item.valor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8800,7 +9731,9 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8808,7 +9741,11 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+    DesenharTituloSecao(pintor,
+ QRect(area.left() + 14,
+ area.top() + 8,
+ area.width() - 28,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8832,11 +9769,13 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaGrafico(area.left() + 24, area.top() + 40,
+    const QRect areaGrafico(area.left() + 24,
+ area.top() + 40,
 \end_layout
 
 \begin_layout Plain Layout
-                             area.width() - 48, area.height() - 78);
+                             area.width() - 48,
+ area.height() - 78);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8848,11 +9787,13 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    for (const Barra& barra : barras)
+    for (const Barra& barra :
+ barras)
 \end_layout
 
 \begin_layout Plain Layout
-        valorMax = std::max(valorMax, barra.valor);
+        valorMax = std::max(valorMax,
+ barra.valor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8872,7 +9813,9 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    for (int i = 0; i <= numLinhas; ++i)
+    for (int i = 0;
+ i <= numLinhas;
+ ++i)
 \end_layout
 
 \begin_layout Plain Layout
@@ -8892,11 +9835,15 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setPen(QPen(QColor("#dbe6f0"), 1));
+        pintor.setPen(QPen(QColor("#dbe6f0"),
+ 1));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawLine(areaGrafico.left(), yLinha, areaGrafico.right(), yLinha);
+        pintor.drawLine(areaGrafico.left(),
+ yLinha,
+ areaGrafico.right(),
+ yLinha);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8908,11 +9855,15 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 8));
+        pintor.setFont(QFont("Segoe UI",
+ 8));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(area.left(), yLinha - 8, areaGrafico.left() - area.left() - 6, 16),
+        pintor.drawText(QRect(area.left(),
+ yLinha - 8,
+ areaGrafico.left() - area.left() - 6,
+ 16),
 \end_layout
 
 \begin_layout Plain Layout
@@ -8920,7 +9871,9 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-                         QString::number(fracao * valorMax, 'f', 1));
+                         QString::number(fracao * valorMax,
+ 'f',
+ 1));
 \end_layout
 
 \begin_layout Plain Layout
@@ -8944,7 +9897,8 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    const int larguraBarra = std::min(60, (areaGrafico.width() - espacamento * (numBarras - 1)) / numBarras);
+    const int larguraBarra = std::min(60,
+ (areaGrafico.width() - espacamento * (numBarras - 1)) / numBarras);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8960,7 +9914,8 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    for (const Barra& barra : barras)
+    for (const Barra& barra :
+ barras)
 \end_layout
 
 \begin_layout Plain Layout
@@ -8980,7 +9935,10 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        const QRect retanguloBarra(x, areaGrafico.bottom() - alturaBarra, larguraBarra, alturaBarra);
+        const QRect retanguloBarra(x,
+ areaGrafico.bottom() - alturaBarra,
+ larguraBarra,
+ alturaBarra);
 \end_layout
 
 \begin_layout Plain Layout
@@ -8988,15 +9946,18 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        QLinearGradient gradiente(retanguloBarra.topLeft(), retanguloBarra.bottomLeft());
+        QLinearGradient gradiente(retanguloBarra.topLeft(),
+ retanguloBarra.bottomLeft());
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(0.0, barra.cor.lighter(115));
+        gradiente.setColorAt(0.0,
+ barra.cor.lighter(115));
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(1.0, barra.cor);
+        gradiente.setColorAt(1.0,
+ barra.cor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9012,7 +9973,9 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawRoundedRect(retanguloBarra, 6, 6);
+        pintor.drawRoundedRect(retanguloBarra,
+ 6,
+ 6);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9024,15 +9987,21 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.setFont(QFont("Segoe UI",
+ 9,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(x - 10, retanguloBarra.top() - 20, larguraBarra + 20, 18),
+        pintor.drawText(QRect(x - 10,
+ retanguloBarra.top() - 20,
+ larguraBarra + 20,
+ 18),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignHCenter | Qt::AlignBottom, barra.valorTexto);
+                         Qt::AlignHCenter | Qt::AlignBottom,
+ barra.valorTexto);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9044,15 +10013,20 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 8));
+        pintor.setFont(QFont("Segoe UI",
+ 8));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(x - 20, areaGrafico.bottom() + 4, larguraBarra + 40, 32),
+        pintor.drawText(QRect(x - 20,
+ areaGrafico.bottom() + 4,
+ larguraBarra + 40,
+ 32),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignHCenter | Qt::AlignTop, barra.rotulo);
+                         Qt::AlignHCenter | Qt::AlignTop,
+ barra.rotulo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9072,11 +10046,13 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setPen(QPen(QColor("#9db3c6"), 1.2));
+    pintor.setPen(QPen(QColor("#9db3c6"),
+ 1.2));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawLine(areaGrafico.bottomLeft(), areaGrafico.bottomRight());
+    pintor.drawLine(areaGrafico.bottomLeft(),
+ areaGrafico.bottomRight());
 \end_layout
 
 \begin_layout Plain Layout
@@ -9088,7 +10064,8 @@ void GraficoResultados::DesenharGraficoBarrasVerticais(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area) const
+void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor,
+ const QRect& area) const
 \end_layout
 
 \begin_layout Plain Layout
@@ -9104,7 +10081,9 @@ void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9112,7 +10091,11 @@ void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+    DesenharTituloSecao(pintor,
+ QRect(area.left() + 14,
+ area.top() + 8,
+ area.width() - 28,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
@@ -9136,7 +10119,9 @@ void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-    // Mostra, passo a passo, como a taxa base vai sendo multiplicada por cada
+    // Mostra,
+ passo a passo,
+ como a taxa base vai sendo multiplicada por cada
 \end_layout
 
 \begin_layout Plain Layout
@@ -9208,25 +10193,29 @@ void GraficoResultados::DesenharEvolucaoTaxa(QPainter& pintor, const QRect& area
 \end_layout
 
 \begin_layout Plain Layout
-        {"Taxa base", v0},
+        {"Taxa base",
+ v0},
 \end_layout
 
 \begin_layout Plain Layout
         {"
 \backslash
-u00d7 Fs (severidade)", v1},
+u00d7 Fs (severidade)",
+ v1},
 \end_layout
 
 \begin_layout Plain Layout
         {"
 \backslash
-u00d7 Ft (temperatura)", v2},
+u00d7 Ft (temperatura)",
+ v2},
 \end_layout
 
 \begin_layout Plain Layout
         {"
 \backslash
-u00d7 Fc (corrosivo) = Final", v3}
+u00d7 Fc (corrosivo) = Final",
+ v3}
 \end_layout
 
 \begin_layout Plain Layout
@@ -9250,11 +10239,13 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-    const int larguraMaxima = std::max(60, area.width() - larguraRotulo - 90);
+    const int larguraMaxima = std::max(60,
+ area.width() - larguraRotulo - 90);
 \end_layout
 
 \begin_layout Plain Layout
-    const double valorMax = std::max(v3, 1.0) * 1.1;
+    const double valorMax = std::max(v3,
+ 1.0) * 1.1;
 \end_layout
 
 \begin_layout Plain Layout
@@ -9282,7 +10273,9 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-    for (int i = 0; i < etapas.size(); ++i)
+    for (int i = 0;
+ i < etapas.size();
+ ++i)
 \end_layout
 
 \begin_layout Plain Layout
@@ -9298,7 +10291,8 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 9));
+        pintor.setFont(QFont("Segoe UI",
+ 9));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9306,11 +10300,15 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(area.left() + 14, y, larguraRotulo, alturaBarra),
+        pintor.drawText(QRect(area.left() + 14,
+ y,
+ larguraRotulo,
+ alturaBarra),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignLeft | Qt::AlignVCenter, etapa.rotulo);
+                         Qt::AlignLeft | Qt::AlignVCenter,
+ etapa.rotulo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9318,11 +10316,15 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        const int largura = std::max(4, static_cast<int>((etapa.valor / valorMax) * larguraMaxima));
+        const int largura = std::max(4,
+ static_cast<int>((etapa.valor / valorMax) * larguraMaxima));
 \end_layout
 
 \begin_layout Plain Layout
-        const QRect retangulo(area.left() + 14 + larguraRotulo, y, largura, alturaBarra);
+        const QRect retangulo(area.left() + 14 + larguraRotulo,
+ y,
+ largura,
+ alturaBarra);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9354,15 +10356,18 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        QLinearGradient gradiente(retangulo.topLeft(), retangulo.topRight());
+        QLinearGradient gradiente(retangulo.topLeft(),
+ retangulo.topRight());
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(0.0, corBarra);
+        gradiente.setColorAt(0.0,
+ corBarra);
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(1.0, corBarra.lighter(125));
+        gradiente.setColorAt(1.0,
+ corBarra.lighter(125));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9378,7 +10383,9 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawRoundedRect(retangulo, 6, 6);
+        pintor.drawRoundedRect(retangulo,
+ 6,
+ 6);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9390,15 +10397,23 @@ u00d7 Fc (corrosivo) = Final", v3}
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.setFont(QFont("Segoe UI",
+ 9,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(retangulo.right() + 8, y, 80, alturaBarra),
+        pintor.drawText(QRect(retangulo.right() + 8,
+ y,
+ 80,
+ alturaBarra),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignLeft | Qt::AlignVCenter, QString::number(etapa.valor, 'f', 2));
+                         Qt::AlignLeft | Qt::AlignVCenter,
+ QString::number(etapa.valor,
+ 'f',
+ 2));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9454,7 +10469,9 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9462,11 +10479,16 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+    DesenharTituloSecao(pintor,
+ QRect(area.left() + 14,
+ area.top() + 8,
+ area.width() - 28,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
-                         "Taxa de Corrosão: Base vs Final (mm/ano)");
+                         "Taxa de Corrosão:
+ Base vs Final (mm/ano)");
 \end_layout
 
 \begin_layout Plain Layout
@@ -9474,7 +10496,8 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 8));
+    pintor.setFont(QFont("Segoe UI",
+ 8));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9482,7 +10505,10 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(QRect(area.left() + 14, area.top() + 26, area.width() - 28, 16),
+    pintor.drawText(QRect(area.left() + 14,
+ area.top() + 26,
+ area.width() - 28,
+ 16),
 \end_layout
 
 \begin_layout Plain Layout
@@ -9490,7 +10516,10 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-                     QString("Tipo: %1   |   Severidade: %2").arg(tipoCorrosao, severidade));
+                     QString("Tipo:
+ %1   |   Severidade:
+ %2").arg(tipoCorrosao,
+ severidade));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9506,11 +10535,14 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    const int larguraMaxima = std::max(40, area.width() - 150);
+    const int larguraMaxima = std::max(40,
+ area.width() - 150);
 \end_layout
 
 \begin_layout Plain Layout
-    const double valorMax = std::max({taxaBase, taxaFinal, 1.0}) * 1.15;
+    const double valorMax = std::max({taxaBase,
+ taxaFinal,
+ 1.0}) * 1.15;
 \end_layout
 
 \begin_layout Plain Layout
@@ -9526,7 +10558,9 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    auto desenharLinha = [&](const QString& rotulo, double valor, const QColor& corBarra)
+    auto desenharLinha = [&](const QString& rotulo,
+ double valor,
+ const QColor& corBarra)
 \end_layout
 
 \begin_layout Plain Layout
@@ -9534,7 +10568,8 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 9));
+        pintor.setFont(QFont("Segoe UI",
+ 9));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9542,23 +10577,15 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(area.left() + 14, y, 100, alturaBarra),
+        pintor.drawText(QRect(area.left() + 14,
+ y,
+ 100,
+ alturaBarra),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignLeft | Qt::AlignVCenter, rotulo);
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-        const int largura = std::max(4, static_cast<int>((valor / valorMax) * larguraMaxima));
-\end_layout
-
-\begin_layout Plain Layout
-        const QRect retangulo(area.left() + 120, y, largura, alturaBarra);
+                         Qt::AlignLeft | Qt::AlignVCenter,
+ rotulo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9566,15 +10593,34 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        QLinearGradient gradiente(retangulo.topLeft(), retangulo.topRight());
+        const int largura = std::max(4,
+ static_cast<int>((valor / valorMax) * larguraMaxima));
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(0.0, corBarra);
+        const QRect retangulo(area.left() + 120,
+ y,
+ largura,
+ alturaBarra);
 \end_layout
 
 \begin_layout Plain Layout
-        gradiente.setColorAt(1.0, corBarra.lighter(130));
+
+\end_layout
+
+\begin_layout Plain Layout
+        QLinearGradient gradiente(retangulo.topLeft(),
+ retangulo.topRight());
+\end_layout
+
+\begin_layout Plain Layout
+        gradiente.setColorAt(0.0,
+ corBarra);
+\end_layout
+
+\begin_layout Plain Layout
+        gradiente.setColorAt(1.0,
+ corBarra.lighter(130));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9590,7 +10636,9 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawRoundedRect(retangulo, 6, 6);
+        pintor.drawRoundedRect(retangulo,
+ 6,
+ 6);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9602,15 +10650,23 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.setFont(QFont("Segoe UI", 9, QFont::Bold));
+        pintor.setFont(QFont("Segoe UI",
+ 9,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-        pintor.drawText(QRect(retangulo.right() + 8, y, 90, alturaBarra),
+        pintor.drawText(QRect(retangulo.right() + 8,
+ y,
+ 90,
+ alturaBarra),
 \end_layout
 
 \begin_layout Plain Layout
-                         Qt::AlignLeft | Qt::AlignVCenter, QString::number(valor, 'f', 2));
+                         Qt::AlignLeft | Qt::AlignVCenter,
+ QString::number(valor,
+ 'f',
+ 2));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9630,11 +10686,15 @@ void GraficoResultados::DesenharComparativoTaxas(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    desenharLinha("Taxa base", taxaBase, QColor("#607d8b"));
+    desenharLinha("Taxa base",
+ taxaBase,
+ QColor("#607d8b"));
 \end_layout
 
 \begin_layout Plain Layout
-    desenharLinha("Taxa final", taxaFinal, cor);
+    desenharLinha("Taxa final",
+ taxaFinal,
+ cor);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9674,7 +10734,9 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9682,7 +10744,11 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    DesenharTituloSecao(pintor, QRect(area.left() + 14, area.top() + 8, area.width() - 28, 20),
+    DesenharTituloSecao(pintor,
+ QRect(area.left() + 14,
+ area.top() + 8,
+ area.width() - 28,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
@@ -9694,23 +10760,15 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    const int diametro = std::min(area.width() - 40, area.height() - 70);
+    const int diametro = std::min(area.width() - 40,
+ area.height() - 70);
 \end_layout
 
 \begin_layout Plain Layout
-    const QRect areaCirculo(area.center().x() - diametro / 2, area.top() + 38, diametro, diametro);
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-    const int espessura = std::max(10, diametro / 12);
-\end_layout
-
-\begin_layout Plain Layout
-    const QRect areaArco = areaCirculo.adjusted(espessura / 2, espessura / 2, -espessura / 2, -espessura / 2);
+    const QRect areaCirculo(area.center().x() - diametro / 2,
+ area.top() + 38,
+ diametro,
+ diametro);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9718,7 +10776,26 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setPen(QPen(QColor("#dbe6f0"), espessura, Qt::SolidLine, Qt::RoundCap));
+    const int espessura = std::max(10,
+ diametro / 12);
+\end_layout
+
+\begin_layout Plain Layout
+    const QRect areaArco = areaCirculo.adjusted(espessura / 2,
+ espessura / 2,
+ -espessura / 2,
+ -espessura / 2);
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    pintor.setPen(QPen(QColor("#dbe6f0"),
+ espessura,
+ Qt::SolidLine,
+ Qt::RoundCap));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9726,7 +10803,9 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawArc(areaArco, 0, 360 * 16);
+    pintor.drawArc(areaArco,
+ 0,
+ 360 * 16);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9758,7 +10837,9 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    const double fracao = std::clamp(percentual / 100.0, 0.0, 1.0);
+    const double fracao = std::clamp(percentual / 100.0,
+ 0.0,
+ 1.0);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9770,11 +10851,16 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setPen(QPen(corGauge, espessura, Qt::SolidLine, Qt::RoundCap));
+    pintor.setPen(QPen(corGauge,
+ espessura,
+ Qt::SolidLine,
+ Qt::RoundCap));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawArc(areaArco, 90 * 16, anguloSpan);
+    pintor.drawArc(areaArco,
+ 90 * 16,
+ anguloSpan);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9786,15 +10872,20 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 16, QFont::Bold));
+    pintor.setFont(QFont("Segoe UI",
+ 16,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(areaCirculo, Qt::AlignCenter,
+    pintor.drawText(areaCirculo,
+ Qt::AlignCenter,
 \end_layout
 
 \begin_layout Plain Layout
-                     QString("%1%").arg(QString::number(percentual, 'f', 1)));
+                     QString("%1%").arg(QString::number(percentual,
+ 'f',
+ 1)));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9802,7 +10893,8 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 8));
+    pintor.setFont(QFont("Segoe UI",
+ 8));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9810,11 +10902,15 @@ void GraficoResultados::DesenharGaugeEficiencia(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(QRect(area.left(), areaCirculo.bottom() + 2, area.width(), 18),
+    pintor.drawText(QRect(area.left(),
+ areaCirculo.bottom() + 2,
+ area.width(),
+ 18),
 \end_layout
 
 \begin_layout Plain Layout
-                     Qt::AlignHCenter | Qt::AlignTop, rotulo);
+                     Qt::AlignHCenter | Qt::AlignTop,
+ rotulo);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9842,15 +10938,18 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    QLinearGradient gradiente(area.topLeft(), area.topRight());
+    QLinearGradient gradiente(area.topLeft(),
+ area.topRight());
 \end_layout
 
 \begin_layout Plain Layout
-    gradiente.setColorAt(0.0, QColor("#0b3d63"));
+    gradiente.setColorAt(0.0,
+ QColor("#0b3d63"));
 \end_layout
 
 \begin_layout Plain Layout
-    gradiente.setColorAt(1.0, QColor("#14639e"));
+    gradiente.setColorAt(1.0,
+ QColor("#14639e"));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9866,7 +10965,9 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawRoundedRect(area, 10, 10);
+    pintor.drawRoundedRect(area,
+ 10,
+ 10);
 \end_layout
 
 \begin_layout Plain Layout
@@ -9878,15 +10979,21 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 10, QFont::DemiBold));
+    pintor.setFont(QFont("Segoe UI",
+ 10,
+ QFont::DemiBold));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(QRect(area.left() + 20, area.top() + 12, area.width() - 40, 20),
+    pintor.drawText(QRect(area.left() + 20,
+ area.top() + 12,
+ area.width() - 40,
+ 20),
 \end_layout
 
 \begin_layout Plain Layout
-                     Qt::AlignLeft | Qt::AlignVCenter, "Dosagem Recomendada de Inibidor");
+                     Qt::AlignLeft | Qt::AlignVCenter,
+ "Dosagem Recomendada de Inibidor");
 \end_layout
 
 \begin_layout Plain Layout
@@ -9894,11 +11001,16 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.setFont(QFont("Segoe UI", 22, QFont::Bold));
+    pintor.setFont(QFont("Segoe UI",
+ 22,
+ QFont::Bold));
 \end_layout
 
 \begin_layout Plain Layout
-    pintor.drawText(QRect(area.left() + 20, area.top() + 30, area.width() - 40, area.height() - 40),
+    pintor.drawText(QRect(area.left() + 20,
+ area.top() + 30,
+ area.width() - 40,
+ area.height() - 40),
 \end_layout
 
 \begin_layout Plain Layout
@@ -9906,7 +11018,9 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-                     QString("%1 ppm").arg(QString::number(dose, 'f', 2)));
+                     QString("%1 ppm").arg(QString::number(dose,
+ 'f',
+ 2)));
 \end_layout
 
 \begin_layout Plain Layout
@@ -9914,14 +11028,14 @@ void GraficoResultados::DesenharCartaoDose(QPainter& pintor,
 \end_layout
 
 \begin_layout Plain Layout
-Fonte: Autoria própria (2026).
+Fonte:
+ Autoria própria (2026).
 \end_layout
 
 \end_inset
 
 
 \end_layout
-
 
 \end_body
 \end_document

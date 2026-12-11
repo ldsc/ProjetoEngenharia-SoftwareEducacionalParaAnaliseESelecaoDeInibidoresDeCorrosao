@@ -7,6 +7,7 @@
 #include <windows.h>
 #endif
 
+// Programa de console: mostra o menu e chama o simulador.
 int main()
 {
 #ifdef _WIN32
@@ -16,9 +17,11 @@ int main()
     SetConsoleCP(CP_UTF8);
 #endif
 
+    // Cria o objeto que coordena toda a simulação.
     SimuladorCorrosao simulador;
     int opcao = -1;
 
+    // Repete o menu até o usuário escolher 0.
     while (opcao != 0)
     {
         std::cout << '\n';
@@ -30,6 +33,7 @@ int main()
         std::cout << "0 - Sair" << '\n';
         std::cout << "Escolha uma opção: ";
 
+        // Se digitou algo que não é número, limpa o erro e volta ao menu.
         if (!(std::cin >> opcao))
         {
             std::cin.clear();
@@ -38,12 +42,15 @@ int main()
             continue;
         }
 
+        // Executa a opção escolhida. O break sai do switch.
         switch (opcao)
         {
+            // Amostras padrão.
             case 1:
                 simulador.Executar();
                 break;
 
+            // Dados do usuário. O try/catch trata erros sem travar o programa.
             case 2:
                 try
                 {

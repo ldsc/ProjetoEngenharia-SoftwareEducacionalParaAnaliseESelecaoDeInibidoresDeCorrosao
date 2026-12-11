@@ -44,6 +44,7 @@ QSize GraficoResultados::sizeHint() const
     return QSize(760, 980);
 }
 
+// Volta ao estado inicial, sem dados.
 void GraficoResultados::Limpar()
 {
     temDados = false;
@@ -51,6 +52,7 @@ void GraficoResultados::Limpar()
     update();
 }
 
+// Recebe os resultados da simulação, guarda e pede para redesenhar.
 void GraficoResultados::AtualizarDados(const Fluido& fluido,
                                         const AnaliseCorrosao& analise,
                                         const Inibidor& inibidor,
@@ -94,9 +96,11 @@ void GraficoResultados::AtualizarDados(const Fluido& fluido,
     doseRecomendada = dose;
 
     temDados = true;
+    // Avisa o Qt que a tela precisa ser desenhada de novo.
     update();
 }
 
+// Escolhe a cor de acordo com a severidade da corrosão.
 QColor GraficoResultados::CorPorSeveridade(const QString& severidade) const
 {
     if (severidade == "Baixa")
@@ -108,10 +112,12 @@ QColor GraficoResultados::CorPorSeveridade(const QString& severidade) const
     return QColor("#c62828");
 }
 
+// O Qt chama este método sempre que precisa desenhar o painel.
 void GraficoResultados::paintEvent(QPaintEvent* evento)
 {
     Q_UNUSED(evento);
 
+    // QPainter é o "pincel" que desenha na tela.
     QPainter pintor(this);
     pintor.setRenderHint(QPainter::Antialiasing, true);
     pintor.setRenderHint(QPainter::TextAntialiasing, true);
@@ -182,6 +188,7 @@ void GraficoResultados::DesenharMensagemVazia(QPainter& pintor) const
                      "para visualizar aqui os gráficos dos resultados.");
 }
 
+// Daqui em diante: cada método desenha uma parte do painel.
 void GraficoResultados::DesenharTituloSecao(QPainter& pintor, const QRect& area, const QString& texto) const
 {
     pintor.setFont(QFont("Segoe UI", 10, QFont::DemiBold));
